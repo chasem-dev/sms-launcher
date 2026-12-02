@@ -71,12 +71,19 @@
         "dmg",
         "zip"
       ],
-      "category": "public.app-category.games"
+      "category": "public.app-category.games",
+      "extraDistFiles": [
+        "recomplauncher.json"
+      ]
     },
     "win": {
       "target": [
         "nsis",
-        "portable"
+        "portable",
+        "zip"
+      ],
+      "extraFiles": [
+        "recomplauncher.json"
       ]
     },
     "portable": {

@@ -12,7 +12,7 @@
     }
   ],
   "start": {
-    "program": ["SMS Launcher.exe", "SMS-Launcher.AppImage"],
+    "program": ["SMS Launcher.exe", "SMS-Launcher.AppImage", "SMS Launcher.app"],
     "args": ["--game={input:game}", "--play"]
   },
   "saves": ["{data}/saves/card-a"]

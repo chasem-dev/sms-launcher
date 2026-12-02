@@ -3,6 +3,7 @@
   "beta": {
     "launcher": [
       "SMS Launcher now comes with the setup file RecompLauncher reads, so RecompLauncher can install, start and update it, and back up your saves.",
+      "Started from RecompLauncher, SMS Launcher keeps its settings, the game it builds, your saves and their backups in the recompdata folder RecompLauncher gives it. If you played it from RecompLauncher before, set it up again and move your saves by hand from ~/.local/share/sms-port/card-a (%APPDATA%\\sms-port\\card-a on Windows) to recompdata/saves/card-a; the old folder is left as it is.",
       "SMS Launcher can be started with the disc to use, for apps that already hold your copy of the game: it picks that disc for you, and tells you if it isn't the right one."
     ],
     "game": []

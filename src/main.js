@@ -77,6 +77,9 @@ if (portableRoot) {
   app.setPath('userData', portableRoot);
   app.setPath('sessionData', path.join(portableRoot, 'Electron'));
 }
+// Under RecompLauncher the game's mod settings go there too, unless the player set their own.
+if (process.env.RECOMPLAUNCHER_DATA && !process.env.SMS_NATIVE_MODS_DATA)
+  process.env.SMS_NATIVE_MODS_DATA = path.join(portableRoot, 'mods-data');
 // Customize Mario draws with WebGL. Where the GPU can't be used (a blocklisted
 // driver, or Chromium turning hardware acceleration off after its GPU process
 // keeps crashing, as on a Windows 7 PC with an old Intel driver), WebGL falls

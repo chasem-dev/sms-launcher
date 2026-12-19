@@ -68,6 +68,8 @@ let config;
 let active = null;
 let preparingTools = false;
 let operation = null;
+// A level the mods bring being built from the disc meanwhile (syncModLevels): { name, done, total }, for Play's status.
+let levelBuilding = null;
 // When the player last stopped a task (Stop), so a stopped build isn't tried again.
 let stoppedAt = 0;
 const wasStopped = since => stoppedAt >= since;
@@ -138,7 +140,7 @@ let hostedRoom = null;
 function activityState() {
   const task = active || operation;
   return task ? { label: task.label, detail: task.detail, percent: task.percent,
-    startedAt: task.startedAt, canStop: Boolean(active?.child), room: hostedRoom } : null;
+    startedAt: task.startedAt, canStop: Boolean(active?.child), room: hostedRoom, building: levelBuilding } : null;
 }
 
 function log(message) {
@@ -1451,19 +1453,24 @@ function sharedLevelsState() {
 
 // A level file (a World editor level, .smsworld, or a level patch, .smslevel) built from the player's own disc into
 // the levels folder as `id`.
-async function buildLevelInput(library, slot, input, id, release) {
+async function buildLevelInput(library, slot, input, id, release, onProgress = null) {
   if (levelPatch.isPatch(input)) {
     // a level made as whole stage archives: built again from the player's own disc (only its maker's changes are in it)
     function* discArchives() { for (const name of library.sceneFiles) yield library.read(name); }
     return sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
   }
   const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
-  return installWorldLevel(library, project, slot, id, release);
+  return installWorldLevel(library, project, slot, id, release, onProgress);
 }
 
 // The levels the installed mods bring (a levels/ folder in a mod's folder; shared-levels.js, syncModLevels): built from
 // the player's disc (build), or only put aside while their mod is off and removed with it. One at a time.
+// The level being built shown with the task under way (Play waits for it).
 let modLevelsTask = Promise.resolve();
+function showLevelBuilding(value) {
+  levelBuilding = value;
+  if (active || operation) broadcast('activity', activityState());
+}
 function syncModLevels({ build = true } = {}) {
   const run = async () => {
     const mods = nativeMods.installed(app.getPath('userData')).map(mod => ({ ...mod, enabled: nativeMods.isEnabled(mod.id) }));
@@ -1471,7 +1478,10 @@ function syncModLevels({ build = true } = {}) {
     const builder = build ? async (input, id, release) => {
       if (!library) { library = worldLib(); slot = levelSlotOf(library); }
       if (!slot) throw new Error('your game has no free stage slot for custom levels');
-      await buildLevelInput(library, slot, input, id, release);
+      const name = String(input?.name || '').trim() || id;
+      showLevelBuilding({ name, done: 0, total: 0 });
+      try { await buildLevelInput(library, slot, input, id, release, (done, total) => showLevelBuilding({ name, done, total })); }
+      finally { showLevelBuilding(null); }
     } : null;
     const result = await sharedLevels.syncModLevels(levelsDirectory(), mods, builder);
     for (const id of result.built) log(`Levels: built ${id} from its mod, in ${path.join(levelsDirectory(), id)}.`);
@@ -1960,14 +1970,15 @@ function levelSlotOf(library) {
 }
 // A level's folder (level-folder.js) built in a worker thread, so the launcher's window goes on while a big level's
 // stages are built (Christmas Mountain's 19 took about a minute); on this thread where a worker can't start.
-function buildLevelFolder(library, project, slot, dir) {
+function buildLevelFolder(library, project, slot, dir, onProgress = null) {
   return new Promise((resolve, reject) => {
     let started = false;
-    const here = () => { try { resolve(levelFolder.writeLevelFolder(library, project, slot, dir)); } catch (error) { reject(error); } };
+    const here = () => { try { resolve(levelFolder.writeLevelFolder(library, project, slot, dir, onProgress)); } catch (error) { reject(error); } };
     let worker;
     try { worker = new Worker(path.join(__dirname, 'level-build-worker.js'), { workerData: { rom: library.rom, project, slot, dir } }); } catch (_) { here(); return; }
     worker.on('message', message => {
       started = true;
+      if (message.progress) { onProgress?.(message.progress.done, message.progress.total); return; }
       if (message.error) reject(new Error(message.error));
       else resolve(message.written);
     });
@@ -1976,11 +1987,11 @@ function buildLevelFolder(library, project, slot, dir) {
   });
 }
 // A World editor level built (buildLevelFolder) and installed in the levels folder as `id` (shared-levels.js, install).
-async function installWorldLevel(library, project, slot, id, release) {
+async function installWorldLevel(library, project, slot, id, release, onProgress = null) {
   const built = path.join(levelsDirectory(), `.building-${id}-${crypto.randomUUID()}`);
   fs.mkdirSync(levelsDirectory(), { recursive: true });
   try {
-    await buildLevelFolder(library, project, slot, built);
+    await buildLevelFolder(library, project, slot, built, onProgress);
     return sharedLevels.install(levelsDirectory(), id, release, dir => fs.renameSync(built, dir));
   } finally { fs.rmSync(built, { recursive: true, force: true }); }
 }

@@ -10,7 +10,8 @@ const world = require('./world');
 // the slot's area; its stage exits between them lead to those stages. Its Shines are numbered here,
 // each episode's after the one before (the game keeps them as the level's own), and level.ini says
 // which is each episode's own (the first it has), for the episode select.
-function writeLevelFolder(library, project, slot, dir) {
+// `onProgress(done, total)`: after each stage's archive is written.
+function writeLevelFolder(library, project, slot, dir, onProgress = null) {
   const { episodes, main, sublevels, subStages, subStageOf, usedBy } = world.stagePlan(project);
   const stages = [...main, ...subStages];
   if (stages.length > slot.episodes) throw new Error(`A level has room for ${slot.episodes} stages (its episodes and the levels its stage exits lead to), not ${stages.length}.`);
@@ -55,6 +56,7 @@ function writeLevelFolder(library, project, slot, dir) {
     try { data = world.buildArchive(library, stage).data; }
     catch (error) { throw new Error(`${stage.name || 'A stage'}${index < main.length && main.length > 1 ? ` (episode ${index + 1})` : ''}: ${error.message}`); }
     fs.writeFileSync(path.join(dir, `stage${index}.szs`), data);
+    onProgress?.(index + 1, numbered.length);
   });
   const id = project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'my-level';
   const line = text => String(text || '').replace(/[\r\n]+/g, ' ').trim();

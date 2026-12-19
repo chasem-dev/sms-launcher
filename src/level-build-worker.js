@@ -6,7 +6,8 @@ const { writeLevelFolder } = require('./level-folder');
 
 try {
   const { rom, project, slot, dir } = workerData;
-  parentPort.postMessage({ written: writeLevelFolder(new world.Library(rom), project, slot, dir) });
+  const written = writeLevelFolder(new world.Library(rom), project, slot, dir, (done, total) => parentPort.postMessage({ progress: { done, total } }));
+  parentPort.postMessage({ written });
 } catch (error) {
   parentPort.postMessage({ error: error.message || String(error) });
 }

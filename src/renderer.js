@@ -575,7 +575,7 @@ function showWizardStep(data) {
   $('choose-repo-settings').hidden = data.portable;
   for (let step = 1; step <= 3; step++)
     $(`setup-step-${step}`).hidden = ready || step !== wizardStep;
-  if (ready) $('play').textContent = downloadTextures
+  if (ready) $('play').textContent = data.active?.building ? `Building ${data.active.building.name}…` : downloadTextures
     ? setupPending || data.active?.label === 'Install UHD textures' || data.active?.label === 'Install HD cutscenes' ? 'Setting up…' : 'Finish HD setup'
     : !data.binaryReady ? '▶  Prepare & play'
       : data.game.needsUpdate && data.config.settings.autoUpdate ? '↻  Update & play' : '▶  Play';
@@ -649,29 +649,35 @@ function renderActivity(active) {
   consoleWasActive = Boolean(active);
   renderConsoleState(active);
   renderRoom(active?.room);
-  const working = Boolean(active) && active.label !== 'Play Super Mario Sunshine';
+  // a level the mods bring being built from the disc before the game starts (Play waits for it)
+  const building = active?.building || null;
+  const working = Boolean(active) && (active.label !== 'Play Super Mario Sunshine' || Boolean(building));
+  const percent = building ? building.total ? Math.round(100 * building.done / building.total) : null : active?.percent;
   $('task-progress').hidden = !working;
-  $('status-progress').hidden = !working || !Number.isFinite(active.percent);
-  if (!$('status-progress').hidden) $('status-progress-fill').style.width = `${active.percent}%`;
-  $('activity-label').textContent = taskName(active?.label);
+  $('status-progress').hidden = !working || !Number.isFinite(percent);
+  if (!$('status-progress').hidden) $('status-progress-fill').style.width = `${percent}%`;
+  $('activity-label').textContent = building ? `Building ${building.name}` : taskName(active?.label);
+  if (building && $('page-home').classList.contains('ready-mode')) $('play').textContent = `Building ${building.name}…`;
   $('stop').hidden = !active?.canStop;
   $('stop').textContent = active?.label === 'Play Super Mario Sunshine' ? 'Stop game'
     : active?.label.startsWith('Build ') ? 'Stop build' : 'Stop task';
   $('view-build-log').textContent = active?.label.startsWith('Build ') ? 'View build log' : 'View activity';
-  $('task-status').textContent = active?.room ? `Hosting room ${active.room}` : active ? taskName(active.label)
+  $('task-status').textContent = active?.room ? `Hosting room ${active.room}` : building ? `Building ${building.name}` : active ? taskName(active.label)
     : current?.binaryReady && needsTextureDownload(current) ? 'HD setup needed'
     : current?.game.needsUpdate && current.config.completedSetup ? 'Update ready'
     : $('page-home').classList.contains('ready-mode') ? 'Ready to play' : 'Finish setup to play';
   if (!working) return;
-  $('progress-title').textContent = taskName(active.label);
-  $('progress-detail').textContent = active.detail || 'Working…';
+  $('progress-title').textContent = building ? `Building ${building.name}` : taskName(active.label);
+  $('progress-detail').textContent = building
+    ? `Building the level from your disc${building.total ? ` (stage ${Math.min(building.done + 1, building.total)} of ${building.total})` : ''}. The game starts when it's done.`
+    : active.detail || 'Working…';
   const seconds = Math.max(0, Math.floor((Date.now() - active.startedAt) / 1000));
   $('progress-time').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-  const known = Number.isFinite(active.percent);
-  $('progress-percent').textContent = known ? `${active.percent}%` : '';
+  const known = Number.isFinite(percent);
+  $('progress-percent').textContent = known ? `${percent}%` : '';
   $('progress-track').classList.toggle('indeterminate', !known);
-  $('progress-fill').style.width = known ? `${active.percent}%` : '';
-  if (known) $('progress-track').setAttribute('aria-valuenow', String(active.percent));
+  $('progress-fill').style.width = known ? `${percent}%` : '';
+  if (known) $('progress-track').setAttribute('aria-valuenow', String(percent));
   else $('progress-track').removeAttribute('aria-valuenow');
 }
 
@@ -2498,7 +2504,8 @@ for (const key of ['fullscreen', 'fullscreenMode', 'mouseCamera', 'eclipse', 'wi
 window.sms.onLog(appendLog);
 window.sms.onLogReset(resetLog);
 window.sms.onActivity(value => {
-  const changed = Boolean(value) !== Boolean(current?.active);
+  // (a level built before the game starts: Play's button and progress come back once it's done)
+  const changed = Boolean(value) !== Boolean(current?.active) || Boolean(value?.building) !== Boolean(current?.active?.building);
   // Update & play builds and then starts the game in one task: reread the versions once the new game boots.
   const gameStarted = value?.label === 'Play Super Mario Sunshine' && current?.active?.label !== value.label;
   // Host Game and Join go back to Play once the game is starting, where the room code shows.

@@ -46,5 +46,13 @@
     "description": "A new file starts with Mario's jumps and moves, FLUDD's nozzles, Yoshi and more locked, and each one is found behind a Shine Sprite or a blue coin; the levels' entrances can be shuffled too, and every seed can be finished. Choose the seed and the rules on the new file's screen, share a game with friends, and hold X then press Y on the pause menu for a tracker of what you can reach. Windows and Linux.",
     "repository": "mobby45/sms-pc-randomizer",
     "api": "1.8"
+  },
+  {
+    "id": "christmas-additions",
+    "name": "Christmas Additions",
+    "author": "Allebale",
+    "description": "Christmas comes to Isle Delfino: Piantas in Santa hats, snowmen, falling snow, Yoshi as Rudolph, Mario dressed as Santa or an elf, coins as presents and Shines as stars, with Christmas music. It brings its own level, Christmas Mountain: eight episodes with Santa's Workshop, ice hockey, a sled race and Krampus, built from your disc the first time you press Play (about a minute) and then on the Levels page. Each part can be switched off in the game's Mods menu (F1). Windows and Linux.",
+    "repository": "Allebale/christmas-additions",
+    "api": "1.9"
   }
 ]

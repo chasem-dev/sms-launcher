@@ -298,7 +298,18 @@ function halve({ width, height, rgba }) {
 // the picture): CMPR at each size down to 8 texels, see-through where its
 // alpha is under half. Edges are laid once down their height, so they don't
 // repeat that way (clamped).
-function userBti(image, { cutout = false, edge = false, wrap = null } = {}) {
+// Encoding to CMPR is slow (a 512 x 512 picture's levels take a good part of a second), and a level's stages, its
+// episodes and their sublevels, use the same pictures: each one encoded is kept, by its texels and how it's laid.
+const btiCache = new Map();
+function userBti(image, options = {}) {
+  const key = `${require('node:crypto').createHash('sha1').update(image.rgba).digest('hex')}|${image.width}x${image.height}|${Boolean(options.cutout)}|${Boolean(options.edge)}|${options.wrap ? options.wrap.join(',') : ''}`;
+  if (btiCache.has(key)) { const data = btiCache.get(key); btiCache.delete(key); btiCache.set(key, data); return data; }
+  const data = encodeBti(image, options);
+  btiCache.set(key, data);
+  while (btiCache.size > 128) btiCache.delete(btiCache.keys().next().value);
+  return data;
+}
+function encodeBti(image, { cutout = false, edge = false, wrap = null } = {}) {
   const levels = [image];
   while (levels.length < 7 && levels[levels.length - 1].width >= 16 && levels[levels.length - 1].height >= 16) levels.push(halve(levels[levels.length - 1]));
   const opaque = !cutout;
@@ -898,6 +909,21 @@ function groundCode(surfaces, id) {
   const s = surfaces.find(x => x.id === id) || surfaces[0];
   return (CAMERA_BUMPS.has(s.type) && !s.walls ? s.type | 0x8000 : s.type) * 256 + s.sound;
 }
+// A model in a file of its own is the same in every stage built on the same stage (a level's episodes and
+// their sublevels' versions): built once for each stage and stored model (the project's own object, so a
+// level read again, or edited, is built again).
+const separateCache = new WeakMap();  // library -> WeakMap(stored model -> Map(base -> { bmd, stats }))
+function separateModel(library, project, id) {
+  const stored = (project.models || []).find(m => m.id === id);
+  if (!stored) { const stats = {}; return { bmd: buildMap(library, project, { only: id, stats }), stats }; }
+  if (!separateCache.has(library)) separateCache.set(library, new WeakMap());
+  const byModel = separateCache.get(library);
+  if (!byModel.has(stored)) byModel.set(stored, new Map());
+  const byBase = byModel.get(stored);
+  if (!byBase.has(project.base)) { const stats = {}; byBase.set(project.base, { bmd: buildMap(library, project, { only: id, stats }), stats }); }
+  const built = byBase.get(project.base);
+  return { bmd: built.bmd, stats: { ...built.stats } };
+}
 function buildSeparate(library, project, SURFACES) {
   const out = [];
   const codeOf = id => groundCode(SURFACES, id);
@@ -905,8 +931,7 @@ function buildSeparate(library, project, SURFACES) {
   const wallsToo = id => Boolean((SURFACES.find(x => x.id === id) || {}).walls);
   const apart = groundApart(library, project);
   for (const { model, slot, pieces } of separateModels(library, project)) {
-    const stats = {};
-    const bmd = buildMap(library, project, { only: model.id, stats });
+    const { bmd, stats } = separateModel(library, project, model.id);
     let col = null, groundCorners = 0;
     if (apart.has(model.id)) {
       const piece = apart.get(model.id), stored = (project.models || []).find(m => m.id === model.id);

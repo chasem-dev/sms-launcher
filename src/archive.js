@@ -217,6 +217,8 @@ function yaz0Encode(src) {
       if (s + 2 < src.length) {
         const max = Math.min(0x111, src.length - s);
         for (let c = head[key(s)], tries = 0; c >= 0 && s - c <= 0x1000 && tries < 64; c = prev[c], tries++) {
+          // (one that can't be longer than the best so far differs at its last byte: skipped)
+          if (bestLength && src[c + bestLength] !== src[s + bestLength]) continue;
           let length = 0;
           while (length < max && src[c + length] === src[s + length]) length++;
           if (length > bestLength) { bestLength = length; bestDistance = s - c; if (length === max) break; }

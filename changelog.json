@@ -73,7 +73,8 @@
       "World editor: In this stage lists named things by their name, such as Lift down 1 (Invisible coin) for an invisible coin named Lift down 1.",
       "Levels: the launcher hands the levels' ratings to the game when you play, so mods can show them, such as Map Teleport's Custom levels page.",
       "Fixed a custom level's Shine that is in several episodes or sublevel versions being made a different Shine in each, by the World editor and when the level was built, so it could be taken again and the level's Shine total was too high.",
-      "Mods can bring their own levels: a mod with level files in a levels folder (World editor levels or level patches) has them built from your disc when you play, shown on the Levels page as the mod's, put away while the mod is switched off and removed with it."
+      "Mods can bring their own levels: a mod with level files in a levels folder (World editor levels or level patches) has them built from your disc when you play, shown on the Levels page as the mod's, put away while the mod is switched off and removed with it.",
+      "Levels: building a big level from your disc is more than twice as fast (Christmas Mountain's 19 stages: from about 2½ minutes to about 1), and the launcher stays usable while it builds, for the Levels page, the World editor's Play and Export, and mods' levels."
     ],
     "game": [
       "Language packs: a speech balloon line too long to fit, like one in Brazilian Portuguese at Pinna Park, no longer crashes the game or loses its last words, and breaks onto the next line after a word instead."

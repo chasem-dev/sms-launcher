@@ -48,6 +48,7 @@ const bspImport = require('./bsp-import');
 const outfitPortraits = require('./outfit-portraits');
 const { Worker } = require('node:worker_threads');
 const world = require('./world');
+const levelFolder = require('./level-folder');
 const worldStage = require('./world-stage');
 const worldModels = require('./world-model');
 const marioColors = require('./mario-colors');
@@ -1457,7 +1458,7 @@ async function buildLevelInput(library, slot, input, id, release) {
     return sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
   }
   const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
-  return sharedLevels.install(levelsDirectory(), id, release, dir => writeLevelFolder(library, project, slot, dir));
+  return installWorldLevel(library, project, slot, id, release);
 }
 
 // The levels the installed mods bring (a levels/ folder in a mod's folder; shared-levels.js, syncModLevels): built from
@@ -1557,7 +1558,7 @@ async function installLevelFile(window) {
   } else {
     const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
     id = idOf(project.name);
-    sharedLevels.install(levelsDirectory(), id, release, dir => writeLevelFolder(library, project, slot, dir));
+    await installWorldLevel(library, project, slot, id, release);
   }
   log(`Levels: installed ${id} from ${file}.`);
   return { ...sharedLevelsState(), installedIds: [id] };
@@ -1843,7 +1844,7 @@ async function worldExport(event, input, kind) {
     // written beside it first: a level that fails half way leaves the one installed before as it was
     const next = `${dir}.installing`;
     fs.rmSync(next, { recursive: true, force: true });
-    try { writeLevelFolder(library, project, slot, next); }
+    try { await buildLevelFolder(library, project, slot, next); }
     catch (error) { fs.rmSync(next, { recursive: true, force: true }); throw error; }
     fs.rmSync(dir, { recursive: true, force: true });
     fs.renameSync(next, dir);
@@ -1957,88 +1958,37 @@ function levelSlotOf(library) {
   } catch (_) {}
   return slot;
 }
-// A level as the game's custom levels take it (ext/levels/README.md): a folder with level.ini and
-// stage0.szs, stage1.szs... (its episodes, then the levels its stage exits lead to), each a stage of
-// the slot's area; its stage exits between them lead to those stages. Its Shines are numbered here,
-// each episode's after the one before (the game keeps them as the level's own), and level.ini says
-// which is each episode's own (the first it has), for the episode select.
-function writeLevelFolder(library, project, slot, dir) {
-  const { episodes, main, sublevels, subStages, subStageOf, usedBy } = world.stagePlan(project);
-  const stages = [...main, ...subStages];
-  if (stages.length > slot.episodes) throw new Error(`A level has room for ${slot.episodes} stages (its episodes and the levels its stage exits lead to), not ${stages.length}.`);
-  // each stage's exits: an episode's lead to its own copy of each sublevel; a sublevel's lead back to the episode
-  // that has it (one shared by several: to the first, and the game takes Mario back to the one he came from)
-  const exitsFor = s => { const k = s < main.length ? s : usedBy[s - main.length].length === 1 ? usedBy[s - main.length][0] : 0, kk = s < main.length ? s : usedBy[s - main.length][0];
-    return Object.fromEntries([[project.base, { area: slot.area, episode: k }], ...sublevels.map((sub, i) => [sub.base, { area: slot.area, episode: subStageOf[i][kk] }])]); };
-  // each Shine its number as the editor gave it (kept from export to export), or the first free one where it has
-  // none or another Shine of the same stage has it. The same number in several stages (an episode's copies, a
-  // sublevel's versions) is the same Shine: taken in one, it is taken in all, and counted once
-  const used = new Set();
-  for (const stage of stages) for (const added of stage.added || []) if (added.type === 'Shine' && Number.isInteger(added.shine)) used.add(added.shine);
-  const stageShines = stages.map(stage => { const mine = new Set(); return (stage.added || []).map(added => {
-    if (added.type !== 'Shine') return undefined;
-    if (Number.isInteger(added.shine) && !mine.has(added.shine)) { mine.add(added.shine); return added.shine; }
-    return null;
-  }); });
-  let free = 0;
-  const numbered = stages.map((stage, s) => ({ ...stage, levelExits: exitsFor(s), levelFlyIn: s < main.length ? 'fly' : 'none', added: (stage.added || []).map((added, a) => {
-    if (added.type !== 'Shine') return added;
-    let shine = stageShines[s][a];
-    if (shine === null) {
-      while (used.has(free) && free < 120) free++;
-      if (free >= 120) return added;
-      shine = free; used.add(free);
-    }
-    return { ...added, shine };
-  }) }));
-  // each blue coin a number of its own in the level (0..49, the flags the game keeps for a level's blue coins):
-  // copied coins keep the number of the one they were copied from, so one taken took them all. The same place
-  // in another episode of the same stage is the same coin (its number the same)
-  const blueIds = new Map();
-  for (const stage of numbered) stage.added = stage.added.map(added => {
-    if (added.type !== 'CoinBlue') return added;
-    const key = `${stage.base}|${added.transform.position.map(v => Math.round(v)).join(',')}`;
-    if (!blueIds.has(key) && blueIds.size < 50) blueIds.set(key, blueIds.size);
-    return blueIds.has(key) ? { ...added, blue: blueIds.get(key) } : added;
+// A level's folder (level-folder.js) built in a worker thread, so the launcher's window goes on while a big level's
+// stages are built (Christmas Mountain's 19 took about a minute); on this thread where a worker can't start.
+function buildLevelFolder(library, project, slot, dir) {
+  return new Promise((resolve, reject) => {
+    let started = false;
+    const here = () => { try { resolve(levelFolder.writeLevelFolder(library, project, slot, dir)); } catch (error) { reject(error); } };
+    let worker;
+    try { worker = new Worker(path.join(__dirname, 'level-build-worker.js'), { workerData: { rom: library.rom, project, slot, dir } }); } catch (_) { here(); return; }
+    worker.on('message', message => {
+      started = true;
+      if (message.error) reject(new Error(message.error));
+      else resolve(message.written);
+    });
+    worker.on('error', error => (started ? reject(error) : here()));
+    worker.on('exit', code => { if (!started) reject(new Error(`The level build stopped (${code}).`)); });
   });
-  fs.mkdirSync(dir, { recursive: true });
-  numbered.forEach((stage, index) => {
-    let data;
-    try { data = world.buildArchive(library, stage).data; }
-    catch (error) { throw new Error(`${stage.name || 'A stage'}${index < main.length && main.length > 1 ? ` (episode ${index + 1})` : ''}: ${error.message}`); }
-    fs.writeFileSync(path.join(dir, `stage${index}.szs`), data);
-  });
-  const id = project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'my-level';
-  const line = text => String(text || '').replace(/[\r\n]+/g, ' ').trim();
-  // its Shines and blue coins, for the pause menu's count of them (what it has of its own, of how many)
-  // each Shine once: the same Shine (its number) in several stages, such as a sublevel's versions, is one
-  const shineCount = new Set(numbered.flatMap(stage => stage.added.filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine))).size;
-  const episodeLines = main.length > 1 ? `episodes = ${main.length}\n` + numbered.slice(0, main.length).map((stage, i) => {
-    // the Shine the editor names as the episode's own, else its first
-    // (its sublevels' Shines too, as that episode has them: one there may be the episode's own)
-    const theirs = numbered.slice(main.length).filter((_, j) => usedBy[j].includes(i)).flatMap(sub => sub.added);
-    const own = [...stage.added, ...theirs].filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine);
-    const shine = own.includes(episodes[i].shine) ? episodes[i].shine : own.length ? own[0] : -1;
-    return `episode${i} = ${line(episodes[i].name)}\nepisode${i}_shine = ${shine}\n`;
-  }).join('') : '';
-  // its picture, for Map Teleport's Custom levels page (the editor's, 480 by 270)
-  if (project.picture) fs.writeFileSync(path.join(dir, 'picture.png'), Buffer.from(project.picture.slice(project.picture.indexOf(',') + 1), 'base64'));
-  // the mods it needs: modN = id|oldest version|name (Map Teleport checks them before letting a player in)
-  const modLines = (project.requires || []).map((mod, i) => `mod${i} = ${mod.id}|${mod.version || ''}|${mod.name}\n`).join('');
-  fs.writeFileSync(path.join(dir, 'level.ini'), `id = ${id}\nname = ${line(project.name)}\nauthor = ${line(project.author)}\ndescription = ${line(project.description)}\n`
-    + `shines = ${shineCount}\nblue_coins = ${blueIds.size}\n` + episodeLines + modLines
-    // its stages' own objects made to work (the World editor's choice): the game loads what they need
-    + ([project, ...(project.sublevels || [])].some(stage => stage.stageObjects) ? 'stage_objects = 1\n' : '')
-    // the stages where Mario has no FLUDD (an episode's, a sublevel's every version)
-    + (() => { const none = stages.map((stage, s) => s < main.length ? (project.episodes?.length ? project.episodes[s]?.noFludd : project.noFludd) : stage.noFludd).flatMap((on, s) => on ? [s] : []);
-      return none.length ? `no_fludd = ${none.join(',')}\n` : ''; })());
-  return { stages: stages.length, episodes: main.length };
+}
+// A World editor level built (buildLevelFolder) and installed in the levels folder as `id` (shared-levels.js, install).
+async function installWorldLevel(library, project, slot, id, release) {
+  const built = path.join(levelsDirectory(), `.building-${id}-${crypto.randomUUID()}`);
+  fs.mkdirSync(levelsDirectory(), { recursive: true });
+  try {
+    await buildLevelFolder(library, project, slot, built);
+    return sharedLevels.install(levelsDirectory(), id, release, dir => fs.renameSync(built, dir));
+  } finally { fs.rmSync(built, { recursive: true, force: true }); }
 }
 
 async function worldPlayLevel(library, project, slot, folder, card, source, playEpisode = 0) {
   const level = path.join(folder, 'level');
   fs.mkdirSync(card, { recursive: true });
-  const written = writeLevelFolder(library, project, slot, level);
+  const written = await buildLevelFolder(library, project, slot, level);
   // the episode being edited, played straight away (not the episode select)
   const episode = Math.min(Math.max(0, Number(playEpisode) || 0), written.episodes - 1);
   log(`World editor: playing ${project.name} as a custom level (area ${slot.area}${written.episodes > 1 ? `, episode ${episode + 1} of ${written.episodes}` : ''}${(project.sublevels || []).length ? `, with ${project.sublevels.map(sub => sub.name).join(' and ')}` : ''}).`);

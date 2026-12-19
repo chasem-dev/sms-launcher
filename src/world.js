@@ -198,7 +198,7 @@ class Library {
       this.archives.set(scene, files);
       return files;
     }
-    const files = archive.rarc(this.read(archiveFile(scene)));
+    const files = archive.rarc(this.unpacked(archiveFile(scene)));
     this.archives.set(scene, files);
     while (this.archives.size > 6) this.archives.delete(this.archives.keys().next().value);
     return files;
@@ -207,6 +207,20 @@ class Library {
   read(file) {
     const disc = new Disc(this.rom);
     try { return disc.file(file); } finally { disc.close(); }
+  }
+
+  // A file from the disc as it is unpacked (Yaz0): a level's stages unpack the same archives again and again
+  // (the stages they copy things from), so the last few are kept for a minute. Not to be changed: a copy for that.
+  unpacked(file) {
+    this.unpackedFiles ||= new Map();
+    clearTimeout(this.unpackedTimer);
+    this.unpackedTimer = setTimeout(() => this.unpackedFiles.clear(), 60000);
+    this.unpackedTimer.unref?.();
+    if (this.unpackedFiles.has(file)) { const data = this.unpackedFiles.get(file); this.unpackedFiles.delete(file); this.unpackedFiles.set(file, data); return data; }
+    const data = archive.yaz0(this.read(file));
+    this.unpackedFiles.set(file, data);
+    while (this.unpackedFiles.size > 16) this.unpackedFiles.delete(this.unpackedFiles.keys().next().value);
+    return data;
   }
 
   scenes() { return this.sceneFiles.map(file => file.slice('data/scene/'.length, -'.szs'.length)); }
@@ -1887,7 +1901,15 @@ function addManager(tree, sourceTree, name) {
 }
 
 // The stage's ground: painted, with built and copied pieces' ground added.
+// While a stage archive is built (buildArchive) its ground is asked for several times: built once.
+let groundOfStage = null;  // project -> its ground, while buildArchive runs
 function buildCollision(library, project) {
+  if (groundOfStage?.has(project)) return groundOfStage.get(project);
+  const ground = composeCollision(library, project);
+  groundOfStage?.set(project, ground);
+  return ground;
+}
+function composeCollision(library, project) {
   const built = stage.buildGround(library, project, SURFACES, SURFACE_DEFAULTS);
   if (built) return built;
   const col = library.files(project.base).get('map/map.col');
@@ -1897,11 +1919,33 @@ function buildCollision(library, project) {
 
 // The stage's model with painted textures and built and copied pieces, or
 // null when the project leaves it as it is.
-function buildModel(library, project) { return stage.buildMap(library, project); }
+// A level's stages built on the same stage with the same pieces (its episodes, mostly) have the same model:
+// built once for the project's own objects (its models, pieces, textures and paint), so a level read again, or
+// edited, is built again.
+const stageModels = new WeakMap();  // the project's models -> Map(key -> model file)
+const objectIds = new WeakMap();
+let nextObjectId = 1;
+const idOf = value => {
+  if (!value || typeof value !== 'object') return String(value);
+  if (!objectIds.has(value)) objectIds.set(value, nextObjectId++);
+  return objectIds.get(value);
+};
+function buildModel(library, project) {
+  if (!Array.isArray(project.models)) return stage.buildMap(library, project);
+  const key = [idOf(library), project.base, Boolean(project.blank), idOf(project.texturePaint), idOf(project.textures), (project.pieces || []).map(idOf).join(',')].join('|');
+  if (!stageModels.has(project.models)) stageModels.set(project.models, new Map());
+  const built = stageModels.get(project.models);
+  if (!built.has(key)) built.set(key, stage.buildMap(library, project));
+  return built.get(key);
+}
 
 // The whole stage archive with the project in it, Yaz0-compressed as the game stores it.
 function buildArchive(library, project) {
-  const tree = archive.readTree(library.read(archiveFile(project.base)));
+  groundOfStage = new WeakMap();
+  try { return buildStageArchive(library, project); } finally { groundOfStage = null; }
+}
+function buildStageArchive(library, project) {
+  const tree = archive.readTree(Buffer.from(library.unpacked(archiveFile(project.base))));
   const { tree: scene, needs, separate, rail } = buildScene(library, project);
   archive.treePut(tree, 'map/scene.bin', sceneBin.serialize(scene));
   if (rail) archive.treePut(tree, originalPath(tree, 'map/scene.ral'), rail);
@@ -1927,7 +1971,7 @@ function buildArchive(library, project) {
   let copied = 0;
   for (const [sourceScene, files] of needs) {
     if (sourceScene === project.base) continue;
-    const sourceTree = archive.readTree(library.read(archiveFile(sourceScene)));
+    const sourceTree = archive.readTree(library.unpacked(archiveFile(sourceScene)));
     for (const file of files) {
       if (archive.treeFile(tree, file)) continue;
       const found = archive.treeFile(sourceTree, file);

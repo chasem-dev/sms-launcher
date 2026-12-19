@@ -31,7 +31,7 @@ const snowflake = created => String((BigInt(created) - 1420070400000n) << 22n);
 function discord(users) {
   return async (url, options = {}) => {
     if (url.endsWith('mods.json')) return Response.json([{ id: 'christmas-additions' }]);
-    if (url.endsWith('levels.json')) return Response.json([{ id: 'arcade-2' }]);
+    if (url.endsWith('levels.json')) return Response.json([{ id: 'level-pack' }]);
     if (url === 'https://discord.com/api/oauth2/token') {
       const form = new URLSearchParams(options.body);
       assert.equal(form.get('client_secret'), 'shh');
@@ -80,7 +80,7 @@ test('the ratings server keeps one vote per Discord account and refuses new acco
   assert.equal((await call('POST', '/rate', { body: { item: 'mod:christmas-additions', stars: 5 } })).status, 401);
   assert.equal((await call('POST', '/rate', { token: me.token + 'x', body: { item: 'mod:christmas-additions', stars: 5 } })).status, 401);
   assert.equal((await call('POST', '/rate', { token: me.token, body: { item: 'mod:nothing', stars: 5 } })).status, 400);
-  assert.equal((await call('POST', '/rate', { token: me.token, body: { item: 'level:arcade-2', stars: 6 } })).status, 400);
+  assert.equal((await call('POST', '/rate', { token: me.token, body: { item: 'level:level-pack', stars: 6 } })).status, 400);
 
   await call('POST', '/rate', { token: me.token, body: { item: 'mod:christmas-additions', stars: 5 } });
   let result = await (await call('POST', '/rate', { token: me.token, body: { item: 'mod:christmas-additions', stars: 3 } })).json();
@@ -88,9 +88,9 @@ test('the ratings server keeps one vote per Discord account and refuses new acco
   const other = await signIn('other', 'c'.repeat(40));
   result = await (await call('POST', '/rate', { token: other.token, body: { item: 'mod:christmas-additions', stars: 4 } })).json();
   assert.deepEqual([result.average, result.count], [3.5, 2]);
-  await call('POST', '/rate', { token: other.token, body: { item: 'level:arcade-2', stars: 4 } });
-  assert.deepEqual(await (await call('GET', '/mine', { token: other.token })).json(), { 'mod:christmas-additions': 4, 'level:arcade-2': 4 });
-  await call('POST', '/rate', { token: other.token, body: { item: 'level:arcade-2', stars: 0 } }); // taken back
+  await call('POST', '/rate', { token: other.token, body: { item: 'level:level-pack', stars: 4 } });
+  assert.deepEqual(await (await call('GET', '/mine', { token: other.token })).json(), { 'mod:christmas-additions': 4, 'level:level-pack': 4 });
+  await call('POST', '/rate', { token: other.token, body: { item: 'level:level-pack', stars: 0 } }); // taken back
   assert.deepEqual(await (await call('GET', '/ratings')).json(), { 'mod:christmas-additions': { average: 3.5, count: 2 } });
 });
 
@@ -121,8 +121,8 @@ test('the launcher finds the ratings server in ratings.json, signs in by polling
   assert.deepEqual(await ratings.waitForSession(fetch, base, state, { sleep: async () => {} }), { token: 't.s', name: 'Allebale' });
   assert.equal(polls, 3);
 
-  await ratings.rate(fetch, base, 't.s', 'level', 'arcade-2', 4);
-  assert.deepEqual(JSON.parse(seen.at(-1)[2]), { item: 'level:arcade-2', stars: 4 });
+  await ratings.rate(fetch, base, 't.s', 'level', 'level-pack', 4);
+  assert.deepEqual(JSON.parse(seen.at(-1)[2]), { item: 'level:level-pack', stars: 4 });
   assert.throws(() => ratings.rate(fetch, base, 't.s', 'mod', 'x', 7), /1 to 5/);
   await assert.rejects(ratings.mine(fetch, base, 'old'), error => error.status === 401);
 });

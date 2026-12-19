@@ -1,7 +1,7 @@
 'use strict';
 
-// Levels made as whole stage archives (stage0.szs, stage1.szs... and a level.ini, as other tools make them, such as
-// the Arcade 2 levels) shared without the game's own files: a level patch (<id>.smslevel) holds each archive's
+// Levels made as whole stage archives (stage0.szs, stage1.szs... and a level.ini, as other tools make them)
+// shared without the game's own files: a level patch (<id>.smslevel) holds each archive's
 // folders and files, where a file that is on the game disc as it is is named only by its SHA-1, and only what its
 // maker changed or added is in it. Installing it builds each archive again from the player's own disc.
 //

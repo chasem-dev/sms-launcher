@@ -8,7 +8,7 @@
 // Packaged launchers read levels.json from main on GitHub; src/levels.json is the copy built in.
 //
 // An entry may instead give `download`: a link to a zip of finished levels (each a folder, or the zip's top, with its
-// level.ini and stage0.szs, stage1.szs..., as other tools make them, such as the Arcade 2 levels), a Google Drive share
+// level.ini and stage0.szs, stage1.szs..., as other tools make them), a Google Drive share
 // link or any direct link, with `version` (raised when the file behind the link changes, so launchers offer the update).
 // The link is read from levels.json on main each time, so it can be changed there without a new launcher. A zip of one
 // level is installed under the entry's id; a zip of several, each under its own (its level.ini's id, else its folder's
@@ -246,7 +246,7 @@ function installed(levelsDir) {
 
 // --- Levels a mod brings: World editor level files (.smsworld) or level patches (.smslevel) in a levels/ folder in the
 // mod's own folder, never finished stage archives. Each is built from the player's own disc into the levels folder under
-// its file's name (christmas-mountain.smsworld: christmas-mountain), at Play, and again when the mod's file changes. A
+// its file's name (snow-mountain.smsworld: snow-mountain), at Play, and again when the mod's file changes. A
 // level of the player's own of that name is left alone; one downloaded from the Levels page gives way to the mod's. They
 // are removed with the mod, and put aside (.mod-off-<id>, which neither the game nor the Levels page reads) while it is
 // switched off.

@@ -1969,7 +1969,7 @@ function levelSlotOf(library) {
   return slot;
 }
 // A level's folder (level-folder.js) built in a worker thread, so the launcher's window goes on while a big level's
-// stages are built (Christmas Mountain's 19 took about a minute); on this thread where a worker can't start.
+// stages are built (one of 19 took about a minute); on this thread where a worker can't start.
 function buildLevelFolder(library, project, slot, dir, onProgress = null) {
   return new Promise((resolve, reject) => {
     let started = false;

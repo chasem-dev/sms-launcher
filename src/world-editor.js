@@ -16,13 +16,33 @@ const HISTORY = 100;
 let levels = null, catalog = null, surfaces = [];
 let level = null, project = null, view = null;
 let selected = null, tool = 'select', placing = null;
+// More selected with it (Ctrl+A, Ctrl+click, a paste): moved, deleted, copied and duplicated together with `selected`.
+let group = [];
+let clipboard = null; // what Ctrl+C copied: [{ piece } | { added }], kept across stages
 let brush = { id: null, radius: 400 };
 // Paint either textures onto the stage's own faces or ground types onto its collision.
 let paintMode = 'texture', textureBrush = 'delfino-sand';
 let buildKind = 'floor', buildTextures = { top: 'delfino-tiles', side: 'delfino-white-wall' };
 let texturePaintVersion = 0;
+// The level's own textures: their settings are in project.textures (and its
+// undo history); their pictures (PNG, base64) are kept here by id, once.
+const texturePngs = new Map();
+let userPalette = [], paletteVersion = 0;
+// The level's own 3D models likewise: project.models has their names, sizes
+// and triangle counts; their parts (arrays and pictures, base64) are kept here.
+const modelData = new Map();
+let catalogBase = null;
+// Retextures: project.retextures maps "file|texture name" to { id } (a
+// picture in texturePngs); decoded once each for the 3D view.
+const retextureImages = new Map();  // picture id -> Promise<{ width, height, data }>
+let pictureCounter = 0;
+// Pieces of these kinds are drawn from a model; the rest are built from their size and textures.
+const MODEL_PIECES = new Set(['prefab', 'model']);
 const BUILD = window.smsWorldBuild;
 let undoStack = [], redoStack = [], dirty = false, busy = false;
+// Editing one of the level's own levels (its sublevels, project.sublevels): the whole level as it was
+// when it was switched to, and which one; project is that sublevel then.
+let parentLevel = null;
 let filter = { text: '', category: 'all', world: 'all' };
 let booting = null;
 
@@ -59,11 +79,14 @@ async function boot() {
     }
     if (!catalog) {
       setStatus('Cataloguing everything placed in every stage… (only the first time)', true);
-      catalog = withStagePieces(await window.sms.worldCatalog());
+      catalogBase = withFlyInPoints(withStagePieces(await window.sms.worldCatalog()));
+      catalog = withUserModels(catalogBase);
       renderFilters();
       renderCatalog();
     }
     if (page.hidden) return;
+    await loadModMarkers();
+    syncScene();
     if (!project) await openLevel(levels.defaultScene);
     else if (!view) await showLevel(savedCamera);
   } catch (error) {
@@ -72,21 +95,31 @@ async function boot() {
 }
 
 // Loads a stage, with a saved level's edits if given; false if it didn't.
-async function openLevel(scene, saved = null) {
+async function openLevel(scene, saved = null, part = false) {
   if (busy) return false;
+  if (!part) parentLevel = null; // another level: not a part of the one before
   busy = true;
   stopWalk();
   setStatus(`Loading ${sceneLabel(scene)}…`, true);
   try {
     level = await window.sms.worldLoad(scene);
+    texturePngs.clear();
+    modelData.clear();
     project = saved ? normalizeProject(saved, scene) : newProject(scene);
+    // a stage emptied of all its objects (a plain level's sublevel): none of them shown or exported, as a
+    // new plain level does (the export's emptyAll leaves some kinds, Bianco Hills' poles and palms)
+    if (project.emptyAll) for (const object of level.objects) if (object.transform && object.type !== 'Mario' && !project.edits[object.id]) project.edits[object.id] = { removed: true };
     undoStack = []; redoStack = []; dirty = false; selected = null;
-    $('world-level').value = scene;
+    $('world-level').value = pickerValue();
     $('world-name').value = project.name;
+    await syncTextures();
+    await syncModels();
     await showLevel();
+    await syncRetextures();
     renderOutline();
     renderInspector();
     syncButtons();
+    scheduleBudget();
     setStatus('');
     return true;
   } catch (error) {
@@ -96,14 +129,539 @@ async function openLevel(scene, saved = null) {
 }
 
 function newProject(scene) {
-  return { format: 'sms-world', version: 1, name: `My ${sceneLabel(scene)}`, base: scene, disc: levels.disc.gameId, edits: {}, added: [], paint: {}, pieces: [], texturePaint: {}, blank: false };
+  return { format: 'sms-world', version: 1, name: `My ${sceneLabel(scene)}`, base: scene, disc: levels.disc.gameId, edits: {}, added: [], paint: {}, pieces: [], texturePaint: {}, blank: false, plain: false, textures: [], models: [], retextures: {}, wires: [], sun: '' };
+}
+
+// A plain level: a stage emptied of everything but Mario's start, its sea too (its sky stays),
+// with a floor below that ends a fall. Built on Delfino Plaza, or the first stage there is.
+const PLAIN = '__plain__';
+const BIG_MODEL = 20000;  // triangles: a model this big starts in a file of its own
+const plainBase = () => levels.scenes.dolpic0 ? 'dolpic0' : Object.keys(levels.scenes)[0];
+async function openPlainLevel() {
+  if (!await openLevel(plainBase())) return;
+  project.name = 'My plain level';
+  project.blank = project.plain = true;
+  for (const object of level.objects) if (object.transform && object.type !== 'Mario') project.edits[object.id] = { removed: true };
+  $('world-name').value = project.name;
+  $('world-level').value = PLAIN;
+  dirty = false;
+  syncScene(); renderOutline(); renderInspector(); syncButtons(); scheduleBudget();
 }
 
 function normalizeProject(saved, scene) {
   return {
     ...newProject(scene), ...saved, base: scene, edits: { ...saved.edits }, added: [...(saved.added || [])], paint: { ...saved.paint },
-    pieces: (saved.pieces || []).map(piece => ({ ...piece })), texturePaint: { ...saved.texturePaint }, blank: Boolean(saved.blank),
+    pieces: (saved.pieces || []).map(piece => ({ ...piece })), editorHidden: [...(saved.editorHidden || [])], texturePaint: { ...saved.texturePaint }, blank: Boolean(saved.blank || saved.plain), plain: Boolean(saved.plain),
+    textures: (saved.textures || []).flatMap(({ png, ...texture }) => {
+      if (png) texturePngs.set(texture.id, png);
+      return texturePngs.has(texture.id) ? [texture] : [];
+    }),
+    models: (saved.models || []).flatMap(model => {
+      if (model.parts) modelData.set(model.id, model);
+      return modelData.has(model.id) ? [{ id: model.id, label: model.label, triangles: model.triangles, size: model.size, ...(model.separate ? { separate: true } : {}) }] : [];
+    }),
+    retextures: Object.fromEntries(Object.entries(saved.retextures || {}).flatMap(([key, texture]) => {
+      if (texture?.png) { const id = `loaded-${pictureCounter++}`; texturePngs.set(id, texture.png); return [[key, { id }]]; }
+      return texture?.id && texturePngs.has(texture.id) ? [[key, { id: texture.id }]] : [];
+    })),
   };
+}
+
+// The level as it's saved, exported and played: its textures with their pictures.
+const fullProject = () => (numberShines(), {
+  ...withEpisodesInPlace(project), textures: (project.textures || []).filter(t => texturePngs.has(t.id)).map(t => ({ ...t, png: texturePngs.get(t.id) })),
+  models: (project.models || []).filter(m => modelData.has(m.id)).map(m => ({ ...modelData.get(m.id), label: m.label, separate: Boolean(m.separate) })),
+  retextures: Object.fromEntries(Object.entries(project.retextures || {}).filter(([, t]) => texturePngs.has(t.id)).map(([key, t]) => [key, { png: texturePngs.get(t.id) }])),
+});
+
+
+// --- Parts: the level and its own levels (sublevels: an interior, a secret level) --------------------
+// The whole level, the part being edited in its place: what's saved, exported and played.
+function wholeProject() {
+  const full = fullProject();
+  if (!parentLevel) return full;
+  const whole = { ...parentLevel.project, sublevels: [...parentLevel.project.sublevels] };
+  const { file, playEpisode, ...part } = full;
+  whole.sublevels[parentLevel.index] = part;
+  return whole;
+}
+function renderParts() {
+  const subs = parentLevel ? parentLevel.project.sublevels : project?.sublevels || [];
+  $('world-part-row').hidden = !subs.length;
+  // (a part: the level's episodes, to edit what it has in each)
+  $('world-episode-row').hidden = parentLevel ? !(parentLevel.project.episodes?.length > 1) : false;
+  $('world-episodes').hidden = Boolean(parentLevel);
+  $('world-level-panel').hidden = Boolean(parentLevel); // (the level's, not a part's)
+  if (!subs.length) return;
+  const select = $('world-part');
+  const main = parentLevel ? parentLevel.project.name : project.name;
+  select.replaceChildren(new Option(`${main} (the level)`, '-1'), ...subs.map((sub, i) => new Option(parentLevel?.index === i ? project.name : sub.name, String(i))));
+  select.value = String(parentLevel ? parentLevel.index : -1);
+  $('world-part-remove').hidden = !parentLevel;
+}
+async function switchPart(index) {
+  if (index === (parentLevel ? parentLevel.index : -1)) return;
+  const wasDirty = dirty, whole = wholeProject(), file = parentLevel ? parentLevel.file : project.file;
+  const target = index < 0 ? whole : whole.sublevels[index];
+  if (!target) return;
+  const before = parentLevel;
+  parentLevel = index < 0 ? null : { project: whole, index, file };
+  if (!await openLevel(target.base, target, true)) { parentLevel = before; renderParts(); return; }
+  if (!parentLevel) project.file = file;
+  // a part of a level with episodes: the level's episodes (by name), shown in the one the level was in
+  if (parentLevel && parentLevel.project.episodes?.length > 1) {
+    const names = parentLevel.project.episodes.map(e => e.name);
+    project.episodes = names.map((name, i) => ({ ...(project.episodes?.[i] || {}), name }));
+    const at = Math.min(Number(parentLevel.project.playEpisode) || 0, names.length - 1);
+    if (at) switchEpisode(at);
+    renderEpisodes(); syncScene(); renderOutline(); renderInspector(); scheduleBudget();
+  }
+  dirty = wasDirty;
+  syncButtons();
+}
+$('world-part').addEventListener('change', event => switchPart(Number(event.target.value)));
+// the part chosen at the top, removed: back to the level first, as the part is the level's
+$('world-part-remove').addEventListener('click', async () => {
+  if (!parentLevel) return;
+  const i = parentLevel.index;
+  await switchPart(-1);
+  if (!parentLevel) removePart(i);
+});
+
+// --- Episodes (a custom level's: one map, each with its own name and objects) ----------------------
+// The episode being edited keeps its objects in the project's own edits and added (so everything
+// that edits objects works on it); the others keep theirs in project.episodes. project.episode says
+// which is being edited, and is part of the project so undo brings the right one back.
+const episodeCount = () => Math.max(1, project?.episodes?.length || 0);
+const currentEpisode = () => Math.min(project?.episode || 0, episodeCount() - 1);
+function withEpisodesInPlace(p) {
+  const { episode = 0, ...rest } = p;
+  if (!rest.episodes?.length) return rest;
+  const objectsOf = i => i === episode ? { edits: rest.edits, added: rest.added, flyIn: rest.flyIn } : { edits: rest.episodes[i].edits || {}, added: rest.episodes[i].added || [], flyIn: rest.episodes[i].flyIn };
+  // (a part's episode it has nothing of its own in: none saved, it has the first's)
+  const own = i => i === episode || rest.episodes[i].added || rest.episodes[i].edits;
+  const first = objectsOf(0);
+  return {
+    ...rest, edits: first.edits, added: first.added, flyIn: first.flyIn, playEpisode: episode,
+    episodes: rest.episodes.map((e, i) => ({ name: e.name, ...Number.isInteger(e.shine) ? { shine: e.shine } : {}, ...e.noFludd ? { noFludd: true } : {}, ...i === 0 || !own(i) ? {} : objectsOf(i) })),
+  };
+}
+// Every Shine of the level its own number (0..119), kept once given (saved with the level), so a
+// player's progress stays with the Shine however the level changes: a copy in a new episode, or one
+// placed with no number, gets the first free one.
+function numberShines() {
+  if (!project) return;
+  const lists = project.episodes?.length ? project.episodes.map((e, i) => i === currentEpisode() ? project.added : (e.added || [])) : [project.added];
+  const used = new Set(), redo = [];
+  // (in a part: the numbers the rest of the level has are taken)
+  if (parentLevel) { const whole = parentLevel.project, rest = [whole.added || [], ...(whole.episodes || []).map(e => e.added || []), ...(whole.sublevels || []).filter((_, i) => i !== parentLevel.index).flatMap(sub => [sub.added || [], ...(sub.episodes || []).map(e => e.added || [])])];
+    for (const a of rest.flat()) if (a.type === 'Shine' && Number.isInteger(a.shine)) used.add(a.shine); }
+  // the same number in two episodes' lists is the same Shine (one Shine in several episodes, such as a 100-coin
+  // Shine): kept; twice in one list, or one the rest of the level has, a new number
+  const mine = new Set();
+  for (const list of lists) {
+    const here = new Set();
+    for (const a of list) {
+      if (a.type !== 'Shine') continue;
+      if (Number.isInteger(a.shine) && a.shine >= 0 && a.shine < 120 && !used.has(a.shine) && !here.has(a.shine)) here.add(a.shine), mine.add(a.shine);
+      else redo.push(a);
+    }
+  }
+  for (const n of mine) used.add(n);
+  let free = 0;
+  for (const a of redo) {
+    while (used.has(free)) free++;
+    if (free >= 120) { delete a.shine; continue; }
+    a.shine = free; used.add(free);
+  }
+}
+const shineLabel = (a, i) => `${a.name || 'Shine'} ${i + 1}${a.shine === undefined ? '' : ` (number ${a.shine})`}`;
+function switchEpisode(to) {
+  const from = currentEpisode();
+  if (to === from || !project.episodes?.[to]) return;
+  project.episodes[from] = { ...project.episodes[from], edits: project.edits, added: project.added, flyIn: project.flyIn };
+  let next = project.episodes[to];
+  // a part's episode with nothing of its own yet: the first episode's to start from
+  if (parentLevel && !next.added && !next.edits) { const first = project.episodes[0]; next = { ...next, edits: JSON.parse(JSON.stringify(first.edits || {})), added: JSON.parse(JSON.stringify(first.added || [])) }; }
+  project.edits = next.edits || {};
+  project.added = next.added || [];
+  project.flyIn = next.flyIn;
+  project.episodes[to] = { name: next.name, ...Number.isInteger(next.shine) ? { shine: next.shine } : {}, ...next.noFludd ? { noFludd: true } : {} };
+  project.episode = to;
+}
+function renderEpisodes() {
+  const select = $('world-episode');
+  if (!project) return;
+  const names = project.episodes?.length ? project.episodes.map(e => e.name) : [project.name];
+  // (a part: the level's episodes only, made and named on the level)
+  select.replaceChildren(...names.map((name, i) => new Option(`${i + 1}. ${name}`, String(i))), ...parentLevel ? [] : [new Option('+ New episode', 'new')]);
+  select.value = String(currentEpisode());
+  $('world-episode-name').value = names[currentEpisode()];
+  // its own Shine: the one named, else its first
+  numberShines();
+  const shines = project.added.filter(a => a.type === 'Shine'), own = $('world-episode-shine');
+  const chosen = project.episodes?.[currentEpisode()]?.shine;
+  own.replaceChildren(...shines.map((a, i) => new Option(shineLabel(a, i), String(a.shine))));
+  if (!shines.length) own.append(new Option('None placed yet', ''));
+  own.value = shines.some(a => a.shine === chosen) ? String(chosen) : shines.length ? String(shines[0].shine) : '';
+  own.disabled = shines.length < 2;
+  $('world-episode-remove').disabled = episodeCount() < 2;
+  $('world-episode-new').disabled = episodeCount() >= 8;
+  $('world-episode-up').hidden = $('world-episode-down').hidden = Boolean(parentLevel) || episodeCount() < 2;
+  $('world-episode-up').disabled = currentEpisode() === 0;
+  $('world-episode-down').disabled = currentEpisode() >= episodeCount() - 1;
+}
+function newEpisode() {
+  if (episodeCount() >= 8) return flash('A level has at most 8 episodes.', true);
+  change('New episode', () => {
+    if (!project.episodes?.length) project.episodes = [{ name: project.name }];
+    const from = currentEpisode();
+    project.episodes[from] = { ...project.episodes[from], edits: project.edits, added: project.added, flyIn: project.flyIn };
+    // a copy of this one's objects, the added ones with new ids
+    const copy = { name: `Episode ${project.episodes.length + 1}`, edits: JSON.parse(JSON.stringify(project.edits)), added: project.added.map(a => { const { shine, ...rest } = JSON.parse(JSON.stringify(a)); return { ...rest, uid: uid() }; }), ...project.flyIn ? { flyIn: JSON.parse(JSON.stringify(project.flyIn)) } : {} };
+    project.episodes.push(copy);
+    // the copy has this episode's pieces too
+    for (const piece of project.pieces) if (Array.isArray(piece.episodes) && piece.episodes.includes(from)) piece.episodes.push(project.episodes.length - 1);
+    project.episodes[from] = { name: project.episodes[from].name, ...Number.isInteger(project.episodes[from].shine) ? { shine: project.episodes[from].shine } : {} };
+    project.episode = from;
+    switchEpisode(project.episodes.length - 1);
+    selected = null; group = [];
+  });
+}
+function removeEpisode() {
+  if (episodeCount() < 2) return;
+  const at = currentEpisode();
+  if (!confirm(`Remove episode ${at + 1} (${project.episodes[at].name}) and its objects?`)) return;
+  change('Remove episode', () => {
+    const to = at === 0 ? 1 : at - 1;
+    switchEpisode(to);
+    project.episodes.splice(at, 1);
+    // pieces' episode numbers after it move down one; a piece in that episode only is then in none
+    for (const piece of project.pieces) if (Array.isArray(piece.episodes)) piece.episodes = piece.episodes.filter(i => i !== at).map(i => i > at ? i - 1 : i);
+    // down to one episode: a piece that was only in the removed one goes with it
+    if (project.episodes.length === 1) project.pieces = project.pieces.flatMap(piece => {
+      if (!Array.isArray(piece.episodes)) return [piece];
+      if (!piece.episodes.length) return [];
+      const { episodes, ...rest } = piece;
+      return [rest];
+    });
+    project.episode = to > at ? to - 1 : to;
+    if (project.episodes.length === 1) { delete project.episodes; project.episode = 0; }
+    selected = null; group = [];
+  });
+}
+$('world-episode').addEventListener('change', event => {
+  const value = event.target.value;
+  if (value === 'new') { newEpisode(); return renderEpisodes(); }
+  const to = Number(value);
+  if (!project.episodes?.length || to === currentEpisode()) return;
+  // not an undoable change of the level: which episode is shown
+  switchEpisode(to);
+  selected = null; group = [];
+  syncScene(); renderOutline(); renderInspector(); syncButtons(); scheduleBudget();
+});
+$('world-episode-name').addEventListener('change', event => {
+  const name = event.target.value.replace(/[\r\n]+/g, ' ').trim().slice(0, 60);
+  if (!name) return renderEpisodes();
+  change('Rename episode', () => {
+    if (!project.episodes?.length) project.episodes = [{ name: project.name }];
+    project.episodes[currentEpisode()].name = name;
+  });
+});
+$('world-episode-shine').addEventListener('change', event => {
+  const shine = Number(event.target.value);
+  if (!Number.isInteger(shine)) return;
+  chooseEpisodeShine(shine);
+  // and shown: selected, and the view taken to it
+  const added = project.added.find(a => a.type === 'Shine' && a.shine === shine);
+  const object = added && objectById(added.uid);
+  if (object) { select(object.id); view?.focus(object); }
+});
+function chooseEpisodeShine(shine) {
+  change('Choose the episode\'s Shine', () => {
+    if (!parentLevel && !project.episodes?.length) project.episodes = [{ name: project.name }];
+    // (in a part: the level's episode's, a Shine of this part)
+    const eps = parentLevel ? parentLevel.project.episodes : project.episodes;
+    if (eps?.[currentEpisode()]) eps[currentEpisode()].shine = shine;
+  });
+}
+// a Shine selected in the stage: made the episode's own from its inspector
+function syncEpisodeOwn() {
+  const object = selected && objectById(selected), button = $('world-episode-own');
+  const added = object?.added && object.type === 'Shine' ? project.added.find(a => a.uid === object.id) : null;
+  // (in a part: a Shine of it can be the level's episode's own, Allebale)
+  button.hidden = !added || (parentLevel && !(parentLevel.project.episodes?.length > 1));
+  if (button.hidden) return;
+  numberShines();
+  const chosen = (parentLevel ? parentLevel.project.episodes : project.episodes)?.[currentEpisode()]?.shine, first = project.added.find(a => a.type === 'Shine');
+  const isOwn = parentLevel ? chosen === added.shine : Number.isInteger(chosen) && project.added.some(a => a.type === 'Shine' && a.shine === chosen) ? chosen === added.shine : first === added;
+  button.disabled = isOwn;
+  button.textContent = isOwn ? 'This episode\'s Shine' : 'Make it this episode\'s Shine';
+}
+$('world-episode-own').addEventListener('click', () => {
+  const object = selected && objectById(selected);
+  const added = object && project.added.find(a => a.uid === object.id);
+  if (added?.type === 'Shine') { numberShines(); chooseEpisodeShine(added.shine); }
+});
+$('world-episode-new').addEventListener('click', newEpisode);
+
+// The episodes' order (the episode select's): this one swapped with the one before or after, with its objects, the
+// pieces in it, and its version of each part
+function moveEpisode(by) {
+  const at = currentEpisode(), to = at + by;
+  if (parentLevel || !project.episodes?.length || to < 0 || to >= project.episodes.length) return;
+  change(by < 0 ? 'Move an episode earlier' : 'Move an episode later', () => {
+    const eps = project.episodes;
+    eps[at] = { ...eps[at], edits: project.edits, added: project.added, flyIn: project.flyIn };
+    [eps[at], eps[to]] = [eps[to], eps[at]];
+    const swap = i => i === at ? to : i === to ? at : i;
+    const swapPieces = pieces => { for (const piece of pieces || []) if (Array.isArray(piece.episodes)) piece.episodes = piece.episodes.map(swap).sort((a, b) => a - b); };
+    swapPieces(project.pieces);
+    for (const sub of project.sublevels || []) {
+      swapPieces(sub.pieces);
+      if (!sub.episodes?.length) continue;
+      // a part's version for an episode: its own, or (none) its first's
+      const own = k => k === 0 ? { edits: sub.edits || {}, added: sub.added || [] } : sub.episodes[k]?.added || sub.episodes[k]?.edits ? { edits: sub.episodes[k].edits || {}, added: sub.episodes[k].added || [] } : null;
+      const first = own(0), A = own(at) || first, B = own(to) || first;
+      const set = (k, v) => {
+        if (k === 0) { sub.edits = v.edits; sub.added = v.added; return; }
+        const e = sub.episodes[k] || (sub.episodes[k] = { name: eps[k]?.name || '' });
+        if (v === null) { delete e.edits; delete e.added; } else { e.edits = v.edits; e.added = v.added; }
+      };
+      const lo = Math.min(at, to), hi = Math.max(at, to), vLo = lo === at ? A : B, vHi = hi === at ? A : B;
+      // (the later one gets the earlier's; the earlier the later's; one the same as the first's is the first's)
+      set(lo, vHi);
+      const newFirst = lo === 0 ? vHi : first;
+      set(hi, JSON.stringify(vLo) === JSON.stringify(newFirst) ? null : vLo);
+      sub.episodes.forEach((e, k) => { if (e && eps[k]) e.name = eps[k].name; });
+    }
+    const moved = eps[to];
+    project.edits = moved.edits || {}; project.added = moved.added || []; project.flyIn = moved.flyIn;
+    eps[to] = { name: moved.name, ...Number.isInteger(moved.shine) ? { shine: moved.shine } : {}, ...moved.noFludd ? { noFludd: true } : {} };
+    project.episode = to;
+    selected = null; group = [];
+  });
+}
+// (the arrows beside the episode picker at the top)
+$('world-episode-up').addEventListener('click', () => moveEpisode(-1));
+$('world-episode-down').addEventListener('click', () => moveEpisode(1));
+
+// --- Parts: added, removed; and the stages the level is played as ------------------------------------------
+function renderPartsSection() {
+  if (!project || parentLevel) return;
+  const subs = project.sublevels || [];
+  $('world-parts-list').replaceChildren(...subs.map((sub, i) => {
+    const row = document.createElement('div'); row.className = 'world-parts-row';
+    const text = document.createElement('span'); text.textContent = `${sub.name} (on ${sceneLabel(sub.base)})`;
+    row.append(text); return row; // (removed with the ✕ beside the part picker at the top)
+  }));
+  if (!subs.length) { const none = document.createElement('p'); none.className = 'helper'; none.textContent = 'None yet.'; $('world-parts-list').append(none); }
+  const used = new Set([project.base, ...subs.map(sub => sub.base)]), select = $('world-part-base');
+  const keep = select.value;
+  select.replaceChildren(...levels.worlds.flatMap(world => world.scenes.filter(scene => !used.has(scene)).map(scene => new Option(levels.scenes[scene].label, scene))));
+  if ([...select.options].some(o => o.value === keep)) select.value = keep;
+  $('world-part-add').disabled = !select.options.length || subs.length >= 8;
+  renderStages();
+}
+$('world-part-add').addEventListener('click', () => {
+  if (!project || parentLevel) return;
+  const scene = $('world-part-base').value, name = ($('world-part-name').value || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 40) || sceneLabel(scene);
+  if (!scene) return;
+  const plain = $('world-part-plain').checked;
+  change('Add a part', () => {
+    const part = { ...newProject(scene), name, ...plain ? { blank: true, plain: true, emptyAll: true } : {} };
+    delete part.disc;
+    if (project.episodes?.length) part.episodes = project.episodes.map(e => ({ name: e.name }));
+    project.sublevels = [...project.sublevels || [], part];
+  });
+  $('world-part-name').value = '';
+  flash(`Added the part “${name}”. Choose it under Part, at the top, to build it; a stage exit leading to ${sceneLabel(scene)} takes Mario there.`);
+});
+function removePart(i) {
+  const sub = project.sublevels?.[i];
+  if (!sub) return;
+  if (!confirm(`Remove the part “${sub.name}”, with everything in it? Stage exits leading there will lead nowhere. You can undo this.`)) return;
+  change('Remove a part', () => {
+    project.sublevels = project.sublevels.filter((_, k) => k !== i);
+    if (!project.sublevels.length) delete project.sublevels;
+  });
+}
+let stagesRun = 0;
+async function renderStages() {
+  if (!project || parentLevel) return;
+  const run = ++stagesRun;
+  let plan;
+  try { plan = await window.sms.worldStagePlan(wholeProject()); } catch (_) { return; }
+  if (run !== stagesRun) return;
+  const over = plan.room && plan.stages.length > plan.room;
+  $('world-stages-room').textContent = plan.room ? `${plan.stages.length} of the ${plan.room} a level has room for${over ? ': too many to install, merge or remove some' : ''}.` : `${plan.stages.length}.`;
+  $('world-stages-room').classList.toggle('world-over', Boolean(over));
+  const subs = project.sublevels || [];
+  $('world-stages-list').replaceChildren(...plan.stages.map((stage, n) => {
+    const row = document.createElement('div'); row.className = 'world-stages-row';
+    const text = document.createElement('span');
+    if (stage.kind === 'episode') text.textContent = `${n + 1}. Episode ${stage.episode + 1}: ${stage.name}`;
+    else text.textContent = `${n + 1}. ${stage.name}${stage.episodes.length ? `, in episode${stage.episodes.length > 1 ? 's' : ''} ${stage.episodes.map(k => k + 1).join(', ')}` : ' (no episode leads there yet)'}`;
+    row.append(text);
+    // a part's version an episode has of its own: back to the first's (one stage fewer)
+    const sub = stage.kind === 'part' ? subs[stage.part] : null;
+    const owners = sub ? stage.episodes.filter(k => k > 0 && (sub.episodes?.[k]?.added || sub.episodes?.[k]?.edits)) : [];
+    if (owners.length) {
+      const merge = document.createElement('button'); merge.className = 'subtle danger'; merge.textContent = 'Use the first\'s';
+      merge.title = `Episode${owners.length > 1 ? 's' : ''} ${owners.map(k => k + 1).join(', ')} then have the part as the first episode has it (this version's own objects go)`;
+      merge.addEventListener('click', () => {
+        if (!confirm(`Give episode${owners.length > 1 ? 's' : ''} ${owners.map(k => k + 1).join(', ')} the first episode's ${sub.name}? This version's own objects go. You can undo this.`)) return;
+        change('Merge a part\'s version', () => { for (const k of owners) { const e = project.sublevels[stage.part].episodes[k]; delete e.added; delete e.edits; } });
+      });
+      row.append(merge);
+    }
+    return row;
+  }));
+  const select = $('world-stage-part'), keep = select.value;
+  select.replaceChildren(...subs.map((sub, i) => new Option(sub.name, String(i))));
+  if ([...select.options].some(o => o.value === keep)) select.value = keep;
+  const k = currentEpisode(), sub = subs[Number(select.value)];
+  $('world-stage-own').disabled = !sub || k === 0 || !project.episodes?.length || Boolean(sub.episodes?.[k]?.added || sub.episodes?.[k]?.edits);
+}
+$('world-stage-part').addEventListener('change', () => renderStages());
+$('world-stage-own').addEventListener('click', () => {
+  const i = Number($('world-stage-part').value), sub = project.sublevels?.[i], k = currentEpisode();
+  if (!sub || k === 0) return;
+  change('Give an episode its own version of a part', () => {
+    const s = project.sublevels[i];
+    s.episodes = project.episodes.map((e, j) => ({ ...(s.episodes?.[j] || {}), name: e.name }));
+    s.episodes[k].edits = JSON.parse(JSON.stringify(s.edits || {}));
+    s.episodes[k].added = JSON.parse(JSON.stringify(s.added || [])).map(a => { const { shine, ...rest } = a; return a.type === 'Shine' ? rest : a; });
+  });
+  flash(`Episode ${k + 1} has its own ${sub.name} now: choose it under Part to change it.`);
+});
+
+// The level's author, description and picture (a custom level's: Map Teleport's Custom levels page shows them)
+function renderLevelDetails() {
+  if (!project) return;
+  if (document.activeElement !== $('world-author')) $('world-author').value = project.author || '';
+  if (document.activeElement !== $('world-description')) $('world-description').value = project.description || '';
+  $('world-picture').hidden = !project.picture;
+  if (project.picture) $('world-picture').src = project.picture;
+  $('world-picture-none').hidden = Boolean(project.picture);
+  $('world-picture-remove').disabled = !project.picture;
+  $('world-stage-objects').checked = Boolean(project.stageObjects);
+  // a plain level: the stage it's built on, its enemies and objects the ones that work when placed
+  $('world-built-on-row').hidden = !project.plain || Boolean(parentLevel);
+  if (project.plain && !parentLevel) {
+    const select = $('world-built-on');
+    if (select.options.length !== Object.keys(levels.scenes).length) select.replaceChildren(...levels.worlds.flatMap(world => world.scenes.map(scene => new Option(levels.scenes[scene].label, scene))));
+    select.value = project.base;
+  }
+}
+$('world-stage-objects').addEventListener('change', event => {
+  const on = event.target.checked;
+  change(on ? 'Stage objects work' : 'Stage objects as they are', () => { if (on) project.stageObjects = true; else delete project.stageObjects; });
+});
+$('world-built-on').addEventListener('change', async event => {
+  const scene = event.target.value;
+  if (!project?.plain || scene === project.base) return;
+  if ((project.sublevels || []).some(sub => sub.base === scene)) { flash('One of the level\'s own levels is built on that stage already.', true); event.target.value = project.base; return; }
+  if (!confirm(`Build this plain level on ${sceneLabel(scene)}? What you built and placed stays; its enemies and objects are the ones that work.`)) { event.target.value = project.base; return; }
+  const saved = { ...fullProject(), base: scene, edits: {} };
+  if (!await openLevel(scene, saved)) return;
+  for (const object of level.objects) if (object.transform && object.type !== 'Mario') project.edits[object.id] = { removed: true };
+  dirty = true;
+  syncScene(); renderOutline(); renderInspector(); syncButtons(); scheduleBudget();
+});
+// The mods the level needs (project.requires): each with the oldest version that will do.
+let installedMods = null; // the launcher's Mods page's mods, asked once
+function renderRequires() {
+  const list = project?.requires || [];
+  $('world-requires').replaceChildren(...list.map((mod, i) => {
+    const row = document.createElement('div'); row.className = 'world-require';
+    const name = document.createElement('span'); name.textContent = mod.name; name.title = mod.id;
+    const version = document.createElement('input'); version.value = mod.version || ''; version.placeholder = 'Any'; version.title = 'The oldest version that will do';
+    version.addEventListener('change', () => {
+      const value = version.value.trim();
+      if (value && !/^\d+(\.\d+){0,3}$/.test(value)) { flash('A version is numbers with dots, such as 1.8.1.', true); version.value = mod.version || ''; return; }
+      change('Mod version', () => { project.requires[i].version = value; });
+    });
+    const remove = document.createElement('button'); remove.className = 'subtle danger'; remove.textContent = '×'; remove.title = `Not needed any more`;
+    remove.addEventListener('click', () => change('Mod not needed', () => { project.requires.splice(i, 1); if (!project.requires.length) delete project.requires; }));
+    row.append(name, version, remove);
+    return row;
+  }));
+  const add = $('world-requires-add'), have = new Set(list.map(mod => mod.id));
+  const choices = (installedMods || []).filter(mod => !have.has(mod.id));
+  add.replaceChildren(new Option(installedMods ? (choices.length ? 'A mod it needs…' : 'No other mods downloaded') : 'Loading mods…', ''),
+    ...choices.map(mod => new Option(`${mod.name}${mod.version ? ` ${mod.version}` : ''}`, mod.id)));
+  if (!installedMods) {
+    installedMods = [];
+    window.sms.nativeMods?.().then(state => {
+      installedMods = (state.mods || []).filter(mod => mod.installed).map(mod => ({ id: mod.id, name: mod.installed.name || mod.name, version: mod.installed.version || '' }));
+      renderRequires();
+    }).catch(() => {});
+  }
+}
+$('world-requires-add').addEventListener('change', event => {
+  const mod = (installedMods || []).find(item => item.id === event.target.value);
+  event.target.value = '';
+  if (!mod) return;
+  change('Mod needed', () => { project.requires = [...(project.requires || []), { id: mod.id, name: mod.name, version: mod.version }]; });
+});
+$('world-author').addEventListener('change', event => {
+  const author = event.target.value.replace(/[\r\n]+/g, ' ').trim().slice(0, 40);
+  change('Author', () => { if (author) project.author = author; else delete project.author; });
+});
+$('world-description').addEventListener('change', event => {
+  const description = event.target.value.replace(/[\r\n]+/g, ' ').trim().slice(0, 200);
+  change('Description', () => { if (description) project.description = description; else delete project.description; });
+});
+$('world-picture-take').addEventListener('click', () => {
+  if (!view) return;
+  const picture = view.snapshot();
+  change('Take level picture', () => { project.picture = picture; });
+  flash('Took the level\'s picture from this view.');
+});
+$('world-picture-remove').addEventListener('click', () => change('Remove level picture', () => { delete project.picture; }));
+$('world-episode-remove').addEventListener('click', removeEpisode);
+
+// A picture as pixels, for the 3D view.
+function retextureImage(id) {
+  if (!retextureImages.has(id)) {
+    const bytes = Uint8Array.from(atob(texturePngs.get(id) || ''), c => c.charCodeAt(0));
+    retextureImages.set(id, createImageBitmap(new Blob([bytes], { type: 'image/png' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then(bitmap => {
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height), context = canvas.getContext('2d', { willReadFrequently: true });
+      context.drawImage(bitmap, 0, 0);
+      return { width: bitmap.width, height: bitmap.height, data: new Uint8Array(context.getImageData(0, 0, bitmap.width, bitmap.height).data.buffer) };
+    }));
+  }
+  return retextureImages.get(id);
+}
+// The level's retextures into the 3D view.
+async function syncRetextures() {
+  const entries = await Promise.all(Object.entries(project.retextures || {}).map(async ([key, t]) => [key, await retextureImage(t.id).catch(() => null)]));
+  view?.setRetextures(new Map(entries.filter(([, image]) => image)));
+}
+
+// The level's models to the launcher (which draws them) and into the catalog, under Your models.
+async function syncModels() {
+  await window.sms.worldModels(project.base, fullProject().models);
+  // each model's pieces (what of it doesn't touch the rest), to place one on its own
+  for (const model of project.models || []) if (!modelPieceList.has(model.id)) {
+    try { modelPieceList.set(model.id, await window.sms.worldModelPieces(model.id)); } catch (_) { modelPieceList.set(model.id, []); }
+  }
+  if (!catalogBase) return;
+  catalog = withUserModels(catalogBase);
+  renderFilters();
+  renderCatalog();
+}
+
+// The level's textures to the launcher (which draws them) and into the pickers.
+async function syncTextures() {
+  const entries = await window.sms.worldTextures(project.base, fullProject().textures);
+  userPalette = entries.map(entry => ({ ...entry, src: `data:image/png;base64,${texturePngs.get(entry.id)}` }));
+  paletteVersion++;
+  texturePaintVersion++;
+  renderTextureSwatches();
+  renderBuildPanel();
+  renderUserTexture();
 }
 
 const sceneLabel = scene => levels?.scenes?.[scene]?.label || scene;
@@ -161,20 +719,49 @@ function objects() {
   }
   for (const added of project.added) out.push({ ...added, id: added.uid, added: true });
   for (const piece of project.pieces) out.push(pieceObject(piece));
+  for (const k of ['a', 'b']) if (project.flyIn?.[k]) out.push(flyInObject(k));
   return out;
 }
 
+// Pieces may be in some episodes only (piece.episodes: their numbers; none: every episode), and anything
+// may be hidden in the editor only (project.editorHidden: ids; the game still has it).
+const inEpisode = (piece, i = currentEpisode()) => !Array.isArray(piece.episodes) || piece.episodes.includes(i);
+const hiddenIds = () => new Set(project.editorHidden || []);
+function shownInEditor(object) {
+  if (hiddenIds().has(object.id)) return false;
+  return !object.piece || inEpisode(object.piece);
+}
+
 // Built and copied pieces show up like objects: selectable, movable, turnable.
-const paletteById = id => levels.palette.find(entry => entry.id === id) || null;
+const paletteById = id => levels.palette.find(entry => entry.id === id) || userPalette.find(entry => entry.id === id) || null;
+const paletteIn = group => [...levels.palette, ...userPalette].filter(entry => entry.group === group);
 const fitOf = id => paletteById(id)?.fit || 0;
 function pieceObject(piece) {
   const kind = BUILD.KIND[piece.kind];
   return {
-    id: piece.uid, piece, added: true, category: 'pieces', key: piece.kind === 'prefab' ? piece.ref : `build:${piece.kind}`,
-    label: piece.label || kind?.label || 'Stage piece', type: piece.kind === 'prefab' ? 'Copied stage piece' : `${kind?.label || 'Built'} piece`,
-    name: '', model: piece.kind === 'prefab' ? piece.ref : null,
-    transform: { position: piece.position, rotation: [0, piece.yaw || 0, 0], scale: [1, 1, 1] },
+    id: piece.uid, piece, added: true, category: piece.kind === 'model' ? 'yours' : 'pieces',
+    key: piece.kind === 'prefab' ? piece.ref : piece.kind === 'model' ? `usermodel:${piece.ref}` : `build:${piece.kind}`,
+    label: piece.label || (piece.kind === 'model' ? project.models?.find(m => m.id === piece.ref)?.label : null) || kind?.label || 'Stage piece',
+    type: piece.kind === 'prefab' ? 'Copied stage piece' : piece.kind === 'model' ? 'Your 3D model' : `${kind?.label || 'Built'} piece`,
+    name: '', model: piece.kind === 'prefab' ? piece.ref : piece.kind === 'model' ? `usermodel|${piece.ref}${Number.isInteger(piece.group) ? `|g${piece.group}` : ''}` : null,
+    transform: { position: piece.position, rotation: [0, piece.yaw || 0, 0], scale: Array(3).fill(piece.kind === 'model' ? piece.scale || 1 : 1) },
   };
+}
+
+// The episode's fly-in (a custom level's opening camera): Point A, where it starts, and Point B, where
+// it ends, each placed in the stage; the camera looks the way it goes.
+const FLY_IN = {
+  a: { label: 'Point A', note: 'Where the episode\'s opening fly-in starts. The camera moves from here to Point B, looking the way it goes.' },
+  b: { label: 'Point B', note: 'Where the episode\'s opening fly-in ends, before the game\'s camera takes over behind Mario.' },
+};
+function flyInObject(k) {
+  return { id: `flyin-${k}`, flyIn: k, added: true, key: `flyin:${k}`, label: FLY_IN[k].label, type: 'Fly-in point', variant: '', category: 'markers', name: '', model: null, note: FLY_IN[k].note,
+    transform: { position: [...project.flyIn[k]], rotation: [0, 0, 0], scale: [1, 1, 1] } };
+}
+function withFlyInPoints(list) {
+  const items = ['a', 'b'].map(k => ({ key: `flyin:${k}`, flyIn: k, type: 'Fly-in point', variant: '', label: FLY_IN[k].label, category: 'markers', worlds: [], scenes: [], count: 1, model: null, source: null, scale: [1, 1, 1],
+    note: `${FLY_IN[k].note} One of each in an episode: placing it again moves it.`, search: `${FLY_IN[k].label} fly-in camera opening start point`.toLowerCase() }));
+  return { ...list, items: [...items, ...list.items] };
 }
 
 function objectById(id) { return objects().find(object => object.id === id) || null; }
@@ -190,14 +777,72 @@ function change(label, apply) {
   renderOutline();
   renderInspector();
   syncButtons();
+  scheduleBudget();
+}
+
+// --- Budget -----------------------------------------------------------------------------
+
+// How much of the game's corner limits the level uses, worked out by the launcher building the level
+// as it would export it, a moment after the last change.
+let budgetTimer = null, budgetRun = 0;
+function scheduleBudget() {
+  clearTimeout(budgetTimer);
+  budgetTimer = setTimeout(refreshBudget, 1200);
+}
+async function refreshBudget() {
+  if (!project) return;
+  const run = ++budgetRun;
+  let budget;
+  try { budget = await window.sms.worldBudget(fullProject(), currentEpisode()); } catch (error) { budget = { error: error.message || String(error) }; }
+  if (run === budgetRun) renderBudget(budget);
+}
+function renderBudget(budget) {
+  const rows = $('world-budget-rows');
+  rows.replaceChildren();
+  const row = (label, used, detail, limit = budget.limit || 65536) => {
+    const share = used / limit, item = document.createElement('div');
+    item.className = `world-budget-row${share > 1 ? ' over' : share > 0.85 ? ' warn' : ''}`;
+    const head = document.createElement('div'), name = document.createElement('span'), value = document.createElement('span');
+    name.textContent = label;
+    value.textContent = `${used.toLocaleString()} of ${limit.toLocaleString()} (${Math.round(share * 100)}%)`;
+    head.append(name, value);
+    const bar = document.createElement('div'), fill = document.createElement('i');
+    bar.className = 'world-budget-bar';
+    fill.style.width = `${Math.min(100, share * 100)}%`;
+    bar.append(fill);
+    item.append(head, bar);
+    if (detail) item.title = detail;
+    rows.append(item);
+  };
+  const corners = m => Math.max(m.positions, m.normals, m.colors, m.uvs);
+  const detail = m => `Positions ${m.positions.toLocaleString()} · normals ${m.normals.toLocaleString()} · colours ${m.colors.toLocaleString()} · texture coordinates ${m.uvs.toLocaleString()}`;
+  if (budget.model) row('Stage model corners', corners(budget.model), detail(budget.model));
+  if (budget.ground !== undefined) row('Stage model ground corners', budget.ground || 0, '', budget.groundLimit || 32767);
+  for (const own of budget.separate || []) {
+    row(`${own.label} (own file, drawn)`, corners(own), detail(own));
+    if (own.ground) row(`${own.label} (own file, ground)`, own.ground, '', budget.groundLimit || 32767);
+  }
+  const notes = [];
+  if (budget.slots !== undefined) notes.push(`${(budget.separate || []).length} of ${budget.slots} own model files used on this stage.`);
+  if (budget.waiting?.length) notes.push(`No own file left for ${budget.waiting.join(', ')}: in the stage model instead.`);
+  if (budget.error) notes.push(budget.error);
+  $('world-budget-note').textContent = notes.join(' ');
+  $('world-budget-note').hidden = !notes.length;
 }
 
 function restore(from, to) {
   if (!from.length || view?.gesturing()) return;
   const file = project.file;
   to.push(JSON.stringify(project));
+  const before = JSON.stringify(project.textures || []), beforeModels = JSON.stringify(project.models || []);
   project = JSON.parse(from.pop());
   project.file = file;  // undo changes the level, not where it's saved
+  if (JSON.stringify(project.models || []) !== beforeModels) syncModels();
+  syncRetextures();
+  if (JSON.stringify(project.textures || []) !== before) {
+    for (const entry of userPalette) view?.forgetModel(`palette|${entry.id}`);
+    syncTextures().then(() => syncScene());
+  }
   texturePaintVersion++;
   $('world-name').value = project.name;
   dirty = true;
@@ -207,26 +852,61 @@ function restore(from, to) {
   renderOutline();
   renderInspector();
   syncButtons();
+  scheduleBudget();
 }
 
 function setTransform(id, transform) {
   const object = objectById(id);
   if (!object) return;
+  if (object.flyIn) { project.flyIn = { ...project.flyIn, [object.flyIn]: [...transform.position] }; return; }
   if (object.piece) {
     const piece = project.pieces.find(p => p.uid === id);
     piece.position = [...transform.position];
     piece.yaw = transform.rotation[1];
+    // A model of the player's grows the same every way: the axis that changed sets it.
+    if (piece.kind === 'model') {
+      const old = piece.scale || 1, changed = transform.scale.find(v => Math.abs(v - old) > 1e-6) ?? old;
+      piece.scale = Math.max(0.05, Math.min(50, Number(changed) || 1));
+    }
   } else if (object.added) project.added.find(a => a.uid === id).transform = transform;
   else project.edits[id] = { transform };
 }
 
+// Mods' models for what a level marks for them ("Gingerbread 1", an invisible coin the Christmas Additions mod
+// puts its gingerbread man on): from each installed mod's editor/markers.ini, read again each time the editor opens.
+let modMarkers = [];
+const markerPattern = name => new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/#/g, '\\d+')}$`);
+async function loadModMarkers() {
+  try { modMarkers = (await window.sms.worldModMarkers?.() || []).map(marker => ({ ...marker, test: markerPattern(marker.name) })); } catch (_) { modMarkers = []; }
+}
+function withModMarker(object) {
+  const marker = object.name && !object.piece ? modMarkers.find(m => m.test.test(object.name)) : null;
+  return marker ? { ...object, model: marker.ref } : object;
+}
+
 function syncScene() {
   if (!view || !level) return;
-  view.syncObjects(objects(), selected);
-  view.setStage(project, texturePaintVersion);
+  view.syncObjects(objects().filter(shownInEditor).map(withModMarker), selected, group);
+  const hidden = hiddenIds();
+  view.setStage({ ...project, pieces: project.pieces.filter(piece => inEpisode(piece) && !hidden.has(piece.uid)) }, texturePaintVersion);
 }
 
 let uidCounter = 0;
+// A stage with its ground and scenery but none of its objects (only Mario's start): its own enemies and
+// objects still work when placed, as the stage's managers and files stay (the export's emptyAll).
+const GROUND = '__ground__:';
+const pickerValue = () => project.plain ? PLAIN : project.emptyAll && !project.blank && !parentLevel ? GROUND + project.base : project.base;
+async function openGroundOnly(scene) {
+  if (!await openLevel(scene)) return;
+  project.name = `My ${sceneLabel(scene)} (ground only)`;
+  project.emptyAll = true;
+  for (const object of level.objects) if (object.transform && object.type !== 'Mario') project.edits[object.id] = { removed: true };
+  $('world-name').value = project.name;
+  $('world-level').value = pickerValue();
+  dirty = false;
+  syncScene(); renderOutline(); renderInspector(); syncButtons(); scheduleBudget();
+}
+
 const uid = () => `new-${Date.now().toString(36)}-${(uidCounter++).toString(36)}`;
 
 // --- Toolbar ----------------------------------------------------------------------
@@ -234,18 +914,24 @@ const uid = () => `new-${Date.now().toString(36)}-${(uidCounter++).toString(36)}
 function renderLevelPicker() {
   const select = $('world-level');
   select.replaceChildren();
+  const fresh = document.createElement('optgroup');
+  fresh.label = 'Start fresh';
+  fresh.append(new Option('Plain level (only Mario\'s start)', PLAIN));
+  select.append(fresh);
   for (const world of levels.worlds) {
     const group = document.createElement('optgroup');
     group.label = world.name;
-    for (const scene of world.scenes) group.append(new Option(levels.scenes[scene].label, scene));
+    for (const scene of world.scenes) group.append(new Option(levels.scenes[scene].label, scene), new Option(`${levels.scenes[scene].label} (ground only)`, GROUND + scene));
     select.append(group);
   }
 }
 
 $('world-level').addEventListener('change', async event => {
   const scene = event.target.value;
-  if (dirty && !confirm('Load this stage? Changes you haven\'t saved will be lost.')) { event.target.value = project.base; return; }
-  await openLevel(scene);
+  if (dirty && !confirm('Load this stage? Changes you haven\'t saved will be lost.')) { event.target.value = pickerValue(); return; }
+  if (scene === PLAIN) await openPlainLevel();
+  else if (scene.startsWith(GROUND)) await openGroundOnly(scene.slice(GROUND.length));
+  else await openLevel(scene);
 });
 $('world-name').addEventListener('change', event => { project.name = event.target.value.trim() || project.name; event.target.value = project.name; dirty = true; syncButtons(); });
 
@@ -253,8 +939,9 @@ $('world-save').addEventListener('click', save);
 async function save() {
   if (!project) return;
   try {
-    const result = await window.sms.worldSave(project);
-    project.file = result.file;
+    const result = await window.sms.worldSave({ ...wholeProject(), file: parentLevel ? parentLevel.file : project.file });
+    if (parentLevel) parentLevel.file = result.file;
+    else project.file = result.file;
     dirty = false;
     syncButtons();
     flash(`Saved “${project.name}”.`);
@@ -310,7 +997,19 @@ $('world-open').addEventListener('click', async () => {
       if (saved) await openLevel(saved.base, saved);
     } catch (error) { flash(error.message || String(error), true); }
   });
-  menu.append(importButton);
+  // a Source engine map (Team Fortress 2, Counter-Strike: Source, Half-Life 2) brought over as a level
+  const bspButton = document.createElement('button');
+  bspButton.className = 'world-menu-item world-menu-import';
+  bspButton.textContent = 'Import a Source map (.bsp)…';
+  bspButton.addEventListener('click', async () => {
+    menu.hidePopover();
+    try {
+      flash('Bringing the map over…');
+      const saved = await window.sms.worldImport('bsp');
+      if (saved) await openLevel(saved.base, saved);
+    } catch (error) { flash(error.message || String(error), true); }
+  });
+  menu.append(importButton, bspButton);
   menu.showPopover();
 });
 
@@ -319,7 +1018,10 @@ for (const button of document.querySelectorAll('[data-world-export]'))
     $('world-export-menu').hidePopover();
     if (!project) return;
     try {
-      const result = await window.sms.worldExport(project, button.dataset.worldExport);
+      // a custom level's picture (Map Teleport's Custom levels page): the one taken, else from Mario's start
+      const full = wholeProject();
+      if (['level', 'project'].includes(button.dataset.worldExport) && !full.picture && view && !parentLevel) full.picture = view.snapshot(marioStart());
+      const result = await window.sms.worldExport(full, button.dataset.worldExport);
       if (result) flash(result.message);
     } catch (error) { flash(error.message || String(error), true); }
   });
@@ -331,7 +1033,7 @@ $('world-play').addEventListener('click', async () => {
   if (tool === 'walk') setTool('select');
   $('world-play').disabled = true;
   flash(`Starting the game in “${project.name}”… It goes through the title and file select by itself, about half a minute.`);
-  try { await window.sms.worldPlay(project); }
+  try { await window.sms.worldPlay(wholeProject()); }
   catch (error) { flash(error.message || String(error), true); }
   finally { $('world-play').disabled = false; }
 });
@@ -340,6 +1042,11 @@ $('world-undo').addEventListener('click', () => restore(undoStack, redoStack));
 $('world-redo').addEventListener('click', () => restore(redoStack, undoStack));
 
 function syncButtons() {
+  renderParts();
+  renderRequires();
+  renderEpisodes();
+  renderLevelDetails();
+  renderPartsSection();
   $('world-undo').disabled = !undoStack.length;
   $('world-redo').disabled = !redoStack.length;
   $('world-save').textContent = dirty ? 'Save*' : 'Save';
@@ -350,6 +1057,8 @@ function syncButtons() {
   }
   $('world-paint-panel').hidden = tool !== 'paint';
   $('world-build-panel').hidden = tool !== 'build';
+  $('world-own-panel').hidden = !(tool === 'build' || (tool === 'paint' && paintMode === 'texture'));
+  if (!$('world-own-panel').hidden) renderUserTexture();
   $('world-paint-texture').hidden = paintMode !== 'texture';
   $('world-paint-ground').hidden = paintMode !== 'ground';
   for (const button of document.querySelectorAll('[data-world-paint-mode]')) button.classList.toggle('active', button.dataset.worldPaintMode === paintMode);
@@ -399,12 +1108,25 @@ function startWalk() {
 function stopWalk() { view?.stopWalk(); }
 
 $('world-show-ground').addEventListener('change', syncButtons);
+$('world-sun').addEventListener('change', event => { if (project) change('Sun', () => { project.sun = event.target.value; }); });
+// No FLUDD: the level (one with no episodes), the episode shown, or a part (all of it)
+const noFluddNow = () => parentLevel || !project.episodes?.length ? Boolean(project.noFludd) : Boolean(project.episodes[currentEpisode()]?.noFludd);
+$('world-no-fludd').addEventListener('change', event => {
+  if (!project) return;
+  const on = event.target.checked;
+  change(on ? 'No FLUDD' : 'FLUDD back', () => {
+    if (parentLevel || !project.episodes?.length) { if (on) project.noFludd = true; else delete project.noFludd; return; }
+    const e = project.episodes[currentEpisode()];
+    if (on) e.noFludd = true; else delete e.noFludd;
+  });
+});
 $('world-brush-size').addEventListener('input', event => { brush.radius = Number(event.target.value); $('world-brush-size-value').textContent = `${Math.round(brush.radius / 100)} m`; view?.setBrushRadius(brush.radius); });
 
 function renderSurfaceSwatches() {
   const box = $('world-surfaces');
   box.replaceChildren();
-  for (const surface of surfaces) {
+  // (not a ground that is the walls' too, an enemy wall: painted on a floor, Mario would fall through it)
+  for (const surface of surfaces.filter(s => !s.walls)) {
     const button = document.createElement('button');
     button.className = 'world-surface';
     button.classList.toggle('active', brush.id === surface.id);
@@ -427,6 +1149,7 @@ function swatchUrl(id) {
   if (!swatchCache.has(id)) {
     const entry = paletteById(id);
     if (!entry) return '';
+    if (entry.src) return entry.src;  // the player's own: its picture
     const canvas = document.createElement('canvas');
     canvas.width = entry.thumb.width; canvas.height = entry.thumb.height;
     canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(entry.thumb.rgba), entry.thumb.width, entry.thumb.height), 0, 0);
@@ -448,11 +1171,11 @@ function renderTextureSwatches() {
     img.alt = '';
     if (image) img.src = image;
     button.append(img, label);
-    button.addEventListener('click', () => { textureBrush = id; renderTextureSwatches(); });
+    button.addEventListener('click', () => { textureBrush = id; renderTextureSwatches(); renderUserTexture(); });
     return button;
   };
   for (const group of levels.paletteGroups) {
-    const entries = levels.palette.filter(entry => entry.group === group.id);
+    const entries = paletteIn(group.id);
     if (!entries.length) continue;
     const heading = document.createElement('h3');
     heading.textContent = group.label;
@@ -464,11 +1187,13 @@ function renderTextureSwatches() {
 
 // Texture pickers: a list of the palette by group, with the chosen one's image.
 function fillTexturePicker(select, image, value) {
-  if (!select.options.length) {
+  if (select.dataset.version !== String(paletteVersion)) {
+    select.replaceChildren();
+    select.dataset.version = String(paletteVersion);
     for (const group of levels.paletteGroups) {
       const optgroup = document.createElement('optgroup');
       optgroup.label = group.label;
-      for (const entry of levels.palette.filter(e => e.group === group.id)) optgroup.append(new Option(entry.label, entry.id));
+      for (const entry of paletteIn(group.id)) optgroup.append(new Option(entry.user ? `${entry.label} (yours)` : entry.label, entry.id));
       if (optgroup.children.length) select.append(optgroup);
     }
   }
@@ -501,7 +1226,118 @@ function renderBuildPanel() {
   fillTexturePicker($('world-build-side'), $('world-build-side-swatch'), buildTextures.side);
 }
 for (const face of ['top', 'side'])
-  $(`world-build-${face}`).addEventListener('change', event => { buildTextures[face] = event.target.value; renderBuildPanel(); syncButtons(); });
+  $(`world-build-${face}`).addEventListener('change', event => { buildTextures[face] = event.target.value; renderBuildPanel(); renderUserTexture(); syncButtons(); });
+
+// --- The level's own textures ------------------------------------------------------
+
+// The texture whose settings show: the paint brush's, else the build top's or
+// sides', if one of them is the player's.
+const ownShown = () => [tool === 'paint' ? textureBrush : null, buildTextures.top, buildTextures.side].map(id => project?.textures?.find(t => t.id === id)).find(Boolean) || null;
+
+function renderUserTexture() {
+  const texture = ownShown();
+  $('world-texture-own').hidden = !texture;
+  if (!texture) return;
+  const entry = paletteById(texture.id);
+  $('world-texture-own-image').src = entry?.src || '';
+  $('world-texture-own-size').textContent = `${texture.width} × ${texture.height} pixels`;
+  $('world-texture-name').value = texture.label;
+  const group = $('world-texture-group');
+  if (!group.options.length) for (const g of levels.paletteGroups) group.append(new Option(g.label, g.id));
+  group.value = texture.group;
+  const ground = $('world-texture-ground');
+  if (!ground.options.length) for (const s of surfaces.filter(x => !x.walls)) ground.append(new Option(s.label, s.id));
+  ground.value = texture.ground;
+  $('world-texture-tile').value = texture.tile;
+  $('world-texture-tile-value').textContent = `${(texture.tile / 100).toFixed(texture.tile % 100 ? 1 : 0)} m`;
+  $('world-texture-cutout').checked = texture.cutout;
+}
+
+// A setting of the shown texture changed: through the undo history, then drawn again.
+function setUserTexture(label, apply) {
+  const texture = ownShown();
+  if (!texture) return;
+  const id = texture.id, drawn = JSON.stringify([texture.cutout, texture.group]);
+  change(label, () => apply(project.textures.find(t => t.id === id)));
+  const now = project.textures.find(t => t.id === id);
+  if (JSON.stringify([now.cutout, now.group]) !== drawn) view?.forgetModel(`palette|${id}`);
+  syncTextures().then(() => syncScene());
+}
+$('world-texture-name').addEventListener('change', event => {
+  const label = event.target.value.trim().slice(0, 40);
+  if (label) setUserTexture('Rename a texture', t => { t.label = label; });
+});
+$('world-texture-group').addEventListener('change', event => setUserTexture('Move a texture', t => { t.group = event.target.value; }));
+$('world-texture-ground').addEventListener('change', event => setUserTexture('Change a texture\'s footsteps', t => { t.ground = event.target.value; }));
+$('world-texture-tile').addEventListener('input', event => { $('world-texture-tile-value').textContent = `${(Number(event.target.value) / 100).toFixed(1)} m`; });
+$('world-texture-tile').addEventListener('change', event => setUserTexture('Resize a texture', t => { t.tile = Number(event.target.value); }));
+$('world-texture-cutout').addEventListener('change', event => setUserTexture('Make a texture see-through', t => { t.cutout = event.target.checked; }));
+
+$('world-texture-add').addEventListener('click', async () => {
+  if (!project) return;
+  if ((project.textures || []).length >= 32) { flash('A level can have 32 textures of its own. Remove one to add another.', true); return; }
+  let picked;
+  try { picked = await window.sms.worldTextureImport(); } catch (error) { flash(error.message || String(error), true); return; }
+  if (!picked) return;
+  if (project.textures.some(t => t.id === picked.id)) { flash('That picture is already one of this level\'s textures.'); useOwn(picked.id); return; }
+  texturePngs.set(picked.id, picked.png);
+  change('Add a texture', () => {
+    project.textures.push({ id: picked.id, label: picked.label, group: 'ground', ground: 'stone', tile: 800, cutout: picked.cutout, width: picked.width, height: picked.height });
+  });
+  await syncTextures();
+  useOwn(picked.id);
+  if (picked.resized) flash(`Added “${picked.label}”, made ${picked.width} × ${picked.height} pixels (from ${picked.original.width} × ${picked.original.height}): the game needs sides of 8, 16, 32 … 512.`);
+  else flash(`Added “${picked.label}”.`);
+});
+// The new or picked texture in hand: the paint brush, or the build top.
+function useOwn(id) {
+  if (tool === 'build') { buildTextures.top = id; renderBuildPanel(); }
+  else { textureBrush = id; renderTextureSwatches(); }
+  renderUserTexture();
+  syncButtons();
+}
+
+$('world-texture-remove').addEventListener('click', () => {
+  const texture = ownShown();
+  if (!texture) return;
+  const id = texture.id;
+  const used = Object.values(project.texturePaint).filter(v => v === id).length + project.pieces.filter(p => p.textures?.top === id || p.textures?.side === id).length;
+  if (used && !confirm(`Remove “${texture.label}”? Where it's used, the stage goes back to its own look and built pieces take the first textures in the list. You can undo this.`)) return;
+  change('Remove a texture', () => {
+    project.textures = project.textures.filter(t => t.id !== id);
+    for (const [key, value] of Object.entries(project.texturePaint)) if (value === id) delete project.texturePaint[key];
+    const ground = levels.palette.find(e => e.group === 'ground')?.id, wall = levels.palette.find(e => e.group === 'wall')?.id || ground;
+    for (const piece of project.pieces) {
+      if (piece.textures?.top === id) piece.textures.top = ground;
+      if (piece.textures?.side === id) piece.textures.side = wall;
+    }
+    texturePaintVersion++;
+  });
+  if (textureBrush === id) textureBrush = levels.palette[0]?.id || null;
+  if (buildTextures.top === id) buildTextures.top = levels.palette.find(e => e.group === 'ground')?.id;
+  if (buildTextures.side === id) buildTextures.side = levels.palette.find(e => e.group === 'wall')?.id;
+  syncTextures().then(() => syncScene());
+});
+
+// --- The level's own 3D models -------------------------------------------------------
+
+$('world-model-add').addEventListener('click', async () => {
+  if (!project) return;
+  if ((project.models || []).length >= 16) { flash('A level can have 16 models of its own. Remove one to add another.', true); return; }
+  flash('Reading the model…');
+  let model;
+  try { model = await window.sms.worldModelImport(); } catch (error) { flash(error.message || String(error), true); return; }
+  if (!model) { $('world-flash').hidden = true; return; }
+  if (!project.models.some(m => m.id === model.id)) {
+    modelData.set(model.id, model);
+    // big models start in a file of their own, past the stage model's corner limit
+    change('Add a model', () => { project.models.push({ id: model.id, label: model.label, triangles: model.triangles, size: model.size, ...(model.triangles > BIG_MODEL ? { separate: true } : {}) }); });
+    await syncModels();
+  }
+  const item = catalog.items.find(i => i.userModel === model.id);
+  flash(`Added “${model.label}” (${model.triangles.toLocaleString()} triangles). Click the stage to place it; it's in the catalog under Your models.`);
+  if (item) startPlacing(item);
+});
 
 const buildPieceSpec = () => ({ kind: buildKind, size: BUILD.KIND[buildKind].size, textures: { ...buildTextures }, label: BUILD.KIND[buildKind].label });
 
@@ -535,6 +1371,44 @@ function withStagePieces(list) {
     };
   });
   return { ...list, categories: [{ id: 'pieces', label: 'Stage pieces' }, ...list.categories], items: [...items, ...list.items] };
+}
+
+// The level's own models in the catalog, to place like the stage pieces.
+const modelPieceList = new Map(); // model id -> its pieces ([{ triangles, size }]), from the launcher
+// A piece's name in the catalog: the one given to it, else the model's (what's after "Workshop:" and before any
+// brackets), one of a kind with its number (Christmas carpets: "Christmas carpet 2"), a list of things with "piece"
+function pieceName(model, g, n) {
+  const given = model.pieceNames?.[g];
+  if (given) return given;
+  const short = (model.label.split(': ').pop() || model.label).replace(/\s*\(.*$/, '').trim() || model.label;
+  if (/,| and /.test(short)) return `${short}, piece ${n + 1}`;
+  const one = /ss$/.test(short) ? short : short.replace(/ies$/, 'y').replace(/s$/, '');
+  return `${one} ${n + 1}`;
+}
+function withUserModels(list) {
+  const models = project?.models || [];
+  // its pieces, one of each kind (copies of one thing are one item), bits under 40 units and shadows left out
+  const pieceItems = models.flatMap(model => {
+    const pieces = modelPieceList.get(model.id) || [];
+    if (pieces.length < 2 || /shadow/i.test(model.label)) return [];
+    const kinds = pieces.map((piece, g) => ({ piece, g, copies: pieces.filter(p => p.same === g).length })).filter(({ piece, g }) => piece.same === g && Math.max(...piece.size) >= 40);
+    return kinds.map(({ piece, g, copies }, n) => {
+      const label = pieceName(model, g, n);
+      return {
+        key: `usermodel:${model.id}:g${g}`, type: 'Piece of your 3D model', variant: '', label, category: 'yours', piece: 'model', userModel: model.id, group: g,
+        worlds: [], scenes: [], count: copies, model: `usermodel|${model.id}|g${g}`, source: null, scale: [1, 1, 1],
+        note: `One piece of ${model.label}${copies > 1 ? ` (it has ${copies} like it)` : ''}: ${piece.triangles.toLocaleString()} triangles, ${piece.size.map(v => (v / 100).toFixed(1)).join(' × ')} m. Name it in the panel once it's placed.`,
+        search: `${label} ${model.label} piece your model 3d`.toLowerCase(),
+      };
+    });
+  });
+  const items = models.map(model => ({
+    key: `usermodel:${model.id}`, type: 'Your 3D model', variant: '', label: model.label, category: 'yours', piece: 'model', userModel: model.id,
+    worlds: [], scenes: [], count: 1, model: `usermodel|${model.id}`, source: null, scale: [1, 1, 1],
+    note: `${model.triangles.toLocaleString()} triangles, ${model.size.map(v => (v / 100).toFixed(1)).join(' × ')} m. Saved in the level file; exporting builds it into this stage's model.`,
+    search: `${model.label} your model 3d`.toLowerCase(),
+  }));
+  return { ...list, categories: [{ id: 'yours', label: 'Your models' }, ...list.categories], items: [...items, ...pieceItems, ...list.items] };
 }
 
 function renderFilters() {
@@ -630,7 +1504,7 @@ function startPlacing(item) {
 function previewItem(item) {
   previewed = item;
   $('world-preview-name').textContent = item.label;
-  $('world-preview-detail').textContent = item.piece ? `${item.type} · from ${levels.scenes[item.scenes?.[0]]?.label || 'a stage'}` : `${item.type}${item.variant ? ` · ${item.variant}` : ''} · placed ${item.count}× on the disc`;
+  $('world-preview-detail').textContent = item.userModel ? `${item.type} · in this level` : item.piece ? `${item.type} · from ${levels.scenes[item.scenes?.[0]]?.label || 'a stage'}` : `${item.type}${item.variant ? ` · ${item.variant}` : ''} · placed ${item.count}× on the disc`;
   $('world-preview').hidden = false;
   view?.preview(item);
 }
@@ -652,21 +1526,30 @@ function copiedItem(box) {
 
 // --- Outline and inspector -------------------------------------------------------------
 
+// A named thing by its name, its kind after it: "Lift down 1 (Invisible coin)" for a coin named Lift down 1
+function outlineLabel(object) {
+  const name = String(object.name || '').trim();
+  if (!name) return object.label;
+  const kind = /\(([^()]*)\)$/.exec(object.label || '');
+  return `${name} (${kind ? kind[1] : object.label})`;
+}
+
 function renderOutline() {
   if (!level) return;
   const list = $('world-outline');
-  const all = objects().filter(object => object.transform);
+  const every = objects().filter(object => object.transform), all = every.filter(shownInEditor);
   $('world-outline-count').textContent = `${all.length} objects`;
   const text = $('world-outline-search').value.trim().toLowerCase();
   const shown = all.filter(object => !text || `${object.label} ${object.type} ${object.name}`.toLowerCase().includes(text)).slice(0, 400);
   const fragment = document.createDocumentFragment();
+  renderHidden(every.filter(object => !shownInEditor(object)));
   for (const object of shown) {
     const row = document.createElement('button');
     row.className = 'world-outline-row';
     row.classList.toggle('active', object.id === selected);
     row.innerHTML = '<span class="world-item-dot"></span><span></span><small></small>';
     row.querySelector('.world-item-dot').style.background = categoryColor(object.category);
-    row.querySelector('span:nth-child(2)').textContent = object.label;
+    row.querySelector('span:nth-child(2)').textContent = outlineLabel(object);
     row.querySelector('small').textContent = object.added ? 'added' : object.edited ? 'moved' : '';
     row.addEventListener('click', () => { select(object.id); view?.focus(object); });
     fragment.append(row);
@@ -675,7 +1558,76 @@ function renderOutline() {
 }
 $('world-outline-search').addEventListener('input', renderOutline);
 
-function select(id) {
+// What the 3D view leaves out: hidden in the editor (Show brings it back), and pieces in other episodes only
+function renderHidden(list) {
+  const box = $('world-hidden');
+  box.hidden = !list.length;
+  $('world-hidden-count').textContent = `${list.length}`;
+  const hidden = hiddenIds(), rows = $('world-hidden-list'), fragment = document.createDocumentFragment();
+  for (const object of list) {
+    const row = document.createElement('div');
+    row.className = 'world-hidden-row';
+    row.innerHTML = '<button class="world-outline-row"><span class="world-item-dot"></span><span></span><small></small></button>';
+    const pick = row.querySelector('button');
+    pick.classList.toggle('active', object.id === selected);
+    pick.querySelector('.world-item-dot').style.background = categoryColor(object.category);
+    pick.querySelector('span:nth-child(2)').textContent = object.label;
+    const elsewhere = object.piece && !inEpisode(object.piece);
+    pick.querySelector('small').textContent = elsewhere ? `episode ${object.piece.episodes.map(i => i + 1).join(', ') || 'none'}` : 'hidden';
+    pick.title = elsewhere ? 'Only in other episodes: select it to choose its episodes' : 'Hidden in the editor only: the game still has it';
+    pick.addEventListener('click', () => select(object.id));
+    if (hidden.has(object.id)) {
+      const show = document.createElement('button');
+      show.className = 'subtle world-hidden-show';
+      show.textContent = 'Show';
+      show.addEventListener('click', () => setHidden([object.id], false));
+      row.append(show);
+    }
+    fragment.append(row);
+  }
+  rows.replaceChildren(fragment);
+  $('world-hidden-all').hidden = !list.some(object => hidden.has(object.id));
+}
+// Hiding is part of the level file (so it stays hidden next time) but not of the game's stage, and not undoable
+function setHidden(ids, hide) {
+  const set = hiddenIds();
+  for (const id of ids) hide ? set.add(id) : set.delete(id);
+  project.editorHidden = [...set];
+  dirty = true;
+  if (hide && ids.includes(selected)) { selected = null; group = []; }
+  syncScene(); renderOutline(); renderInspector(); syncButtons();
+}
+$('world-hidden-all').addEventListener('click', () => setHidden([...hiddenIds()], false));
+$('world-hide').addEventListener('click', () => { if (selected) setHidden([selected, ...group], true); });
+
+// The episodes a piece is in (with more than one episode): a box each
+function renderPieceEpisodes(object) {
+  const row = $('world-piece-episodes'), piece = object?.piece;
+  row.hidden = !piece || episodeCount() < 2;
+  if (row.hidden) return;
+  const names = project.episodes.map(e => e.name), boxes = $('world-piece-episodes-list');
+  boxes.replaceChildren(...names.map((name, i) => {
+    const label = document.createElement('label');
+    label.className = 'world-check';
+    label.innerHTML = '<input type="checkbox"><span></span>';
+    const box = label.querySelector('input');
+    box.checked = inEpisode(piece, i);
+    label.querySelector('span').textContent = `${i + 1}. ${name}`;
+    box.addEventListener('change', () => change('Choose its episodes', () => {
+      for (const id of [object.id, ...group]) {
+        const p = project.pieces.find(x => x.uid === id);
+        if (!p) continue;
+        const now = new Set(Array.isArray(p.episodes) ? p.episodes : names.map((_, k) => k));
+        box.checked ? now.add(i) : now.delete(i);
+        if (now.size === names.length) delete p.episodes; else p.episodes = [...now].sort((a, b) => a - b);
+      }
+    }));
+    return label;
+  }));
+}
+
+function select(id, keepGroup = false) {
+  if (!keepGroup) group = [];
   selected = id;
   syncHelp();
   syncScene();
@@ -692,16 +1644,43 @@ function syncHelp() {
 }
 
 const AXES = ['x', 'y', 'z'];
+const OBJECT_NAME = /^[A-Za-z0-9 .,()'-]{1,40}$/;
+$('world-obj-name').addEventListener('change', event => {
+  const object = selected ? objectById(selected) : null, added = object?.added && project.added.find(a => a.uid === object.id);
+  if (!added) return;
+  const name = event.target.value.trim();
+  if (name && !OBJECT_NAME.test(name)) { flash('A name takes letters, digits, spaces and . , - ( ) \' only.'); event.target.value = added.name || ''; return; }
+  change('Rename', () => { if (name) added.name = name; else delete added.name; });
+});
+
+// a Shine of the level's: there from the start, or out once Mario has 100 coins (the game's 100-coin Shine), or the 8 red coins
+$('world-shine-appear').addEventListener('change', event => {
+  const object = selected ? objectById(selected) : null, added = object?.added && project.added.find(a => a.uid === object.id);
+  if (!added || added.type !== 'Shine') return;
+  const appear = event.target.value;
+  change('Shine appears', () => { if (appear === 'always') delete added.appear; else added.appear = appear; });
+});
 function renderInspector() {
+  syncEpisodeOwn();
+  {
+    const object = selected ? objectById(selected) : null, added = object?.added && object.type === 'Shine' ? project.added.find(a => a.uid === object.id) : null;
+    $('world-shine-appear-row').hidden = !added;
+    if (added) $('world-shine-appear').value = added.appear || 'always';
+  }
   const object = selected ? objectById(selected) : null;
   $('world-inspector-empty').hidden = Boolean(object);
   $('world-inspector-body').hidden = !object;
   if (!object) {
-    if (level) $('world-level-info').textContent = `${sceneLabel(project.base)}${project.blank ? ' (emptied)' : ''} · ${level.objects.filter(o => o.transform).length} objects from the disc · ${project.added.length} added · ${Object.keys(project.edits).length} edited · ${project.pieces.length} pieces built or copied · ${Object.keys(project.texturePaint).length} faces retextured · ${Object.keys(project.paint).length} ground triangles painted`;
+    $('world-sun').value = project.sun || '';
+    $('world-no-fludd').checked = noFluddNow();
+    const wireCount = (project.wires || []).length;
+    $('world-wires-info').hidden = !wireCount;
+    $('world-wires-info').textContent = `${wireCount} hanging wire${wireCount === 1 ? '' : 's'} for Mario to grab (from the level file), drawn as dark lines.`;
+    if (level) $('world-level-info').textContent = `${sceneLabel(project.base)}${project.blank ? ' (emptied)' : ''} · ${level.objects.filter(o => o.transform).length} objects from the disc · ${project.added.length} added · ${Object.keys(project.edits).length} edited · ${project.pieces.length} pieces built or copied · ${Object.keys(project.texturePaint).length} faces retextured · ${Object.keys(project.paint).length} ground triangles painted${(project.sublevels || []).length ? ` · its own levels, played with it (Part, above, to edit one): ${project.sublevels.map(sub => `${sub.name} on ${sceneLabel(sub.base)}`).join(', ')}` : ''}`;
     return;
   }
   $('world-inspector-title').textContent = object.label;
-  $('world-inspector-type').textContent = `${object.type}${object.variant ? ` · ${object.variant}` : ''}${object.added ? ' · added by you' : ''}`;
+  $('world-inspector-type').textContent = `${object.type}${object.variant ? ` · ${object.variant}` : ''}${object.added ? ' · added by you' : ''}${group.length ? ` · and ${group.length} more selected` : ''}`;
   $('world-inspector-dot').style.background = categoryColor(object.category);
   const t = object.transform;
   for (const [field, values] of [['pos', t.position], ['rot', t.rotation], ['scl', t.scale]])
@@ -714,8 +1693,34 @@ function renderInspector() {
   $('world-delete').disabled = $('world-duplicate').disabled = isStart(object);
   $('world-reset').disabled = Boolean(object.added) || !object.edited;
   // Pieces turn about the vertical only; built ones have a size and textures instead of a scale.
-  const built = object.piece && object.piece.kind !== 'prefab';
-  $('world-scale-row').hidden = Boolean(object.piece);
+  renderRetextures(object);
+  renderPieceEpisodes(object);
+  $('world-hide').textContent = hiddenIds().has(object.id) ? 'Hidden' : 'Hide';
+  $('world-hide').disabled = hiddenIds().has(object.id);
+  const built = object.piece && !MODEL_PIECES.has(object.piece.kind), own = object.piece?.kind === 'model';
+  $('world-scale-row').hidden = Boolean(object.piece) && !own;
+  // A name of its own (added objects): what a mod finds it by, and what its editor model shows
+  $('world-obj-name-row').hidden = !object.added || Boolean(object.piece) || Boolean(object.flyIn);
+  if (document.activeElement !== $('world-obj-name')) $('world-obj-name').value = object.name || '';
+  $('world-model-fields').hidden = !own;
+  if (own) {
+    $('world-model-solid').checked = object.piece.solid !== false;
+    const ground = $('world-model-ground');
+    if (!ground.options.length) for (const s of surfaces) ground.append(new Option(s.label, s.id));
+    ground.value = object.piece.ground || 'stone';
+    ground.disabled = object.piece.solid === false;
+    const model = project.models.find(m => m.id === object.piece.ref);
+    // a piece of a model: its name in the catalog (the first of its kind's)
+    const pieces = modelPieceList.get(object.piece.ref) || [], g = Number.isInteger(object.piece.group) ? pieces[object.piece.group]?.same ?? object.piece.group : null;
+    $('world-piece-name-row').hidden = g === null;
+    if (g !== null && model && document.activeElement !== $('world-piece-name')) {
+      const kinds = pieces.filter((p, i) => p.same === i && Math.max(...p.size) >= 40);
+      $('world-piece-name').value = pieceName(model, g, Math.max(0, kinds.indexOf(pieces[g])));
+    }
+    $('world-model-separate').checked = Boolean(model?.separate);
+    $('world-model-separate-note').textContent = model?.separate ? 'Every copy of this model is drawn from its own file. Its ground, when solid, is still in the stage\'s ground.' : '';
+    $('world-model-separate-note').hidden = !model?.separate;
+  }
   $('world-rot-x').disabled = $('world-rot-z').disabled = Boolean(object.piece);
   $('world-piece-fields').hidden = !built;
   if (built) {
@@ -725,7 +1730,131 @@ function renderInspector() {
   }
 }
 
-const selectedPiece = () => { const object = selected && objectById(selected); return object?.piece && object.piece.kind !== 'prefab' ? object.piece : null; };
+// --- Retexturing what's placed ----------------------------------------------------
+
+// The textures a placed thing shows that can take another picture: its model
+// file's own (and an NPC's parts'), not the shared ones every stage has.
+const retexturable = new Map();  // model ref -> Promise<[{ key, name, width, height, png }]>
+let retextureShown = null;
+function renderRetextures(object) {
+  if (object?.piece?.kind === 'model') return renderModelTextures(object);
+  const ref = !object?.piece && object?.model && !/^(common|mario)\|/.test(object.model) ? object.model : null;
+  const box = $('world-retexture');
+  if (!ref) { box.hidden = true; retextureShown = null; return; }
+  if (!retexturable.has(ref)) retexturable.set(ref, window.sms.worldRetexturable(ref).catch(() => []));
+  retextureShown = ref;
+  retexturable.get(ref).then(list => {
+    if (retextureShown !== ref) return;
+    box.hidden = !list.length;
+    const rows = list.map(texture => {
+      const row = document.createElement('div'), mine = project.retextures?.[texture.key];
+      row.className = `world-retexture-row${mine ? ' changed' : ''}`;
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = `data:image/png;base64,${mine ? texturePngs.get(mine.id) : texture.png}`;
+      const text = document.createElement('div');
+      text.innerHTML = '<strong></strong><small></small><div class="world-retexture-buttons"></div>';
+      text.querySelector('strong').textContent = texture.name;
+      text.querySelector('strong').title = `${texture.name} in ${texture.file}`;
+      text.querySelector('small').textContent = `${texture.width} × ${texture.height}${mine ? ' · yours' : ''}`;
+      const buttons = text.querySelector('.world-retexture-buttons');
+      const button = (label, title, action) => { const b = document.createElement('button'); b.className = 'subtle'; b.textContent = label; b.title = title; b.addEventListener('click', action); buttons.append(b); };
+      button('Replace…', 'Give it a picture of yours (PNG, JPEG, WebP or BMP)', () => replaceTexture(texture));
+      button('Save', 'Save this texture as a PNG, to paint over', async () => {
+        try { const saved = await window.sms.worldSavePicture(mine ? texturePngs.get(mine.id) : texture.png, texture.name); if (saved) flash('Saved the texture.'); }
+        catch (error) { flash(error.message || String(error), true); }
+      });
+      if (mine) button('Undo', 'Put the game\'s own texture back', () => { change('Put a texture back', () => { delete project.retextures[texture.key]; }); syncRetextures(); });
+      row.append(img, text);
+      return row;
+    });
+    $('world-retexture-list').replaceChildren(...rows);
+  });
+}
+// A model of the level's own: each part's picture, to give another (the model gets a new id, so undo brings the old back)
+function renderModelTextures(object) {
+  const box = $('world-retexture'), model = modelData.get(object.piece.ref);
+  retextureShown = null;
+  if (!model?.parts?.length) { box.hidden = true; return; }
+  box.hidden = false;
+  const rows = model.parts.map((part, i) => {
+    const row = document.createElement('div'); row.className = 'world-retexture-row';
+    const img = document.createElement('img'); img.alt = ''; img.src = `data:image/png;base64,${part.png}`;
+    const text = document.createElement('div');
+    text.innerHTML = '<strong></strong><small></small><div class="world-retexture-buttons"></div>';
+    text.querySelector('strong').textContent = `Part ${i + 1}`;
+    text.querySelector('small').textContent = `${(atob(part.index).length / 12).toLocaleString()} triangles`;
+    const buttons = text.querySelector('.world-retexture-buttons');
+    const button = (label, title, action) => { const b = document.createElement('button'); b.className = 'subtle'; b.textContent = label; b.title = title; b.addEventListener('click', action); buttons.append(b); };
+    button('Replace…', 'Give this part another picture (PNG, JPEG, WebP or BMP); every copy of the model changes', () => replaceModelTexture(object.piece.ref, i));
+    button('Save', 'Save this picture as a PNG, to paint over', async () => {
+      try { const saved = await window.sms.worldSavePicture(part.png, `${model.label} part ${i + 1}`); if (saved) flash('Saved the texture.'); }
+      catch (error) { flash(error.message || String(error), true); }
+    });
+    row.append(img, text);
+    return row;
+  });
+  $('world-retexture-list').replaceChildren(...rows);
+}
+async function replaceModelTexture(ref, i) {
+  const model = modelData.get(ref);
+  if (!model) return;
+  let picked;
+  try { picked = await window.sms.worldTextureImport(); } catch (error) { flash(error.message || String(error), true); return; }
+  if (!picked) return;
+  const id = `model-${[...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join('')}`;
+  modelData.set(id, { ...model, id, parts: model.parts.map((part, k) => k === i ? { ...part, png: picked.png, cutout: Boolean(picked.cutout) || Boolean(part.cutout) } : part) });
+  change('Retexture a model', () => {
+    project.models = project.models.map(m => m.id === ref ? { ...m, id } : m);
+    for (const piece of project.pieces) if (piece.kind === 'model' && piece.ref === ref) piece.ref = id;
+  });
+  await syncModels();
+  syncScene();
+  flash(`Gave part ${i + 1} of “${model.label}” your picture. Every copy of the model has it.`);
+}
+async function replaceTexture(texture) {
+  let picked;
+  try { picked = await window.sms.worldTextureImport(); } catch (error) { flash(error.message || String(error), true); return; }
+  if (!picked) return;
+  texturePngs.set(picked.id, picked.png);
+  change('Retexture', () => { project.retextures = { ...project.retextures, [texture.key]: { id: picked.id } }; });
+  syncRetextures();
+  const odd = picked.width / picked.height !== texture.width / texture.height;
+  flash(odd ? `Retextured ${texture.name}. Your picture's shape differs from the texture's (${texture.width} × ${texture.height}), so it may look stretched.`
+    : `Retextured ${texture.name}. Everything in this level using it changes.`);
+}
+
+const selectedPiece = () => { const object = selected && objectById(selected); return object?.piece && !MODEL_PIECES.has(object.piece.kind) ? object.piece : null; };
+const selectedModel = () => { const object = selected && objectById(selected); return object?.piece?.kind === 'model' ? object.piece : null; };
+$('world-piece-name').addEventListener('change', event => {
+  const piece = selectedModel(), model = piece && project.models.find(m => m.id === piece.ref);
+  if (!model || !Number.isInteger(piece.group)) return;
+  const g = (modelPieceList.get(model.id) || [])[piece.group]?.same ?? piece.group, name = event.target.value.replace(/[\r\n]+/g, ' ').trim().slice(0, 60);
+  change('Name a piece', () => {
+    const names = { ...model.pieceNames || {} };
+    if (name) names[g] = name; else delete names[g];
+    if (Object.keys(names).length) model.pieceNames = names; else delete model.pieceNames;
+  });
+  if (catalogBase) { catalog = withUserModels(catalogBase); renderCatalog(); }
+});
+$('world-model-solid').addEventListener('change', event => { const piece = selectedModel(); if (piece) change('Make solid', () => { piece.solid = event.target.checked; }); });
+$('world-model-ground').addEventListener('change', event => { const piece = selectedModel(); if (piece) change('Change footsteps', () => { piece.ground = event.target.value; }); });
+$('world-model-separate').addEventListener('change', event => {
+  const piece = selectedModel(), model = piece && project.models.find(m => m.id === piece.ref);
+  if (model) change(event.target.checked ? 'Give a model its own file' : 'Put a model in the stage model', () => { model.separate = event.target.checked; });
+});
+$('world-model-remove').addEventListener('click', () => {
+  const piece = selectedModel();
+  if (!piece) return;
+  const model = project.models.find(m => m.id === piece.ref), placed = project.pieces.filter(p => p.kind === 'model' && p.ref === piece.ref).length;
+  if (!confirm(`Remove “${model?.label || 'this model'}” from the level${placed > 1 ? `, with all ${placed} of it you placed` : ''}? You can undo this.`)) return;
+  change('Remove a model', () => {
+    project.models = project.models.filter(m => m.id !== piece.ref);
+    project.pieces = project.pieces.filter(p => !(p.kind === 'model' && p.ref === piece.ref));
+    selected = null;
+  });
+  syncModels();
+});
 for (const [i, axis] of AXES.entries())
   $(`world-size-${axis}`).addEventListener('change', event => {
     const piece = selectedPiece(), value = Number(event.target.value);
@@ -768,40 +1897,114 @@ $('world-drop').addEventListener('click', () => {
   change('Drop', () => { const t = cloneTransform(object.transform); t.position[1] = ground; setTransform(object.id, t); });
 });
 
+// A group moved with the one dragged: each by as much as it moved (where each started, from the drag's start).
+function groupStarts(id) {
+  const starts = new Map();
+  for (const other of selectedIds()) if (other !== id) { const o = objectById(other); if (o?.transform) starts.set(other, cloneTransform(o.transform)); }
+  return starts;
+}
+function moveGroup(drag, t) {
+  if (!drag.groupStart?.size || !drag.start) return;
+  const d = t.position.map((v, i) => v - drag.start.position[i]);
+  for (const [id, start] of drag.groupStart) {
+    const moved = cloneTransform(start);
+    moved.position = start.position.map((v, i) => v + d[i]);
+    setTransform(id, moved);
+  }
+}
+
 // The stage needs its one Mario: his start point moves but doesn't go or double.
 const isStart = object => object.type === 'Mario';
 
+// What is selected: the one with the arrows, and the rest of its group.
+const selectedIds = () => [selected, ...group].filter((id, i, all) => id && all.indexOf(id) === i && objectById(id));
+
 function removeSelected() {
-  const object = selected && objectById(selected);
-  if (!object) return;
-  if (isStart(object)) { flash('The stage needs Mario\'s start point. Move it instead.', true); return; }
+  const all = selectedIds().map(objectById).filter(Boolean);
+  if (!all.length) return;
+  const gone = all.filter(object => !isStart(object));
+  if (!gone.length) { flash('The stage needs Mario\'s start point. Move it instead.', true); return; }
   change('Delete', () => {
-    if (object.piece) project.pieces = project.pieces.filter(p => p.uid !== object.id);
-    else if (object.added) project.added = project.added.filter(a => a.uid !== object.id);
-    else project.edits[object.id] = { removed: true };
-    selected = null;
+    for (const object of gone) {
+      if (object.flyIn) { const { [object.flyIn]: _, ...rest } = project.flyIn || {}; project.flyIn = rest; }
+      else if (object.piece) project.pieces = project.pieces.filter(p => p.uid !== object.id);
+      else if (object.added) project.added = project.added.filter(a => a.uid !== object.id);
+      else project.edits[object.id] = { removed: true };
+    }
+    selected = null, group = [];
   });
+  if (gone.length < all.length) flash('Mario\'s start point stays: the stage needs it.');
+}
+
+// Copying (Ctrl+C) and pasting (Ctrl+V): what is selected, as it is, pasted beside where it was.
+function copyOf(object) {
+  if (object.piece) return { piece: JSON.parse(JSON.stringify(object.piece)) };
+  return { added: { key: object.key, source: object.source || { scene: project.base, id: object.id }, type: object.type, variant: object.variant, label: object.label,
+    category: object.category, model: object.model, note: object.note, name: object.name, transform: cloneTransform(object.transform) } };
+}
+function copySelected() {
+  const all = selectedIds().map(objectById).filter(object => object && !isStart(object) && !object.flyIn);
+  if (!all.length) { flash('Select something to copy first.', true); return false; }
+  clipboard = all.map(copyOf);
+  flash(`Copied ${all.length === 1 ? all[0].label : `${all.length} things`}.`);
+  return true;
+}
+function paste(offset = 200) {
+  if (!clipboard?.length) { flash('Copy something first (Ctrl+C).', true); return; }
+  const made = [];
+  change('Paste', () => {
+    for (const entry of clipboard) {
+      if (entry.piece) {
+        const copy = { ...JSON.parse(JSON.stringify(entry.piece)), uid: uid() };
+        copy.position = [copy.position[0] + offset, copy.position[1], copy.position[2]];
+        project.pieces.push(copy), made.push(copy.uid);
+      } else {
+        const copy = { ...JSON.parse(JSON.stringify(entry.added)), uid: uid() };
+        if (!copy.name) delete copy.name;
+        copy.transform.position[0] += offset;
+        project.added.push(copy), made.push(copy.uid);
+      }
+    }
+    selected = made[0] || null, group = made.slice(1);
+  });
+  // the clipboard moves along, so a second paste lands beside the first
+  clipboard = clipboard.map(entry => entry.piece ? { piece: { ...entry.piece, position: [entry.piece.position[0] + offset, entry.piece.position[1], entry.piece.position[2]] } }
+                                               : { added: { ...entry.added, transform: { ...entry.added.transform, position: [entry.added.transform.position[0] + offset, ...entry.added.transform.position.slice(1)] } } });
+}
+function selectAll() {
+  const all = objects().filter(object => object.transform && !isStart(object) && shownInEditor(object)).map(object => object.id);
+  if (!all.length) return;
+  selected = all[0], group = all.slice(1);
+  syncHelp(), syncScene(), renderOutline(), renderInspector();
+  flash(`${all.length} selected: move, delete, copy or duplicate them together.`);
 }
 
 function duplicateSelected() {
+  if (group.length) { // a group: copied and pasted beside it, the clipboard left as it was
+    const kept = clipboard;
+    if (copySelected()) paste();
+    clipboard = kept;
+    return;
+  }
   const object = selected && objectById(selected);
   if (!object) return;
   if (isStart(object)) { flash('A stage has one Mario start point.', true); return; }
+  if (object.flyIn) { flash('An episode has one of each fly-in point.', true); return; }
   if (object.piece) {
     const width = object.piece.size?.[0] || 1000;
     const copy = { ...JSON.parse(JSON.stringify(object.piece)), uid: uid(), position: [object.piece.position[0] + width, object.piece.position[1], object.piece.position[2]] };
-    change('Duplicate', () => { project.pieces.push(copy); selected = copy.uid; });
+    change('Duplicate', () => { project.pieces.push(copy); selected = copy.uid; group = []; });
     return;
   }
   const t = cloneTransform(object.transform);
   t.position[0] += 200;
   const copy = { uid: uid(), key: object.key, source: object.source || { scene: project.base, id: object.id }, type: object.type, variant: object.variant, label: object.label, category: object.category, model: object.model, note: object.note, transform: t };
-  change('Duplicate', () => { project.added.push(copy); selected = copy.uid; });
+  change('Duplicate', () => { project.added.push(copy); selected = copy.uid; group = []; });
 }
 
 $('world-revert').addEventListener('click', () => {
   if (!project || !confirm('Undo every change to this stage? You can still undo this.')) return;
-  change('Revert', () => { project.edits = {}; project.added = []; project.paint = {}; project.pieces = []; project.texturePaint = {}; project.blank = false; texturePaintVersion++; selected = null; });
+  change('Revert', () => { project.edits = {}; project.added = []; project.paint = {}; project.pieces = []; project.texturePaint = {}; project.blank = false; project.wires = []; project.sun = ''; texturePaintVersion++; selected = null; });
   view?.repaintAll(project.paint);
 });
 
@@ -816,6 +2019,10 @@ document.addEventListener('keydown', event => {
   if (mod && event.key.toLowerCase() === 'z') { event.preventDefault(); event.shiftKey ? restore(redoStack, undoStack) : restore(undoStack, redoStack); return; }
   if (mod && event.key.toLowerCase() === 'y') { event.preventDefault(); restore(redoStack, undoStack); return; }
   if (mod && event.key.toLowerCase() === 'd') { event.preventDefault(); duplicateSelected(); return; }
+  if (mod && event.key.toLowerCase() === 'a') { event.preventDefault(); selectAll(); return; }
+  if (mod && event.key.toLowerCase() === 'c') { event.preventDefault(); copySelected(); return; }
+  if (mod && event.key.toLowerCase() === 'x') { event.preventDefault(); if (copySelected()) removeSelected(); return; }
+  if (mod && event.key.toLowerCase() === 'v') { event.preventDefault(); paste(); return; }
   // Escape backs out of a tool, then the selection, and only then leaves the page.
   if (event.key === 'Escape') {
     if (tool !== 'select') setTool('select');
@@ -864,9 +2071,25 @@ function createView(canvas) {
   // Models are shared: each model ref is read and turned into meshes once.
   const models = new Map();
   const textures = new Map();
+  // Textures players can retexture, by "file|name": the view's textures showing
+  // them, each with its own picture to go back to; and the pictures shown now.
+  const retextureTargets = new Map(), retextured = new Map();
+  function showRetexture(texture) {
+    const { key, original } = texture.userData;
+    const image = retextured.get(key) || retextured.get(`${key.split('|')[0]}|*`);  // its own, or the whole file's
+    texture.image = image ? { data: image.data, width: image.width, height: image.height } : original;
+    texture.needsUpdate = true;
+  }
   function modelFor(ref) {
     if (!ref) return Promise.resolve(null);
-    if (!models.has(ref)) models.set(ref, window.sms.worldModel(ref).then(build).catch(error => { console.warn(`World editor: ${ref}: ${error.message || error}`); return null; }));
+    if (!models.has(ref)) models.set(ref, window.sms.worldModel(ref).then(build).catch(error => {
+      console.warn(`World editor: ${ref}: ${error.message || error}`);
+      // A level's own texture asked for before the launcher had it (an undo
+      // bringing it back): asked again next time.
+      // (and a model of the level's own asked for before the launcher had it, as just after giving it a new texture)
+      if (ref.startsWith('palette|user-') || ref.startsWith('usermodel|')) models.delete(ref);
+      return null;
+    }));
     return models.get(ref);
   }
   function build(data) {
@@ -885,6 +2108,13 @@ function createView(canvas) {
       texture.anisotropy = 4;
       texture.needsUpdate = true;
       textures.set(texture, true);
+      if (source.file) {
+        const key = `${source.file}|${source.name}`;
+        texture.userData = { key, original: texture.image };
+        if (!retextureTargets.has(key)) retextureTargets.set(key, new Set());
+        retextureTargets.get(key).add(texture);
+        if (retextured.has(key) || retextured.has(`${key.split('|')[0]}|*`)) showRetexture(texture);
+      }
       return texture;
     });
     const parts = data.meshes.map(mesh => {
@@ -970,7 +2200,7 @@ function createView(canvas) {
 
   // --- Stage and collision ---
   let collision = null, overlay = null, overlayOn = false, levelToken = 0;
-  let baseGround = null, mapStage = null, seaStage = null, stageKey = '', paintedVersion = -1, blank = false;
+  let baseGround = null, mapStage = null, seaStage = null, stageKey = '', paintedVersion = -1, blank = false, plainView = false;
   const painted = new THREE.Group();
   async function setLevel(data) {
     const token = ++levelToken;
@@ -1132,17 +2362,41 @@ function createView(canvas) {
   function setStage(project, version) {
     if (!baseGround) return;
     blank = Boolean(project.blank);
+    plainView = Boolean(project.plain);
     if (mapStage) mapStage.group.visible = !blank;
     painted.visible = !blank;
     // An emptied stage keeps the open sea, not its canals, falls and shore foam.
     if (seaStage) {
       seaStage.open ??= openSea(seaStage.built.meshes);
-      seaStage.group.children.forEach((mesh, i) => { mesh.visible = !blank || i === seaStage.open; });
+      // a plain level has none at all
+      seaStage.group.children.forEach((mesh, i) => { mesh.visible = !project.plain && (!blank || i === seaStage.open); });
     }
     if (overlay) overlay.mesh.visible = overlayOn && !blank;
-    const key = JSON.stringify([blank, project.pieces]);
+    const key = JSON.stringify([blank, plainView, project.pieces]);
     if (key !== stageKey) { stageKey = key; rebuildGround(project.pieces); }
+    showWires(project.wires || []);
     if (version !== paintedVersion) { paintedVersion = version; showTexturePaint(project.texturePaint); }
+  }
+
+  // Hanging wires: sagging lines between their ends, as the game draws them.
+  const wireGroup = new THREE.Group();
+  scene.add(wireGroup);
+  let wiresKey = '';
+  function showWires(wires) {
+    const key = JSON.stringify(wires);
+    if (key === wiresKey) return;
+    wiresKey = key;
+    wireGroup.children.forEach(line => line.geometry.dispose());
+    wireGroup.clear();
+    const material = new THREE.LineBasicMaterial({ color: 0x2a2a2a });
+    for (const { a, b } of wires) {
+      const points = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16, sag = 60 * Math.sin(Math.PI * t);
+        points.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - sag, a[2] + (b[2] - a[2]) * t));
+      }
+      wireGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), material));
+    }
   }
 
   // Ground to walk and place on: the stage's (unless emptied) and the pieces'.
@@ -1152,17 +2406,25 @@ function createView(canvas) {
     const extra = [], codes = [];
     const codeOf = id => { const surface = surfaces.find(s => s.id === id) || surfaces[0]; return surface.type * 256 + surface.sound; };
     for (const piece of pieces) {
-      if (piece.kind === 'prefab') {
-        const model = await modelFor(piece.ref);
+      if (piece.kind === 'prefab' || piece.kind === 'model') {
+        if (piece.kind === 'model' && piece.solid === false) continue;
+        const model = await modelFor((piece.kind === 'model' ? `usermodel|${piece.ref}${Number.isInteger(piece.group) ? `|g${piece.group}` : ''}` : piece.ref));
         if (token !== groundToken) return;
         const ground = model?.ground;
         if (!ground) continue;
-        const yaw = (piece.yaw || 0) * DEG, c = Math.cos(yaw), s = Math.sin(yaw), [px, py, pz] = piece.position;
+        const yaw = (piece.yaw || 0) * DEG, c = Math.cos(yaw), s = Math.sin(yaw), [px, py, pz] = piece.position, k = piece.kind === 'model' ? piece.scale || 1 : 1;
         for (let i = 0; i < ground.position.length; i += 3) {
-          const x = ground.position[i], y = ground.position[i + 1], z = ground.position[i + 2];
+          const x = ground.position[i] * k, y = ground.position[i + 1] * k, z = ground.position[i + 2] * k;
           extra.push(px + x * c + z * s, py + y, pz - x * s + z * c);
         }
-        codes.push(...ground.codes);
+        if (piece.kind === 'model') {
+          const code = codeOf(piece.ground || 'stone'), stone = codeOf('stone'), g = ground.position;
+          for (let t = 0; t < g.length; t += 9) {
+            const e1 = [g[t + 3] - g[t], g[t + 4] - g[t + 1], g[t + 5] - g[t + 2]], e2 = [g[t + 6] - g[t], g[t + 7] - g[t + 1], g[t + 8] - g[t + 2]];
+            const ny = e1[2] * e2[0] - e1[0] * e2[2], l = Math.hypot(e1[1] * e2[2] - e1[2] * e2[1], ny, e1[0] * e2[1] - e1[1] * e2[0]) || 1;
+            codes.push(BUILD.isFloor([0, ny / l, 0]) ? code : stone);
+          }
+        } else codes.push(...ground.codes);
         continue;
       }
       if (!BUILD.solid(piece)) continue;
@@ -1175,7 +2437,7 @@ function createView(canvas) {
     // An emptied stage keeps its sea (surface, floor and the plane that ends a fall), not to paint.
     if (blank) {
       for (let t = 0; t < baseGround.codes.length; t++) {
-        if (![0x0102, 0x0700, 0x0800].includes(Math.floor(baseGround.codes[t] / 256) & 0x1fff)) continue;
+        if (!(plainView ? [0x0800] : [0x0102, 0x0700, 0x0800]).includes(Math.floor(baseGround.codes[t] / 256) & 0x1fff)) continue;
         for (let k = 0; k < 9; k++) extra.push(baseGround.position[t * 9 + k]);
         codes.push(baseGround.codes[t]);
       }
@@ -1289,6 +2551,8 @@ function createView(canvas) {
   // --- Objects ---
   const nodes = new Map();  // object id -> { root, ref, transformKey }
   const selectionBox = new THREE.Box3Helper(new THREE.Box3(), 0xffd64a);
+  let groupIds = [];
+  const groupBoxes = [];
   selectionBox.visible = false;
   scene.add(selectionBox);
   let selectedId = null;
@@ -1307,14 +2571,14 @@ function createView(canvas) {
 
   // Built pieces are drawn where they are (their textures laid over the
   // world), so they're made again when they move or change.
-  const builtPiece = object => object.piece && object.piece.kind !== 'prefab';
-  const pieceRef = piece => `piece:${JSON.stringify([piece.kind, piece.size, piece.textures, piece.position, piece.yaw])}`;
+  const builtPiece = object => object.piece && !MODEL_PIECES.has(object.piece.kind);
+  const pieceRef = piece => `piece:${JSON.stringify([piece.kind, piece.size, piece.textures, piece.position, piece.yaw, paletteVersion])}`;
   function dropEntry(entry) {
     things.remove(entry.root);
     release(entry.root);
     if (entry.built) entry.root.traverse(child => child.geometry?.dispose());
   }
-  function syncObjects(list, selection) {
+  function syncObjects(list, selection, more = []) {
     const keep = new Set();
     for (const object of list) {
       if (!object.transform) continue;
@@ -1344,6 +2608,7 @@ function createView(canvas) {
     }
     for (const [id, entry] of nodes) if (!keep.has(id)) { dropEntry(entry); nodes.delete(id); }
     selectedId = selection;
+    groupIds = more.filter(id => nodes.has(id));
     updateSelectionBox();
   }
   function applyTransform(root, t) {
@@ -1355,6 +2620,13 @@ function createView(canvas) {
     const entry = selectedId && nodes.get(selectedId);
     selectionBox.visible = Boolean(entry);
     if (entry) { entry.root.updateMatrixWorld(true); selectionBox.box.setFromObject(entry.root); selectionBox.box.expandByScalar(15); }
+    // the rest of a group: a box each, paler
+    while (groupBoxes.length < groupIds.length) { const b = new THREE.Box3Helper(new THREE.Box3(), 0xffe9a0); scene.add(b); groupBoxes.push(b); }
+    groupBoxes.forEach((b, i) => {
+      const e = i < groupIds.length && nodes.get(groupIds[i]);
+      b.visible = Boolean(e);
+      if (e) { e.root.updateMatrixWorld(true); b.box.setFromObject(e.root); b.box.expandByScalar(10); }
+    });
     syncGizmo();
   }
   // The arrows show on the selection while selecting, not with other tools.
@@ -1484,6 +2756,24 @@ function createView(canvas) {
     const back = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
     camera.position.set(p[0], p[1], p[2]).addScaledVector(back, 2600).add(new THREE.Vector3(0, 1700, 0));
     lookAt(new THREE.Vector3(p[0], p[1] + 200, p[2]).addScaledVector(back, -1200));
+  }
+  // A picture of the stage as the camera sees it (or from Mario's start, as the editor opens on it),
+  // 480 by 270, as a PNG data URL: the canvas drawn again at once and its middle cut out, 16 by 9.
+  function snapshot(start = null) {
+    const keep = { position: camera.position.clone(), yaw: look.yaw, pitch: look.pitch }, gizmoShown = gizmo.group.visible;
+    if (start) frame(start);
+    camera.rotation.set(look.pitch, look.yaw, 0, 'YXZ');
+    camera.updateMatrixWorld();
+    gizmo.group.visible = false;
+    renderer.render(scene, camera);
+    const w = canvas.width, h = canvas.height, cw = Math.min(w, h * 16 / 9), ch = cw * 9 / 16;
+    const out = document.createElement('canvas');
+    out.width = 480, out.height = 270;
+    out.getContext('2d').drawImage(canvas, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, 480, 270);
+    gizmo.group.visible = gizmoShown;
+    camera.position.copy(keep.position), look.yaw = keep.yaw, look.pitch = keep.pitch;
+    camera.rotation.set(look.pitch, look.yaw, 0, 'YXZ');
+    return out.toDataURL('image/png');
   }
   function lookAt(target) {
     const d = new THREE.Vector3().subVectors(target, camera.position);
@@ -1647,7 +2937,7 @@ function createView(canvas) {
       if (!hit) return;
       const spec = buildPieceSpec();
       const piece = { uid: uid(), ...spec, size: [...spec.size], position: [snap(hit.point.x), Math.round(hit.point.y), snap(hit.point.z)], yaw: ghostYaw };
-      change('Build', () => { project.pieces.push(piece); selected = piece.uid; });
+      change('Build', () => { project.pieces.push(piece); selected = piece.uid; group = []; });
       return;
     }
     if (tool === 'copy') {
@@ -1655,11 +2945,27 @@ function createView(canvas) {
       if (hit) { copyBox = { from: hit.point.clone(), to: hit.point.clone() }; showCopyBox(); }
       return;
     }
+    if (tool === 'place' && placing?.flyIn) {
+      const hit = surfacePoint(ray);
+      if (!hit) return;
+      const k = placing.flyIn, at = [hit.point.x, hit.point.y + 300, hit.point.z].map(v => Math.round(v));
+      change('Place', () => { project.flyIn = { ...project.flyIn, [k]: at }; selected = `flyin-${k}`; group = []; });
+      if (!event.shiftKey) setTool('select');
+      return;
+    }
+    if (tool === 'place' && placing?.piece === 'model') {
+      const hit = surfacePoint(ray);
+      if (!hit) return;
+      const piece = { uid: uid(), kind: 'model', ref: placing.userModel, ...Number.isInteger(placing.group) ? { group: placing.group } : {}, label: '', position: [Math.round(hit.point.x), Math.round(hit.point.y), Math.round(hit.point.z)], yaw: ghostYaw, scale: 1, solid: true, ground: 'stone' };
+      change('Place', () => { project.pieces.push(piece); selected = piece.uid; group = []; });
+      if (!event.shiftKey) setTool('select');
+      return;
+    }
     if (tool === 'place' && placing?.piece) {
       const hit = surfacePoint(ray);
       if (!hit) return;
       const piece = { uid: uid(), kind: 'prefab', ref: placing.model, label: placing.label, position: [Math.round(hit.point.x), Math.round(hit.point.y), Math.round(hit.point.z)], yaw: ghostYaw };
-      change('Place', () => { project.pieces.push(piece); selected = piece.uid; });
+      change('Place', () => { project.pieces.push(piece); selected = piece.uid; group = []; });
       if (!event.shiftKey) setTool('select');
       return;
     }
@@ -1669,7 +2975,7 @@ function createView(canvas) {
       const item = placing;
       const object = { uid: uid(), key: item.key, source: item.source, type: item.type, variant: item.variant, label: item.label, category: item.category, model: item.model, note: item.note,
         transform: { position: [hit.point.x, hit.point.y, hit.point.z].map(v => Math.round(v)), rotation: [0, ghostYaw, 0], scale: [...(item.scale || [1, 1, 1])] } };
-      change('Place', () => { project.added.push(object); selected = object.uid; });
+      change('Place', () => { project.added.push(object); selected = object.uid; group = []; });
       if (!event.shiftKey) setTool('select');
       return;
     }
@@ -1681,16 +2987,23 @@ function createView(canvas) {
     const handle = tool === 'select' && selected ? gizmo.hit(ray) : null;
     const target = handle && objectById(selected);
     if (target) {
-      drag = { kind: 'gizmo', id: target.id, state: gizmo.begin(handle, ray, target.transform), moved: false, before: JSON.stringify(project) };
+      drag = { kind: 'gizmo', id: target.id, start: cloneTransform(target.transform), groupStart: groupStarts(target.id), state: gizmo.begin(handle, ray, target.transform), moved: false, before: JSON.stringify(project) };
       canvas.style.cursor = 'grabbing';
       return;
     }
     const picked = pickObject(ray);
-    select(picked ? picked.id : null);
+    if ((event.ctrlKey || event.metaKey) && picked && selected) { // Ctrl+click: added to the selection, or taken out
+      const ids = selectedIds();
+      const next = ids.includes(picked.id) ? ids.filter(id => id !== picked.id) : [...ids, picked.id];
+      selected = next[0] || null, group = next.slice(1);
+      syncHelp(), syncScene(), renderOutline(), renderInspector();
+      return;
+    }
+    select(picked ? picked.id : null, picked && selectedIds().includes(picked.id));
     if (picked) {
       const object = objectById(picked.id);
       const hit = surfacePoint(ray);
-      drag = { kind: 'move', id: picked.id, start: cloneTransform(object.transform), grab: hit ? hit.point.clone().sub(new THREE.Vector3(...object.transform.position)) : new THREE.Vector3(), moved: false, startY: event.clientY, vertical: event.shiftKey, before: JSON.stringify(project) };
+      drag = { kind: 'move', id: picked.id, start: cloneTransform(object.transform), groupStart: groupStarts(picked.id), grab: hit ? hit.point.clone().sub(new THREE.Vector3(...object.transform.position)) : new THREE.Vector3(), moved: false, startY: event.clientY, vertical: event.shiftKey, before: JSON.stringify(project) };
     }
   });
   canvas.addEventListener('pointermove', event => {
@@ -1712,6 +3025,7 @@ function createView(canvas) {
       if (!result) return;
       drag.moved = true;
       setTransform(drag.id, result.transform);
+      moveGroup(drag, result.transform);
       syncScene();
       renderInspector();
       showReadout(`${result.text}${event.ctrlKey || event.metaKey ? '' : '  ·  Ctrl snaps'}`, event);
@@ -1736,6 +3050,7 @@ function createView(canvas) {
       }
       drag.moved = true;
       setTransform(drag.id, t);
+      moveGroup(drag, t);
       syncScene();
       renderInspector();
       return;
@@ -1805,6 +3120,7 @@ function createView(canvas) {
   canvas.tabIndex = 0;
   canvas.addEventListener('keydown', event => {
     const key = event.key.toLowerCase();
+    if (event.ctrlKey || event.metaKey) return; // a shortcut (Ctrl+A, Ctrl+D, Ctrl+S): no flying
     if (['w', 'a', 's', 'd', 'q', 'e', ' ', 'shift', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
       keys.add(key);
       if (key === ' ' || key.startsWith('arrow')) event.preventDefault();
@@ -1963,7 +3279,20 @@ function createView(canvas) {
   requestAnimationFrame(tick);
 
   return {
-    setLevel, syncObjects, frame, focus, groundBelow, walk, stopWalk, setGhost, preview, repaintAll, setStage, setBuildGhost, endCopy,
+    setLevel, syncObjects, frame, focus, snapshot, groundBelow, walk, stopWalk, setGhost, preview, repaintAll, setStage, setBuildGhost, endCopy,
+    // The level's retextures ("file|name" -> { width, height, data }), shown at once.
+    setRetextures(map) {
+      const changed = new Set([...retextured.keys(), ...map.keys()]);
+      retextured.clear();
+      for (const [key, image] of map) retextured.set(key, image);
+      for (const [key, textures] of retextureTargets) if (changed.has(key) || changed.has(`${key.split('|')[0]}|*`)) textures.forEach(showRetexture);
+    },
+    // A model to read again (a texture of the level's own drawn differently now).
+    forgetModel(ref) {
+      const promise = models.get(ref);
+      models.delete(ref);
+      promise?.then(model => model?.parts.forEach(({ geometry }) => geometry.dispose()));
+    },
     setOverlay(on) { overlayOn = on; if (overlay) overlay.mesh.visible = on; brushRing.visible = brushRing.visible && tool === 'paint'; },
     setBrushRadius(radius) { brushRadius = radius; },
     gesturing: () => Boolean(drag?.kind === 'move' || drag?.kind === 'gizmo' || painting),

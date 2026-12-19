@@ -1,0 +1,8 @@
+name = "sms-ratings"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sms-ratings"
+database_id = "PUT-THE-DATABASE-ID-HERE"

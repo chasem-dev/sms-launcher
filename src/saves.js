@@ -157,7 +157,9 @@ function backupSaves(saveDir, destination = backupRoot(), reason = 'manual') {
     });
     fs.writeFileSync(path.join(complete, 'manifest.json'), JSON.stringify({ version: 1, reason,
       createdAt: new Date().toISOString(), source: saveDir, files: records, mods }, null, 2), { flag: 'wx' });
-    return { id, directory: complete, count: files.length, mods: mods.length };
+    // (custom levels' own Shines, blue coins and coin records: the game's custom-levels folder there)
+    const levels = mods.filter(file => file.name.startsWith('custom-levels/')).length;
+    return { id, directory: complete, count: files.length, mods: mods.length, levels };
   } catch (error) {
     try { fs.rmSync(complete, { recursive: true, force: true, maxRetries: 5 }); } catch (_) { /* the backup error matters more */ }
     throw error;

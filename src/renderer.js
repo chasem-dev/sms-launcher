@@ -2365,7 +2365,8 @@ function renderSharedLevels(state) {
     const description = document.createElement('small'); description.className = 'native-mod-description'; description.textContent = level.description || '';
     const status = document.createElement('small');
     status.textContent = level.installed
-      ? (level.installed.downloaded ? `Version ${level.installed.version || '?'}${latest && newerVersion(latest, level.installed.version) ? ` · ${latest} available` : ''}` : 'Your own (from the World editor or a zip)')
+      ? (level.installed.mod ? `From the ${level.installed.modName || level.installed.mod} mod${level.installed.version ? ` (version ${level.installed.version})` : ''}`
+        : level.installed.downloaded ? `Version ${level.installed.version || '?'}${latest && newerVersion(latest, level.installed.version) ? ` · ${latest} available` : ''}` : 'Your own (from the World editor or a zip)')
         + (level.installed.levels ? ` · ${level.installed.levels.length} levels: ${level.installed.levels.join(', ')}` : '')
       : release?.error || (latest ? `Version ${latest} to download` : 'Not downloaded');
     text.append(title);
@@ -2386,7 +2387,8 @@ function renderSharedLevels(state) {
       renderSharedLevels(await window.sms.installSharedLevel(level.id));
       $('shared-level-result').textContent = `${level.name} ${verb}. Play it from Map Teleport's Custom levels page.`;
     };
-    if (level.installed) {
+    if (level.installed?.mod) { /* the mod's: updated, put aside and removed with it (Mods page) */ }
+    else if (level.installed) {
       if ((level.repository || level.download) && latest && level.installed.downloaded && newerVersion(latest, level.installed.version)) actions.append(button('Update', () => install('updated'), true));
       actions.append(button('Remove', async () => {
         if (!level.installed.downloaded && !confirm(`Remove ${level.name}? It's your own: export it from the World editor or install its zip again to put it back.`)) return;

@@ -207,7 +207,8 @@ function install(levelsDir, id, release, write) {
   const target = path.join(levelsDir, id), staging = path.join(levelsDir, `.staging-${id}-${crypto.randomUUID()}`), old = `${target}.old-${crypto.randomUUID()}`;
   try {
     write(staging);
-    fs.writeFileSync(path.join(staging, '.release.json'), JSON.stringify({ tag: release.tag || '', asset: release.asset || '', ...(release.pack ? { pack: release.pack } : {}), installedAt: new Date().toISOString() }, null, 2));
+    fs.writeFileSync(path.join(staging, '.release.json'), JSON.stringify({ tag: release.tag || '', asset: release.asset || '', ...(release.pack ? { pack: release.pack } : {}),
+      ...(release.mod ? { mod: release.mod, source: release.source || '' } : {}), installedAt: new Date().toISOString() }, null, 2));
     if (fs.existsSync(target)) fs.renameSync(target, old);
     fs.renameSync(staging, target);
     fs.rmSync(old, { recursive: true, force: true });
@@ -239,8 +240,72 @@ function installed(levelsDir) {
     const ini = readIni(path.join(levelsDir, name, 'level.ini'));
     let release = null;
     try { release = JSON.parse(fs.readFileSync(path.join(levelsDir, name, '.release.json'), 'utf8')); } catch (_) { release = null; }
-    return { id: name, name: ini.name || name, author: ini.author || '', description: ini.description || '', version: release ? String(release.tag || '').replace(/^v/i, '') : '', downloaded: Boolean(release), pack: release?.pack || '' };
+    return { id: name, name: ini.name || name, author: ini.author || '', description: ini.description || '', version: release ? String(release.tag || '').replace(/^v/i, '') : '', downloaded: Boolean(release), pack: release?.pack || '', mod: release?.mod || '' };
   });
+}
+
+// --- Levels a mod brings: World editor level files (.smsworld) or level patches (.smslevel) in a levels/ folder in the
+// mod's own folder, never finished stage archives. Each is built from the player's own disc into the levels folder under
+// its file's name (christmas-mountain.smsworld: christmas-mountain), at Play, and again when the mod's file changes. A
+// level of the player's own of that name is left alone; one downloaded from the Levels page gives way to the mod's. They
+// are removed with the mod, and put aside (.mod-off-<id>, which neither the game nor the Levels page reads) while it is
+// switched off.
+const MOD_LEVEL = /\.(smsworld|smslevel)$/i;
+const ASIDE = '.mod-off-';
+
+function modLevelFiles(modDir) {
+  let names = [];
+  try { names = fs.readdirSync(path.join(modDir, 'levels'), { withFileTypes: true }).filter(e => e.isFile() && MOD_LEVEL.test(e.name)).map(e => e.name).sort(); } catch (_) { return []; }
+  return names.map(name => ({ id: slug(name.replace(MOD_LEVEL, '')), file: path.join(modDir, 'levels', name) })).filter(level => ID.test(level.id));
+}
+
+function releaseOf(dir) {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, '.release.json'), 'utf8')); } catch (_) { return null; }
+}
+
+// mods: [{ id, name, version, dir, enabled }]. build(input, id, release) builds a level into the levels folder (as
+// install() does); without it, levels are only put aside, back or removed. Returns what was built, failed or skipped.
+async function syncModLevels(levelsDir, mods, build = null) {
+  const result = { built: [], failed: [], skipped: [] };
+  const wanted = new Map();
+  for (const mod of mods) for (const level of modLevelFiles(mod.dir)) {
+    const other = wanted.get(level.id);
+    if (other) result.skipped.push({ id: level.id, mod: mod.id, reason: `${other.mod.name || other.mod.id} brings a level of that name too` });
+    else wanted.set(level.id, { mod, file: level.file });
+  }
+  let names = [];
+  try { names = fs.readdirSync(levelsDir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name); } catch (_) {}
+  for (const name of names) {
+    const aside = name.startsWith(ASIDE), id = aside ? name.slice(ASIDE.length) : name;
+    if (!aside && (name.startsWith('.') || name.includes('.old-'))) continue;
+    if (!ID.test(id)) continue;
+    const dir = path.join(levelsDir, name), release = releaseOf(dir);
+    if (!release?.mod) continue;
+    const want = wanted.get(id), target = path.join(levelsDir, id), away = path.join(levelsDir, ASIDE + id);
+    if (!want || want.mod.id !== release.mod) fs.rmSync(dir, { recursive: true, force: true }); // its mod is gone, or no longer brings it
+    else if (!want.mod.enabled && !aside) { fs.rmSync(away, { recursive: true, force: true }); fs.renameSync(dir, away); }
+    else if (want.mod.enabled && aside) {
+      if (fs.existsSync(target)) fs.rmSync(dir, { recursive: true, force: true }); // another took its place meanwhile: built again below
+      else fs.renameSync(dir, target);
+    }
+  }
+  if (!build) return result;
+  for (const [id, { mod, file }] of wanted) {
+    if (!mod.enabled) continue;
+    const dir = path.join(levelsDir, id), release = releaseOf(dir);
+    if (fs.existsSync(dir) && !release) { result.skipped.push({ id, mod: mod.id, reason: 'a level of your own has that name' }); continue; }
+    let data;
+    try { data = fs.readFileSync(file); } catch (error) { result.failed.push({ id, mod: mod.id, error: error.message }); continue; }
+    const source = crypto.createHash('sha1').update(data).digest('hex');
+    if (release?.mod === mod.id && release.source === source && fs.existsSync(path.join(dir, 'stage0.szs'))) continue;
+    let input;
+    try { input = JSON.parse(data.toString('utf8')); } catch (_) { result.failed.push({ id, mod: mod.id, error: `${path.basename(file)} is not a level file` }); continue; }
+    try {
+      await build(input, id, { tag: mod.version ? `v${String(mod.version).replace(/^v/i, '')}` : '', asset: path.basename(file), mod: mod.id, source });
+      result.built.push(id);
+    } catch (error) { result.failed.push({ id, mod: mod.id, error: error.message }); }
+  }
+  return result;
 }
 
 // Each installed level's rating, for the game's mods to show (Map Teleport's Custom levels page): rating.txt in its
@@ -264,9 +329,10 @@ function remove(levelsDir, id) {
   fs.rmSync(path.join(levelsDir, id), { recursive: true, force: true });
 }
 
-// What the Levels page shows: the levels offered, and any other installed (the player's own).
-function list(levelsDir) {
-  const present = installed(levelsDir);
+// What the Levels page shows: the levels offered, and any other installed (the player's own). modNames: a mod's id to
+// its name, for the levels mods bring.
+function list(levelsDir, modNames = {}) {
+  const present = installed(levelsDir).map(level => level.mod ? { ...level, modName: modNames[level.mod] || level.mod } : level);
   const rows = catalog().map(entry => {
     const pack = present.filter(level => level.pack === entry.id);
     const own = present.find(level => level.id === entry.id) || null;
@@ -310,4 +376,4 @@ function pageUrl(id) {
   return entry ? (entry.repository ? `https://github.com/${entry.repository}` : entry.download) : null;
 }
 
-module.exports = { writeRatings, catalogUrl, normalizeCatalog, catalog, refreshCatalog, latestRelease, downloadFile, downloadZip, directLink, driveConfirm, zipLevels, installZip, isZip, install, installed, remove, list, picture, pageUrl, newer };
+module.exports = { modLevelFiles, syncModLevels, writeRatings, catalogUrl, normalizeCatalog, catalog, refreshCatalog, latestRelease, downloadFile, downloadZip, directLink, driveConfirm, zipLevels, installZip, isZip, install, installed, remove, list, picture, pageUrl, newer };

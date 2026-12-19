@@ -70,3 +70,63 @@ test('a zip of several levels installs each under its own name as one pack; a zi
   levels.remove(dir, 'arcade-2');
   assert.deepEqual(levels.installed(dir).map(l => l.id), ['solo']);
 });
+
+test('levels a mod brings are built from its levels/ folder, put aside while it is off and removed with it', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mod-levels-'));
+  const levelsDir = path.join(root, 'levels'), modDir = path.join(root, 'christmas');
+  fs.mkdirSync(path.join(modDir, 'levels'), { recursive: true });
+  fs.writeFileSync(path.join(modDir, 'levels', 'Christmas Mountain.smsworld'), JSON.stringify({ name: 'Christmas Mountain' }));
+  fs.writeFileSync(path.join(modDir, 'levels', 'notes.txt'), 'not a level');
+  fs.writeFileSync(path.join(modDir, 'levels', 'mine.smslevel'), JSON.stringify({ format: 'sms-level' }));
+  assert.deepEqual(levels.modLevelFiles(modDir).map(l => l.id), ['christmas-mountain', 'mine']);
+  assert.deepEqual(levels.modLevelFiles(path.join(root, 'none')), []);
+
+  // a level of the player's own named as one of the mod's is left alone
+  fs.mkdirSync(path.join(levelsDir, 'mine'), { recursive: true }); fs.writeFileSync(path.join(levelsDir, 'mine', 'stage0.szs'), 'own');
+  // one downloaded from the Levels page gives way to the mod's
+  levels.install(levelsDir, 'christmas-mountain', { tag: 'v1.0.0' }, out => { fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'stage0.szs'), 'catalog'); });
+
+  const builds = [];
+  const build = async (input, id, release) => {
+    builds.push([id, input.name, release.mod, release.tag]);
+    levels.install(levelsDir, id, release, out => { fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'stage0.szs'), `built ${builds.length}`); fs.writeFileSync(path.join(out, 'level.ini'), `name = ${input.name || id}\n`); });
+  };
+  const mod = { id: 'christmas-additions', name: 'Christmas Additions', version: '1.18.1', dir: modDir, enabled: true };
+  let result = await levels.syncModLevels(levelsDir, [mod], build);
+  assert.deepEqual(builds, [['christmas-mountain', 'Christmas Mountain', 'christmas-additions', 'v1.18.1']]);
+  assert.deepEqual(result.built, ['christmas-mountain']);
+  assert.deepEqual(result.skipped.map(s => s.id), ['mine']);
+  assert.equal(fs.readFileSync(path.join(levelsDir, 'mine', 'stage0.szs'), 'utf8'), 'own');
+  const listed = levels.installed(levelsDir).find(l => l.id === 'christmas-mountain');
+  assert.deepEqual([listed.mod, listed.version], ['christmas-additions', '1.18.1']);
+  assert.equal(levels.list(levelsDir, { 'christmas-additions': 'Christmas Additions' }).levels.find(l => l.id === 'christmas-mountain').installed.modName, 'Christmas Additions');
+
+  // unchanged: not built again; the mod's file changed: built again
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.equal(builds.length, 1);
+  fs.writeFileSync(path.join(modDir, 'levels', 'Christmas Mountain.smsworld'), JSON.stringify({ name: 'Christmas Mountain', v: 2 }));
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.equal(builds.length, 2);
+
+  // switched off: put aside, out of the game's and the Levels page's sight; on again: back, without building
+  await levels.syncModLevels(levelsDir, [{ ...mod, enabled: false }]);
+  assert.ok(!fs.existsSync(path.join(levelsDir, 'christmas-mountain')));
+  assert.ok(!levels.installed(levelsDir).some(l => l.id === 'christmas-mountain'));
+  await levels.syncModLevels(levelsDir, [{ ...mod, enabled: false }], build);
+  assert.equal(builds.length, 2);
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.equal(builds.length, 2);
+  assert.equal(fs.readFileSync(path.join(levelsDir, 'christmas-mountain', 'stage0.szs'), 'utf8'), 'built 2');
+
+  // a build that fails is reported, and leaves the rest
+  const failing = async () => { throw new Error('no disc'); };
+  fs.writeFileSync(path.join(modDir, 'levels', 'Christmas Mountain.smsworld'), JSON.stringify({ name: 'Christmas Mountain', v: 3 }));
+  result = await levels.syncModLevels(levelsDir, [mod], failing);
+  assert.deepEqual(result.failed.map(f => [f.id, f.error]), [['christmas-mountain', 'no disc']]);
+  assert.ok(fs.existsSync(path.join(levelsDir, 'christmas-mountain', 'stage0.szs')));
+
+  // the mod removed: its levels go, the player's own stays
+  await levels.syncModLevels(levelsDir, []);
+  assert.deepEqual(levels.installed(levelsDir).map(l => l.id), ['mine']);
+  fs.rmSync(root, { recursive: true, force: true });
+});

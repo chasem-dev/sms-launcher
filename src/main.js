@@ -1442,7 +1442,46 @@ async function refreshLevelList() {
   try { await sharedLevels.refreshCatalog((url, options) => net.fetch(url, options), { launcher: app.getVersion() }); }
   catch (error) { log(`Offering the levels already known: ${error.message}`); }
 }
-function sharedLevelsState() { return sharedLevels.list(levelsDirectory()); }
+function sharedLevelsState() {
+  const modNames = {};
+  for (const mod of nativeMods.installed(app.getPath('userData'))) modNames[mod.id] = mod.name;
+  return sharedLevels.list(levelsDirectory(), modNames);
+}
+
+// A level file (a World editor level, .smsworld, or a level patch, .smslevel) built from the player's own disc into
+// the levels folder as `id`.
+async function buildLevelInput(library, slot, input, id, release) {
+  if (levelPatch.isPatch(input)) {
+    // a level made as whole stage archives: built again from the player's own disc (only its maker's changes are in it)
+    function* discArchives() { for (const name of library.sceneFiles) yield library.read(name); }
+    return sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
+  }
+  const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
+  return sharedLevels.install(levelsDirectory(), id, release, dir => writeLevelFolder(library, project, slot, dir));
+}
+
+// The levels the installed mods bring (a levels/ folder in a mod's folder; shared-levels.js, syncModLevels): built from
+// the player's disc (build), or only put aside while their mod is off and removed with it. One at a time.
+let modLevelsTask = Promise.resolve();
+function syncModLevels({ build = true } = {}) {
+  const run = async () => {
+    const mods = nativeMods.installed(app.getPath('userData')).map(mod => ({ ...mod, enabled: nativeMods.isEnabled(mod.id) }));
+    let library = null, slot = null;
+    const builder = build ? async (input, id, release) => {
+      if (!library) { library = worldLib(); slot = levelSlotOf(library); }
+      if (!slot) throw new Error('your game has no free stage slot for custom levels');
+      await buildLevelInput(library, slot, input, id, release);
+    } : null;
+    const result = await sharedLevels.syncModLevels(levelsDirectory(), mods, builder);
+    for (const id of result.built) log(`Levels: built ${id} from its mod, in ${path.join(levelsDirectory(), id)}.`);
+    for (const failed of result.failed) log(`Levels: could not build ${failed.id} from the ${failed.mod} mod: ${failed.error}.`);
+    for (const skipped of result.skipped) log(`Levels: the ${skipped.mod} mod's ${skipped.id} is left out: ${skipped.reason}.`);
+    return result;
+  };
+  const task = modLevelsTask.then(run, run);
+  modLevelsTask = task.catch(() => {});
+  return task;
+}
 async function sharedLevelsLatest() {
   await refreshLevelList();
   const latest = {};
@@ -1476,15 +1515,7 @@ async function installSharedLevel(id) {
     log(`Levels: installed ${entry.name} ${release.version} (${ids.join(', ')}) in ${levelsDirectory()}.`);
     return sharedLevelsState();
   }
-  if (levelPatch.isPatch(input)) {
-    // a level made as whole stage archives: built again from the player's own disc (only its maker's changes are in it)
-    function* discArchives() { for (const file of library.sceneFiles) yield library.read(file); }
-    sharedLevels.install(levelsDirectory(), entry.id, release, dir => levelPatch.build(input, discArchives(), dir));
-    log(`Levels: installed ${entry.name} ${release.version} in ${path.join(levelsDirectory(), entry.id)}.`);
-    return sharedLevelsState();
-  }
-  const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
-  sharedLevels.install(levelsDirectory(), entry.id, release, dir => writeLevelFolder(library, project, slot, dir));
+  await buildLevelInput(library, slot, input, entry.id, release);
   log(`Levels: installed ${entry.name} ${release.version} in ${path.join(levelsDirectory(), entry.id)}.`);
   return sharedLevelsState();
 }
@@ -1539,6 +1570,8 @@ async function installNativeMod(id) {
   if (problem) throw new Error(problem);
   const done = await nativeMods.download(app.getPath('userData'), entry, (url, options) => net.fetch(url, options), { api: nativeModsApi() });
   log(`Installed ${entry.name} ${done.version} in ${done.dir}.`);
+  // the levels it brings, built now if the disc is ready (else at Play)
+  syncModLevels().catch(error => log(`Levels: the mods' levels are built at Play (${error.message}).`));
   return nativeModsState();
 }
 
@@ -1573,6 +1606,8 @@ async function play(installation = null, session = null, extra = null) {
   if (!port.hdVisualsInstalled(root, settings))
     throw new Error('HD visuals need to be set up. Return to the main screen to finish setup, or turn them off in Settings.');
   await levelRatingsForGame();
+  // the levels the mods bring, built from this disc (or put aside while their mod is off)
+  try { await syncModLevels(); } catch (error) { log(`Levels: the mods' levels could not be built (${error.message}).`); }
   const disc = port.gameDisc(root, rom, settings.eclipse);
   makeSaveBackup('before-play');
   // A player who joins plays the host's save: their own memory card stays out of it.
@@ -3400,8 +3435,16 @@ function registerHandlers() {
   ipcMain.handle('native-mods-news', () => modsNews());
   ipcMain.handle('native-mods-seen', () => markModsSeen());
   ipcMain.handle('native-mod-install', (_event, id) => exclusive('Download mod', () => installNativeMod(id)));
-  ipcMain.handle('native-mod-remove', (_event, id) => { nativeMods.remove(app.getPath('userData'), String(id)); return nativeModsState(); });
-  ipcMain.handle('native-mod-enable', (_event, id, on) => { nativeMods.setEnabled(String(id), Boolean(on)); return nativeModsState(); });
+  ipcMain.handle('native-mod-remove', async (_event, id) => {
+    nativeMods.remove(app.getPath('userData'), String(id));
+    await syncModLevels({ build: false }).catch(error => log(`Levels: ${error.message}`)); // its levels go with it
+    return nativeModsState();
+  });
+  ipcMain.handle('native-mod-enable', async (_event, id, on) => {
+    nativeMods.setEnabled(String(id), Boolean(on));
+    await syncModLevels({ build: false }).catch(error => log(`Levels: ${error.message}`)); // its levels put aside or back
+    return nativeModsState();
+  });
   ipcMain.handle('open-native-mod-page', (_event, id) => {
     const url = nativeMods.pageUrl(String(id));
     if (url) return shell.openExternal(url);

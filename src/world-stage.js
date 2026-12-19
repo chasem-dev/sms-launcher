@@ -12,8 +12,12 @@
 const j3d = require('./j3d');
 const levelModel = require('./level-model');
 const collisionFile = require('./collision');
+const sceneBin = require('./scene-bin');
 const build = require('./world-build');
 const { BmdEdit, POS, NRM, CLR0, TEX0 } = require('./bmd-edit');
+const { cmpr, tex1, assemble, sectionOf } = require('./j3d-write');
+const { readPng } = require('./texture-image');
+const userModels = require('./world-model');
 
 const MAP = 'map/map/map.bmd', COL = 'map/map.col', SEA = 'map/map/sea.bmd';
 
@@ -104,6 +108,27 @@ function texScale(material) {
   const m = gen && gen.matrix >= 30 && gen.matrix <= 57 ? material.texMatrices?.[(gen.matrix - 30) / 3] : null;
   return m ? [Math.abs(m.scale[0]) || 1, Math.abs(m.scale[1]) || 1] : [1, 1];
 }
+
+// The game's texture matrix for a material's first coordinates, as u' = a·u + b·v + c, v' = d·u + e·v + f
+// (J3DGetTextureMtx: scaled and turned about its centre, then moved); null: none.
+function texAffine(material) {
+  const gen = material.texGens?.[0];
+  const m = gen && gen.matrix >= 30 && gen.matrix <= 57 ? material.texMatrices?.[(gen.matrix - 30) / 3] : null;
+  if (!m) return null;
+  const [sx, sy] = m.scale, [cx, cy] = m.center, cos = Math.cos(m.rotation), sin = Math.sin(m.rotation);
+  const a = sx * cos, b = -sx * sin, d = sy * sin, e = sy * cos;
+  return [a, b, m.translation[0] + cx - (a * cx + b * cy), d, e, m.translation[1] + cy - (d * cx + e * cy)];
+}
+// Coordinates that the matrix turns into `uv`: a model's own, laid exactly as it was made.
+function untexAffine(material) {
+  const m = texAffine(material);
+  if (!m) return null;
+  const [a, b, c, d, e, f] = m, det = a * e - b * d;
+  if (Math.abs(det) < 1e-9) return null;
+  return ([u, v]) => [(e * (u - c) - b * (v - f)) / det, (a * (v - f) - d * (u - c)) / det];
+}
+// A material's texture matrices left out: the coordinates drawn as they are.
+const plainTexMatrices = material => (material.texMatrices || []).map(m => m && { ...m, scale: [1, 1], rotation: 0, translation: [0, 0] });
 
 // How a material is laid on a stage: world units per texture repeat, its
 // usual vertex colour (the light baked into the stage) and how much it covers.
@@ -205,6 +230,219 @@ function paletteModel(library, id) {
   };
   const model = { ...source.model, joints: [{ scale: [1, 1, 1], rotation: [0, 0, 0], translation: [0, 0, 0], parent: -1 }], draw: [{ weighted: false, index: 0 }], envelopes: [], inverseBind: [], shapes: [quad] };
   return levelModel.bake(model);
+}
+
+// --- Players' own textures --------------------------------------------------------
+
+// Pictures players bring (PNG or JPEG, turned into a PNG with sides a power of
+// two, 8 to 512, as they're imported), kept in the level file itself so it
+// travels with it. They paint and build like the stages' own textures; the
+// export writes each into the stage's model once, as the game's own
+// compressed format (CMPR) with smaller levels for distance.
+const USER_ID = /^user-[0-9a-f]{12}$/;
+const USER_MAX = 32, USER_SIDE = [8, 512], USER_BYTES = 1.5e6;
+const isUserTexture = id => USER_ID.test(String(id));
+const powerOfTwo = v => Number.isInteger(v) && v >= USER_SIDE[0] && v <= USER_SIDE[1] && (v & (v - 1)) === 0;
+// A PNG's size from its header, without reading the picture.
+function pngSize(data) {
+  if (data.length < 24 || data.readUInt32BE(0) !== 0x89504e47 || data.toString('latin1', 12, 16) !== 'IHDR') return null;
+  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+}
+function cleanUserTextures(input) {
+  const out = [], seen = new Set();
+  for (const texture of (Array.isArray(input) ? input : []).slice(0, USER_MAX * 2)) {
+    if (!texture || !isUserTexture(texture.id) || seen.has(texture.id) || typeof texture.png !== 'string' || texture.png.length > USER_BYTES * 1.4) continue;
+    const size = pngSize(Buffer.from(texture.png.slice(0, 64), 'base64'));
+    if (!size || !powerOfTwo(size.width) || !powerOfTwo(size.height)) continue;
+    seen.add(texture.id);
+    const tile = Number(texture.tile);
+    out.push({
+      id: texture.id, label: String(texture.label || 'My texture').slice(0, 40),
+      group: PALETTE_GROUPS.some(g => g.id === texture.group) ? texture.group : 'ground',
+      ground: /^[a-z-]{1,20}$/.test(texture.ground) ? texture.ground : 'stone',
+      tile: Number.isFinite(tile) ? Math.max(50, Math.min(6000, Math.round(tile))) : 800,
+      cutout: Boolean(texture.cutout), png: texture.png, width: size.width, height: size.height,
+    });
+    if (out.length >= USER_MAX) break;
+  }
+  return out;
+}
+// A player's texture as RGBA, read once.
+const userImages = new Map();
+function userImage(texture) {
+  if (!userImages.has(texture.id)) {
+    if (userImages.size > 64) userImages.delete(userImages.keys().next().value);
+    const image = readPng(Buffer.from(texture.png, 'base64'));
+    if (!powerOfTwo(image.width) || !powerOfTwo(image.height)) throw new Error(`${texture.label}: its sides must be powers of two from 8 to 512.`);
+    userImages.set(texture.id, image);
+  }
+  return userImages.get(texture.id);
+}
+// How it's listed with the stages' textures. Edges keep their shape (`fit`).
+function userEntry(texture) {
+  return { id: texture.id, label: texture.label, group: texture.group, ground: texture.ground, scene: null, tile: texture.tile,
+    fit: texture.group === 'edge' ? texture.width / texture.height : 0, cutout: texture.cutout, base: DAYLIGHT, user: true };
+}
+
+// Half the size, each texel the mean of four (alpha too, so see-through edges
+// stay where they are as it shrinks).
+function halve({ width, height, rgba }) {
+  const w = width >> 1, h = height >> 1, out = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 4; c++) {
+    const at = (dy, dx) => rgba[((y * 2 + dy) * width + x * 2 + dx) * 4 + c];
+    out[(y * w + x) * 4 + c] = (at(0, 0) + at(0, 1) + at(1, 0) + at(1, 1) + 2) >> 2;
+  }
+  return { width: w, height: h, rgba: out };
+}
+// The texture as the game's own file format (a BTI: a 0x20-byte header, then
+// the picture): CMPR at each size down to 8 texels, see-through where its
+// alpha is under half. Edges are laid once down their height, so they don't
+// repeat that way (clamped).
+function userBti(image, { cutout = false, edge = false, wrap = null } = {}) {
+  const levels = [image];
+  while (levels.length < 7 && levels[levels.length - 1].width >= 16 && levels[levels.length - 1].height >= 16) levels.push(halve(levels[levels.length - 1]));
+  const opaque = !cutout;
+  const data = Buffer.concat(levels.map(level => {
+    if (!opaque) return cmpr(level);
+    const solid = { ...level, rgba: Uint8Array.from(level.rgba) };
+    for (let i = 3; i < solid.rgba.length; i += 4) solid.rgba[i] = 255;
+    return cmpr(solid);
+  }));
+  const header = Buffer.alloc(0x20);
+  header[0x00] = 14;                    // CMPR
+  header[0x01] = cutout ? 1 : 0;        // has see-through texels
+  header.writeUInt16BE(image.width, 0x02);
+  header.writeUInt16BE(image.height, 0x04);
+  header[0x06] = wrap ? wrap[0] : 1;    // repeat across (GX: 0 clamp, 1 repeat, 2 mirror)
+  header[0x07] = wrap ? wrap[1] : edge ? 0 : 1;  // and down, unless laid once
+  header[0x10] = levels.length > 1 ? 1 : 0;
+  header[0x14] = levels.length > 1 ? 5 : 1;  // linear between levels, else linear
+  header[0x15] = 1;
+  header[0x17] = (levels.length - 1) * 8;    // the smallest level (eighths)
+  header[0x18] = levels.length;
+  header.writeUInt32BE(0x20, 0x1c);
+  return Buffer.concat([header, data]);
+}
+
+// The level's own textures for the editor's view: the stage's plainest
+// material (as the export draws them with) showing the texture.
+// `textures` are the level's, as the editor last sent them.
+const userTexturesOf = new WeakMap();  // library -> { base, textures: Map(id -> texture) }
+function setUserTextures(library, base, list) {
+  const textures = cleanUserTextures(list);
+  userTexturesOf.set(library, { base, textures: new Map(textures.map(t => [t.id, t])) });
+  return textures.map(userEntry);
+}
+function userPaletteModel(library, id) {
+  const known = userTexturesOf.get(library), texture = known?.textures.get(id);
+  if (!texture) throw new Error('That texture isn\'t in this level.');
+  let model = null, plain = null;
+  for (const candidate of [known.base, 'dolpic0', ...library.scenes()]) {
+    try { if (!library.files(candidate).get(MAP)) continue; } catch (_) { continue; }
+    model = library.parsed(candidate, MAP);
+    plain = plainTemplate(model);
+    if (plain) break;
+  }
+  if (!plain) throw new Error('No stage on your disc has a material to show it with.');
+  const image = userImage(texture), material = model.materials[plain.index], slot = material.textures[0];
+  const textures = model.textures.slice();
+  textures[slot] = { ...textures[slot], name: texture.id, width: image.width, height: image.height, rgba: image.rgba,
+    wrapS: 1, wrapT: texture.group === 'edge' ? 0 : 1, mipmapped: true };
+  // Its own repeat, not the stage material's (the export undoes that scale too).
+  const own = { ...material, texMatrices: (material.texMatrices || []).map(m => m && { ...m, scale: [1, 1] }) };
+  if (texture.cutout) own.alphaTest = { comp0: 6, ref0: 128, op: 0, comp1: 3, ref1: 255 };
+  const materials = model.materials.slice();
+  materials[plain.index] = own;
+  const tile = texture.tile;
+  const quad = {
+    position: Float32Array.from([0, 0, 0, tile, 0, 0, tile, 0, tile, 0, 0, tile]),
+    normal: Float32Array.from([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]),
+    uv: Float32Array.from([0, 0, 1, 0, 1, 1, 0, 1]), uv1: Float32Array.from([0, 0, 1, 0, 1, 1, 0, 1]),
+    color: new Float32Array(16).fill(1), drawIndex: new Uint16Array(4), index: Uint32Array.from([0, 2, 1, 0, 3, 2]),
+    hasColor: true, hasNormal: true, hasUv: true, hasUv1: false, material: plain.index,
+  };
+  return levelModel.bake({ ...model, textures, materials, joints: [{ scale: [1, 1, 1], rotation: [0, 0, 0], translation: [0, 0, 0], parent: -1 }],
+    draw: [{ weighted: false, index: 0 }], envelopes: [], inverseBind: [], shapes: [quad] });
+}
+
+// --- Retextures ---------------------------------------------------------------------
+
+// A stage's own model textures given another picture: "file|texture name" ->
+// { png }, written into the stage archive's copy of that file on export, so
+// every NPC or object using it in the level changes.
+const RETEXTURE_KEY = /^(?:(?!\.)[a-z0-9_.-]{1,40}\/){1,2}(?!\.)[a-z0-9_.-]{1,80}\.bmd\|[\x21-\x7b\x7d\x7e][\x20-\x7b\x7d\x7e]{0,63}$/i;
+function cleanRetextures(input) {
+  const out = {};
+  let count = 0;
+  for (const [key, texture] of Object.entries(input && typeof input === 'object' ? input : {})) {
+    if (!RETEXTURE_KEY.test(key) || typeof texture?.png !== 'string' || texture.png.length > USER_BYTES * 1.4) continue;
+    const size = pngSize(Buffer.from(texture.png.slice(0, 64), 'base64'));
+    if (!size || !powerOfTwo(size.width) || !powerOfTwo(size.height)) continue;
+    out[key] = { png: texture.png, width: size.width, height: size.height };
+    if (++count >= 128) break;
+  }
+  return out;
+}
+const retextureImage = texture => userImage({ id: `re-${require('node:crypto').createHash('sha1').update(texture.png).digest('hex')}`, label: 'A retexture', png: texture.png });
+
+// --- Players' own models ------------------------------------------------------------
+
+// The level's models, as the editor last sent them, to draw (usermodel|… refs).
+const userModelsOf = new WeakMap();  // library -> { base, models: Map(id -> model) }
+function setUserModels(library, base, list) {
+  const models = userModels.cleanUserModels(list);
+  userModelsOf.set(library, { base, models: new Map(models.map(m => [m.id, m])) });
+  return models.map(m => ({ id: m.id, label: m.label, triangles: m.triangles, size: m.size }));
+}
+// A model of the level's own as the editor last sent it (setUserModels), or null.
+const userModelStored = (library, id) => userModelsOf.get(library)?.models.get(id) || null;
+// A stage's model and its plainest material, to draw players' textures and models with.
+function plainStage(library, base) {
+  for (const candidate of [base, 'dolpic0', ...library.scenes()]) {
+    try { if (!library.files(candidate).get(MAP)) continue; } catch (_) { continue; }
+    const model = library.parsed(candidate, MAP), plain = plainTemplate(model);
+    if (plain) return { model, plain };
+  }
+  throw new Error('No stage on your disc has a material to show it with.');
+}
+// The model drawn in the editor: each part with the stage's plain material
+// showing the part's texture, lit by the light baked into its vertex colours.
+function userModelBaked(library, id, group = null) {
+  const known = userModelsOf.get(library), stored = known?.models.get(id);
+  if (!stored) throw new Error('That model isn\'t in this level.');
+  return bakeModel(library, known.base, group === null ? userModels.decodeModel(stored) : userModels.modelPiece(stored, group), group === null ? id : `${id}-g${group}`);
+}
+// A mod's own model for its marker objects (modmodel|…, read by main.js from the mod's folder), drawn as players' are.
+function modModel(library, ref, encoded) {
+  return library.cached(ref, () => bakeModel(library, userModelsOf.get(library)?.base || 'dolpic0', userModels.decodeModel(encoded), encoded.id));
+}
+function bakeModel(library, base, model, id) {
+  const { model: stageModelData, plain } = plainStage(library, base);
+  const template = stageModelData.materials[plain.index];
+  const textures = [], materials = [], shapes = [], position = [], codes = [];
+  model.parts.forEach((part, i) => {
+    textures.push({ name: `${id}-${i}`, width: part.texture.width, height: part.texture.height, rgba: part.texture.rgba, wrapS: part.wrap[0], wrapT: part.wrap[1], mipmapped: true });
+    // its own coordinates as they are: the stage material's matrix (often moved or turned) left out
+    const material = { ...template, textures: [i, ...template.textures.slice(1).map(() => -1)], texMatrices: plainTexMatrices(template) };
+    if (part.cutout) material.alphaTest = { comp0: 6, ref0: 128, op: 0, comp1: 3, ref1: 255 };
+    materials.push(material);
+    const count = part.position.length / 3, color = new Float32Array(count * 4);
+    for (let v = 0; v < count; v++) {
+      const light = part.unlit ? [255, 255, 255] : build.shade([part.normal[v * 3], part.normal[v * 3 + 1], part.normal[v * 3 + 2]], DAYLIGHT);
+      for (let k = 0; k < 3; k++) color[v * 4 + k] = light[k] / 255 * part.color[v * 4 + k] / 255;
+      color[v * 4 + 3] = part.color[v * 4 + 3] / 255;
+    }
+    // Counter-clockwise, as models come out of the file reader (j3d.js) and as the editor draws them.
+    shapes.push({ position: part.position, normal: part.normal, uv: part.uv, uv1: part.uv, color, drawIndex: new Uint16Array(count), index: part.index,
+      hasColor: true, hasNormal: true, hasUv: true, hasUv1: false, material: i });
+    for (let t = 0; t < part.index.length; t++) for (let k = 0; k < 3; k++) position.push(part.position[part.index[t] * 3 + k]);
+    for (let t = 0; t < part.index.length / 3; t++) codes.push(0);
+  });
+  const baked = levelModel.bake({ ...stageModelData, textures, materials, joints: [{ scale: [1, 1, 1], rotation: [0, 0, 0], translation: [0, 0, 0], parent: -1 }],
+    draw: [{ weighted: false, index: 0 }], envelopes: [], inverseBind: [], shapes });
+  // Its ground for walking in the editor, at its own size (the editor scales it).
+  baked.ground = { position: Float32Array.from(position), codes: Uint32Array.from(codes) };
+  return baked;
 }
 
 // --- Copied pieces ------------------------------------------------------------------
@@ -329,6 +567,17 @@ function subMesh(mesh, faces, offset = [0, 0, 0]) {
 
 // Models the editor asks for by these refs: palette materials and copied pieces.
 function stageModel(library, ref) {
+  if (isUserTexture(String(ref).slice('palette|'.length)) && String(ref).startsWith('palette|')) {
+    // Kept by its contents (the id is their hash) and the settings it's drawn with.
+    const id = String(ref).slice('palette|'.length), texture = userTexturesOf.get(library)?.textures.get(id);
+    return library.cached(`${ref}|${texture?.cutout ? 1 : 0}|${texture?.group}`, () => userPaletteModel(library, id));
+  }
+  if (String(ref).startsWith('usermodel|')) {
+    // (usermodel|id|g3: one of its pieces, standing where it is in the whole model)
+    const [, id, extra] = String(ref).split('|'), group = /^g\d{1,4}$/.test(extra || '') ? Number(extra.slice(1)) : null;
+    if (!userModels.isUserModel(id) || (extra !== undefined && group === null)) return null;
+    return library.cached(ref, () => userModelBaked(library, id, group));
+  }
   if (String(ref).startsWith('palette|')) return library.cached(ref, () => paletteModel(library, String(ref).slice('palette|'.length)));
   if (String(ref).startsWith('prefab|')) return library.cached(ref, () => prefabModel(library, ref));
   return null;
@@ -337,7 +586,8 @@ function stageModel(library, ref) {
 // --- Writing the stage ----------------------------------------------------------------
 
 // The shape of textures laid once over a side or border (build.faces).
-const fitOf = id => PALETTE.find(entry => entry.id === id)?.fit || 0;
+const fitOf = (id, project) => PALETTE.find(entry => entry.id === id)?.fit
+  || (project?.textures || []).map(userEntry).find(entry => entry.id === id)?.fit || 0;
 
 // Pieces and paint as a project holds them, checked.
 const ID = /^[a-z0-9-]{1,40}$/;
@@ -349,7 +599,8 @@ function cleanStage(input, scenes) {
     if (!/^\d{1,4}:\d{1,7}$/.test(key) || !ID.test(String(id)) || ++count > 400000) continue;
     texturePaint[key] = String(id);
   }
-  const pieces = (Array.isArray(input?.pieces) ? input.pieces : []).slice(0, 4000).flatMap(piece => {
+  const models = userModels.cleanUserModels(input?.models);
+  const cleanPiece = piece => {
     if (!piece || !Array.isArray(piece.position) || piece.position.length !== 3 || !piece.position.every(v => finite(v))) return [];
     const uid = String(piece.uid || '').slice(0, 80), yaw = finite(piece.yaw, 1e4) ? piece.yaw : 0;
     const label = String(piece.label || '').slice(0, 80);
@@ -358,17 +609,117 @@ function cleanStage(input, scenes) {
       if (!parsed || !scenes.includes(parsed.scene)) return [];
       return [{ uid, kind: 'prefab', ref: prefabRef(parsed.scene, parsed.box), label, position: [...piece.position], yaw }];
     }
+    if (piece.kind === 'model') {
+      if (!userModels.isUserModel(piece.ref) || !models.some(m => m.id === piece.ref)) return [];
+      const scale = finite(piece.scale, 1e3) && piece.scale > 0 ? Math.max(0.05, Math.min(50, piece.scale)) : 1;
+      // hidden: only felt, never drawn (a solid model's collision alone: steps under a roof, a floor under ground
+      // drawn without one)
+      return [{ uid, kind: 'model', ref: piece.ref, label, position: [...piece.position], yaw, scale, solid: piece.solid !== false, ground: typeof piece.ground === 'string' && ID.test(piece.ground) ? piece.ground : 'stone',
+        ...Number.isInteger(piece.group) && piece.group >= 0 && piece.group < 10000 ? { group: piece.group } : {},
+        ...piece.hidden === true && piece.solid !== false ? { hidden: true } : {} }];
+    }
     if (!build.KIND[piece.kind]) return [];
     const textures = { top: ID.test(piece.textures?.top) ? piece.textures.top : 'delfino-tiles', side: ID.test(piece.textures?.side) ? piece.textures.side : 'delfino-white-wall' };
     return [{ uid, kind: piece.kind, label, position: [...piece.position], yaw, size: build.cleanSize(piece.kind, piece.size), textures, ground: ID.test(piece.ground) ? piece.ground : null }];
+  };
+  // each with the episodes it's in, when not every one (their numbers, 0 to 7)
+  const episodesOf = list => Array.isArray(list) ? { episodes: [...new Set(list.filter(n => Number.isInteger(n) && n >= 0 && n < 8))].sort((a, b) => a - b) } : {};
+  const pieces = (Array.isArray(input?.pieces) ? input.pieces : []).slice(0, 4000).flatMap(piece => cleanPiece(piece).map(clean => ({ ...clean, ...episodesOf(piece.episodes) })));
+  // Hanging wires Mario can grab: two ends each, in game units
+  const wires = (Array.isArray(input?.wires) ? input.wires : []).slice(0, MAX_WIRES).flatMap(wire => {
+    const ok = v => Array.isArray(v) && v.length === 3 && v.every(x => finite(x));
+    if (!wire || !ok(wire.a) || !ok(wire.b) || Math.hypot(wire.b[0] - wire.a[0], wire.b[2] - wire.a[2]) < 150) return [];
+    return [{ uid: String(wire.uid || '').slice(0, 80), a: [...wire.a], b: [...wire.b] }];
   });
-  return { texturePaint, pieces, blank: Boolean(input?.blank) };
+  const sun = SUN_TIMES[input?.sun] ? input.sun : '';
+  // Files of the level's own for the stage's archive (a character's model, a parameter file): a
+  // folder and file name in lower case, not the files the editor makes itself
+  const files = {};
+  let total = 0;
+  for (const [file, data] of Object.entries(input?.files && typeof input.files === 'object' ? input.files : {}).slice(0, OWN_FILES_MAX)) {
+    if (!/^[a-z0-9_]+(\/[a-z0-9_.-]+)+$/.test(file) || file.includes('..') || EDITOR_FILES.has(file) || typeof data !== 'string' || !/^[A-Za-z0-9+/]*={0,2}$/.test(data)) continue;
+    total += data.length * 3 / 4;
+    if (total > OWN_FILES_BYTES) break;
+    files[file] = data;
+  }
+  // What the stage's characters say: every message of its message file, in turn (each line up to 3 rows)
+  const messages = (Array.isArray(input?.messages) ? input.messages : []).slice(0, 64)
+    .map(text => String(text ?? '').replace(/\r/g, '').replace(/[^\x20-\x7e\n]/g, '').slice(0, 300)).filter(text => text.trim());
+  return { texturePaint, pieces, blank: Boolean(input?.blank || input?.plain), plain: Boolean(input?.plain), textures: cleanUserTextures(input?.textures), models, retextures: cleanRetextures(input?.retextures), wires, sun, messages, files };
 }
+// A level's own files for the stage's archive: up to 32, 16 MB in all; never the ones the editor writes.
+const OWN_FILES_MAX = 32, OWN_FILES_BYTES = 16 * 1024 * 1024;
+const EDITOR_FILES = new Set(['map/scene.bin', 'map/map.col', 'map/map/map.bmd', 'map/map/sea.bmd', 'map/tables.bin', 'map/message.bmg']);
+// The stage's MapWireManager makes room for 200 wires (bianco0 and the others alike).
+const MAX_WIRES = 200;
+// Where the sun stands, as the light's direction toward it: [toward +X, up, toward +Z] (any length).
+const SUN_TIMES = {
+  morning: { label: 'Morning', direction: [0.75, 0.42, 0.5] },
+  noon: { label: 'Noon', direction: [0.25, 1, 0.2] },
+  afternoon: { label: 'Afternoon (3 pm)', direction: [-0.68, 0.52, 0.5] },
+  evening: { label: 'Evening', direction: [-0.85, 0.22, 0.45] },
+};
 const hasStageEdits = project => project.blank || Object.keys(project.texturePaint || {}).length > 0 || (project.pieces || []).length > 0;
 
-// The stage's model with painted ground, built pieces and copied pieces in it.
-function buildMap(library, project) {
-  if (!hasStageEdits(project)) return null;
+// --- Models in files of their own ------------------------------------------------------
+
+// A stage model holds at most 65,536 of each kind of corner (16-bit indexes), and so does
+// its ground. Big models go into model files of their own instead, each with its own
+// limits, shown by the game's TMapStaticObj (Map/MapStaticObject.cpp): it loads
+// /scene/map/map/<name>.bmd for these names of its table, ones no stage of the game uses
+// beyond its own and with nothing special done for them. One model a name, placed as many
+// times as wanted. Their ground stays in the stage's: an object's own ground of 350 corners
+// or more is used where its file has it, not where the object stands
+// (TMapCollisionStatic::setUp), so the names whose table entry loads <name>.col (`ground`)
+// get one small triangle far below everything, for the game to find a file.
+const SEPARATE_SLOTS = [
+  { name: 'mareSeaPollutionS0', ground: true },
+  { name: 'mareSeaPollutionS12', ground: true },
+  { name: 'MonteRiver', ground: true },
+  { name: 'BiancoRiver', ground: false },
+  { name: 'Mare5ExGate', ground: false },
+];
+const SEPARATE_MAX = SEPARATE_SLOTS.length;
+// The names the stage itself uses (its scene's MapStaticObj objects; Noki Bay's episode 6 makes its
+// Mare5ExGate itself), left to it.
+function freeSlots(library, base) {
+  const used = new Set();
+  sceneBin.walk(library.sceneTree(base), node => {
+    if (node.type !== 'MapStaticObj' || node.children) return;
+    const names = staticObjName(node.data);
+    if (names) used.add(names);
+  });
+  if (/^mare/.test(base)) used.add('Mare5ExGate');
+  return SEPARATE_SLOTS.filter(slot => !used.has(slot.name));
+}
+// A MapStaticObj's table name: its last string (after TActor's name and light map).
+function staticObjName(data) {
+  let at = 36;
+  const skip = () => { if (at + 2 > data.length) return null; const n = data.readUInt16BE(at), text = data.toString('latin1', at + 2, at + 2 + n); at += 2 + n; return text; };
+  if (skip() === null || at + 4 > data.length) return null;
+  const lights = data.readInt32BE(at); at += 4;
+  for (let i = 0; i < lights && i < 64; i++) { at += 4; if (skip() === null) return null; }
+  return skip();
+}
+// The level's models in files of their own: [{ model, slot, pieces }]; models past the free
+// names go into the stage model as usual.
+function separateModels(library, project) {
+  const wanted = (project.models || []).filter(m => m.separate && (project.pieces || []).some(p => p.kind === 'model' && p.ref === m.id && !p.hidden && !Number.isInteger(p.group)));
+  if (!wanted.length) return [];
+  const free = freeSlots(library, project.base), out = [];
+  for (const model of wanted) {
+    if (!free.length) break;
+    out.push({ model, slot: free.shift(), pieces: project.pieces.filter(p => p.kind === 'model' && p.ref === model.id && !p.hidden && !Number.isInteger(p.group)) });
+  }
+  return out;
+}
+const separateIds = (library, project) => new Set(separateModels(library, project).map(s => s.model.id));
+
+// The stage's model with painted ground, built pieces and copied pieces in it. `only`: a model in a
+// file of its own instead (separateModels): the stage's materials, its shapes emptied, only that model,
+// unplaced. `stats`: filled with the vertex arrays' use.
+function buildMap(library, project, { only = null, stats = null } = {}) {
+  if (!hasStageEdits(project) && !only) return null;
   const base = project.base, data = library.files(base).get(MAP);
   if (!data) throw new Error('This stage has no model to build into.');
   const edit = new BmdEdit(data);
@@ -387,6 +738,13 @@ function buildMap(library, project) {
   // The material for a new shape painted or built with a palette texture,
   // and the factor from the editor's coordinates to that material's.
   const materialFor = paletteId => {
+    if (isUserTexture(paletteId)) {
+      const texture = (project.textures || []).find(t => t.id === paletteId);
+      if (!texture || plain === null) return null;
+      if (!textures.has(paletteId)) textures.set(paletteId, edit.addTexture(userBti(userImage(texture), { cutout: texture.cutout, edge: texture.group === 'edge' }), 0, texture.id));
+      const scale = texScale(model.materials[plain.index]);
+      return { material: edit.cloneMaterial(plain.index, { texture: textures.get(paletteId), cutout: texture.cutout }), factor: [1 / scale[0], 1 / scale[1]], base: DAYLIGHT, tile: texture.tile };
+    }
     const found = paletteEntry(library, paletteId);
     const source = found?.info && paletteSource(library, found.entry);
     if (!source) return null;
@@ -409,8 +767,15 @@ function buildMap(library, project) {
   };
 
   // 1. The stage's own faces: all gone on an empty stage, else repainted ones moved to new shapes.
-  if (project.blank) for (let s = 0; s < edit.shapes.length; s++) edit.removeTriangles(s, edit.shapeTriangles(s).map((_, i) => i));
-  else {
+  if (project.blank || only) {
+    for (let s = 0; s < edit.shapes.length; s++) edit.removeTriangles(s, edit.shapeTriangles(s).map((_, i) => i));
+    // An empty stage's corners go with its faces: the old ones would still fill the model's
+    // 65,536 (and the game's memory) with nothing drawn. One blank corner each, so no list is empty.
+    if (project.blank && !only) {
+      edit.clearVertices();
+      for (const array of edit.arrays.values()) array.added.push(Buffer.alloc(array.size));
+    }
+  } else {
     const byShape = new Map();  // shape -> Map(paletteId -> [{ local, face, mesh }])
     for (const [key, paletteId] of Object.entries(project.texturePaint || {})) {
       const [materialIndex, face] = key.split(':').map(Number);
@@ -456,10 +821,10 @@ function buildMap(library, project) {
     const triangles = [], points = [];
     for (const face of faces) {
       const records = face.p.map((world, k) => {
-        const local = transform(toHost, world), n = rotate(toHost, face.n);
+        const local = transform(toHost, world), n = rotate(toHost, face.normals ? face.normals[k] : face.n);
         points.push(local);
         const uv = face.uv ? face.uv[k] : build.planarUv(world, face.n, look.tile);
-        const record = { [POS]: edit.addVertex(POS, local), [TEX0]: edit.addVertex(TEX0, [uv[0] * look.factor[0], uv[1] * look.factor[1]]) };
+        const record = { [POS]: edit.addVertex(POS, local), [TEX0]: edit.addVertex(TEX0, look.uv ? look.uv(uv) : [uv[0] * look.factor[0], uv[1] * look.factor[1]]) };
         if (edit.hasArray(NRM)) record[NRM] = edit.addVertex(NRM, n);
         if (edit.hasArray(CLR0)) record[CLR0] = edit.addVertex(CLR0, colorOf(face, k));
         return record;
@@ -470,10 +835,20 @@ function buildMap(library, project) {
     if (!triangles.length) return;
     edit.addShape({ attrs: newAttrs(), packets: [{ matrices: hostMatrices, triangles }], joint: hostShape.joint, material: look.material, bounds: bounds(points) });
   };
+  if (only) {
+    // its corners as floats: a model's own size can be past 16-bit fixed point's
+    edit.clearVertices([POS, TEX0]);
+    addUserModel(edit, { kind: 'model', ref: only, position: [0, 0, 0], yaw: 0, scale: 1 }, project, { plain, model, addFaces, textures });
+    if (stats) Object.assign(stats, edit.usage());
+    return smallStageTextures(edit.write(), edit);
+  }
+  const apart = separateIds(library, project);
   for (const piece of project.pieces || []) {
+    if (piece.kind === 'model' && apart.has(piece.ref) && !Number.isInteger(piece.group)) continue;  // in a file of its own
     if (piece.kind === 'prefab') { addPrefab(library, edit, piece, { data, materialFor: null, plain, model, addFaces, textures, toHost, hostMatrices, hostShape, bounds }); continue; }
+    if (piece.kind === 'model') { if (!piece.hidden) addUserModel(edit, piece, project, { plain, model, addFaces, textures }); continue; }
     const groups = new Map();
-    for (const face of build.faces(piece, fitOf)) {
+    for (const face of build.faces(piece, id => fitOf(id, project))) {
       if (!groups.has(face.texture)) groups.set(face.texture, []);
       groups.get(face.texture).push(face);
     }
@@ -482,7 +857,85 @@ function buildMap(library, project) {
       if (look) addFaces(faces, look, face => build.shade(face.n, look.base));
     }
   }
+  if (stats) Object.assign(stats, edit.usage());
   return edit.write();
+}
+
+// A model file of the stage's materials with only added shapes: the stage's own textures, which
+// nothing draws in it any more, made 8 × 8 so the game doesn't load them a second time.
+function smallStageTextures(data, edit) {
+  const tiny = { format: 14, width: 8, height: 8, rgba: new Uint8Array(8 * 8 * 4).fill(128) };
+  const replacements = {};
+  for (let i = 0; i < edit.textureCount; i++) replacements[edit.textureNames[i]] = tiny;
+  const added = new Set(edit.addedTextures.map(t => t.name));
+  for (const name of added) delete replacements[name];
+  return assemble(data, { TEX1: tex1(sectionOf(data, 'TEX1'), replacements) });
+}
+
+// The level's models in files of their own: for each, its model file, its ground (unplaced; the game
+// sets it where each copy stands) and the scene objects that show it.
+// Models in files of their own whose ground goes in their own name's ground file too, not the stage's: a
+// solid model with one copy, in a name that has a ground file (SEPARATE_SLOTS). The game reads each ground
+// file's corners as signed 16-bit (TMapCollisionBase::setCheckData), so the stage's file holds at most 32,767;
+// each of these is a file of its own with its own 32,767, and a big level's ground fits split across them.
+// The game puts a MapStaticObj's ground into the stage's grid as fixed ground (TMapCollisionStatic, kind 0 in
+// initAllCheckData), moved to where the object stands only when it has under 350 corners (setUp: from 350 it
+// takes them as they are), so a big one is written where the copy stands and a small one unplaced.
+// model id -> its one copy
+function groundApart(library, project) {
+  const out = new Map();
+  for (const { model, slot, pieces } of separateModels(library, project))
+    if (slot.ground && pieces.length === 1 && pieces[0].solid) out.set(model.id, pieces[0]);
+  return out;
+}
+const STATIC_PLACED_UNDER = 350;
+// A surface's ground code (its type x 256 plus its sound) for the ground and walls of built pieces and models: the
+// camera's own variant of the type (bit 0x8000) where the game has one, as its stages' ground has it, so the camera
+// stops at them instead of going through them (behind a wall the game took Mario for hidden and dimmed the picture
+// round him in a circle). Not for an enemy wall, which only stops enemies.
+const CAMERA_BUMPS = new Set([0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007, 0x0008, 0x0009, 0x000a, 0x000b, 0x000c, 0x0701]);
+function groundCode(surfaces, id) {
+  const s = surfaces.find(x => x.id === id) || surfaces[0];
+  return (CAMERA_BUMPS.has(s.type) && !s.walls ? s.type | 0x8000 : s.type) * 256 + s.sound;
+}
+function buildSeparate(library, project, SURFACES) {
+  const out = [];
+  const codeOf = id => groundCode(SURFACES, id);
+  // a ground that is the walls' too (an enemy wall), not only the floors'
+  const wallsToo = id => Boolean((SURFACES.find(x => x.id === id) || {}).walls);
+  const apart = groundApart(library, project);
+  for (const { model, slot, pieces } of separateModels(library, project)) {
+    const stats = {};
+    const bmd = buildMap(library, project, { only: model.id, stats });
+    let col = null, groundCorners = 0;
+    if (apart.has(model.id)) {
+      const piece = apart.get(model.id), stored = (project.models || []).find(m => m.id === model.id);
+      const faces = where => {
+        const add = [];
+        for (const part of userModels.decodeModel(stored).parts)
+          for (const face of userModelFaces(part, where)) add.push({ p: face.p, code: build.isFloor(face.n) || wallsToo(piece.ground) ? codeOf(piece.ground) : codeOf('stone') });
+        return add;
+      };
+      const placedAdd = faces(piece);
+      col = collisionFile.compose(null, { add: placedAdd });
+      const pos = collisionFile.parse(col).position, seen = new Set();
+      for (let k = 0; k < pos.length; k += 3) seen.add(`${pos[k]},${pos[k + 1]},${pos[k + 2]}`);
+      groundCorners = seen.size;
+      if (groundCorners < STATIC_PLACED_UNDER) col = collisionFile.compose(null, { add: faces({ ...piece, position: [0, 0, 0], yaw: 0, scale: 1 }) });
+    } else if (slot.ground) {
+      // the file the game looks for: one small floor far below everything, set where each copy stands
+      col = collisionFile.compose(null, { add: [{ p: [[0, -200000, 0], [0, -200000, 50], [50, -200000, 0]], code: codeOf('stone') }] });
+    }
+    out.push({ model, slot, pieces, bmd, col, stats, groundCorners, groundApart: apart.has(model.id) });
+  }
+  return out;
+}
+// Each copy's ground of its own where it stands, as the game sets it (for the ground's pools): the
+// small floor far below, one triangle a copy.
+function separateGround(separate) {
+  const out = [];
+  for (const { col, pieces } of separate) if (col) for (let i = 0; i < pieces.length; i++) out.push(col);
+  return out;
 }
 
 // A copied piece: same-stage pieces keep their own materials; pieces from
@@ -528,6 +981,49 @@ function addPrefab(library, edit, piece, context) {
   }
 }
 
+// A player's model where it's placed: each part a shape with the stage's
+// plain material showing its texture, lit as built pieces are (times the
+// model's own vertex colours).
+function placeUserModel(piece) {
+  const yaw = (piece.yaw || 0) * Math.PI / 180, c = Math.cos(yaw), s = Math.sin(yaw), k = piece.scale || 1;
+  return {
+    place: ([x, y, z]) => [piece.position[0] + (x * c + z * s) * k, piece.position[1] + y * k, piece.position[2] + (-x * s + z * c) * k],
+    turn: ([x, y, z]) => [x * c + z * s, y, -x * s + z * c],
+  };
+}
+function userModelFaces(part, piece) {
+  const { place, turn } = placeUserModel(piece), P = part.position, N = part.normal, U = part.uv, C = part.color, faces = [];
+  for (let t = 0; t < part.index.length; t += 3) {
+    const corners = [0, 1, 2].map(j => part.index[t + j]);
+    const p = corners.map(v => place([P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]));
+    const e1 = [0, 1, 2].map(j => p[1][j] - p[0][j]), e2 = [0, 1, 2].map(j => p[2][j] - p[0][j]);
+    if (Math.hypot(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]) < 1e-3) continue;  // no area
+    faces.push({ p, n: faceNormal({ position: Float32Array.from(p.flat()), index: [0, 1, 2] }, 0), corners, normals: corners.map(v => turn([N[v * 3], N[v * 3 + 1], N[v * 3 + 2]])),
+      uv: corners.map(v => [U[v * 2], U[v * 2 + 1]]), color: corners.map(v => [C[v * 4], C[v * 4 + 1], C[v * 4 + 2], C[v * 4 + 3]]) });
+  }
+  return faces;
+}
+function addUserModel(edit, piece, project, { plain, model, addFaces, textures }) {
+  const stored = (project.models || []).find(m => m.id === piece.ref);
+  if (!stored || plain === null) return;
+  // its coordinates through the inverse of the stage material's matrix, so the game lays them as made
+  const decoded = Number.isInteger(piece.group) ? userModels.modelPiece(stored, piece.group) : userModels.decodeModel(stored), scale = texScale(model.materials[plain.index]), uv = untexAffine(model.materials[plain.index]);
+  decoded.parts.forEach((part, i) => {
+    // A part whose faces all have no area gets no material either: a material with no shape to draw
+    // crashed the game as it loaded the stage (J3DModel::entryModelData).
+    const faces = userModelFaces(part, piece);
+    if (!faces.length) return;
+    const key = `${stored.id}:${stored.parts.findIndex((_, k) => userModels.decodeModel(stored).parts[k].texture === part.texture)}`;
+    if (!textures.has(key)) textures.set(key, edit.addTexture(userBti(part.texture, { cutout: part.cutout, wrap: part.wrap }), 0, `${stored.id}-${i}`));
+    const look = { material: edit.cloneMaterial(plain.index, { texture: textures.get(key), cutout: part.cutout }), factor: [1 / scale[0], 1 / scale[1]], uv };
+    addFaces(faces, look, (face, k) => {
+      if (part.unlit) return face.color[k].slice(0, 4);  // its light is in its texture already
+      const light = build.shade(face.normals[k], DAYLIGHT);
+      return [0, 1, 2].map(c => light[c] * face.color[k][c] / 255).concat(face.color[k][3]);
+    });
+  });
+}
+
 // An emptied stage's sea: just the open water, without the canals,
 // waterfalls and shore foam that went with the stage's land.
 function buildSea(library, project) {
@@ -535,7 +1031,8 @@ function buildSea(library, project) {
   if (!data) return null;
   const edit = new BmdEdit(data), baked = library.model(`${project.base}|${SEA}`);
   const open = openSea(baked);
-  const keep = new Set(baked.meshes[open]?.sources?.map(([shape]) => shape) || []);
+  // a plain level keeps none of it
+  const keep = new Set(project.plain ? [] : baked.meshes[open]?.sources?.map(([shape]) => shape) || []);
   for (let s = 0; s < edit.shapes.length; s++) if (!keep.has(s)) edit.removeTriangles(s, edit.shapeTriangles(s).map((_, i) => i));
   return edit.write();
 }
@@ -555,8 +1052,11 @@ function buildGround(library, project, surfaces, defaults) {
   const col = library.files(project.base).get(COL);
   if (!col && !project.blank && !(project.pieces || []).length) throw new Error('This stage has no ground file.');
   const add = [];
-  const codeOf = id => { const s = surfaces.find(x => x.id === id) || surfaces[0]; return s.type * 256 + s.sound; };
+  const codeOf = id => groundCode(surfaces, id);
   const stone = codeOf('stone');
+  // a ground that is the walls' too (an enemy wall), not only the floors'
+  const wallsToo = id => Boolean((surfaces.find(x => x.id === id) || {}).walls);
+  const apart = groundApart(library, project);
   for (const piece of project.pieces || []) {
     if (piece.kind === 'prefab') {
       const parsed = parsePrefabRef(piece.ref);
@@ -573,18 +1073,45 @@ function buildGround(library, project, surfaces, defaults) {
       }
       continue;
     }
+    if (piece.kind === 'model') {
+      // models in files of their own too: their ground stays the stage's (SEPARATE_SLOTS), unless it has a
+      // ground file of its own (groundApart)
+      if (apart.has(piece.ref) && !Number.isInteger(piece.group)) continue;
+      const stored = piece.solid && (project.models || []).find(m => m.id === piece.ref);
+      if (!stored) continue;
+      for (const part of (Number.isInteger(piece.group) ? userModels.modelPiece(stored, piece.group) : userModels.decodeModel(stored)).parts)
+        for (const face of userModelFaces(part, piece)) add.push({ p: face.p, code: build.isFloor(face.n) || wallsToo(piece.ground) ? codeOf(piece.ground) : stone });
+      continue;
+    }
     if (!build.solid(piece)) continue;
-    const groundId = piece.ground || palette(library).find(p => p.id === piece.textures.top)?.ground || 'stone';
-    for (const face of build.faces(piece)) add.push({ p: face.p, code: build.isFloor(face.n) ? codeOf(groundId) : stone });
+    const groundId = piece.ground || palette(library).find(p => p.id === piece.textures.top)?.ground
+      || (project.textures || []).find(t => t.id === piece.textures.top)?.ground || 'stone';
+    for (const face of build.faces(piece)) add.push({ p: face.p, code: build.isFloor(face.n) || wallsToo(groundId) ? codeOf(groundId) : stone });
+  }
+  if (project.plain) {
+    // A plain level: no sea, and a floor that ends a fall well below everything (the stage's own are
+    // left out: keepsOnPlain), as wide as the stage's ground can reach.
+    let low = -3000;
+    for (const { p } of add) for (const [, y] of p) low = Math.min(low, y - 2000);
+    const w = 65000, death = 0x0800 * 256;  // the death plane's type, as the stages have it
+    add.push({ p: [[-w, low, -w], [w, low, w], [w, low, -w]], code: death }, { p: [[-w, low, -w], [-w, low, w], [w, low, w]], code: death });
+    // Mario passes through a death plane and the game looks for ground under it (TMario::checkGroundPlane):
+    // with none, the place counts as out of bounds and holds him back like a wall. A floor below it.
+    const under = low - 1000;
+    add.push({ p: [[-w, under, -w], [w, under, w], [w, under, -w]], code: 0 }, { p: [[-w, under, -w], [-w, under, w], [w, under, w]], code: 0 });
   }
   if (!project.blank && !add.length) return Object.keys(project.paint || {}).length ? collisionFile.paint(col, project.paint, defaults) : null;
-  return collisionFile.compose(col || null, { changes: project.paint || {}, defaults, clear: project.blank, keep: keepsOnEmpty, add });
+  return collisionFile.compose(col || null, { changes: project.paint || {}, defaults, clear: project.blank, keep: project.plain ? keepsOnPlain : keepsOnEmpty, add });
 }
 
 // What an emptied stage keeps of its ground: the sea's surface and floor and
 // the plane below that ends a fall (camera and shadow bits aside).
 const EMPTY_KEEPS = new Set([0x0102, 0x0700, 0x0800]);
 const keepsOnEmpty = type => EMPTY_KEEPS.has(type & 0x1fff);
+// A plain level keeps none: the stage's own death planes were shaped round its old ground (Bianco Hills'
+// reach up through where a new level's ground can be, and Mario on ground just under one dies at once);
+// the level has its own, below everything.
+const keepsOnPlain = () => false;
 
 // The stage's plainest material: one texture, one stage, opaque, the most
 // ground covered. Textures from other stages are drawn with it.
@@ -632,6 +1159,7 @@ function invert(m) {
 }
 
 module.exports = {
-  PALETTE, PALETTE_GROUPS, PREFABS, palette, paletteModel, prefabs, prefabModel, prefabRef, parsePrefabRef, stageModel,
-  cleanStage, hasStageEdits, buildMap, buildGround, buildSea, openSea, plainTemplate, EMPTY_KEEPS,
+  userModelStored, PALETTE, PALETTE_GROUPS, PREFABS, palette, paletteModel, modModel, isUserTexture, cleanUserTextures, userBti, userEntry, setUserTextures, setUserModels, cleanRetextures, retextureImage, prefabs, prefabModel, prefabRef, parsePrefabRef, stageModel,
+  cleanStage, hasStageEdits, buildMap, buildGround, buildSea, openSea, plainTemplate, EMPTY_KEEPS, texAffine, untexAffine, plainTexMatrices,
+  buildSeparate, separateGround, separateModels, groundApart, freeSlots, SEPARATE_SLOTS, SEPARATE_MAX, MAX_WIRES, SUN_TIMES,
 };

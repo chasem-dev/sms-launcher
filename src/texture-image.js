@@ -253,4 +253,4 @@ function writePng(width, height, rgba) {
   return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', header), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-module.exports = { readDds, readPng, readImage, writePng, bc7Block };
+module.exports = { readDds, readPng, readImage, writePng, bc7Block, colorBlock, alphaBlock };

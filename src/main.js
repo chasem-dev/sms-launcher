@@ -31,6 +31,9 @@ const multiplayer = require('./multiplayer');
 const nat = require('./nat');
 const rooms = require('./rooms');
 const nativeMods = require('./native-mods');
+const sharedLevels = require('./shared-levels');
+const ratings = require('./ratings');
+const levelPatch = require('./level-patch');
 const iconStore = require('./achievement-icons');
 const eclipseDisc = require('./eclipse-disc');
 const { cleanOutputLine, createActivityReader } = require('./progress');
@@ -41,10 +44,12 @@ const displayScale = require('./display-scale');
 const marioModel = require('./mario-model');
 const characterModel = require('./character-model');
 const characterRoster = require('./character-roster');
+const bspImport = require('./bsp-import');
 const outfitPortraits = require('./outfit-portraits');
 const { Worker } = require('node:worker_threads');
 const world = require('./world');
 const worldStage = require('./world-stage');
+const worldModels = require('./world-model');
 const marioColors = require('./mario-colors');
 const marioPack = require('./mario-pack');
 const { relaunchOptions } = require('./relaunch');
@@ -286,6 +291,9 @@ function loadConfig() {
     previousInstall: saved.previousInstall || null,
     completedSetup: Boolean(saved.completedSetup),
     gameSource: savedGameSource(saved.gameSource),
+    // The Discord sign-in for rating mods and levels (src/ratings.js): the ratings server's token and the name.
+    ratings: saved.ratings && typeof saved.ratings.token === 'string' && /^[A-Za-z0-9_.-]{1,2000}$/.test(saved.ratings.token)
+      ? { token: saved.ratings.token, name: String(saved.ratings.name || '').slice(0, 40) } : undefined,
     // Random, made on first run, and only ever sent with usage heartbeats.
     installId: telemetry.validInstallId(saved.installId) ? saved.installId : crypto.randomUUID(),
     // The newest launcher version whose changelog the player has been shown.
@@ -606,7 +614,7 @@ function makeSaveBackup(reason) {
     return { skipped: true };
   }
   const result = saves.backupSaves(currentSaveDirectory(), saves.backupRoot(), reason);
-  log(result.empty ? result.message : `Saved ${result.count} memory card file(s)${result.mods ? ` and ${result.mods} mod save file(s)` : ''} to ${result.directory}`);
+  log(result.empty ? result.message : `Saved ${result.count} memory card file(s)${result.mods ? ` and ${result.mods} mod save file(s)${result.levels ? ` (${result.levels} of them custom levels' Shines)` : ''}` : ''} to ${result.directory}`);
   return result;
 }
 
@@ -1256,7 +1264,7 @@ async function prepareGame() {
 
 const PLAYER_SETTINGS = [
   'volume', 'musicVolume', 'sfxVolume', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'keyBindings', 'padBindings', 'softTrigger', 'stickDeadzone', 'rumbleStrength', 'fluddTrigger', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse',
-  'coopSplit', 'mouseSensitivity', 'rawMouse', 'skipMovies', 'skipIntro', 'language', 'heatHaze', 'pauseTracker', 'radar', 'autoSave', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'overlay', 'fullscreenMode', 'exclusiveResolution', 'display', 'vsync',
+  'coopSplit', 'mouseSensitivity', 'rawMouse', 'skipMovies', 'skipIntro', 'language', 'heatHaze', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'overlay', 'fullscreenMode', 'exclusiveResolution', 'display', 'vsync',
   'msaa', 'fxaa', 'anisotropic', 'sharpen', 'fsrMode', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter',
   'renderer', 'eclipseSunshineMovies'
 ];
@@ -1357,6 +1365,173 @@ async function nativeModsLatest() {
   return latest;
 }
 
+// --- Ratings of mods and levels (src/ratings.js): 1 to 5 stars, signed in with Discord ----------------
+const ratingsFetch = (url, options) => net.fetch(url, options);
+let ratingsServer = null; // the server's address once read ('' for none)
+let ratingsSignIn = null; // the sign-in under way, if any
+async function ratingsBase() {
+  if (ratingsServer === null || !ratingsServer) {
+    try { ratingsServer = await ratings.serverUrl(ratingsFetch); }
+    catch (error) { log(`Ratings: ${error.message}`); if (ratingsServer === null) return ''; }
+  }
+  return ratingsServer;
+}
+// What the Mods and Levels pages show: everyone's averages and, signed in, the player's own stars.
+async function ratingsState() {
+  const base = await ratingsBase();
+  if (!base) return { available: false };
+  const state = { available: true, name: config.ratings?.name || '', summary: {}, mine: {} };
+  try { state.summary = await ratings.summary(ratingsFetch, base); }
+  catch (error) { log(`Ratings: ${error.message}`); return { available: false }; }
+  if (config.ratings?.token) {
+    try { state.mine = await ratings.mine(ratingsFetch, base, config.ratings.token); }
+    catch (error) {
+      if (error.status === 401) { delete config.ratings; saveConfig(); state.name = ''; }
+      else log(`Ratings: ${error.message}`);
+    }
+  }
+  return state;
+}
+async function ratingsSignInNow() {
+  const base = await ratingsBase();
+  if (!base) throw new Error('Ratings are not available right now.');
+  if (ratingsSignIn) return ratingsSignIn;
+  ratingsSignIn = (async () => {
+    const state = ratings.newState();
+    await shell.openExternal(ratings.loginUrl(base, state));
+    const session = await ratings.waitForSession(ratingsFetch, base, state);
+    if (!session?.token) throw new Error('Not signed in: the Discord sign-in was not finished in your browser.');
+    config.ratings = { token: session.token, name: String(session.name || '') };
+    saveConfig();
+    log(`Ratings: signed in with Discord as ${config.ratings.name}.`);
+  })().finally(() => { ratingsSignIn = null; });
+  await ratingsSignIn;
+  return ratingsState();
+}
+// The levels' ratings written into their folders for the game (Map Teleport shows them), at most 4 s before playing
+async function levelRatingsForGame() {
+  try {
+    const base = await Promise.race([ratingsBase(), new Promise(done => setTimeout(() => done(''), 4000))]);
+    if (!base) return;
+    const summary = await Promise.race([ratings.summary(ratingsFetch, base), new Promise(done => setTimeout(() => done(null), 4000))]);
+    if (summary) sharedLevels.writeRatings(levelsDirectory(), summary);
+  } catch (error) { log(`Ratings: ${error.message}`); }
+}
+// A vote (0 takes it back), only for a mod or level the player has installed; signs in first if needed.
+async function rateItem(kind, id, stars) {
+  kind = kind === 'level' ? 'level' : 'mod';
+  const installed = kind === 'mod'
+    ? nativeModsState().mods.some(mod => mod.id === id && mod.installed)
+    : sharedLevelsState().levels.some(level => level.id === id && level.installed);
+  if (!installed) throw new Error(`Download the ${kind} to rate it.`);
+  if (!config.ratings?.token) await ratingsSignInNow();
+  const base = await ratingsBase();
+  try { await ratings.rate(ratingsFetch, base, config.ratings.token, kind, id, stars); }
+  catch (error) {
+    if (error.status !== 401) throw error;
+    delete config.ratings; saveConfig();
+    await ratingsSignInNow();
+    await ratings.rate(ratingsFetch, base, config.ratings.token, kind, id, stars);
+  }
+  return ratingsState();
+}
+
+// --- Levels to download (Settings, Levels: src/shared-levels.js) -----------------------------------
+async function refreshLevelList() {
+  if (!app.isPackaged && !process.env.SMS_LEVELS_CATALOG_URL) return;
+  try { await sharedLevels.refreshCatalog((url, options) => net.fetch(url, options), { launcher: app.getVersion() }); }
+  catch (error) { log(`Offering the levels already known: ${error.message}`); }
+}
+function sharedLevelsState() { return sharedLevels.list(levelsDirectory()); }
+async function sharedLevelsLatest() {
+  await refreshLevelList();
+  const latest = {};
+  await Promise.all(sharedLevels.catalog().map(async entry => {
+    try { latest[entry.id] = await sharedLevels.latestRelease(entry, (url, options) => net.fetch(url, options)); }
+    catch (error) { latest[entry.id] = { error: error.message }; }
+  }));
+  return latest;
+}
+// A level downloaded (its World editor file) and built from the player's own disc into the levels folder.
+async function installSharedLevel(id) {
+  const entry = sharedLevels.catalog().find(item => item.id === id);
+  if (!entry) throw new Error('That level is not one the launcher offers.');
+  const library = worldLib();
+  const slot = levelSlotOf(library);
+  if (!slot) throw new Error('Your game has no free stage slot for custom levels.');
+  const fetch = (url, options) => net.fetch(url, options);
+  const release = await sharedLevels.latestRelease(entry, fetch);
+  let input;
+  if (release.download) { // a link (Google Drive's, say): a zip of finished levels, or a level file
+    const data = await sharedLevels.downloadZip(entry, release, fetch);
+    if (sharedLevels.isZip(data)) {
+      const ids = sharedLevels.installZip(levelsDirectory(), entry.id, release, data);
+      log(`Levels: installed ${entry.name} ${release.version} (${ids.join(', ')}) in ${levelsDirectory()}.`);
+      return sharedLevelsState();
+    }
+    try { input = JSON.parse(data.toString('utf8')); } catch (_) { throw new Error(`${entry.name}'s download is not a zip of levels or a level file.`); }
+  } else input = await sharedLevels.downloadFile(entry, release, fetch);
+  if (input && input.zip) {
+    const ids = sharedLevels.installZip(levelsDirectory(), entry.id, release, input.zip);
+    log(`Levels: installed ${entry.name} ${release.version} (${ids.join(', ')}) in ${levelsDirectory()}.`);
+    return sharedLevelsState();
+  }
+  if (levelPatch.isPatch(input)) {
+    // a level made as whole stage archives: built again from the player's own disc (only its maker's changes are in it)
+    function* discArchives() { for (const file of library.sceneFiles) yield library.read(file); }
+    sharedLevels.install(levelsDirectory(), entry.id, release, dir => levelPatch.build(input, discArchives(), dir));
+    log(`Levels: installed ${entry.name} ${release.version} in ${path.join(levelsDirectory(), entry.id)}.`);
+    return sharedLevelsState();
+  }
+  const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
+  sharedLevels.install(levelsDirectory(), entry.id, release, dir => writeLevelFolder(library, project, slot, dir));
+  log(`Levels: installed ${entry.name} ${release.version} in ${path.join(levelsDirectory(), entry.id)}.`);
+  return sharedLevelsState();
+}
+
+// A zip of finished levels (level.ini and stage archives, as other tools make them) from the player's computer.
+async function installLevelZip(window) {
+  const picked = await dialog.showOpenDialog(window, { title: 'Install a level zip', properties: ['openFile'], filters: [{ name: 'Level zip', extensions: ['zip'] }] });
+  if (picked.canceled || !picked.filePaths.length) return null;
+  const file = picked.filePaths[0], data = fs.readFileSync(file);
+  if (!sharedLevels.isZip(data)) throw new Error('That file is not a zip.');
+  const levels = sharedLevels.zipLevels(data);
+  if (!levels.length) throw new Error('The zip has no level in it (a folder with a level.ini and a stage0.szs).');
+  // one level under its own id (its level.ini's, else the zip's name); several each under theirs, the player's own (no pack)
+  const own = levels[0].id || path.basename(file, path.extname(file)).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
+  const ids = sharedLevels.installZip(levelsDirectory(), own, { tag: '', asset: path.basename(file) }, data, { pack: false });
+  log(`Levels: installed ${ids.join(', ')} from ${file}.`);
+  return { ...sharedLevelsState(), installedIds: ids };
+}
+
+// A World editor level file (.smsworld, as the Levels page downloads them) from the player's computer: built from their own
+// disc into the levels folder, under the id its name gives (the same as the editor's Export, Custom level (install)).
+async function installLevelFile(window) {
+  const picked = await dialog.showOpenDialog(window, { title: 'Install a level file', properties: ['openFile'], filters: [{ name: 'World editor level', extensions: ['smsworld'] }] });
+  if (picked.canceled || !picked.filePaths.length) return null;
+  const file = picked.filePaths[0];
+  let input;
+  try { input = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { throw new Error('That file is not a World editor level file.'); }
+  const library = worldLib();
+  const slot = levelSlotOf(library);
+  if (!slot) throw new Error('Your game has no free stage slot for custom levels.');
+  const release = { tag: '', asset: path.basename(file) };
+  const idOf = name => String(name || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64)
+    || path.basename(file, path.extname(file)).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'my-level';
+  let id;
+  if (levelPatch.isPatch(input)) {
+    function* discArchives() { for (const name of library.sceneFiles) yield library.read(name); }
+    id = idOf(input.name);
+    sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
+  } else {
+    const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
+    id = idOf(project.name);
+    sharedLevels.install(levelsDirectory(), id, release, dir => writeLevelFolder(library, project, slot, dir));
+  }
+  log(`Levels: installed ${id} from ${file}.`);
+  return { ...sharedLevelsState(), installedIds: [id] };
+}
+
 async function installNativeMod(id) {
   const entry = nativeMods.catalog().find(item => item.id === id);
   if (!entry) throw new Error('That mod is not one the launcher offers.');
@@ -1397,6 +1572,7 @@ async function play(installation = null, session = null, extra = null) {
   if (!binaryReady(root, settings)) throw new Error('Set up this version of the game before playing.');
   if (!port.hdVisualsInstalled(root, settings))
     throw new Error('HD visuals need to be set up. Return to the main screen to finish setup, or turn them off in Settings.');
+  await levelRatingsForGame();
   const disc = port.gameDisc(root, rom, settings.eclipse);
   makeSaveBackup('before-play');
   // A player who joins plays the host's save: their own memory card stays out of it.
@@ -1409,6 +1585,8 @@ async function play(installation = null, session = null, extra = null) {
     ? buildTools.environmentAtRoot(recordedTools, { ...playEnv, SMS_SAVE_DIR: saveDir })
     : toolEnv({ ...playEnv, SMS_SAVE_DIR: saveDir });
   Object.assign(env, port.eclipseMovieEnvironment(root, settings, rom));
+  // the custom levels installed (the World editor's Export, Custom level), for the game's mods to offer
+  env.SMS_LEVELS_DIR = levelsDirectory();
   shieldGame(root, settings, env);
   // Changed keys go to a file of the launcher's own, so a bindings.txt kept by hand in the game folder is left alone.
   // A game older than the keyboard and mouse keys gets the whole layout the Controls page shows that way too.
@@ -1502,6 +1680,8 @@ function worldLib() {
   return worldLibrary;
 }
 const worldDirectory = (...parts) => path.join(app.getPath('userData'), 'world-editor', ...parts);
+// Custom levels installed: a level folder each (ext/levels), the game told of it as SMS_LEVELS_DIR.
+const levelsDirectory = () => path.join(app.getPath('userData'), 'levels');
 
 function worldLevels() {
   const library = worldLib(), scenes = library.scenes();
@@ -1542,7 +1722,9 @@ function worldCatalog() {
 // "prefab|scene|x0,z0,x1,z1" (a piece of a stage, such as a building).
 function worldModel(ref) {
   const library = worldLib(), [scene, file, extra] = String(ref).split('|');
+  if (scene === 'modmodel') return worldStage.modModel(library, String(ref), modModelFile(file, extra));
   if (scene === 'palette' && /^[a-z0-9-]{1,40}$/.test(file || '') && extra === undefined) return library.model(ref);
+  if (scene === 'usermodel' && /^model-[0-9a-f]{12}$/.test(file || '') && (extra === undefined || /^g\d{1,4}$/.test(extra))) return library.model(ref);
   if (scene === 'prefab' && library.scenes().includes(file) && /^-?\d+,-?\d+,-?\d+,-?\d+$/.test(extra || '')) return library.model(ref);
   if (!file || file.includes('..') || (extra && !/^(npc:\d+:-?\d+,-?\d+:-?\d+,-?\d+,-?\d+:\d+|tint:\d{1,3},\d{1,3},\d{1,3})$/.test(extra))
     || !(scene === 'mario' || scene === 'common' || library.scenes().includes(scene))) throw new Error('That model isn\'t on your disc.');
@@ -1588,9 +1770,22 @@ function worldProjects() {
     } catch (_) { return []; }
   }).sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
 }
-function worldOpen(file) {
+async function worldOpen(file) {
   const resolved = worldLevelFile(file);
-  return { ...worldProject(JSON.parse(fs.readFileSync(resolved, 'utf8'))), file: resolved };
+  return { ...worldProject(await worldPremade(JSON.parse(fs.readFileSync(resolved, 'utf8')))), file: resolved };
+}
+// Things a premade level names by kind, found on this disc (world.resolvePremade).
+async function worldPremade(input) {
+  // its own levels too
+  if (Array.isArray(input?.sublevels)) input = { ...input, sublevels: await Promise.all(input.sublevels.map(sub => worldPremade(sub))) };
+  // its episodes' too
+  if (Array.isArray(input?.episodes) && input.episodes.some(e => Array.isArray(e?.added) && !e.added.every(entry => entry?.source?.scene && (entry.label || entry.model))))
+    input = { ...input, episodes: await Promise.all(input.episodes.map(async e => Array.isArray(e?.added) ? { ...e, added: (await worldPremade({ added: e.added })).added } : e)) };
+  if (!Array.isArray(input?.added) || input.added.every(entry => entry?.source?.scene && (entry.label || entry.model))) return input;
+  const resolved = world.resolvePremade(await worldCatalog(), input);
+  if (resolved.unresolved) log(`World editor: this level places things this disc doesn't have, left out: ${resolved.unresolved.join(', ')}.`);
+  delete resolved.unresolved;
+  return resolved;
 }
 
 async function worldExport(event, input, kind) {
@@ -1604,6 +1799,23 @@ async function worldExport(event, input, kind) {
     model: { name: 'map.bmd', filters: [{ name: 'Stage model', extensions: ['bmd'] }] },
     project: { name: `${slug}.smsworld`, filters: [{ name: 'World editor level', extensions: ['smsworld'] }] },
   };
+  // a custom level: installed in the levels folder, for the game's own (Map Teleport's Custom levels)
+  if (kind === 'level') {
+    const slot = levelSlotOf(library);
+    if (!slot) throw new Error('The game has no free stage slot for custom levels.');
+    const id = project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'my-level';
+    const dir = path.join(levelsDirectory(), id);
+    // written beside it first: a level that fails half way leaves the one installed before as it was
+    const next = `${dir}.installing`;
+    fs.rmSync(next, { recursive: true, force: true });
+    try { writeLevelFolder(library, project, slot, next); }
+    catch (error) { fs.rmSync(next, { recursive: true, force: true }); throw error; }
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.renameSync(next, dir);
+    const message = `Installed ${project.name} as a custom level. Play it from Map Teleport's Custom levels page (needs a game with custom levels).`;
+    log(`World editor: ${message} (${dir})`);
+    return { file: dir, message };
+  }
   const choice = kinds[kind];
   if (!choice) throw new Error('The world editor can\'t export that.');
   const chosen = await dialog.showSaveDialog(owner, { title: 'Export level', defaultPath: path.join(app.getPath('documents'), choice.name), filters: choice.filters });
@@ -1668,10 +1880,19 @@ async function worldPlay(input) {
   if (!start) throw new Error(`The game has no way to start in ${world.sceneLabel(project.base)}.`);
   const folder = worldDirectory('play'), card = worldDirectory('play-card');
   for (const dir of [folder, card]) fs.rmSync(dir, { recursive: true, force: true });
+  // A game with custom levels (ext/levels) plays the level in a stage slot the disc leaves empty,
+  // as a level folder: no stage of the game is replaced.
+  const slot = fs.existsSync(path.join(root, 'ext', 'levels', 'game', 'levels_game.cpp')) ? levelSlotOf(library) : null;
+  if (slot) return worldPlayLevel(library, project, slot, folder, card, source, input?.playEpisode);
   const sceneFile = path.join(folder, 'files', 'data', 'scene', `${project.base}.szs`);
   fs.mkdirSync(path.dirname(sceneFile), { recursive: true });
   fs.mkdirSync(card, { recursive: true });
   fs.writeFileSync(sceneFile, world.buildArchive(library, project).data);
+  // its own levels, that its stage exits lead to: each in place of the stage it's built on
+  for (const sub of project.sublevels || []) {
+    if (!world.stageStart(library, sub.base)) throw new Error(`The game has no way into ${world.sceneLabel(sub.base)}, which ${sub.name} is built on.`);
+    fs.writeFileSync(path.join(folder, 'files', 'data', 'scene', `${sub.base}.szs`), world.buildArchive(library, sub).data);
+  }
   // The title card and pause menu name the level, not the stage it's built on:
   // a folder named after common.szs puts these files inside it.
   for (const [file, data] of Object.entries(world.playTexts(library, project, start))) {
@@ -1679,7 +1900,7 @@ async function worldPlay(input) {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, data);
   }
-  log(`World editor: playing ${project.name} in ${world.sceneLabel(project.base)} (area ${start.area}, episode ${start.episode}).`);
+  log(`World editor: playing ${project.name} in ${world.sceneLabel(project.base)} (area ${start.area}, episode ${start.episode})${(project.sublevels || []).length ? `, with ${project.sublevels.map(sub => `${sub.name} in ${world.sceneLabel(sub.base)}`).join(' and ')}` : ''}.`);
   // A game with ext/warp starts in the level straight away, behind a black
   // screen, as a multiplayer guest joins; older ones go through the title and
   // file select by presses.
@@ -1690,14 +1911,267 @@ async function worldPlay(input) {
   } });
 }
 
-async function worldImport(event) {
+// The custom levels' slot, with as many stages as the game makes room for (its kSlotStages: 20 since the game of
+// December 16; the slot's own 10 before)
+function levelSlotOf(library) {
+  const slot = world.levelSlot(library);
+  if (!slot) return slot;
+  try {
+    const found = fs.readFileSync(path.join(config.repo || '', 'ext', 'levels', 'game', 'levels_game.cpp'), 'utf8').match(/kSlotStages = (\d+)/);
+    if (found) return { ...slot, episodes: Math.max(slot.episodes, Math.min(32, Number(found[1]))) };
+  } catch (_) {}
+  return slot;
+}
+// A level as the game's custom levels take it (ext/levels/README.md): a folder with level.ini and
+// stage0.szs, stage1.szs... (its episodes, then the levels its stage exits lead to), each a stage of
+// the slot's area; its stage exits between them lead to those stages. Its Shines are numbered here,
+// each episode's after the one before (the game keeps them as the level's own), and level.ini says
+// which is each episode's own (the first it has), for the episode select.
+function writeLevelFolder(library, project, slot, dir) {
+  const { episodes, main, sublevels, subStages, subStageOf, usedBy } = world.stagePlan(project);
+  const stages = [...main, ...subStages];
+  if (stages.length > slot.episodes) throw new Error(`A level has room for ${slot.episodes} stages (its episodes and the levels its stage exits lead to), not ${stages.length}.`);
+  // each stage's exits: an episode's lead to its own copy of each sublevel; a sublevel's lead back to the episode
+  // that has it (one shared by several: to the first, and the game takes Mario back to the one he came from)
+  const exitsFor = s => { const k = s < main.length ? s : usedBy[s - main.length].length === 1 ? usedBy[s - main.length][0] : 0, kk = s < main.length ? s : usedBy[s - main.length][0];
+    return Object.fromEntries([[project.base, { area: slot.area, episode: k }], ...sublevels.map((sub, i) => [sub.base, { area: slot.area, episode: subStageOf[i][kk] }])]); };
+  // each Shine its number as the editor gave it (kept from export to export), or the first free one where it has
+  // none or another Shine of the same stage has it. The same number in several stages (an episode's copies, a
+  // sublevel's versions) is the same Shine: taken in one, it is taken in all, and counted once
+  const used = new Set();
+  for (const stage of stages) for (const added of stage.added || []) if (added.type === 'Shine' && Number.isInteger(added.shine)) used.add(added.shine);
+  const stageShines = stages.map(stage => { const mine = new Set(); return (stage.added || []).map(added => {
+    if (added.type !== 'Shine') return undefined;
+    if (Number.isInteger(added.shine) && !mine.has(added.shine)) { mine.add(added.shine); return added.shine; }
+    return null;
+  }); });
+  let free = 0;
+  const numbered = stages.map((stage, s) => ({ ...stage, levelExits: exitsFor(s), levelFlyIn: s < main.length ? 'fly' : 'none', added: (stage.added || []).map((added, a) => {
+    if (added.type !== 'Shine') return added;
+    let shine = stageShines[s][a];
+    if (shine === null) {
+      while (used.has(free) && free < 120) free++;
+      if (free >= 120) return added;
+      shine = free; used.add(free);
+    }
+    return { ...added, shine };
+  }) }));
+  // each blue coin a number of its own in the level (0..49, the flags the game keeps for a level's blue coins):
+  // copied coins keep the number of the one they were copied from, so one taken took them all. The same place
+  // in another episode of the same stage is the same coin (its number the same)
+  const blueIds = new Map();
+  for (const stage of numbered) stage.added = stage.added.map(added => {
+    if (added.type !== 'CoinBlue') return added;
+    const key = `${stage.base}|${added.transform.position.map(v => Math.round(v)).join(',')}`;
+    if (!blueIds.has(key) && blueIds.size < 50) blueIds.set(key, blueIds.size);
+    return blueIds.has(key) ? { ...added, blue: blueIds.get(key) } : added;
+  });
+  fs.mkdirSync(dir, { recursive: true });
+  numbered.forEach((stage, index) => {
+    let data;
+    try { data = world.buildArchive(library, stage).data; }
+    catch (error) { throw new Error(`${stage.name || 'A stage'}${index < main.length && main.length > 1 ? ` (episode ${index + 1})` : ''}: ${error.message}`); }
+    fs.writeFileSync(path.join(dir, `stage${index}.szs`), data);
+  });
+  const id = project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'my-level';
+  const line = text => String(text || '').replace(/[\r\n]+/g, ' ').trim();
+  // its Shines and blue coins, for the pause menu's count of them (what it has of its own, of how many)
+  // each Shine once: the same Shine (its number) in several stages, such as a sublevel's versions, is one
+  const shineCount = new Set(numbered.flatMap(stage => stage.added.filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine))).size;
+  const episodeLines = main.length > 1 ? `episodes = ${main.length}\n` + numbered.slice(0, main.length).map((stage, i) => {
+    // the Shine the editor names as the episode's own, else its first
+    // (its sublevels' Shines too, as that episode has them: one there may be the episode's own)
+    const theirs = numbered.slice(main.length).filter((_, j) => usedBy[j].includes(i)).flatMap(sub => sub.added);
+    const own = [...stage.added, ...theirs].filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine);
+    const shine = own.includes(episodes[i].shine) ? episodes[i].shine : own.length ? own[0] : -1;
+    return `episode${i} = ${line(episodes[i].name)}\nepisode${i}_shine = ${shine}\n`;
+  }).join('') : '';
+  // its picture, for Map Teleport's Custom levels page (the editor's, 480 by 270)
+  if (project.picture) fs.writeFileSync(path.join(dir, 'picture.png'), Buffer.from(project.picture.slice(project.picture.indexOf(',') + 1), 'base64'));
+  // the mods it needs: modN = id|oldest version|name (Map Teleport checks them before letting a player in)
+  const modLines = (project.requires || []).map((mod, i) => `mod${i} = ${mod.id}|${mod.version || ''}|${mod.name}\n`).join('');
+  fs.writeFileSync(path.join(dir, 'level.ini'), `id = ${id}\nname = ${line(project.name)}\nauthor = ${line(project.author)}\ndescription = ${line(project.description)}\n`
+    + `shines = ${shineCount}\nblue_coins = ${blueIds.size}\n` + episodeLines + modLines
+    // its stages' own objects made to work (the World editor's choice): the game loads what they need
+    + ([project, ...(project.sublevels || [])].some(stage => stage.stageObjects) ? 'stage_objects = 1\n' : '')
+    // the stages where Mario has no FLUDD (an episode's, a sublevel's every version)
+    + (() => { const none = stages.map((stage, s) => s < main.length ? (project.episodes?.length ? project.episodes[s]?.noFludd : project.noFludd) : stage.noFludd).flatMap((on, s) => on ? [s] : []);
+      return none.length ? `no_fludd = ${none.join(',')}\n` : ''; })());
+  return { stages: stages.length, episodes: main.length };
+}
+
+async function worldPlayLevel(library, project, slot, folder, card, source, playEpisode = 0) {
+  const level = path.join(folder, 'level');
+  fs.mkdirSync(card, { recursive: true });
+  const written = writeLevelFolder(library, project, slot, level);
+  // the episode being edited, played straight away (not the episode select)
+  const episode = Math.min(Math.max(0, Number(playEpisode) || 0), written.episodes - 1);
+  log(`World editor: playing ${project.name} as a custom level (area ${slot.area}${written.episodes > 1 ? `, episode ${episode + 1} of ${written.episodes}` : ''}${(project.sublevels || []).length ? `, with ${project.sublevels.map(sub => sub.name).join(' and ')}` : ''}).`);
+  const direct = fs.existsSync(path.join(requireRepo(), 'ext', 'warp', 'game', 'warp_game.cpp'));
+  return play(null, null, { env: {
+    SMS_LEVEL: level, SMS_WARP: `${slot.area},${episode}`, SMS_SAVE_DIR: card, SMS_SKIP_INTRO: '1', SMS_SKIP_MOVIES: '1',
+    ...direct ? { SMS_WARP_DIRECT: '1' } : { SMS_AUTOPRESS: worldPlayPresses(source('platform/port_runtime.cpp').includes('SMS_SKIP_INTRO')) },
+  } });
+}
+
+// A picture of the player's as a texture for their level: read (PNG, JPEG,
+// WebP or BMP), each side made the nearest power of two from 8 to 512 (keeping
+// its shape as near as that allows), and kept as a PNG.
+const worldTextureSide = v => 2 ** Math.max(3, Math.min(9, Math.round(Math.log2(Math.max(1, v)))));
+// A picture (from a file or inside a model) as RGBA with sides a power of two from 8 to 512.
+function worldPicture(image) {
+  if (image.isEmpty()) throw new Error('That isn\'t a picture the launcher can read (PNG, JPEG, WebP or BMP).');
+  const size = image.getSize(), width = worldTextureSide(size.width), height = worldTextureSide(size.height);
+  const resized = width === size.width && height === size.height ? image : image.resize({ width, height, quality: 'best' });
+  // Chromium's pixels: blue, green, red, alpha, with colour multiplied by alpha.
+  const bgra = resized.toBitmap(), rgba = new Uint8Array(width * height * 4);
+  for (let i = 0; i < rgba.length; i += 4) {
+    const a = bgra[i + 3], undo = a ? 255 / a : 0;
+    rgba[i] = Math.min(255, Math.round(bgra[i + 2] * undo)); rgba[i + 1] = Math.min(255, Math.round(bgra[i + 1] * undo));
+    rgba[i + 2] = Math.min(255, Math.round(bgra[i] * undo)); rgba[i + 3] = a;
+  }
+  return { width, height, rgba, original: size };
+}
+async function worldTextureImport(event) {
+  const chosen = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), { title: 'Add your own texture', properties: ['openFile'],
+    filters: [{ name: 'Pictures', extensions: ['png', 'jpg', 'jpeg', 'webp', 'bmp'] }] });
+  if (chosen.canceled || !chosen.filePaths[0]) return null;
+  const file = chosen.filePaths[0];
+  if (fs.statSync(file).size > 64 << 20) throw new Error('That picture is too large.');
+  const { width, height, rgba, original: size } = worldPicture(nativeImage.createFromPath(file));
+  let seeThrough = false;
+  for (let i = 3; i < rgba.length; i += 4) if (rgba[i] < 128) { seeThrough = true; break; }
+  const png = require('./texture-image').writePng(width, height, rgba);
+  const label = path.basename(file, path.extname(file)).replace(/[_-]+/g, ' ').replace(/[^\w ()'.,-]+/g, '').trim().slice(0, 40) || 'My texture';
+  return { id: `user-${crypto.createHash('sha1').update(png).digest('hex').slice(0, 12)}`, label, png: png.toString('base64'), width, height, cutout: seeThrough,
+    resized: width !== size.width || height !== size.height, original: size };
+}
+
+// Mods' own models for objects a level marks for them (a mod's enemy standing on an invisible coin named
+// "Gingerbread 1"): each installed mod's editor/markers.ini, lines of "Name # = model.obj, label" (# a number),
+// the OBJ files beside it. They live in the mod, so the editor shows whatever version of it is installed.
+const MOD_ID = /^[a-z0-9][a-z0-9_-]{0,63}$/, MOD_FILE = /^[A-Za-z0-9][A-Za-z0-9 _.-]{0,63}\.obj$/;
+// The mods the game runs: the Mods page's, then the game's own mods/ folder's (one unzipped there by hand).
+function modFolders() {
+  const out = nativeMods.installed(app.getPath('userData')).map(mod => ({ id: mod.id, name: mod.name, dir: mod.dir }));
+  const root = config.repo && fs.existsSync(config.repo) ? config.repo : null;
+  let names = [];
+  try { names = root ? fs.readdirSync(path.join(root, 'mods'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : []; } catch (_) {}
+  for (const name of names) {
+    const dir = path.join(root, 'mods', name), ini = nativeMods.parseIni((() => { try { return fs.readFileSync(path.join(dir, 'mod.ini'), 'utf8'); } catch (_) { return ''; } })());
+    const id = ini.id || name;
+    if (Object.keys(ini).length && !out.some(mod => mod.id === id)) out.push({ id, name: ini.name || id, dir });
+  }
+  return out;
+}
+function modEditorFolder(id) {
+  const mod = MOD_ID.test(String(id)) && modFolders().find(m => m.id === id);
+  return mod ? path.join(mod.dir, 'editor') : null;
+}
+function worldModMarkers() {
+  const out = [];
+  for (const mod of modFolders()) {
+    if (!MOD_ID.test(mod.id) || !nativeMods.isEnabled(mod.id)) continue;
+    let text = '';
+    try { text = fs.readFileSync(path.join(mod.dir, 'editor', 'markers.ini'), 'utf8'); } catch (_) { continue; }
+    for (const raw of text.split(/\r?\n/).slice(0, 64)) {
+      const line = raw.trim(), eq = line.indexOf('=');
+      if (!line || line[0] === '#' || line[0] === ';' || eq <= 0) continue;
+      const name = line.slice(0, eq).trim().slice(0, 60), [file, ...label] = line.slice(eq + 1).split(',').map(v => v.trim());
+      if (!name || !MOD_FILE.test(file || '') || !fs.existsSync(path.join(mod.dir, 'editor', file))) continue;
+      out.push({ mod: mod.id, modName: mod.name, name, label: (label.join(', ') || file).slice(0, 40), ref: `modmodel|${mod.id}|${file}` });
+    }
+  }
+  return out;
+}
+const modModels = new Map();  // "id|file" -> { stamp, encoded }
+function modModelFile(id, file) {
+  const folder = modEditorFolder(id);
+  if (!folder || !MOD_FILE.test(String(file || ''))) throw new Error('That mod model isn\'t installed.');
+  const target = path.join(folder, file), stat = fs.statSync(target);
+  if (stat.size > 32 << 20) throw new Error('That mod model is too large.');
+  const key = `${id}|${file}`, stamp = `${stat.size}-${stat.mtimeMs}`, known = modModels.get(key);
+  if (known?.stamp === stamp) return known.encoded;
+  const near = () => null;  // vertex colours only: no .mtl or pictures
+  const data = require('./obj-glb').objToGlb(fs.readFileSync(target, 'utf8'), near);
+  const read = worldModels.readGlb(data, bytes => worldPicture(nativeImage.createFromBuffer(bytes)));
+  const encoded = worldModels.encodeModel({ id: `model-${crypto.createHash('sha1').update(key + stamp).digest('hex').slice(0, 12)}`, label: path.basename(file, '.obj'), ...read });
+  modModels.set(key, { stamp, encoded });
+  return encoded;
+}
+
+// A 3D model of the player's (binary glTF, .glb) for their level, read into
+// parts with their textures as the game needs them.
+async function worldModelImport(event) {
+  const chosen = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), { title: 'Add your own 3D model', properties: ['openFile'],
+    filters: [{ name: '3D models (binary glTF or OBJ)', extensions: ['glb', 'obj'] }] });
+  if (chosen.canceled || !chosen.filePaths[0]) return null;
+  const file = chosen.filePaths[0];
+  if (fs.statSync(file).size > 128 << 20) throw new Error('That model is too large.');
+  let data = fs.readFileSync(file);
+  // An OBJ, with its .mtl and pictures from beside it (or below it), as a .glb
+  if (/\.obj$/i.test(file)) {
+    const folder = path.dirname(file);
+    const near = name => {
+      const target = path.resolve(folder, String(name));
+      if (path.relative(folder, target).startsWith('..') || path.isAbsolute(path.relative(folder, target))) return null;
+      try { return fs.statSync(target).isFile() && fs.statSync(target).size <= 64 << 20 ? fs.readFileSync(target) : null; } catch (_) { return null; }
+    };
+    data = require('./obj-glb').objToGlb(data.toString('utf8'), near);
+  }
+  const read = worldModels.readGlb(data, bytes => worldPicture(nativeImage.createFromBuffer(bytes)));
+  const label = path.basename(file, path.extname(file)).replace(/[_-]+/g, ' ').replace(/[^\w ()'.,-]+/g, '').trim().slice(0, 40) || 'My model';
+  const id = `model-${crypto.createHash('sha1').update(data).digest('hex').slice(0, 12)}`;
+  return worldModels.encodeModel({ id, label, ...read });
+}
+
+// A texture's picture saved where the player picks (to paint over it and bring it back).
+async function worldSavePicture(event, png, name) {
+  const data = Buffer.from(String(png || ''), 'base64');
+  if (data.length < 8 || data.readUInt32BE(0) !== 0x89504e47) throw new Error('That isn\'t a picture.');
+  const chosen = await dialog.showSaveDialog(BrowserWindow.fromWebContents(event.sender), { title: 'Save the texture',
+    defaultPath: path.join(app.getPath('pictures'), `${String(name || 'texture').replace(/[^\w .()-]+/g, '_').slice(0, 60)}.png`), filters: [{ name: 'PNG picture', extensions: ['png'] }] });
+  if (chosen.canceled || !chosen.filePath) return null;
+  fs.writeFileSync(chosen.filePath, data);
+  return { file: chosen.filePath };
+}
+
+// A Source engine map (.bsp) as a World editor level (bsp-import.js), off the main thread (here when a worker can't start).
+function convertBsp(file) {
+  const options = { name: path.basename(file).replace(/\.bsp$/i, '').replace(/[^\w .,()'-]+/g, ' ').trim().slice(0, 40) || 'Source map',
+    source: path.basename(file) };
+  return new Promise((resolve, reject) => {
+    let started = false;
+    const here = () => { try { resolve(bspImport.convert(fs.readFileSync(file), options)); } catch (error) { reject(error); } };
+    let worker;
+    try { worker = new Worker(path.join(__dirname, 'bsp-import-worker.js'), { workerData: { file, options } }); } catch (_) { here(); return; }
+    worker.on('message', message => {
+      started = true;
+      if (message.error) reject(new Error(message.error));
+      else resolve(message);
+    });
+    worker.on('error', error => (started ? reject(error) : here()));
+  });
+}
+
+async function worldImport(event, kind) {
+  if (kind === 'bsp') {
+    const chosen = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), { title: 'Import a Source map', properties: ['openFile'],
+      filters: [{ name: 'Source engine map (TF2, CS:S, HL2)', extensions: ['bsp'] }] });
+    if (chosen.canceled || !chosen.filePaths[0]) return null;
+    if (fs.statSync(chosen.filePaths[0]).size > 512 << 20) throw new Error('That map is too large to bring over.');
+    const started = Date.now();
+    const { level, stats } = await convertBsp(chosen.filePaths[0]);
+    log(`World editor: brought ${path.basename(chosen.filePaths[0])} over in ${((Date.now() - started) / 1000).toFixed(1)} s: ${stats.models} models, ${stats.textures} textures, ${stats.teleports} teleports${stats.dropped ? `; ${stats.dropped} of its smallest models left out (a level holds 16)` : ''}.`);
+    return worldProject(await worldPremade(level));
+  }
   const chosen = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), { title: 'Import a level', properties: ['openFile'], filters: [{ name: 'World editor level', extensions: ['smsworld'] }] });
   if (chosen.canceled || !chosen.filePaths[0]) return null;
   const stat = fs.statSync(chosen.filePaths[0]);
-  if (stat.size > 20 << 20) throw new Error('That file is too large to be a level.');
+  if (stat.size > 256 << 20) throw new Error('That file is too large to be a level.');
   let input;
   try { input = JSON.parse(fs.readFileSync(chosen.filePaths[0], 'utf8')); } catch (_) { throw new Error('That file isn\'t a level from the world editor.'); }
-  return worldProject(input);
+  return worldProject(await worldPremade(input));
 }
 
 // Customize Mario's colours for the game: Mario's textures repainted, as a
@@ -2616,14 +3090,50 @@ function registerHandlers() {
   ipcMain.handle('world-catalog', () => worldCatalog());
   ipcMain.handle('world-load', (_event, scene) => world.loadLevel(worldLib(), String(scene)));
   ipcMain.handle('world-model', (_event, ref) => worldModel(ref));
+  ipcMain.handle('world-mod-markers', () => worldModMarkers());
   ipcMain.handle('world-play', (_event, project) => exclusive('Play Super Mario Sunshine', () => worldPlay(project), true));
   ipcMain.handle('world-save', (_event, project) => worldSave(project));
   ipcMain.handle('world-projects', () => worldProjects());
   ipcMain.handle('world-open', (_event, file) => worldOpen(file));
   ipcMain.handle('world-delete', (_event, file) => { fs.rmSync(worldLevelFile(file), { force: true }); });
-  ipcMain.handle('world-import', event => worldImport(event));
+  ipcMain.handle('world-import', (event, kind) => worldImport(event, kind));
   ipcMain.handle('world-release', () => worldLibrary?.release());
+  ipcMain.handle('world-texture-import', event => worldTextureImport(event));
+  ipcMain.handle('world-model-import', event => worldModelImport(event));
+  // The textures a placed thing shows that can be given another picture, as PNGs.
+  // The stages the level is played as, and how many the custom levels' slot has room for (the World editor's Stages list)
+  ipcMain.handle('world-stage-plan', (_event, project) => {
+    const plan = world.stagePlan(project || {}), room = (() => { try { return levelSlotOf(worldLib())?.episodes || null; } catch (_) { return null; } })();
+    return { room, stages: [...plan.main.map((_, k) => ({ kind: 'episode', episode: k, name: plan.episodes[k]?.name || project.name })),
+      ...plan.subStages.map((stage, i) => ({ kind: 'part', part: plan.partOf[i], name: stage.name, episodes: plan.usedBy[i] }))] };
+  });
+  ipcMain.handle('world-retexturable', (_event, ref) => {
+    if (String(ref).startsWith('modmodel|')) return [];  // a mod's own: changed in the mod
+    worldModel(ref);  // checks the ref
+    const { writePng } = require('./texture-image');
+    return world.retexturable(worldLib(), String(ref)).map(({ rgba, ...texture }) => ({ ...texture, png: writePng(texture.width, texture.height, rgba).toString('base64') }));
+  });
+  ipcMain.handle('world-save-picture', (event, png, name) => worldSavePicture(event, png, name));
+  ipcMain.handle('world-models', (_event, base, models) => worldStage.setUserModels(worldLib(), String(base || ''), models));
+  // A model's pieces (its triangles that don't touch the rest, with what lies inside them), biggest first: how many
+  // triangles, how big; at most 5000
+  ipcMain.handle('world-model-pieces', (_event, id) => {
+    const stored = worldStage.userModelStored(worldLib(), String(id || ''));
+    if (!stored) return [];
+    const model = require('./world-model'), decoded = model.decodeModel(stored);
+    void decoded;
+    // each, with the first piece of the same kind (the same thing elsewhere in the model): the catalog lists one a kind
+    return model.modelPieces(stored).slice(0, 5000).map(piece => ({ triangles: piece.triangles, size: piece.hi.map((v, a) => Math.round(v - piece.lo[a])), same: piece.same }));
+  });
+  // The level's own textures, for the editor to draw them (palette|user-… models) and list them.
+  ipcMain.handle('world-textures', (_event, base, textures) => worldStage.setUserTextures(worldLib(), String(base || ''), textures));
   ipcMain.handle('world-export', (event, project, kind) => worldExport(event, project, kind));
+  // How much of the game's corner limits the level uses (the editor's budget meter), for the episode shown: its
+  // pieces only, as its stage is built (pieces in other episodes have no place in it)
+  ipcMain.handle('world-budget', (_event, project, episode) => {
+    const p = worldProject(project);
+    return world.levelBudget(worldLib(), { ...p, pieces: world.piecesInEpisode(p, Number.isInteger(episode) ? episode : 0) });
+  });
   ipcMain.handle('mario-model', () => ({ model: marioFrom(port.validateRom(config.rom)), look: config.marioLook }));
   // The Characters page: the launcher's characters (character-roster.js), each made from the player's disc
   // the first time it is chosen, posed by its animations; the outfit worn is who the game starts as.
@@ -2866,7 +3376,26 @@ function registerHandlers() {
   });
   // Save states: files the game keeps in a savestates folder beside the memory card (src/savestates.js).
   const stateDirectory = () => savestates.stateDirectory(currentSaveDirectory());
+  ipcMain.handle('shared-levels', () => sharedLevelsState());
+  ipcMain.handle('shared-levels-latest', () => sharedLevelsLatest());
+  ipcMain.handle('shared-level-install', (_event, id) => exclusive('Download level', () => installSharedLevel(String(id))));
+  ipcMain.handle('level-zip-install', event => exclusive('Install level zip', () => installLevelZip(BrowserWindow.fromWebContents(event.sender))));
+  ipcMain.handle('level-file-install', event => exclusive('Install level file', () => installLevelFile(BrowserWindow.fromWebContents(event.sender))));
+  ipcMain.handle('shared-level-remove', (_event, id) => { sharedLevels.remove(levelsDirectory(), String(id)); return sharedLevelsState(); });
+  ipcMain.handle('shared-level-picture', (_event, id) => sharedLevels.picture(levelsDirectory(), path.join(app.getPath('userData'), 'level-pictures'), String(id), (url, options) => net.fetch(url, options)));
+  ipcMain.handle('open-shared-level-page', (_event, id) => {
+    const url = sharedLevels.pageUrl(String(id));
+    if (url) return shell.openExternal(url);
+  });
+  ipcMain.handle('open-shared-levels', () => {
+    fs.mkdirSync(levelsDirectory(), { recursive: true });
+    return shell.openPath(levelsDirectory());
+  });
   ipcMain.handle('native-mods', () => nativeModsState());
+  ipcMain.handle('ratings', () => ratingsState());
+  ipcMain.handle('ratings-sign-in', () => ratingsSignInNow());
+  ipcMain.handle('ratings-sign-out', () => { delete config.ratings; saveConfig(); return ratingsState(); });
+  ipcMain.handle('ratings-rate', (_event, kind, id, stars) => rateItem(String(kind), String(id), Number(stars)));
   ipcMain.handle('native-mods-latest', () => nativeModsLatest());
   ipcMain.handle('native-mods-news', () => modsNews());
   ipcMain.handle('native-mods-seen', () => markModsSeen());

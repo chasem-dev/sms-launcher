@@ -55,7 +55,7 @@ for (const [name, item] of Object.entries(pages)) if (!item.sub) $(item.nav).add
 window.smsShowPage = showPage;
 
 // Settings is one page with a tab per section; it reopens on the last one shown.
-const settingsTabs = ['gameplay', 'display', 'graphics', 'controls', 'manage', 'mods', 'launcher', 'credits'];
+const settingsTabs = ['gameplay', 'display', 'graphics', 'controls', 'manage', 'mods', 'levels', 'launcher', 'credits'];
 let settingsTab = 'gameplay';
 function showSettingsTab(name) {
   if (settingsTab === 'controls' && name !== 'controls') stopCapture();
@@ -69,6 +69,7 @@ function showSettingsTab(name) {
   if (name === 'controls') { renderBindings(); loadGcAdapter(); }
   if (name === 'launcher') loadUpdateChannels();
   if (name === 'mods') { markModsSeen(); loadNativeMods().then(markModsSeen); }
+  if (name === 'levels') loadSharedLevels();
 }
 for (const tab of settingsTabs) $(`tab-${tab}`).addEventListener('click', () => showSettingsTab(tab));
 // Credits' links open in the browser; the main process opens only the pages it knows (credits.js).
@@ -853,7 +854,7 @@ function refresh(data) {
     $(key).value = String(config.settings[key]);
   renderVolume();
   renderRanges();
-  for (const key of ['fullscreen', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'mouseCamera', 'closeCameraMouse', 'rawMouse', 'skipMovies', 'skipIntro', 'pauseTracker', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fxaa', 'hudEdges', 'textures', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode']) $(key).checked = config.settings[key];
+  for (const key of ['fullscreen', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'mouseCamera', 'closeCameraMouse', 'rawMouse', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fxaa', 'hudEdges', 'textures', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode']) $(key).checked = config.settings[key];
   renderTheme();
   keyBindings = config.settings.keyBindings || {};
   padBindings = config.settings.padBindings || {};
@@ -887,7 +888,7 @@ function refresh(data) {
   $('update-channel-note').hidden = data.portable;
   renderGameSource(data);
   renderVulkanFallback(data);
-  for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'graphicsPreset', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
+  for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'graphicsPreset', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
     $(key).disabled = Boolean(data.active);
   // Turning one off stays possible once on, whatever the game version.
   if (!platform.arches.includes('arm64') || rosettaEclipse || !features.appleSilicon && config.settings.arch !== 'arm64')
@@ -1243,7 +1244,7 @@ function settingsValue() {
     musicVolume: Number($('musicVolume').value), sfxVolume: Number($('sfxVolume').value),
     frameRate: Number($('frameRate').value), language: $('language').value, fullscreen: $('fullscreen').checked, fullscreenMode: $('fullscreenMode').value,
     exclusiveResolution: $('exclusiveResolution').value, display: $('display').value, vsync: $('vsync').value,
-    skipMovies: $('skipMovies').checked, skipIntro: $('skipIntro').checked, pauseTracker: $('pauseTracker').checked, radar: $('radar').checked, autoSave: $('autoSave').checked, heatHaze: $('heatHaze').checked, overlay: $('overlay').checked,
+    skipMovies: $('skipMovies').checked, skipIntro: $('skipIntro').checked, pauseTracker: $('pauseTracker').checked, specialShines: $('specialShines').checked, radar: $('radar').checked, autoSave: $('autoSave').checked, heatHaze: $('heatHaze').checked, overlay: $('overlay').checked,
     freeCamera: $('freeCamera').checked, cstickAim: $('cstickAim').checked, cstickOrbit: $('cstickOrbit').checked, backgroundInput: $('backgroundInput').checked, nintendoLayout: $('nintendoLayout').checked, cameraSpeed: Number($('cameraSpeed').value),
     mouseCamera: $('mouseCamera').checked, closeCameraMouse: $('closeCameraMouse').checked, mouseSensitivity: Number($('mouseSensitivity').value),
     rawMouse: $('rawMouse').checked,
@@ -2174,7 +2175,8 @@ function nativeModCredit(mod) {
   return credit;
 }
 
-function renderNativeMods({ mods }) {
+function renderNativeMods(state) {
+  lastNativeMods = state; const { mods } = state;
   if (!mods.length) {
     const empty = document.createElement('p'); empty.className = 'save-state-empty'; empty.textContent = 'No mods to offer yet.';
     $('native-mod-list').replaceChildren(empty);
@@ -2191,6 +2193,7 @@ function renderNativeMods({ mods }) {
     text.append(title);
     if (mod.author || mod.repository) text.append(nativeModCredit(mod));
     text.append(description, status);
+    const stars = ratingLine('mod', mod, $('native-mod-result')); if (stars) text.append(stars);
     const actions = document.createElement('span'); actions.className = 'binding-actions native-mod-actions';
     const button = (label, onClick, solid = false, needsGame = false) => {
       const item = document.createElement('button'); item.className = solid ? 'solid' : 'subtle'; item.textContent = label;
@@ -2232,6 +2235,7 @@ function renderNativeMods({ mods }) {
 }
 
 async function loadNativeMods(check = false) {
+  if (check || !ratingsInfo) loadRatings();
   try {
     renderNativeMods(await window.sms.nativeMods());
     if (check || !nativeModReleases) {
@@ -2261,6 +2265,173 @@ $('native-mods-check').addEventListener('click', async () => {
   $('native-mod-result').textContent = '';
 });
 $('open-native-mods').addEventListener('click', () => window.sms.openNativeMods().catch(showError));
+
+// --- Ratings (src/ratings.js): stars under each mod and level. Rating one signs in with Discord the first time.
+let ratingsInfo = null; // {available, name, summary: {"mod:id": {average, count}}, mine: {"mod:id": stars}}
+let lastNativeMods = null, lastSharedLevels = null;
+function ratingsRerender() {
+  if (lastNativeMods) renderNativeMods(lastNativeMods);
+  if (lastSharedLevels) renderSharedLevels(lastSharedLevels);
+  for (const id of ['native-mod-ratings', 'shared-level-ratings']) {
+    const line = $(id);
+    line.hidden = !ratingsInfo?.available;
+    if (line.hidden) continue;
+    if (ratingsInfo.name) {
+      const out = document.createElement('button'); out.className = 'link-button'; out.textContent = 'Sign out';
+      out.addEventListener('click', async () => {
+        try { ratingsInfo = await window.sms.ratingsSignOut(); ratingsRerender(); } catch (error) { showError(error); }
+      });
+      line.replaceChildren(`Rating as ${ratingsInfo.name} (Discord). `, out);
+    } else {
+      const sign = document.createElement('button'); sign.className = 'link-button'; sign.textContent = 'Sign in with Discord';
+      sign.addEventListener('click', async () => {
+        sign.disabled = true;
+        line.replaceChildren('Finish signing in with Discord in your browser…');
+        try { ratingsInfo = await window.sms.ratingsSignIn(); } catch (error) { showError(error); }
+        ratingsRerender();
+      });
+      line.replaceChildren('Rate what you have downloaded with the stars, one vote each per Discord account. ', sign);
+    }
+  }
+}
+async function loadRatings() {
+  try { ratingsInfo = await window.sms.ratings(); } catch (_) { ratingsInfo = null; }
+  ratingsRerender();
+}
+function ratingLine(kind, entry, result) {
+  if (!ratingsInfo?.available) return null;
+  const key = `${kind}:${entry.id}`, all = ratingsInfo.summary?.[key], own = ratingsInfo.mine?.[key] || 0;
+  const line = document.createElement('span'); line.className = 'rating-line';
+  const stars = document.createElement('span'); stars.className = 'rating-stars';
+  const shown = Math.round(all?.average || 0), list = [];
+  for (let n = 1; n <= 5; n++) {
+    const star = document.createElement('button'); star.type = 'button'; star.className = 'rating-star'; star.textContent = '\u2605';
+    star.classList.toggle('on', n <= shown);
+    star.setAttribute('aria-label', `${n} of 5`);
+    if (entry.installed) {
+      star.title = own === n ? 'Take your rating back' : `Rate it ${n} of 5`;
+      star.addEventListener('mouseenter', () => list.forEach((other, i) => other.classList.toggle('hover', i < n)));
+      star.addEventListener('mouseleave', () => list.forEach(other => other.classList.remove('hover')));
+      star.addEventListener('click', async () => {
+        list.forEach(other => { other.disabled = true; });
+        result.textContent = ratingsInfo.name ? 'Rating…' : 'Sign in with Discord in your browser to rate…';
+        try {
+          ratingsInfo = await window.sms.rate(kind, entry.id, own === n ? 0 : n);
+          result.textContent = own === n ? `Your rating of ${entry.name} taken back.` : `You rated ${entry.name} ${n} of 5.`;
+        } catch (error) { result.textContent = ''; showError(error); }
+        ratingsRerender();
+      });
+    } else { star.disabled = true; star.title = `Download the ${kind} to rate it`; }
+    list.push(star);
+  }
+  stars.append(...list);
+  const text = document.createElement('small');
+  text.textContent = (all ? `${all.average.toFixed(1)} (${all.count} ${all.count === 1 ? 'rating' : 'ratings'})` : 'No ratings yet')
+    + (own ? ` \u00b7 your rating ${own}` : '');
+  line.append(stars, text);
+  return line;
+}
+
+// --- Levels (src/shared-levels.js): custom levels to download, built from the player's own disc.
+let sharedLevelReleases = null; // each level's newest release, asked once a session (or on Check for updates)
+const sharedLevelPictures = new Map(); // each level's picture (a data URL), or null for none
+function renderSharedLevels(state) {
+  lastSharedLevels = state; const { levels } = state;
+  if (!levels.length) {
+    const empty = document.createElement('p'); empty.className = 'save-state-empty'; empty.textContent = 'No levels to offer yet.';
+    $('shared-level-list').replaceChildren(empty);
+    return;
+  }
+  $('shared-level-list').replaceChildren(...levels.map(level => {
+    const release = sharedLevelReleases?.[level.id], latest = release && !release.error ? release.version : null;
+    const row = document.createElement('div'); row.className = 'native-mod-row shared-level-row';
+    // its picture: the installed level's own, else its repository's (fetched by the launcher)
+    const shot = document.createElement('img'); shot.className = 'shared-level-picture'; shot.alt = ''; shot.hidden = true;
+    const known = sharedLevelPictures.get(level.id);
+    if (known) shot.src = known, shot.hidden = false;
+    else if (known === undefined && window.sms.sharedLevelPicture) {
+      sharedLevelPictures.set(level.id, null);
+      window.sms.sharedLevelPicture(level.id).then(url => {
+        sharedLevelPictures.set(level.id, url || null);
+        if (url) shot.src = url, shot.hidden = false;
+      }).catch(() => {});
+    }
+    row.append(shot);
+    const text = document.createElement('span'); text.className = 'save-state-text native-mod-text';
+    const title = document.createElement('strong'); title.textContent = level.name;
+    const credit = nativeModCredit({ ...level, repository: level.repository });
+    const link = credit.querySelector('a');
+    if (link) link.replaceWith(Object.assign(link.cloneNode(true), { onclick: event => { event.preventDefault(); window.sms.openSharedLevelPage(level.id).catch(showError); } }));
+    const description = document.createElement('small'); description.className = 'native-mod-description'; description.textContent = level.description || '';
+    const status = document.createElement('small');
+    status.textContent = level.installed
+      ? (level.installed.downloaded ? `Version ${level.installed.version || '?'}${latest && newerVersion(latest, level.installed.version) ? ` · ${latest} available` : ''}` : 'Your own (from the World editor or a zip)')
+        + (level.installed.levels ? ` · ${level.installed.levels.length} levels: ${level.installed.levels.join(', ')}` : '')
+      : release?.error || (latest ? `Version ${latest} to download` : 'Not downloaded');
+    text.append(title);
+    if (level.author || level.repository) text.append(credit);
+    text.append(description, status);
+    const stars = ratingLine('level', level, $('shared-level-result')); if (stars) text.append(stars);
+    const actions = document.createElement('span'); actions.className = 'binding-actions native-mod-actions';
+    const button = (label, onClick, solid = false) => {
+      const item = document.createElement('button'); item.className = solid ? 'solid' : 'subtle'; item.textContent = label;
+      item.addEventListener('click', async () => {
+        item.disabled = true;
+        try { await onClick(); } catch (error) { $('shared-level-result').textContent = ''; showError(error); } finally { item.disabled = false; }
+      });
+      return item;
+    };
+    const install = async verb => {
+      $('shared-level-result').textContent = `Downloading and building ${level.name}…`;
+      renderSharedLevels(await window.sms.installSharedLevel(level.id));
+      $('shared-level-result').textContent = `${level.name} ${verb}. Play it from Map Teleport's Custom levels page.`;
+    };
+    if (level.installed) {
+      if ((level.repository || level.download) && latest && level.installed.downloaded && newerVersion(latest, level.installed.version)) actions.append(button('Update', () => install('updated'), true));
+      actions.append(button('Remove', async () => {
+        if (!level.installed.downloaded && !confirm(`Remove ${level.name}? It's your own: export it from the World editor or install its zip again to put it back.`)) return;
+        renderSharedLevels(await window.sms.removeSharedLevel(level.id));
+        $('shared-level-result').textContent = `${level.name} removed.`;
+      }));
+    } else if (level.repository || level.download) actions.append(button('Download', () => install('downloaded'), true));
+    row.append(text, actions);
+    return row;
+  }));
+}
+async function loadSharedLevels(check = false) {
+  if (check || !ratingsInfo) loadRatings();
+  try {
+    renderSharedLevels(await window.sms.sharedLevels());
+    if (check || !sharedLevelReleases) {
+      sharedLevelReleases = await window.sms.sharedLevelsLatest();
+      renderSharedLevels(await window.sms.sharedLevels());
+    }
+  } catch (error) { showError(error); }
+}
+$('shared-levels-check').addEventListener('click', async () => {
+  $('shared-level-result').textContent = 'Checking…';
+  await loadSharedLevels(true);
+  $('shared-level-result').textContent = '';
+});
+$('open-shared-levels').addEventListener('click', () => window.sms.openSharedLevels().catch(showError));
+$('install-level-file').addEventListener('click', async () => {
+  try {
+    $('shared-level-result').textContent = 'Installing…';
+    const state = await window.sms.installLevelFile();
+    if (!state) { $('shared-level-result').textContent = ''; return; }
+    renderSharedLevels(state);
+    $('shared-level-result').textContent = `Installed ${state.installedIds.join(', ')}. Play it from Map Teleport's Custom levels page.`;
+  } catch (error) { $('shared-level-result').textContent = ''; showError(error); }
+});
+$('install-level-zip').addEventListener('click', async () => {
+  try {
+    $('shared-level-result').textContent = 'Installing…';
+    const state = await window.sms.installLevelZip();
+    if (!state) { $('shared-level-result').textContent = ''; return; }
+    renderSharedLevels(state);
+    $('shared-level-result').textContent = `Installed ${state.installedIds.join(', ')}. Play it from Map Teleport's Custom levels page.`;
+  } catch (error) { $('shared-level-result').textContent = ''; showError(error); }
+});
 
 function renderSaveStates({ states }) {
   $('save-state-help').textContent = saveStateHelp();
@@ -2317,7 +2488,7 @@ $('import-save-state').addEventListener('click', async () => {
 $('open-save-states').addEventListener('click', () => window.sms.openSaveStates().catch(showError));
 $('open-custom-textures').addEventListener('click', () => window.sms.openCustomTextures().catch(showError));
 $('open-custom-cutscenes').addEventListener('click', () => window.sms.openCustomCutscenes().catch(showError));
-for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
+for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
   $(key).addEventListener('change', saveSettings);
 for (const key of ['volume', 'musicVolume', 'sfxVolume']) $(key).addEventListener('input', renderVolume);
 for (const key of ['cameraSpeed', 'mouseSensitivity', 'sharpen', 'brightness']) $(key).addEventListener('input', renderRanges);

@@ -124,6 +124,7 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
     heatHaze: input.heatHaze !== false,
     // The pause menu's Shine and blue coin tracker; on unless turned off (Eclipse has its own instead).
     pauseTracker: input.pauseTracker !== false,
+    specialShines: input.specialShines !== false,
     // The radar: a map of the stage around Mario with its Shines and blue coins; off unless turned on.
     radar: Boolean(input.radar),
     // Auto save: the game saves by itself after Shines and blue coins instead of asking; on unless turned off.
@@ -602,6 +603,7 @@ function buildEnvironment(settings, disc, root, { customTextures = null, customC
     SMS_FLUDD_TRIGGER: String(settings.fluddTrigger ?? 0),
     SMS_HEAT_HAZE: settings.heatHaze === false ? '0' : '1',
     SMS_PAUSE_TRACKER: settings.pauseTracker === false ? '0' : '1',
+    SMS_SPECIAL_SHINES: settings.specialShines === false ? '0' : '1',
     SMS_RADAR: settings.radar ? '1' : '0',
     SMS_AUTO_SAVE: settings.autoSave === false ? '0' : '1',
     SMS_BUTTON_PROMPTS: prompts.normalizeStyle(settings.buttonPrompts),

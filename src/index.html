@@ -153,6 +153,8 @@
       <div class="world-toolbar">
         <label class="world-level-picker"><span>Stage</span><select id="world-level" aria-label="Stage to edit"></select></label>
         <input id="world-name" class="world-name" type="text" maxlength="60" spellcheck="false" aria-label="Level name">
+        <label id="world-part-row" class="world-level-picker world-part-picker" title="The level itself, or one of its own levels that its stage exits lead to (an interior, a secret level)" hidden><span>Part</span><select id="world-part" aria-label="Part of the level to edit"></select><button id="world-part-remove" type="button" class="subtle danger world-picker-button" title="Remove this part from the level, with everything in it" hidden>✕</button></label>
+        <label id="world-episode-row" class="world-level-picker world-episode-picker"><span>Episode</span><select id="world-episode" aria-label="Episode to edit"></select><button id="world-episode-up" type="button" class="subtle world-picker-button" title="Move this episode up in the episode select: its objects, pieces and parts go with it">▲</button><button id="world-episode-down" type="button" class="subtle world-picker-button" title="Move this episode down in the episode select: its objects, pieces and parts go with it">▼</button></label>
         <div class="world-tools" role="group" aria-label="Tools">
           <button class="world-tool" data-world-tool="select" title="Select and move (V). Drag to move along the ground, Shift-drag to raise or lower, R to turn.">Select</button>
           <button class="world-tool" data-world-tool="paint" title="Paint the stage's ground with textures or ground types (B)">Paint</button>
@@ -168,6 +170,7 @@
         <button id="world-play" class="solid world-play" title="Export the level and start the game straight in it, on a memory card of its own (your saves aren't touched)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z"/></svg>Play in game</button>
         <div id="world-open-menu" class="world-menu world-open-menu" popover></div>
         <div id="world-export-menu" class="world-menu world-export-menu" popover>
+          <button class="world-menu-item" data-world-export="level"><strong>Custom level (install)</strong><small>Puts it in the game as a level of its own, with its own Shines, to play from Map Teleport's Custom levels page.</small></button>
           <button class="world-menu-item" data-world-export="szs"><strong>Stage archive (.szs)</strong><small>The whole stage as the game stores it in data/scene, with your scene, ground and any models it now needs.</small></button>
           <button class="world-menu-item" data-world-export="scene-bin"><strong>Scene file (scene.bin)</strong><small>Just the stage's object list, for other Sunshine modding tools.</small></button>
           <button class="world-menu-item" data-world-export="collision"><strong>Ground file (map.col)</strong><small>The stage's collision with your painted ground types and what you built.</small></button>
@@ -193,7 +196,7 @@
           <p id="world-copy-hint" class="world-hint" hidden>Copying: drag a box over part of the stage, such as a building, then click where the copy goes. <kbd>Esc</kbd> to stop.</p>
           <p id="world-place-hint" class="world-hint" hidden>Placing <strong id="world-place-name"></strong>: click the stage. Shift-click to keep placing, Alt+scroll to turn, Esc to stop.</p>
           <p id="world-walk-hint" class="world-hint" hidden>Walking: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>Shift</kbd> run, <kbd>Space</kbd> jump, drag to look, scroll to zoom, <kbd>Esc</kbd> to stop. A controller works too. The stage's ground and what you built are solid here, not its objects.</p>
-          <p class="world-help"><span id="world-help-camera">Right-drag to look · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly, <kbd>Q</kbd>/<kbd>E</kbd> down/up, <kbd>Shift</kbd> faster · scroll to move · middle-drag to pan</span><span id="world-help-selection" hidden>Drag an arrow to move along it, a square to slide, the ring to turn · hold <kbd>Ctrl</kbd> to snap · <kbd>F</kbd> look at it · <kbd>Esc</kbd> deselect</span></p>
+          <p class="world-help"><span id="world-help-camera">Right-drag to look · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly, <kbd>Q</kbd>/<kbd>E</kbd> down/up, <kbd>Shift</kbd> faster · scroll to move · middle-drag to pan</span><span id="world-help-selection" hidden>Drag an arrow to move along it, a square to slide, the ring to turn · hold <kbd>Ctrl</kbd> to snap · <kbd>Ctrl</kbd>+click adds to it · <kbd>Ctrl</kbd><kbd>C</kbd>/<kbd>V</kbd> copy, paste · <kbd>F</kbd> look at it · <kbd>Esc</kbd> deselect</span></p>
           <p id="world-flash" class="world-flash" role="status" hidden></p>
           <p id="world-gizmo-readout" class="world-gizmo-readout" hidden></p>
         </div>
@@ -221,11 +224,36 @@
             <label class="world-texture-pick"><img id="world-build-side-swatch" alt=""><span>Sides</span><select id="world-build-side" aria-label="Texture on the sides"></select></label>
             <div class="world-build-actions"><button id="world-copy-piece" class="subtle" title="Drag a box over part of the stage, such as a building, to place copies of it">Copy part of the stage</button><button id="world-empty-stage" class="subtle" title="Take away the stage's ground, buildings and objects, keeping its sea and sky">Start from an empty stage</button></div>
             <p class="helper">Whole buildings from Delfino are in the catalog under Stage pieces.</p>
+            <button id="world-model-add" class="subtle" title="A binary glTF (.glb) or OBJ (.obj, with its .mtl and pictures beside it) model">Add your own 3D model…</button>
+            <p class="helper">Your models are listed in the catalog under Your models. They stand still: scenery to look at and walk on.</p>
+          </div>
+          <div id="world-own-panel" class="world-panel" hidden>
+            <h2>Your textures</h2>
+            <p class="helper">Use your own pictures (PNG or JPEG) to paint and build with. They're saved in the level file, so they go wherever it goes.</p>
+            <button id="world-texture-add" class="subtle">Add your own texture…</button>
+            <div id="world-texture-own" class="world-texture-own" hidden>
+              <div class="world-texture-own-head"><img id="world-texture-own-image" alt=""><small id="world-texture-own-size"></small></div>
+              <label class="world-field"><span>Name</span><input id="world-texture-name" maxlength="40" spellcheck="false"></label>
+              <label class="world-field"><span>Listed with</span><select id="world-texture-group"></select></label>
+              <label class="world-field"><span>Footsteps</span><select id="world-texture-ground"></select></label>
+              <label class="world-range"><span>One repeat across <b id="world-texture-tile-value"></b></span><input id="world-texture-tile" type="range" min="100" max="4000" step="50"></label>
+              <label class="world-check"><input id="world-texture-cutout" type="checkbox"><span>See-through where the picture is</span></label>
+              <button id="world-texture-remove" class="subtle danger">Remove this texture</button>
+            </div>
           </div>
           <div class="world-panel">
             <div id="world-inspector-empty">
               <h2>Stage</h2>
               <p id="world-level-info" class="helper"></p>
+              <div id="world-budget" class="world-budget" aria-live="polite">
+                <h3>Budget</h3>
+                <p class="helper">The game holds up to 65,536 corners in a stage model, and 32,767 in its ground. Big models can go in model files of their own, which have their own. A solid one placed once keeps its ground in a file of its own too, with its own 32,767.</p>
+                <div id="world-budget-rows" class="world-budget-rows"></div>
+                <p id="world-budget-note" class="helper world-note" hidden></p>
+              </div>
+              <label class="world-check" title="Mario has no FLUDD here, as in the secret levels; he has it back leaving. In a level with episodes, for the episode shown (a part: every episode's). Needs a game with custom levels' no_fludd"><input id="world-no-fludd" type="checkbox"><span>No FLUDD here</span></label>
+              <label class="world-field"><span>Sun</span><select id="world-sun" aria-label="Where the sun stands"><option value="">As the stage has it</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon (3 pm)</option><option value="evening">Evening</option></select></label>
+              <p id="world-wires-info" class="helper" hidden></p>
               <label class="switch world-switch"><span><strong>Show ground types</strong><small>Colours the ground by type. Always on while painting.</small></span><input id="world-show-ground" type="checkbox"><i></i></label>
               <button id="world-revert" class="text-button">Undo every change to this stage</button>
             </div>
@@ -234,19 +262,95 @@
               <p id="world-inspector-note" class="helper world-note" hidden></p>
               <div class="world-vector"><span>Position</span><input id="world-pos-x" aria-label="Position X"><input id="world-pos-y" aria-label="Position Y"><input id="world-pos-z" aria-label="Position Z"></div>
               <div class="world-vector"><span>Rotation°</span><input id="world-rot-x" aria-label="Rotation X"><input id="world-rot-y" aria-label="Rotation Y"><input id="world-rot-z" aria-label="Rotation Z"></div>
+              <label id="world-obj-name-row" class="world-field" hidden title="A mod finds what it adds by this name, such as Santa or Gingerbread 1 for Christmas Additions"><span>Name</span><input id="world-obj-name" maxlength="40" placeholder="For mods (Santa, Gingerbread 1)" aria-label="Its name in the stage, for mods"></label>
+              <label id="world-shine-appear-row" class="world-field" hidden title="Whether the Shine is there from the start, or comes out once Mario has 100 coins, or all 8 red coins, in the stage"><span>Appears</span><select id="world-shine-appear"><option value="always">Always there</option><option value="coins100">After 100 coins</option><option value="redcoins">After 8 red coins</option></select></label>
               <div id="world-scale-row" class="world-vector"><span>Scale</span><input id="world-scl-x" aria-label="Scale X"><input id="world-scl-y" aria-label="Scale Y"><input id="world-scl-z" aria-label="Scale Z"></div>
               <div id="world-piece-fields" hidden>
                 <div class="world-vector"><span>Size</span><input id="world-size-x" aria-label="Width"><input id="world-size-y" aria-label="Height"><input id="world-size-z" aria-label="Depth"></div>
                 <label class="world-texture-pick"><img id="world-piece-top-swatch" alt=""><span>Top</span><select id="world-piece-top" aria-label="Texture on top"></select></label>
                 <label class="world-texture-pick"><img id="world-piece-side-swatch" alt=""><span>Sides</span><select id="world-piece-side" aria-label="Texture on the sides"></select></label>
               </div>
-              <div class="world-actions"><button id="world-focus" class="subtle" title="Look at it (F)">Look at</button><button id="world-drop" class="subtle" title="Put it on the ground below">Drop to ground</button><button id="world-duplicate" class="subtle" title="Duplicate (Ctrl+D)">Duplicate</button><button id="world-reset" class="subtle" title="Put it back where the game had it">Reset</button><button id="world-delete" class="subtle danger" title="Delete (Del)">Delete</button></div>
+              <div id="world-piece-episodes" class="world-piece-episodes" hidden title="The episodes it's in: in the others the stage doesn't have it at all, not even its ground">
+                <h3>In episodes</h3>
+                <div id="world-piece-episodes-list"></div>
+              </div>
+              <div id="world-model-fields" class="world-model-fields" hidden>
+                <label id="world-piece-name-row" class="world-field" hidden title="This piece's name in the catalog, under Your models (every copy of it there has this name)"><span>Piece name</span><input id="world-piece-name" type="text" maxlength="60" spellcheck="false"></label>
+                <label class="world-check"><input id="world-model-solid" type="checkbox"><span>Solid: Mario stands on it and bumps into it</span></label>
+                <label class="world-field"><span>Footsteps</span><select id="world-model-ground"></select></label>
+                <label class="world-check" title="Up to 5 models a level, each with its own 65,536 corners. Every copy of this model goes in that file."><input id="world-model-separate" type="checkbox"><span>Own model file (for big models)</span></label>
+                <p id="world-model-separate-note" class="helper" hidden></p>
+                <button id="world-model-remove" class="subtle danger">Remove this model from the level</button>
+              </div>
+              <div id="world-retexture" class="world-retexture" hidden>
+                <h3>Textures</h3>
+                <p class="helper">Give its textures your own pictures. Everything in this level that uses the same model changes too, such as every Pianta of that kind. Save a texture first to paint over it, so your picture lines up.</p>
+                <div id="world-retexture-list" class="world-retexture-list"></div>
+              </div>
+              <div class="world-actions"><button id="world-focus" class="subtle" title="Look at it (F)">Look at</button><button id="world-drop" class="subtle" title="Put it on the ground below">Drop to ground</button><button id="world-duplicate" class="subtle" title="Duplicate (Ctrl+D)">Duplicate</button><button id="world-reset" class="subtle" title="Put it back where the game had it">Reset</button><button id="world-hide" class="subtle" title="Hide it here in the editor only: the game still has it. Hidden things are listed under In this stage">Hide</button><button id="world-episode-own" class="subtle" title="The episode select shows this episode as done once this Shine is got" hidden>Make it this episode's Shine</button><button id="world-delete" class="subtle danger" title="Delete (Del); Ctrl+A selects everything, Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes">Delete</button></div>
             </div>
           </div>
           <div class="world-panel world-outline-panel">
             <div class="world-outline-head"><h2>In this stage</h2><small id="world-outline-count"></small></div>
             <input id="world-outline-search" class="world-search" type="search" placeholder="Find in this stage" spellcheck="false" aria-label="Find an object in this stage">
             <div id="world-outline" class="world-outline"></div>
+            <div id="world-hidden" class="world-hidden" hidden>
+              <div class="world-outline-head"><h3>Not shown here</h3><small id="world-hidden-count"></small></div>
+              <p class="helper">Hidden in the editor, or pieces in other episodes only. The game still has what's hidden.</p>
+              <div id="world-hidden-list" class="world-hidden-list"></div>
+              <button id="world-hidden-all" class="subtle">Show all hidden</button>
+            </div>
+          </div>
+          <div id="world-level-panel" class="world-panel world-level-panel">
+            <div class="world-episodes">
+              <h3>Level</h3>
+              <p class="helper">What Map Teleport's Custom levels page shows for it once it's installed.</p>
+              <label class="world-field"><span>Author</span><input id="world-author" type="text" maxlength="40" spellcheck="false" placeholder="Your name"></label>
+              <label class="world-field"><span>About it</span><textarea id="world-description" rows="3" maxlength="200" placeholder="A line or two about the level"></textarea></label>
+              <img id="world-picture" class="world-picture" alt="The level's picture" hidden>
+              <p id="world-picture-none" class="helper">No picture taken: exporting it as a custom level takes one from Mario's start.</p>
+              <div class="world-row">
+                <button id="world-picture-take" class="subtle" title="The level's picture, as the 3D view shows it now">Take level picture</button>
+                <button id="world-picture-remove" class="subtle danger">Remove picture</button>
+              </div>
+              <div id="world-built-on-row" hidden>
+                <label class="world-field" title="The stage the plain level is built on: its enemies and objects are the ones that work when placed"><span>Built on</span><select id="world-built-on"></select></label>
+              </div>
+              <label class="world-check" title="Off unless you need it"><input id="world-stage-objects" type="checkbox"><span>Make the stage's own objects work</span></label>
+              <p class="helper">Loads what this stage's objects need in a custom level (Bianco Hills' windmills and other objects of its own) and leaves out its events whose objects you removed (its Gatekeeper). Needs the game from December 4 or newer.</p>
+              <h3>Mods it needs</h3>
+              <p class="helper">A player without these mods (or with an older version than the one given) can't enter the level from Map Teleport's Custom levels page, which says what's missing. Leave the version empty for any version.</p>
+              <div id="world-requires" class="world-requires"></div>
+              <label class="world-field"><span>Add</span><select id="world-requires-add"></select></label>
+            </div>
+            <div id="world-episodes" class="world-episodes">
+              <h3>Episode</h3>
+              <p class="helper">Every episode shares the map you build (a piece can be left out of some: select it, In episodes), and has its own name and objects: its own Shine, enemies, people and Mario's start. A custom level's episode select offers them in order, each once the Shine of the one before is got.</p>
+              <label class="world-field"><span>Name</span><input id="world-episode-name" type="text" maxlength="60" spellcheck="false"></label>
+              <label class="world-field" title="The Shine the episode select shows as got or not for this episode"><span>Its Shine</span><select id="world-episode-shine"></select></label>
+              <div class="world-row">
+                <button id="world-episode-new" class="subtle" title="A new episode with a copy of this one's objects">New episode</button>
+                <button id="world-episode-remove" class="subtle danger">Remove this episode</button>
+              </div>
+            </div>
+            <div id="world-parts-section" class="world-episodes">
+              <h3>Parts</h3>
+              <p class="helper">The level's own levels, such as an interior or a secret level, each built on a stage of its own. A stage exit leads into one: Part, at the top, edits it.</p>
+              <div id="world-parts-list" class="world-parts-list"></div>
+              <label class="world-field"><span>New part on</span><select id="world-part-base" aria-label="The stage a new part is built on"></select></label>
+              <label class="world-field"><span>Its name</span><input id="world-part-name" type="text" maxlength="40" spellcheck="false" placeholder="Name of the new part"></label>
+              <label class="world-check" title="Its ground, buildings and objects gone (its sea and sky stay), to build your own"><input id="world-part-plain" type="checkbox"><span>Start from an empty stage</span></label>
+              <button id="world-part-add" class="subtle">Add part</button>
+            </div>
+            <div id="world-stages" class="world-episodes">
+              <h3>Stages</h3>
+              <p class="helper">What the game plays the level as: each episode, then each different version of its parts (the episodes that have a part the same share one). <span id="world-stages-room"></span></p>
+              <div id="world-stages-list" class="world-stages-list"></div>
+              <div class="world-row">
+                <label class="world-field"><span>Own version of</span><select id="world-stage-part" aria-label="The part this episode gets its own version of"></select></label>
+                <button id="world-stage-own" class="subtle" title="This episode gets its own version of the part, to change without changing the other episodes'. One more stage">For this episode</button>
+              </div>
+            </div>
           </div>
         </aside>
       </div>
@@ -323,6 +427,7 @@
           <button id="tab-controls" class="settings-tab" role="tab" aria-controls="pane-controls" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6.5h8a4 4 0 0 1 3.9 4.8l-.6 3a2 2 0 0 1-3.4 1L12 13.5H8l-1.9 1.8a2 2 0 0 1-3.4-1l-.6-3A4 4 0 0 1 6 6.5z"/><path d="M6.5 9v3M5 10.5h3M12.5 9.5h.1M14.5 11.5h.1"/></svg>Controls</button>
           <button id="tab-manage" class="settings-tab" role="tab" aria-controls="pane-manage" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12M4 10h12M4 16h12"/><circle cx="8" cy="4" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="7" cy="16" r="2"/></svg>Manage game</button>
           <button id="tab-mods" class="settings-tab" role="tab" aria-controls="pane-mods" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6.5h3.2a1.8 1.8 0 1 1 3.6 0H14v3.2a1.8 1.8 0 1 1 0 3.6V16.5H10.8a1.8 1.8 0 1 0-3.6 0H4v-3.2a1.8 1.8 0 1 0 0-3.6z"/></svg>Mods<i id="mods-new" class="tab-dot" title="New mods" hidden></i></button>
+          <button id="tab-levels" class="settings-tab" role="tab" aria-controls="pane-levels" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16.5 8 7l3 5 2-3 4 7.5z"/><path d="M13.5 6.5a1.5 1.5 0 1 0 0-.01z"/></svg>Levels</button>
           <button id="tab-launcher" class="settings-tab" role="tab" aria-controls="pane-launcher" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg>Launcher</button>
           <button id="tab-credits" class="settings-tab" role="tab" aria-controls="pane-credits" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5S3.5 12.7 3.5 8.3A3.4 3.4 0 0 1 10 6.6a3.4 3.4 0 0 1 6.5 1.7c0 4.4-6.5 8.2-6.5 8.2z"/></svg>Credits</button>
         </nav>
@@ -339,6 +444,7 @@
               <label class="switch"><span><strong>Skip cutscenes</strong><small>Skips every movie, including the intro.</small></span><input id="skipMovies" type="checkbox"><i></i></label>
               <label class="switch"><span><strong>Skip intro</strong><small>Starts at the title screen, without the Nintendo and Dolby logos or the opening movie.</small></span><input id="skipIntro" type="checkbox"><i></i></label>
               <label class="switch"><span><strong>Pause menu tracker</strong><small>Shine Sprites and blue coins for each area in the pause menu; L and R switch areas.</small></span><input id="pauseTracker" type="checkbox"><i></i></label>
+              <label class="switch"><span><strong>Special Shines on the HUD</strong><small>Custom levels' Shines, on a row of their own for a moment as you get one.</small></span><input id="specialShines" type="checkbox"><i></i></label>
               <label class="switch"><span><strong>Radar</strong><small>A map of the area around Mario at the top right, with its Shine Sprites and blue coins.</small></span><input id="radar" type="checkbox"><i></i></label>
               <label class="switch"><span><strong>Auto Save</strong><small>Saves by itself after Shine Sprites and blue coins instead of asking, with a Shine at the bottom left while it saves. Super Mario Eclipse has its own Save Prompts setting.</small></span><input id="autoSave" type="checkbox"><i></i></label>
               <label class="field range-field"><span><strong>Volume</strong><output id="volume-value" for="volume">100%</output></span><input id="volume" type="range" min="0" max="100" step="5" aria-label="Game volume"></label>
@@ -478,9 +584,21 @@
             <h2 class="group-title">Mods</h2>
             <div class="settings-group native-mods">
               <p class="row-note lead">Mods add to the game. Download one here and switch it on or off; its own settings are in the game's Mods menu (F1). Changes take effect the next time the game starts.</p>
+              <p id="native-mod-ratings" class="helper ratings-account" hidden></p>
               <div id="native-mod-list" class="native-mod-list"></div>
               <div class="actions"><button class="subtle" id="native-mods-check">Check for updates</button><button class="subtle" id="open-native-mods">Open mods folder</button></div>
               <p id="native-mod-result" class="helper" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <section id="pane-levels" class="settings-pane" role="tabpanel" aria-labelledby="tab-levels" hidden>
+            <h2 class="group-title">Levels</h2>
+            <div class="settings-group native-mods">
+              <p class="row-note lead">Custom levels: made with the World editor (downloading one builds it from your own game, so no game files are shared), or finished levels from a zip, such as the Arcade 2 levels. Play them from Map Teleport's Custom levels page (Y on its map), in a game with custom levels.</p>
+              <p id="shared-level-ratings" class="helper ratings-account" hidden></p>
+              <div id="shared-level-list" class="native-mod-list"></div>
+              <div class="actions"><button class="subtle" id="shared-levels-check">Check for updates</button><button class="subtle" id="install-level-zip">Install a level zip</button><button class="subtle" id="install-level-file">Install a level file</button><button class="subtle" id="open-shared-levels">Open levels folder</button></div>
+              <p id="shared-level-result" class="helper" role="status" aria-live="polite"></p>
+              <p class="helper">To share your own level: Export, Level file (.smsworld), then attach that file to a release of a GitHub repository of yours and ask for it to be added to the list.</p>
             </div>
           </section>
           <section id="pane-credits" class="settings-pane" role="tabpanel" aria-labelledby="tab-credits" hidden>

@@ -158,12 +158,36 @@ class BmdEdit {
   addVertex(attr, values) {
     const array = this.arrays.get(attr);
     if (!array) throw new Error(`This model has no vertex array for attribute ${attr}.`);
+    // The same value added again shares its entry: indices are 16 bits.
+    const element = encodeElement(array.format, values), key = element.toString('latin1');
+    array.known ||= new Map();
+    if (array.known.has(key)) return array.known.get(key);
     const index = array.count + array.added.length;
-    if (index > 0xffff) throw new Error('The stage model is too big to add more to.');
-    array.added.push(encodeElement(array.format, values));
+    if (index > 0xffff) throw new Error('The stage model is too big to add more to: use fewer or simpler models and pieces.');
+    array.added.push(element);
+    array.known.set(key, index);
     return index;
   }
   hasArray(attr) { return this.arrays.has(attr); }
+  // Each vertex array's entries now (of the 65,536 its 16-bit indexes reach), by attribute.
+  usage() {
+    const out = {};
+    for (const [attr, array] of this.arrays) out[attr] = array.count + array.added.length;
+    return out;
+  }
+  // Empties every vertex array, for a model of only what's added next (its shapes must
+  // all be emptied first); `float` attributes change to floats, past 16-bit fixed point's reach.
+  clearVertices(float = []) {
+    for (const [attr, array] of this.arrays) {
+      if (float.includes(attr) && array.format.type !== 4) {
+        array.format = { ...array.format, type: 4, frac: 0 };
+        array.size = elementSize(array.format);
+        const f = this.formats.find(x => x.attr === attr);
+        if (f) Object.assign(f, { type: 4, frac: 0, changed: true });
+      }
+      Object.assign(array, { bytes: Buffer.alloc(0), count: 0, added: [], known: new Map() });
+    }
+  }
 
   readDraw(drw) {
     this.drw = drw;
@@ -315,7 +339,12 @@ class BmdEdit {
   // cut away (grass fringes), as GX_GEQUAL 128 AND GX_LEQUAL 255.
   cloneMaterial(template, { texture = null, name = null, cutout = false } = {}) {
     const row = this.materialRow(template);
-    if (cutout) row.writeUInt16BE(this.alphaCompare([6, 128, 0, 3, 255]), 0x146);
+    if (cutout) {
+      row.writeUInt16BE(this.alphaCompare([6, 128, 0, 3, 255]), 0x146);
+      // and the depth test after the texture (z comp loc off): before it, the cut-away pixels still
+      // wrote their depth, hiding what is drawn behind them later (a slit of sky behind a vine)
+      row[0x05] = this.zCompLoc(0);
+    }
     if (texture !== null) {
       const table = this.matTables[15];
       const slot = Math.floor(table.bytes.length / 2) + table.extra.length;
@@ -336,6 +365,18 @@ class BmdEdit {
 
   // An alpha compare entry (comp0, ref0, op, comp1, ref1): the table's own if
   // it has one, else one added.
+  // MAT3's z comp loc table: one byte an entry (1 depth test before texturing, 0 after), then padding
+  zCompLoc(value) {
+    const table = this.matTables[27];
+    if (!table) return 0;
+    let count = 0;
+    while (count < table.bytes.length && table.bytes[count] <= 1) count++;
+    for (let i = 0; i < count; i++) if (table.bytes[i] === value) return i;
+    const known = table.extra.indexOf(value);
+    if (known >= 0) return count + known;
+    table.extra.push(value);
+    return count + table.extra.length - 1;
+  }
   alphaCompare(entry) {
     const table = this.matTables[24], count = Math.floor(table.bytes.length / 8);
     for (let i = 0; i < count; i++) if (entry.every((v, k) => table.bytes[i * 8 + k] === v)) return i;
@@ -417,6 +458,7 @@ class BmdEdit {
     const head = Buffer.from(this.vtx.subarray(0, 0x40));
     const formatAt = this.vtx.readUInt32BE(8);
     const formats = Buffer.from(this.vtx.subarray(formatAt, formatAt + (this.formats.length + 1) * 16));
+    this.formats.forEach((f, i) => { if (f.changed) { formats.writeUInt32BE(f.type, i * 16 + 8); formats[i * 16 + 12] = f.frac; } });
     const parts = [pad(Buffer.concat([head.subarray(0, formatAt), formats]), 32)];
     let at = parts[0].length;
     for (let i = 0; i < 13; i++) head.writeUInt32BE(0, 0x0c + i * 4);
@@ -521,6 +563,12 @@ class BmdEdit {
     if (alphas.length) {
       const own = this.matTables[24].bytes.subarray(0, Math.floor(this.matTables[24].bytes.length / 8) * 8);
       tables[24] = Buffer.concat([own, ...alphas.map(e => { const b = Buffer.alloc(8, 0xff); e.forEach((v, k) => { b[k] = v; }); return b; })]);
+    }
+    const locs = this.matTables[27]?.extra || [];
+    if (locs.length) {
+      let count = 0;
+      while (count < this.matTables[27].bytes.length && this.matTables[27].bytes[count] <= 1) count++;
+      tables[27] = Buffer.concat([this.matTables[27].bytes.subarray(0, count), Buffer.from(locs)]);
     }
     const head = Buffer.from(this.mat.subarray(0, 0x84));
     head.writeUInt16BE(count, 8);

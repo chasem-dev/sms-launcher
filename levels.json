@@ -1,0 +1,19 @@
+[
+  {
+    "id": "christmas-mountain",
+    "name": "Christmas Mountain",
+    "author": "Allebale",
+    "description": "Help Santa save Christmas from Bowser Jr. Visit a snowy Christmas village and Santa's Workshop.",
+    "repository": "Allebale/Allebale-SMS-Levels"
+  },
+  {
+    "id": "arcade-2",
+    "name": "Arcade 2 levels",
+    "description": "The Arcade 2 levels, finished levels from a zip.",
+    "download": "https://drive.google.com/file/d/1Iat2hs7R26qYAlGjbqA2qVPXAX5LuU34/view?usp=sharing",
+    "version": "1",
+    "minLauncher": "1.4.15",
+    "picture": "https://raw.githubusercontent.com/chasem-dev/sms-launcher/main/pictures/arcade-2.png",
+    "author": "Augs SMSHacks"
+  }
+]

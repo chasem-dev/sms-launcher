@@ -2,6 +2,7 @@
   "_instructions": "Players see this file in the launcher. Add each player-visible change here in the same commit: launcher changes to beta.launcher, game changes Beta now builds to beta.game. Releases move beta into a new entry (npm run update:game does it). One plain sentence for players per line, no commit hashes or PR numbers. See AGENTS.md.",
   "beta": {
     "launcher": [
+      "Settings, Controls: the DualSense FLUDD trigger description now explains its two-stage pull.",
       "Mods page: Christmas Additions by Allebale brings Christmas to Isle Delfino, from Santa hats and snowmen to presents and stars, and its own level, Christmas Mountain, built from your disc the first time you press Play.",
       "World editor: mods can show their own enemies in the editor, so Christmas Additions' gingerbread men and bauble Bob-ombs now appear where a level places them instead of as invisible coins.",
       "World editor: things you add can be given a name under Name, so a mod can find them, such as Santa for Christmas Additions.",
@@ -75,6 +76,7 @@
       "Play says when it is building a mod's level first: the button reads Building and the level's name, with which stage it's on, and the game starts when it's done."
     ],
     "game": [
+      "DualSense FLUDD trigger: R2 now moves freely before a distinct resistance point you push through to spray in place, like on a GameCube controller.",
       "Language packs: a speech balloon line too long to fit, like one in Brazilian Portuguese at Pinna Park, no longer crashes the game or loses its last words, and breaks onto the next line after a word instead."
     ]
   },

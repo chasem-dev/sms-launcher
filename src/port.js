@@ -229,7 +229,7 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
     // Controller rumble in percent of the slider: 0 turns it off and 50, the default, is the console's rumble.
     // The game's own strength is twice it (rumbleGameStrength): above 100 it runs the motor more often.
     rumbleStrength: numberSetting(input.rumbleStrength, 50, 0, 100),
-    // DualSense FLUDD trigger: R2's resistance at the end of its pull while Mario has FLUDD, in percent of the
+    // DualSense FLUDD trigger: R2's click-through resistance while Mario has FLUDD, in percent of the
     // controller's strongest, in quarters as the game's settings menu has it; 0, the default, is off.
     fluddTrigger: Math.round(numberSetting(input.fluddTrigger, 0, 0, 100) / 25) * 25,
     updateChannel: normalizeChannel(input.updateChannel)

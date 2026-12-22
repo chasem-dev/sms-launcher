@@ -1,7 +1,7 @@
 {
-  "version": "2026.11.22.1",
+  "version": "2026.12.21.1",
   "repository": "https://github.com/chasem-dev/sms-pc-port.git",
   "branch": "main",
-  "commit": "62c83558b22fe6d131e34c421ee8961838a424ed",
+  "commit": "e6dc3334b4389c6a9922ba9da96258cbe82e9821",
   "decomp": "967436b8c623834d38a57d34923775f45eca8861"
 }

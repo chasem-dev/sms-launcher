@@ -22,7 +22,7 @@
       ],
       "game": {
         "version": "2026.12.21.1",
-        "commit": "e6dc3334b4389c6a9922ba9da96258cbe82e9821",
+        "commit": "8068404d869fe82cc0162e2bc1a996383e0d1195",
         "changes": [
           "Language packs: a speech balloon line too long to fit, like one in Brazilian Portuguese at Pinna Park, no longer crashes the game or loses its last words, and breaks onto the next line after a word instead.",
           "Custom levels: the game now supports custom levels with their own stage slots, episodes, title cards, pause menu names, music and special Shines, and 64-bit builds give the game 96 MB of memory so large custom levels such as Christmas Mountain fit. Fixed the surfing Blooper, Bianco Hills materials, and Mario walking through enemy walls in custom levels.",

@@ -1459,6 +1459,7 @@ async function buildLevelInput(library, slot, input, id, release, onProgress = n
     function* discArchives() { for (const name of library.sceneFiles) yield library.read(name); }
     return sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
   }
+  rememberInLibrary(input);
   const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
   return installWorldLevel(library, project, slot, id, release, onProgress);
 }
@@ -1566,6 +1567,7 @@ async function installLevelFile(window) {
     id = idOf(input.name);
     sharedLevels.install(levelsDirectory(), id, release, dir => levelPatch.build(input, discArchives(), dir));
   } else {
+    rememberInLibrary(input);
     const project = worldProject(await worldPremade({ ...input, stamp: undefined }));
     id = idOf(project.name);
     await installWorldLevel(library, project, slot, id, release);
@@ -1778,6 +1780,45 @@ function worldModel(ref) {
 }
 
 const worldLevelsDirectory = () => worldDirectory('levels');
+
+// The library: every model and texture of a level file installed, imported or saved, kept to use in any level
+// (a folder of its own; each placed one is copied into the level that uses it, so levels still stand alone).
+const worldLibraryDirectory = kind => worldDirectory(path.join('library', kind));
+function libraryId(id) { return String(id || '').replace(/[^A-Za-z0-9_-]+/g, '').slice(0, 80); }
+function rememberInLibrary(input) {
+  try {
+    for (const [kind, list] of [['models', input?.models], ['textures', input?.textures]]) {
+      if (!Array.isArray(list)) continue;
+      for (const entry of list) {
+        const id = libraryId(entry?.id);
+        if (!id || (kind === 'models' ? !entry.parts : !entry.png)) continue;
+        const file = path.join(worldLibraryDirectory(kind), `${id}.json`);
+        if (fs.existsSync(file)) continue;
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, JSON.stringify(entry));
+      }
+    }
+  } catch (error) { log(`World editor: could not keep a level's models and textures in the library: ${error.message}`); }
+}
+function worldLibraryList() {
+  const out = { models: [], textures: [] };
+  for (const kind of ['models', 'textures']) {
+    let names = [];
+    try { names = fs.readdirSync(worldLibraryDirectory(kind)).filter(name => name.endsWith('.json')); } catch (_) { continue; }
+    for (const name of names) {
+      try {
+        const e = JSON.parse(fs.readFileSync(path.join(worldLibraryDirectory(kind), name), 'utf8'));
+        out[kind].push(kind === 'models' ? { id: e.id, label: e.label || e.id, triangles: e.triangles || 0 } : { id: e.id, label: e.label || e.id, width: e.width, height: e.height });
+      } catch (_) {}
+    }
+    out[kind].sort((a, b) => String(a.label).localeCompare(String(b.label)));
+  }
+  return out;
+}
+function worldLibraryGet(kind, id) {
+  if (kind !== 'models' && kind !== 'textures') return null;
+  try { return JSON.parse(fs.readFileSync(path.join(worldLibraryDirectory(kind), `${libraryId(id)}.json`), 'utf8')); } catch (_) { return null; }
+}
 function worldLevelFile(file) {
   const resolved = path.resolve(String(file || ''));
   if (path.dirname(resolved) !== path.resolve(worldLevelsDirectory()) || !resolved.endsWith('.smsworld')) throw new Error('That level isn\'t in the world editor\'s folder.');
@@ -1794,6 +1835,7 @@ function worldProject(input) {
 }
 
 function worldSave(input) {
+  rememberInLibrary(input);
   const project = worldProject(input);
   fs.mkdirSync(worldLevelsDirectory(), { recursive: true });
   let file = null;
@@ -2167,6 +2209,7 @@ async function worldImport(event, kind) {
   if (stat.size > 256 << 20) throw new Error('That file is too large to be a level.');
   let input;
   try { input = JSON.parse(fs.readFileSync(chosen.filePaths[0], 'utf8')); } catch (_) { throw new Error('That file isn\'t a level from the world editor.'); }
+  rememberInLibrary(input);
   return worldProject(await worldPremade(input));
 }
 
@@ -3096,6 +3139,9 @@ function registerHandlers() {
   ipcMain.handle('world-release', () => worldLibrary?.release());
   ipcMain.handle('world-texture-import', event => worldTextureImport(event));
   ipcMain.handle('world-model-import', event => worldModelImport(event));
+  ipcMain.handle('world-library-list', () => worldLibraryList());
+  ipcMain.handle('world-bake-shadows', (_event, input, opts) => require('./world-shadows').bakeShadows({ models: worldModels.cleanUserModels(input?.models), pieces: Array.isArray(input?.pieces) ? input.pieces : [] }, opts || {}));
+  ipcMain.handle('world-library-get', (_event, kind, id) => worldLibraryGet(kind, id));
   // The textures a placed thing shows that can be given another picture, as PNGs.
   // The stages the level is played as, and how many the custom levels' slot has room for (the World editor's Stages list)
   ipcMain.handle('world-stage-plan', (_event, project) => {
@@ -3113,6 +3159,12 @@ function registerHandlers() {
   ipcMain.handle('world-models', (_event, base, models) => worldStage.setUserModels(worldLib(), String(base || ''), models));
   // A model's pieces (its triangles that don't touch the rest, with what lies inside them), biggest first: how many
   // triangles, how big; at most 5000
+  // a piece's triangles, part by part (for its picture in the library's list)
+  ipcMain.handle('world-model-piece-parts', (_event, id, group) => {
+    const stored = worldStage.userModelStored(worldLib(), String(id || ''));
+    const piece = stored && require('./world-model').modelPieces(stored)[Number(group)];
+    return piece ? piece.byPart : null;
+  });
   ipcMain.handle('world-model-pieces', (_event, id) => {
     const stored = worldStage.userModelStored(worldLib(), String(id || ''));
     if (!stored) return [];

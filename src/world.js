@@ -1428,6 +1428,7 @@ function graphNameAt(data) {
 // The stage's scene with the project's edits: objects moved, removed and
 // added, with the managers added characters need.
 function buildScene(library, project) {
+  project = stage.withLayers(project);
   const tree = cloneNode(library.sceneTree(project.base));
   const stageGraphs = railGraphs(library.files(project.base).get('map/scene.ral'));
   const known = new Set(stageGraphs.map(g => g.name)), wanderers = [];
@@ -1904,6 +1905,7 @@ function addManager(tree, sourceTree, name) {
 // While a stage archive is built (buildArchive) its ground is asked for several times: built once.
 let groundOfStage = null;  // project -> its ground, while buildArchive runs
 function buildCollision(library, project) {
+  project = stage.withLayers(project);
   if (groundOfStage?.has(project)) return groundOfStage.get(project);
   const ground = composeCollision(library, project);
   groundOfStage?.set(project, ground);
@@ -1931,6 +1933,7 @@ const idOf = value => {
   return objectIds.get(value);
 };
 function buildModel(library, project) {
+  project = stage.withLayers(project);
   if (!Array.isArray(project.models)) return stage.buildMap(library, project);
   const key = [idOf(library), project.base, Boolean(project.blank), idOf(project.texturePaint), idOf(project.textures), (project.pieces || []).map(idOf).join(',')].join('|');
   if (!stageModels.has(project.models)) stageModels.set(project.models, new Map());
@@ -1941,16 +1944,21 @@ function buildModel(library, project) {
 
 // The whole stage archive with the project in it, Yaz0-compressed as the game stores it.
 function buildArchive(library, project) {
+  project = stage.withLayers(project);
   groundOfStage = new WeakMap();
   try { return buildStageArchive(library, project); } finally { groundOfStage = null; }
 }
 function buildStageArchive(library, project) {
+  project = stage.withLayers(project);
   const tree = archive.readTree(Buffer.from(library.unpacked(archiveFile(project.base))));
   const { tree: scene, needs, separate, rail } = buildScene(library, project);
   archive.treePut(tree, 'map/scene.bin', sceneBin.serialize(scene));
   if (rail) archive.treePut(tree, originalPath(tree, 'map/scene.ral'), rail);
   // in lower case: the game's archives find files by their lower-case names (JKRArchive::CArcName)
   for (const { slot, bmd, col } of separate) {
+    // the stage's own animations for that name (Bianco Hills' river flows) would play on the level's model
+    for (const ext of ['btk', 'brk', 'btp', 'bck', 'bpk', 'bva', 'blk', 'bas'])
+      if (archive.treeFile(tree, `map/map/${slot.name.toLowerCase()}.${ext}`)) archive.treeRemove(tree, `map/map/${slot.name.toLowerCase()}.${ext}`);
     archive.treePut(tree, `map/map/${slot.name.toLowerCase()}.bmd`, bmd);
     if (col) archive.treePut(tree, `map/map/${slot.name.toLowerCase()}.col`, col);
   }
@@ -2033,6 +2041,7 @@ function raiseActiveEnemies(library, project, tree, scene) {
 // at most 65,536 corners each (16-bit indexes); models in files of their own have their own.
 const LIMIT = 0x10000;
 function levelBudget(library, project) {
+  project = stage.withLayers(project);
   const pick = usage => ({ positions: usage[9] || 0, normals: usage[10] || 0, colors: usage[11] || 0, uvs: usage[13] || 0 });
   const out = { limit: LIMIT, groundLimit: collisionFile.MAX_CORNERS, model: null, ground: 0, separate: [], waiting: [], slots: 0, error: null };
   try {
@@ -2047,7 +2056,7 @@ function levelBudget(library, project) {
   try {
     const separate = stage.hasStageEdits(project) ? stage.buildSeparate(library, project, SURFACES) : [];
     out.separate = separate.map(({ model, stats, groundCorners }) => ({ id: model.id, label: model.label, ...pick(stats), ground: groundCorners }));
-    out.slots = stage.freeSlots(library, project.base).length;
+    out.slots = stage.freeSlots(library, project.base, Boolean(project.blank)).length;
     const placed = new Set(separate.map(s => s.model.id));
     out.waiting = (project.models || []).filter(m => m.separate && !placed.has(m.id) && (project.pieces || []).some(p => p.kind === 'model' && p.ref === m.id)).map(m => m.label);
   } catch (error) { out.error ||= error.message; }

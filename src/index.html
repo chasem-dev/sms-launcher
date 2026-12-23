@@ -225,12 +225,14 @@
             <div class="world-build-actions"><button id="world-copy-piece" class="subtle" title="Drag a box over part of the stage, such as a building, to place copies of it">Copy part of the stage</button><button id="world-empty-stage" class="subtle" title="Take away the stage's ground, buildings and objects, keeping its sea and sky">Start from an empty stage</button></div>
             <p class="helper">Whole buildings from Delfino are in the catalog under Stage pieces.</p>
             <button id="world-model-add" class="subtle" title="A binary glTF (.glb) or OBJ (.obj, with its .mtl and pictures beside it) model">Add your own 3D model…</button>
+            <button id="world-model-library" class="subtle" title="Models from level files you have installed, imported or saved">Add a model from the library…</button>
             <p class="helper">Your models are listed in the catalog under Your models. They stand still: scenery to look at and walk on.</p>
           </div>
           <div id="world-own-panel" class="world-panel" hidden>
             <h2>Your textures</h2>
             <p class="helper">Use your own pictures (PNG or JPEG) to paint and build with. They're saved in the level file, so they go wherever it goes.</p>
             <button id="world-texture-add" class="subtle">Add your own texture…</button>
+            <button id="world-texture-library" class="subtle" title="Textures from level files you have installed, imported or saved">Add a texture from the library…</button>
             <div id="world-texture-own" class="world-texture-own" hidden>
               <div class="world-texture-own-head"><img id="world-texture-own-image" alt=""><small id="world-texture-own-size"></small></div>
               <label class="world-field"><span>Name</span><input id="world-texture-name" maxlength="40" spellcheck="false"></label>
@@ -253,6 +255,7 @@
               </div>
               <label class="world-check" title="Mario has no FLUDD here, as in the secret levels; he has it back leaving. In a level with episodes, for the episode shown (a part: every episode's). Needs a game with custom levels' no_fludd"><input id="world-no-fludd" type="checkbox"><span>No FLUDD here</span></label>
               <label class="world-field"><span>Sun</span><select id="world-sun" aria-label="Where the sun stands"><option value="">As the stage has it</option><option value="morning">Morning</option><option value="noon">Noon</option><option value="afternoon">Afternoon (3 pm)</option><option value="evening">Evening</option></select></label>
+              <button id="world-bake-shadows" class="subtle" title="Darken your models where the sun is blocked: shadows painted into their corner colours (Undo takes them off)">Bake shadows…</button>
               <p id="world-wires-info" class="helper" hidden></p>
               <label class="switch world-switch"><span><strong>Show ground types</strong><small>Colours the ground by type. Always on while painting.</small></span><input id="world-show-ground" type="checkbox"><i></i></label>
               <button id="world-revert" class="text-button">Undo every change to this stage</button>
@@ -280,6 +283,7 @@
                 <label class="world-field"><span>Footsteps</span><select id="world-model-ground"></select></label>
                 <label class="world-check" title="Up to 5 models a level, each with its own 65,536 corners. Every copy of this model goes in that file."><input id="world-model-separate" type="checkbox"><span>Own model file (for big models)</span></label>
                 <p id="world-model-separate-note" class="helper" hidden></p>
+                <label class="world-field" title="Everything on a layer is joined into one model when the level is built, in a model file of its own with its own 65,536 corners"><span>Layer</span><select id="world-model-layer"><option value="0">None</option><option value="1">Layer 1</option><option value="2">Layer 2</option><option value="3">Layer 3</option><option value="4">Layer 4</option></select></label>
                 <button id="world-model-remove" class="subtle danger">Remove this model from the level</button>
               </div>
               <div id="world-retexture" class="world-retexture" hidden>

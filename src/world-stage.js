@@ -627,6 +627,7 @@ function cleanStage(input, scenes) {
       // drawn without one)
       return [{ uid, kind: 'model', ref: piece.ref, label, position: [...piece.position], yaw, scale, solid: piece.solid !== false, ground: typeof piece.ground === 'string' && ID.test(piece.ground) ? piece.ground : 'stone',
         ...Number.isInteger(piece.group) && piece.group >= 0 && piece.group < 10000 ? { group: piece.group } : {},
+        ...Number.isInteger(piece.layer) && piece.layer >= 1 && piece.layer <= LAYERS ? { layer: piece.layer } : {},
         ...piece.hidden === true && piece.solid !== false ? { hidden: true } : {} }];
     }
     if (!build.KIND[piece.kind]) return [];
@@ -691,14 +692,82 @@ const SEPARATE_SLOTS = [
   { name: 'Mare5ExGate', ground: false },
 ];
 const SEPARATE_MAX = SEPARATE_SLOTS.length;
+
+// Layers: the models and pieces a level puts on layer 1 to LAYERS are joined, as placed, into one model each when the level is
+// built, and that model goes into a model file of its own (after the models marked for one: those keep theirs), with its own
+// 65,536 corners. What of them is solid stays felt where it is (hidden copies: their ground is the stage's, as before).
+const LAYERS = 4;
+const layeredCache = new WeakMap();
+function withLayers(project) {
+  if (!project || !(project.pieces || []).some(p => p.kind === 'model' && p.layer)) return project;
+  if (layeredCache.has(project)) return layeredCache.get(project);
+  const byId = new Map((project.models || []).map(m => [m.id, m]));
+  const pieces = [], models = [...(project.models || [])];
+  const layers = new Map();
+  for (const piece of project.pieces) {
+    // (a model with a file of its own keeps it: never joined into a layer)
+    if (piece.kind !== 'model' || !piece.layer || piece.hidden || !byId.has(piece.ref) || byId.get(piece.ref).separate) { pieces.push(piece.layer ? (({ layer, ...rest }) => rest)(piece) : piece); continue; }
+    if (!layers.has(piece.layer)) layers.set(piece.layer, []);
+    layers.get(piece.layer).push(piece);
+    if (piece.solid) pieces.push({ ...(({ layer, ...rest }) => rest)(piece), hidden: true }); // felt where it stands, drawn in the layer's model
+  }
+  for (const [layer, members] of [...layers].sort((a, b) => a[0] - b[0])) {
+    const parts = new Map(); // one part a picture (and its settings)
+    for (const piece of members) {
+      const stored = byId.get(piece.ref);
+      const decoded = userModels.decodeModel(stored);
+      // a piece of a model: its own triangles, standing on its own middle (as modelPiece places it)
+      const bit = Number.isInteger(piece.group) ? userModels.modelPieces(stored)[piece.group] : null;
+      if (Number.isInteger(piece.group) && !bit) continue;
+      const at = bit ? [(bit.lo[0] + bit.hi[0]) / 2, bit.lo[1], (bit.lo[2] + bit.hi[2]) / 2] : [0, 0, 0];
+      const { place: placeAt, turn } = placeUserModel(piece);
+      const place = ([x, y, z]) => placeAt([x - at[0], y - at[1], z - at[2]]);
+      decoded.parts.forEach((whole, i) => {
+        const raw = stored.parts[i];
+        let part = whole;
+        if (bit) {
+          const list = bit.byPart[i] || [];
+          if (!list.length) return;
+          part = { ...whole, index: Uint32Array.from(list.flatMap(t => [whole.index[t * 3], whole.index[t * 3 + 1], whole.index[t * 3 + 2]])) };
+        }
+        const key = JSON.stringify([raw.png.length, raw.png.slice(0, 64), raw.png.slice(-64), Boolean(part.cutout), Boolean(part.unlit), part.wrap]);
+        if (!parts.has(key)) parts.set(key, { png: raw.png, cutout: Boolean(raw.cutout), unlit: Boolean(raw.unlit), wrap: raw.wrap || [1, 1], position: [], normal: [], uv: [], color: [], index: [] });
+        const out = parts.get(key), base = out.position.length / 3, P = part.position, N = part.normal;
+        const remap = new Map(); // only the corners its triangles use
+        for (const v of part.index) if (!remap.has(v)) remap.set(v, remap.size);
+        for (const v of remap.keys()) {
+          out.position.push(...place([P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]));
+          out.normal.push(...turn([N[v * 3], N[v * 3 + 1], N[v * 3 + 2]]));
+          out.uv.push(part.uv[v * 2], part.uv[v * 2 + 1]);
+          out.color.push(part.color[v * 4], part.color[v * 4 + 1], part.color[v * 4 + 2], part.color[v * 4 + 3]);
+        }
+        for (const v of part.index) out.index.push(base + remap.get(v));
+      });
+    }
+    const list = [...parts.values()];
+    if (list.length > 32) list.splice(32); // (a model holds 32 pictures; past them, left out)
+    const b64 = (Type, a) => Buffer.from(Type.from(a).buffer).toString('base64');
+    const encoded = list.map(part => ({ png: part.png, cutout: part.cutout, ...(part.unlit ? { unlit: true } : {}), wrap: part.wrap,
+      position: b64(Float32Array, part.position), normal: b64(Float32Array, part.normal), uv: b64(Float32Array, part.uv), color: b64(Uint8Array, part.color), index: b64(Uint32Array, part.index) }));
+    const id = `model-${require('crypto').createHash('sha1').update(JSON.stringify(members.map(p => [p.ref, p.group, p.position, p.yaw, p.scale]))).digest('hex').slice(0, 12)}`;
+    const triangles = list.reduce((n, p) => n + p.index.length / 3, 0);
+    models.push({ id, label: `Layer ${layer}`, triangles, size: [0, 0, 0], parts: encoded, separate: true, layer });
+    pieces.push({ uid: `layer-${layer}`, kind: 'model', ref: id, label: `Layer ${layer}`, position: [0, 0, 0], yaw: 0, scale: 1, solid: false, ground: 'stone' });
+  }
+  const out = { ...project, models, pieces };
+  layeredCache.set(project, out);
+  return out;
+}
 // The names the stage itself uses (its scene's MapStaticObj objects; Noki Bay's episode 6 makes its
 // Mare5ExGate itself), left to it.
-function freeSlots(library, base) {
+// blank: a plain or blank level, which leaves out the stage's old scenery (its river: world.js, OLD_SCENERY), so that
+// name is free for a model of the level's own (Bianco Hills' BiancoRiver)
+function freeSlots(library, base, blank = false) {
   const used = new Set();
   sceneBin.walk(library.sceneTree(base), node => {
     if (node.type !== 'MapStaticObj' || node.children) return;
     const names = staticObjName(node.data);
-    if (names) used.add(names);
+    if (names && !(blank && names === 'BiancoRiver')) used.add(names);
   });
   if (/^mare/.test(base)) used.add('Mare5ExGate');
   return SEPARATE_SLOTS.filter(slot => !used.has(slot.name));
@@ -717,7 +786,7 @@ function staticObjName(data) {
 function separateModels(library, project) {
   const wanted = (project.models || []).filter(m => m.separate && (project.pieces || []).some(p => p.kind === 'model' && p.ref === m.id && !p.hidden && !Number.isInteger(p.group)));
   if (!wanted.length) return [];
-  const free = freeSlots(library, project.base), out = [];
+  const free = freeSlots(library, project.base, Boolean(project.blank)), out = [];
   for (const model of wanted) {
     if (!free.length) break;
     out.push({ model, slot: free.shift(), pieces: project.pieces.filter(p => p.kind === 'model' && p.ref === model.id && !p.hidden && !Number.isInteger(p.group)) });
@@ -1184,7 +1253,7 @@ function invert(m) {
 }
 
 module.exports = {
-  userModelStored, PALETTE, PALETTE_GROUPS, PREFABS, palette, paletteModel, modModel, isUserTexture, cleanUserTextures, userBti, userEntry, setUserTextures, setUserModels, cleanRetextures, retextureImage, prefabs, prefabModel, prefabRef, parsePrefabRef, stageModel,
+  withLayers, LAYERS, userModelStored, PALETTE, PALETTE_GROUPS, PREFABS, palette, paletteModel, modModel, isUserTexture, cleanUserTextures, userBti, userEntry, setUserTextures, setUserModels, cleanRetextures, retextureImage, prefabs, prefabModel, prefabRef, parsePrefabRef, stageModel,
   cleanStage, hasStageEdits, buildMap, buildGround, buildSea, openSea, plainTemplate, EMPTY_KEEPS, texAffine, untexAffine, plainTexMatrices,
   buildSeparate, separateGround, separateModels, groundApart, freeSlots, SEPARATE_SLOTS, SEPARATE_MAX, MAX_WIRES, SUN_TIMES,
 };

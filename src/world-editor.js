@@ -1319,6 +1319,199 @@ $('world-texture-remove').addEventListener('click', () => {
   syncTextures().then(() => syncScene());
 });
 
+// --- Baked shadows: shadows cast along the sun onto your models' floors, as a model of their own (world-shadows.js) ---
+
+
+// A small dialog over the editor (classes in style.css: the page allows no inline styles)
+function worldDialog(title, about) {
+  const back = document.createElement('div'); back.className = 'world-dialog-back';
+  const box = document.createElement('div'); box.className = 'world-dialog';
+  const head = document.createElement('h3'); head.textContent = title; box.appendChild(head);
+  if (about) { const p = document.createElement('p'); p.className = 'world-dialog-about'; p.textContent = about; box.appendChild(p); }
+  back.appendChild(box); document.body.appendChild(back);
+  return { back, box, close: () => back.remove() };
+}
+function dialogField(box, label, control) {
+  const row = document.createElement('label'); row.className = 'world-dialog-field';
+  const span = document.createElement('span'); span.textContent = label; row.append(span, control); box.appendChild(row);
+  return control;
+}
+function dialogButtons(box, buttons) {
+  const row = document.createElement('div'); row.className = 'world-dialog-buttons';
+  for (const [text, primary, action] of buttons) { const b = document.createElement('button'); b.textContent = text; if (primary) b.className = 'primary'; b.addEventListener('click', action); row.appendChild(b); }
+  box.appendChild(row);
+}
+function askShadows() {
+  return new Promise(resolve => {
+    const d = worldDialog('Bake shadows', 'Everything on your models casts a shadow along the sun onto the floor under it: patches of the floor\'s own picture, darker inside, laid just over it as a model of their own. Baking again replaces them; Undo takes them off.');
+    const number = (value, min, max, step) => { const i = document.createElement('input'); i.type = 'number'; Object.assign(i, { value, min, max, step }); return i; };
+    const az = dialogField(d.box, 'Sun from (compass, degrees)', number(135, 0, 360, 5));
+    const el = dialogField(d.box, 'Sun height over the horizon (degrees)', number(50, 5, 90, 5));
+    const st = dialogField(d.box, 'Shadow strength (percent)', number(50, 5, 90, 5));
+    const soft = document.createElement('select'); soft.innerHTML = '<option value="1">Soft</option><option value="0">Hard</option>';
+    dialogField(d.box, 'Edge', soft);
+    const done = value => { d.close(); resolve(value); };
+    dialogButtons(d.box, [['Cancel', false, () => done(null)], ['Bake', true, () => done({ az: Number(az.value) || 0, el: Math.max(5, Math.min(90, Number(el.value) || 50)),
+      strength: Math.max(0.05, Math.min(0.9, (Number(st.value) || 45) / 100)), soft: soft.value === '1' })]]);
+  });
+}
+
+$('world-bake-shadows').addEventListener('click', async () => {
+  if (!project) return;
+  const own = fullProject();
+  const others = (project.models || []).filter(m => m.label !== 'Baked shadows');
+  if (!project.pieces.some(p => p.kind === 'model' && others.some(m => m.id === p.ref))) { flash('Place one of your own models first: shadows are cast by and onto your models.', true); return; }
+  if (others.length >= 16) { flash('Shadows are a model of their own, and the level already has 16. Remove one to bake shadows.', true); return; }
+  const opts = await askShadows();
+  if (!opts) return;
+  flash('Baking shadows…');
+  let result;
+  try { result = await window.sms.worldBakeShadows({ models: own.models.filter(m => m.label !== 'Baked shadows'), pieces: project.pieces }, opts); }
+  catch (error) { flash(error.message || String(error), true); return; }
+  if (!result?.model) { flash('No shadows could be placed: nothing stands on the floors of your models.', true); return; }
+  const model = result.model;
+  modelData.set(model.id, model);
+  const after = [...others, { id: model.id, label: model.label, triangles: model.triangles, size: model.size }];
+  await window.sms.worldModels(project.base, after.filter(m => modelData.has(m.id)).map(m => ({ ...modelData.get(m.id), label: m.label, separate: Boolean(m.separate) })));
+  change('Bake shadows', () => {
+    const old = new Set(project.models.filter(m => m.label === 'Baked shadows').map(m => m.id));
+    project.models = after;
+    project.pieces = project.pieces.filter(p => !(p.kind === 'model' && old.has(p.ref)));
+    project.pieces.push({ uid: uid(), kind: 'model', ref: model.id, label: 'Baked shadows', position: [0, 0, 0], yaw: 0, scale: 1, solid: false, ground: 'stone' });
+  });
+  await syncModels();
+  syncScene();
+  flash(`Baked ${result.shadows.toLocaleString()} shadows (${model.triangles.toLocaleString()} triangles) as their own model, Baked shadows. Bake again to change the sun; Undo takes them off.`);
+});
+
+// --- The library: models and textures of every level file installed, imported or saved ---------------------
+
+// A list to pick one from (null: none picked)
+// A picture of a model of the level's own or the library's (its parts as they are, textured, lit by their colours),
+// 192 by 144, as a data URL; byPart: only these triangles of each part (a piece of it)
+let thumbRenderer = null;
+const thumbCache = new Map();
+async function modelThumb(model, byPart = null, key = model.id) {
+  if (thumbCache.has(key)) return thumbCache.get(key);
+  if (!thumbRenderer) {
+    thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    thumbRenderer.setSize(192, 144, false);
+    thumbRenderer.outputColorSpace = THREE.SRGBColorSpace;
+  }
+  const bytes = text => Uint8Array.from(atob(text || ''), c => c.charCodeAt(0));
+  const scene = new THREE.Scene(), made = [];
+  for (const [i, part] of (model.parts || []).entries()) {
+    if (!part) continue;
+    const position = new Float32Array(bytes(part.position).buffer), uv = new Float32Array(bytes(part.uv).buffer), color = bytes(part.color);
+    let index = new Uint32Array(bytes(part.index).buffer);
+    if (byPart) { const list = byPart[i] || []; if (!list.length) continue; index = Uint32Array.from(list.flatMap(t => [index[t * 3], index[t * 3 + 1], index[t * 3 + 2]])); }
+    if (!index.length) continue;
+    const rgb = new Float32Array(position.length);
+    for (let v = 0; v < position.length / 3; v++) for (let k = 0; k < 3; k++) rgb[v * 3 + k] = color[v * 4 + k] / 255;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(position, 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geometry.setAttribute('color', new THREE.BufferAttribute(rgb, 3));
+    geometry.setIndex(new THREE.BufferAttribute(index, 1));
+    let map = null;
+    try {
+      const bitmap = await createImageBitmap(new Blob([bytes(part.png)], { type: 'image/png' }));
+      map = new THREE.Texture(bitmap); map.flipY = false; map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping; map.needsUpdate = true;
+    } catch (_) { map = null; }
+    const material = new THREE.MeshBasicMaterial({ map, vertexColors: true, side: THREE.DoubleSide, alphaTest: part.cutout ? 0.5 : 0 });
+    scene.add(new THREE.Mesh(geometry, material));
+    made.push(geometry, material, map);
+  }
+  let url = null;
+  if (scene.children.length) {
+    // framed on where most of it is (a model spread wide, its far bits left out of the picture's frame)
+    const xs = [], ys = [], zs = [];
+    for (const mesh of scene.children) {
+      const pos = mesh.geometry.attributes.position.array, idx = mesh.geometry.index.array, step = Math.max(1, Math.floor(idx.length / 6000));
+      for (let k = 0; k < idx.length; k += step) { const v = idx[k]; xs.push(pos[v * 3]); ys.push(pos[v * 3 + 1]); zs.push(pos[v * 3 + 2]); }
+    }
+    const pct = (a, f) => { a.sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.max(0, Math.floor(f * (a.length - 1))))]; };
+    const mid = new THREE.Vector3(pct(xs.slice(), 0.5), pct(ys.slice(), 0.5), pct(zs.slice(), 0.5));
+    const reach = pct(xs.map((x, k) => Math.hypot(x - mid.x, ys[k] - mid.y, zs[k] - mid.z)), 0.8);
+    const sphere = new THREE.Sphere(mid, Math.max(reach, 10));
+    const size = new THREE.Vector3(pct(xs, 0.9) - pct(xs, 0.1), pct(ys, 0.9) - pct(ys, 0.1), pct(zs, 0.9) - pct(zs, 0.1));
+    const camera = new THREE.PerspectiveCamera(35, 192 / 144, Math.max(1, sphere.radius / 100), sphere.radius * 10 + 10);
+    const up = size.y < 0.15 * Math.max(size.x, size.z) ? 1.6 : 0.6;
+    camera.position.copy(sphere.center).add(new THREE.Vector3(-1, up, -1).normalize().multiplyScalar(sphere.radius * 2.6 + 1));
+    camera.lookAt(sphere.center);
+    thumbRenderer.render(scene, camera);
+    url = thumbRenderer.domElement.toDataURL('image/png');
+  }
+  for (const thing of made) thing?.dispose?.();
+  thumbCache.set(key, url);
+  return url;
+}
+
+// A list to pick one from (null: none picked), each with a picture when `thumb` gives one
+function pickFromLibrary(title, entries, describe, empty = 'Nothing yet. Install or import a level file with models or textures of its own, and they are kept here.', thumb = null) {
+  return new Promise(resolve => {
+    const d = worldDialog(title);
+    d.box.classList.add('world-dialog-wide');
+    const list = document.createElement('div'); list.className = thumb ? 'world-dialog-list world-dialog-tiles' : 'world-dialog-list';
+    let open = true;
+    const done = value => { open = false; d.close(); resolve(value); };
+    if (!entries.length) { const none = document.createElement('p'); none.textContent = empty; list.appendChild(none); }
+    const pictures = [];
+    for (const entry of entries) {
+      const b = document.createElement('button'); b.className = 'subtle';
+      if (thumb) { const img = document.createElement('img'); img.className = 'world-thumb'; img.alt = ''; b.appendChild(img); pictures.push([img, entry]); }
+      const text = document.createElement('span'); text.textContent = describe(entry); b.appendChild(text);
+      b.addEventListener('click', () => done(entry)); list.appendChild(b);
+    }
+    d.box.appendChild(list);
+    dialogButtons(d.box, [['Cancel', false, () => done(null)]]);
+    d.back.addEventListener('click', event => { if (event.target === d.back) done(null); });
+    // the pictures one after another, while the list is open
+    (async () => { for (const [img, entry] of pictures) { if (!open) return; try { const url = await thumb(entry); if (url) img.src = url; } catch (_) {} } })();
+  });
+}
+
+$('world-model-library').addEventListener('click', async () => {
+  if (!project) return;
+  if ((project.models || []).length >= 16) { flash('A level can have 16 models of its own. Remove one to add another.', true); return; }
+  const list = await window.sms.worldLibraryList();
+  const picked = await pickFromLibrary('Add a model from the library', list.models, m => `${m.label} (${Number(m.triangles || 0).toLocaleString()} triangles)`, undefined,
+    async m => { const full = modelData.get(m.id) || await window.sms.worldLibraryGet('models', m.id); return full?.parts ? modelThumb(full) : null; });
+  if (!picked) return;
+  const model = await window.sms.worldLibraryGet('models', picked.id);
+  if (!model?.parts) { flash('That model could not be read from the library.', true); return; }
+  if (!project.models.some(m => m.id === model.id)) {
+    modelData.set(model.id, model);
+    change('Add a model', () => { project.models.push({ id: model.id, label: model.label, triangles: model.triangles, size: model.size, ...(model.separate || model.triangles > BIG_MODEL ? { separate: true } : {}) }); });
+    await syncModels();
+  }
+  // the whole model, or one of its pieces (each also in the catalog under Your models)
+  const items = catalog.items.filter(i => i.userModel === model.id);
+  const whole = items.find(i => !Number.isInteger(i.group)), pieces = items.filter(i => Number.isInteger(i.group));
+  const item = pieces.length ? await pickFromLibrary(`Place “${model.label}”`, [whole, ...pieces].filter(Boolean), i => i === whole ? `The whole model (${Number(model.triangles || 0).toLocaleString()} triangles)` : i.label, undefined,
+    async i => i === whole ? modelThumb(model) : modelThumb(model, await window.sms.worldModelPieceParts(model.id, i.group), `${model.id}:g${i.group}`)) : whole;
+  if (item) { startPlacing(item); flash(`Click the stage to place it. The model and its pieces are in the catalog under Your models.`); }
+});
+
+$('world-texture-library').addEventListener('click', async () => {
+  if (!project) return;
+  if ((project.textures || []).length >= 32) { flash('A level can have 32 textures of its own. Remove one to add another.', true); return; }
+  const list = await window.sms.worldLibraryList();
+  const picked = await pickFromLibrary('Add a texture from the library', list.textures, t => `${t.label}${t.width ? ` (${t.width} × ${t.height})` : ''}`, undefined,
+    async t => { const full = await window.sms.worldLibraryGet('textures', t.id); return full?.png ? `data:image/png;base64,${full.png}` : null; });
+  if (!picked) return;
+  const texture = await window.sms.worldLibraryGet('textures', picked.id);
+  if (!texture?.png) { flash('That texture could not be read from the library.', true); return; }
+  if (project.textures.some(t => t.id === texture.id)) { flash('That picture is already one of this level\'s textures.'); useOwn(texture.id); return; }
+  texturePngs.set(texture.id, texture.png);
+  const { png, ...settings } = texture;
+  change('Add a texture', () => { project.textures.push(settings); });
+  await syncTextures();
+  useOwn(texture.id);
+  flash(`Added “${texture.label}”.`);
+});
+
 // --- The level's own 3D models -------------------------------------------------------
 
 $('world-model-add').addEventListener('click', async () => {
@@ -1489,10 +1682,13 @@ function markCatalog() {
   for (const row of $('world-catalog').querySelectorAll('.world-item')) row.classList.toggle('active', placing?.key === row.dataset.key);
 }
 
+let placingFrom = 'select';
+const afterPlacing = () => setTool(placingFrom === 'build' ? 'build' : 'select');
 function startPlacing(item) {
   if (!project) return;
   if (tool === 'walk') stopWalk();
   placing = item;
+  if (tool !== 'place') placingFrom = tool; // back to it once placed (the Build tab stays open: its library buttons)
   tool = 'place';
   view?.setGhost(item);
   markCatalog();
@@ -1718,6 +1914,7 @@ function renderInspector() {
       $('world-piece-name').value = pieceName(model, g, Math.max(0, kinds.indexOf(pieces[g])));
     }
     $('world-model-separate').checked = Boolean(model?.separate);
+    $('world-model-layer').value = String(object.piece.layer || 0);
     $('world-model-separate-note').textContent = model?.separate ? 'Every copy of this model is drawn from its own file. Its ground, when solid, is still in the stage\'s ground.' : '';
     $('world-model-separate-note').hidden = !model?.separate;
   }
@@ -1839,6 +2036,14 @@ $('world-piece-name').addEventListener('change', event => {
 });
 $('world-model-solid').addEventListener('change', event => { const piece = selectedModel(); if (piece) change('Make solid', () => { piece.solid = event.target.checked; }); });
 $('world-model-ground').addEventListener('change', event => { const piece = selectedModel(); if (piece) change('Change footsteps', () => { piece.ground = event.target.value; }); });
+// a layer: the selected models and pieces (all of them, when several are selected) joined into one model as the level is built
+$('world-model-layer').addEventListener('change', event => {
+  const layer = Number(event.target.value) || 0;
+  const ids = selectedIds(), chosen = project.pieces.filter(p => p.kind === 'model' && ids.includes(p.uid));
+  if (!chosen.length) return;
+  change(layer ? `Put on layer ${layer}` : 'Take off its layer', () => { for (const piece of chosen) { if (layer) piece.layer = layer; else delete piece.layer; } });
+  flash(layer ? `${chosen.length} on layer ${layer}: joined into one model of its own as the level is built (its corners are under Budget).` : `${chosen.length} taken off its layer.`);
+});
 $('world-model-separate').addEventListener('change', event => {
   const piece = selectedModel(), model = piece && project.models.find(m => m.id === piece.ref);
   if (model) change(event.target.checked ? 'Give a model its own file' : 'Put a model in the stage model', () => { model.separate = event.target.checked; });
@@ -2950,7 +3155,7 @@ function createView(canvas) {
       if (!hit) return;
       const k = placing.flyIn, at = [hit.point.x, hit.point.y + 300, hit.point.z].map(v => Math.round(v));
       change('Place', () => { project.flyIn = { ...project.flyIn, [k]: at }; selected = `flyin-${k}`; group = []; });
-      if (!event.shiftKey) setTool('select');
+      if (!event.shiftKey) afterPlacing();
       return;
     }
     if (tool === 'place' && placing?.piece === 'model') {
@@ -2958,7 +3163,7 @@ function createView(canvas) {
       if (!hit) return;
       const piece = { uid: uid(), kind: 'model', ref: placing.userModel, ...Number.isInteger(placing.group) ? { group: placing.group } : {}, label: '', position: [Math.round(hit.point.x), Math.round(hit.point.y), Math.round(hit.point.z)], yaw: ghostYaw, scale: 1, solid: true, ground: 'stone' };
       change('Place', () => { project.pieces.push(piece); selected = piece.uid; group = []; });
-      if (!event.shiftKey) setTool('select');
+      if (!event.shiftKey) afterPlacing();
       return;
     }
     if (tool === 'place' && placing?.piece) {
@@ -2966,7 +3171,7 @@ function createView(canvas) {
       if (!hit) return;
       const piece = { uid: uid(), kind: 'prefab', ref: placing.model, label: placing.label, position: [Math.round(hit.point.x), Math.round(hit.point.y), Math.round(hit.point.z)], yaw: ghostYaw };
       change('Place', () => { project.pieces.push(piece); selected = piece.uid; group = []; });
-      if (!event.shiftKey) setTool('select');
+      if (!event.shiftKey) afterPlacing();
       return;
     }
     if (tool === 'place' && placing) {
@@ -2976,7 +3181,7 @@ function createView(canvas) {
       const object = { uid: uid(), key: item.key, source: item.source, type: item.type, variant: item.variant, label: item.label, category: item.category, model: item.model, note: item.note,
         transform: { position: [hit.point.x, hit.point.y, hit.point.z].map(v => Math.round(v)), rotation: [0, ghostYaw, 0], scale: [...(item.scale || [1, 1, 1])] } };
       change('Place', () => { project.added.push(object); selected = object.uid; group = []; });
-      if (!event.shiftKey) setTool('select');
+      if (!event.shiftKey) afterPlacing();
       return;
     }
     if (tool === 'paint') {
@@ -2999,7 +3204,12 @@ function createView(canvas) {
       syncHelp(), syncScene(), renderOutline(), renderInspector();
       return;
     }
+    const prior = selectedIds();
     select(picked ? picked.id : null, picked && selectedIds().includes(picked.id));
+    if (!picked) { // empty space: held half a second, a box drawn by dragging selects what is in it (Shift: added to it)
+      drag = { kind: 'boxwait', x: event.clientX, y: event.clientY, at: performance.now(), add: event.shiftKey, prior };
+      return;
+    }
     if (picked) {
       const object = objectById(picked.id);
       const hit = surfacePoint(ray);
@@ -3007,6 +3217,9 @@ function createView(canvas) {
     }
   });
   canvas.addEventListener('pointermove', event => {
+    if (drag?.kind === 'boxwait' && performance.now() - drag.at >= 500) drag.kind = 'box';
+    if (drag?.kind === 'box') { drawSelectBox(drag, event); return; }
+    if (drag?.kind === 'boxwait') return;
     if (drag?.kind === 'look') {
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
       drag.x = event.clientX; drag.y = event.clientY;
@@ -3088,6 +3301,7 @@ function createView(canvas) {
       if (box[2] - box[0] >= 150 && box[3] - box[1] >= 150) startPlacing(copiedItem(box));
       else flash('Drag a bigger box over what you want to copy.', true);
     }
+    if (drag?.kind === 'box') finishSelectBox(drag, event);
     if (drag?.kind === 'gizmo') { gizmo.end(); canvas.style.cursor = ''; showReadout(''); }
     if ((drag?.kind === 'move' || drag?.kind === 'gizmo') && drag.moved) {
       undoStack.push(drag.before);
@@ -3106,6 +3320,33 @@ function createView(canvas) {
     drag = null;
     painting = null;
   };
+  // Drag select: the box shown over the view while drawn, then everything whose middle is inside it selected
+  let selectBox = null;
+  function drawSelectBox(d, event) {
+    d.ex = event.clientX, d.ey = event.clientY;
+    if (!selectBox) {
+      selectBox = document.createElement('div');
+      selectBox.className = 'world-select-box';
+      document.body.appendChild(selectBox);
+    }
+    Object.assign(selectBox.style, { left: `${Math.min(d.x, d.ex)}px`, top: `${Math.min(d.y, d.ey)}px`, width: `${Math.abs(d.ex - d.x)}px`, height: `${Math.abs(d.ey - d.y)}px`, display: '' });
+  }
+  function finishSelectBox(d, event) {
+    if (selectBox) selectBox.style.display = 'none';
+    const r = canvas.getBoundingClientRect();
+    const x0 = Math.min(d.x, event.clientX), x1 = Math.max(d.x, event.clientX), y0 = Math.min(d.y, event.clientY), y1 = Math.max(d.y, event.clientY);
+    if (x1 - x0 < 4 && y1 - y0 < 4) return;
+    const inside = objects().filter(object => object.transform && !isStart(object) && shownInEditor(object)).filter(object => {
+      const v = new THREE.Vector3(...object.transform.position).project(camera);
+      if (v.z > 1 || v.z < -1) return false; // behind the camera
+      const sx = r.left + (v.x + 1) / 2 * r.width, sy = r.top + (1 - v.y) / 2 * r.height;
+      return sx >= x0 && sx <= x1 && sy >= y0 && sy <= y1;
+    }).map(object => object.id);
+    const ids = d.add ? [...new Set([...d.prior, ...inside])] : inside;
+    selected = ids[0] || null, group = ids.slice(1);
+    syncHelp(), syncScene(), renderOutline(), renderInspector();
+    if (inside.length) flash(`${ids.length} selected: move, delete, copy or duplicate them together.`);
+  }
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', endPointer);
   canvas.addEventListener('pointerleave', () => { if (!drag) { gizmo.hover(null); showReadout(''); } brushRing.visible = false; if (ghost) ghost.visible = false; if (buildGhost) buildGhost.visible = false; });

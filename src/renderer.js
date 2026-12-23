@@ -575,21 +575,21 @@ function showWizardStep(data) {
   $('choose-repo-settings').hidden = data.portable;
   for (let step = 1; step <= 3; step++)
     $(`setup-step-${step}`).hidden = ready || step !== wizardStep;
-  if (ready) $('play').textContent = data.active?.building ? `Building ${data.active.building.name}…` : downloadTextures
+  if (ready) setPlayText(data.active?.building ? `${buildingVerb(data.active.building)} ${data.active.building.name}…` : downloadTextures
     ? setupPending || data.active?.label === 'Install UHD textures' || data.active?.label === 'Install HD cutscenes' ? 'Setting up…' : 'Finish HD setup'
     : !data.binaryReady ? '▶  Prepare & play'
-      : data.game.needsUpdate && data.config.settings.autoUpdate ? '↻  Update & play' : '▶  Play';
+      : data.game.needsUpdate && data.config.settings.autoUpdate ? '↻  Update & play' : '▶  Play');
   else {
     $('step-count').textContent = `Step ${wizardStep} of 3`;
     document.querySelectorAll('.setup-progress-track i').forEach((segment, index) => {
       segment.classList.toggle('complete', index + 1 < wizardStep);
       segment.classList.toggle('current', index + 1 === wizardStep);
     });
-    $('play').textContent = setupPending
+    setPlayText(setupPending
       ? wizardStep === 1 ? 'Downloading…' : wizardStep === 2 ? 'Choosing…' : 'Setting up…'
       : wizardStep === 1 ? needsMacTools ? 'Set up Mac tools' : data.repoReady && data.tools.ready ? 'Continue'
         : data.repoReady ? 'Download build tools' : 'Download setup files'
-        : wizardStep === 2 ? data.romReady ? 'Continue' : 'Choose disc image' : 'Begin setup';
+        : wizardStep === 2 ? data.romReady ? 'Continue' : 'Choose disc image' : 'Begin setup');
   }
 }
 
@@ -656,20 +656,22 @@ function renderActivity(active) {
   $('task-progress').hidden = !working;
   $('status-progress').hidden = !working || !Number.isFinite(percent);
   if (!$('status-progress').hidden) $('status-progress-fill').style.width = `${percent}%`;
-  $('activity-label').textContent = building ? `Building ${building.name}` : taskName(active?.label);
-  if (building && $('page-home').classList.contains('ready-mode')) $('play').textContent = `Building ${building.name}…`;
+  $('activity-label').textContent = building ? `${buildingVerb(building)} ${building.name}` : taskName(active?.label);
+  if (building && $('page-home').classList.contains('ready-mode')) setPlayText(`${buildingVerb(building)} ${building.name}…`);
   $('stop').hidden = !active?.canStop;
   $('stop').textContent = active?.label === 'Play Super Mario Sunshine' ? 'Stop game'
     : active?.label.startsWith('Build ') ? 'Stop build' : 'Stop task';
   $('view-build-log').textContent = active?.label.startsWith('Build ') ? 'View build log' : 'View activity';
-  $('task-status').textContent = active?.room ? `Hosting room ${active.room}` : building ? `Building ${building.name}` : active ? taskName(active.label)
+  $('task-status').textContent = active?.room ? `Hosting room ${active.room}` : building ? `${buildingVerb(building)} ${building.name}` : active ? taskName(active.label)
     : current?.binaryReady && needsTextureDownload(current) ? 'HD setup needed'
     : current?.game.needsUpdate && current.config.completedSetup ? 'Update ready'
     : $('page-home').classList.contains('ready-mode') ? 'Ready to play' : 'Finish setup to play';
   if (!working) return;
-  $('progress-title').textContent = building ? `Building ${building.name}` : taskName(active.label);
+  $('progress-title').textContent = building ? `${buildingVerb(building)} ${building.name}` : taskName(active.label);
   $('progress-detail').textContent = building
-    ? `Building the level from your disc${building.total ? ` (stage ${Math.min(building.done + 1, building.total)} of ${building.total})` : ''}. The game starts when it's done.`
+    ? building.kind === 'download' ? 'Downloading the level from where its makers share it. The game starts once it is built.'
+      : building.kind === 'patch' ? 'Applying the level\'s patch to a copy of your disc and making its levels. The game starts when it\'s done.'
+        : `Building the level from your disc${building.total ? ` (stage ${Math.min(building.done + 1, building.total)} of ${building.total})` : ''}. The game starts when it's done.`
     : active.detail || 'Working…';
   const seconds = Math.max(0, Math.floor((Date.now() - active.startedAt) / 1000));
   $('progress-time').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -2422,24 +2424,24 @@ $('shared-levels-check').addEventListener('click', async () => {
   $('shared-level-result').textContent = '';
 });
 $('open-shared-levels').addEventListener('click', () => window.sms.openSharedLevels().catch(showError));
-$('install-level-file').addEventListener('click', async () => {
+$('install-level').addEventListener('click', async () => {
   try {
     $('shared-level-result').textContent = 'Installing…';
-    const state = await window.sms.installLevelFile();
+    const state = await window.sms.installLevel();
     if (!state) { $('shared-level-result').textContent = ''; return; }
     renderSharedLevels(state);
     $('shared-level-result').textContent = `Installed ${state.installedIds.join(', ')}. Play it from Map Teleport's Custom levels page.`;
   } catch (error) { $('shared-level-result').textContent = ''; showError(error); }
 });
-$('install-level-zip').addEventListener('click', async () => {
-  try {
-    $('shared-level-result').textContent = 'Installing…';
-    const state = await window.sms.installLevelZip();
-    if (!state) { $('shared-level-result').textContent = ''; return; }
-    renderSharedLevels(state);
-    $('shared-level-result').textContent = `Installed ${state.installedIds.join(', ')}. Play it from Map Teleport's Custom levels page.`;
-  } catch (error) { $('shared-level-result').textContent = ''; showError(error); }
-});
+
+// The Play button's text, made smaller when long (a level's name while it is built), so it fits.
+function setPlayText(text) {
+  $('play').textContent = text;
+  $('play').classList.toggle('long', text.length > 22);
+  $('play').title = text.length > 22 ? text : '';
+}
+// What is done to a level the mods bring before the game starts: downloaded, or built.
+function buildingVerb(building) { return building?.kind === 'download' ? 'Downloading' : 'Building'; }
 
 function renderSaveStates({ states }) {
   $('save-state-help').textContent = saveStateHelp();

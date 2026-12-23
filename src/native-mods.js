@@ -333,6 +333,17 @@ function installZip(userData, entry, data, release = {}) {
     const ini = readIni(path.join(staging, 'mod.ini'));
     if (!wrote || ini.id !== entry.id) throw new Error(`The download is not ${entry.name}.`);
     fs.writeFileSync(path.join(staging, '.release.json'), JSON.stringify({ tag: release.tag || '', asset: release.asset || '', installedAt: new Date().toISOString() }, null, 2));
+    // level hacks the launcher downloaded into the mod's levels folder (shared-levels.js syncModLevels) kept through an
+    // update, so they aren't downloaded again (a new link in the mod still gets the new one)
+    try {
+      const names = fs.readdirSync(path.join(target, 'levels'));
+      for (const link of names.filter(name => /\.xdelta\.link$/i.test(name))) {
+        const patch = link.replace(/\.link$/i, ''); // (one without a .link is the mod's own: its new release has it)
+        if (!names.includes(patch) || fs.existsSync(path.join(staging, 'levels', patch))) continue;
+        fs.mkdirSync(path.join(staging, 'levels'), { recursive: true });
+        for (const name of [patch, link]) fs.renameSync(path.join(target, 'levels', name), path.join(staging, 'levels', name));
+      }
+    } catch (_) { /* none */ }
     if (fs.existsSync(target)) fs.renameSync(target, old);
     fs.renameSync(staging, target);
     fs.rmSync(old, { recursive: true, force: true });

@@ -86,6 +86,14 @@ test('files go into an archive, making folders and keeping letter case', () => {
   assert.deepEqual(archive.readTree(archive.writeTree(tree)).root.entries.map(e => (e.dir || e.file).name), ['map', 'mapObj', 'kinopio']);
 });
 
+test('a folder goes by its entry\'s name, whatever the folder itself says (archives wszst made)', () => {
+  const data = archive.writeTree(sampleArchive()), node = 0x20 + data.readUInt32BE(0x24) + 16;
+  data.writeUInt32BE(data.readUInt32BE(node + 4) + 1, node + 4); // the first folder's own name: 'ap'
+  const tree = archive.readTree(data);
+  assert.deepEqual(tree.root.entries.map(e => e.dir.name), ['map', 'mapObj']);
+  assert.equal(archive.treeFile(tree, 'map/scene.bin').file.data.toString(), 'scene');
+});
+
 test('Yaz0 compression decompresses to the same bytes', () => {
   const repetitive = Buffer.from('Delfino Plaza '.repeat(2000));
   const random = Buffer.from(Array.from({ length: 5000 }, (_, i) => (i * 2654435761 >>> 13) & 0xff));

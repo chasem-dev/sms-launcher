@@ -1,7 +1,10 @@
 {
   "_instructions": "Players see this file in the launcher. Add each player-visible change here in the same commit: launcher changes to beta.launcher, game changes Beta now builds to beta.game. Releases move beta into a new entry (npm run update:game does it). One plain sentence for players per line, no commit hashes or PR numbers. See AGENTS.md.",
   "beta": {
-    "launcher": [],
+    "launcher": [
+      "Levels page (Settings, Levels): one Install a level button installs a level zip, a World editor level file (.smsworld) or a level patch (.xdelta), and a level patch turns a Super Mario Sunshine level hack shared as an xdelta patch into custom levels, built from your own disc and with the hack's own music and jumps where it has some (its music and Yoshi eggs need Map Teleport 1.4.0 or newer).",
+      "Mods can bring level hacks too: a level hack's xdelta patch, in the mod or downloaded into the mod's levels folder from where its makers share it (GameBanana, ModDB, Google Drive), is made into custom levels from your own disc when you press Play, credited to its makers and shown with its picture, and removed with the mod."
+    ],
     "game": []
   },
   "releases": [

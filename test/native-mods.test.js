@@ -83,6 +83,14 @@ test('a release zip installs the mod\'s folder only, with its release noted', t 
   mods.installZip(userData, ENTRY, releaseZip(MOD_INI.replace('1.0.0', '1.1.0')), { tag: 'v1.1.0' });
   assert.deepEqual(mods.installed(userData).map(mod => mod.version), ['1.1.0']);
   assert.deepEqual(fs.readdirSync(mods.directory(userData)), ['seamless-episodes']);
+  // a level hack the launcher downloaded into its levels folder is kept through an update; a patch of the mod's own isn't
+  const levels = path.join(dir, 'levels');
+  fs.mkdirSync(levels, { recursive: true });
+  fs.writeFileSync(path.join(levels, 'hack.xdelta'), 'downloaded'); fs.writeFileSync(path.join(levels, 'hack.xdelta.link'), 'abc\n');
+  fs.writeFileSync(path.join(levels, 'own.xdelta'), 'old own');
+  mods.installZip(userData, ENTRY, releaseZip(MOD_INI.replace('1.0.0', '1.2.0')), { tag: 'v1.2.0' });
+  assert.deepEqual(fs.readdirSync(levels).sort(), ['hack.xdelta', 'hack.xdelta.link']);
+  assert.equal(fs.readFileSync(path.join(levels, 'hack.xdelta'), 'utf8'), 'downloaded');
 });
 
 test('a zip made on Windows, with \\ in its paths and folders, installs too', t => {

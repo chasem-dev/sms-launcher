@@ -12,8 +12,8 @@
 // link or any direct link, with `version` (raised when the file behind the link changes, so launchers offer the update).
 // The link is read from levels.json on main each time, so it can be changed there without a new launcher. A zip of one
 // level is installed under the entry's id; a zip of several, each under its own (its level.ini's id, else its folder's
-// name), marked as the entry's pack. The Levels page's Install a level zip installs a zip from the player's computer, and
-// Install a level file a World editor file (.smsworld) from it.
+// name), marked as the entry's pack. The Levels page's Install a level installs a zip from the player's computer, and
+// a World editor file (.smsworld) or a level patch (.xdelta) from it, each the way its kind is.
 
 const fs = require('fs');
 const path = require('path');
@@ -207,8 +207,8 @@ function install(levelsDir, id, release, write) {
   const target = path.join(levelsDir, id), staging = path.join(levelsDir, `.staging-${id}-${crypto.randomUUID()}`), old = `${target}.old-${crypto.randomUUID()}`;
   try {
     write(staging);
-    fs.writeFileSync(path.join(staging, '.release.json'), JSON.stringify({ tag: release.tag || '', asset: release.asset || '', ...(release.pack ? { pack: release.pack } : {}),
-      ...(release.mod ? { mod: release.mod, source: release.source || '' } : {}), installedAt: new Date().toISOString() }, null, 2));
+    fs.writeFileSync(path.join(staging, '.release.json'), JSON.stringify({ tag: release.tag || '', asset: release.asset || '', ...(release.pack ? { pack: release.pack } : {}), ...(release.packName ? { packName: release.packName } : {}),
+      ...(release.mod ? { mod: release.mod, source: release.source || '', ...(release.modLevel ? { modLevel: release.modLevel } : {}) } : {}), installedAt: new Date().toISOString() }, null, 2));
     if (fs.existsSync(target)) fs.renameSync(target, old);
     fs.renameSync(staging, target);
     fs.rmSync(old, { recursive: true, force: true });
@@ -218,6 +218,14 @@ function install(levelsDir, id, release, write) {
     if (!fs.existsSync(target) && fs.existsSync(old)) fs.renameSync(old, target);
     throw error;
   }
+}
+
+// Installs a pack made on this computer (level-hack.js: { id, name, levels: [{ id }] }), each level built in the folder
+// `from`/id, in place of the one of that name.
+function installPack(levelsDir, { id, name, levels }, release, from) {
+  for (const level of levels) install(levelsDir, level.id, { ...release, pack: id, packName: name }, out => fs.renameSync(path.join(from, level.id), out));
+  const ids = levels.map(level => level.id);
+  for (const level of installed(levelsDir)) if (level.pack === id && !ids.includes(level.id)) fs.rmSync(path.join(levelsDir, level.id), { recursive: true, force: true });
 }
 
 function readIni(file) {
@@ -240,23 +248,76 @@ function installed(levelsDir) {
     const ini = readIni(path.join(levelsDir, name, 'level.ini'));
     let release = null;
     try { release = JSON.parse(fs.readFileSync(path.join(levelsDir, name, '.release.json'), 'utf8')); } catch (_) { release = null; }
-    return { id: name, name: ini.name || name, author: ini.author || '', description: ini.description || '', version: release ? String(release.tag || '').replace(/^v/i, '') : '', downloaded: Boolean(release), pack: release?.pack || '', mod: release?.mod || '' };
+    return { id: name, name: ini.name || name, author: ini.author || '', description: ini.description || '', version: release ? String(release.tag || '').replace(/^v/i, '') : '', downloaded: Boolean(release), pack: release?.pack || '', packName: release?.packName || '', mod: release?.mod || '' };
   });
 }
 
-// --- Levels a mod brings: World editor level files (.smsworld) or level patches (.smslevel) in a levels/ folder in the
-// mod's own folder, never finished stage archives. Each is built from the player's own disc into the levels folder under
-// its file's name (snow-mountain.smsworld: snow-mountain), at Play, and again when the mod's file changes. A
+// --- Levels a mod brings: World editor level files (.smsworld), level patches (.smslevel) or level hacks' xdelta patches of
+// the disc (.xdelta) in a levels/ folder in the mod's own folder, never finished stage archives. Each is built from the
+// player's own disc into the levels folder under its file's name (snow-mountain.smsworld: snow-mountain; an xdelta
+// patch under the ids its levels have, one or a pack, its release's modLevel naming the file), at Play, and again when
+// the mod's file changes. An ini beside one (snow-mountain.ini: name, author, description) gives its levels those. A
 // level of the player's own of that name is left alone; one downloaded from the Levels page gives way to the mod's. They
 // are removed with the mod, and put aside (.mod-off-<id>, which neither the game nor the Levels page reads) while it is
 // switched off.
-const MOD_LEVEL = /\.(smsworld|smslevel)$/i;
+const MOD_LEVEL = /\.(smsworld|smslevel|xdelta)$/i;
 const ASIDE = '.mod-off-';
 
+// A mod's level files, and its level hacks to download: an ini with download = <link> (the hack's patch, or a zip with it,
+// where its makers share it; patch = a part of its name when the zip holds several). Such a hack is downloaded into the
+// mod's own levels folder as <id>.xdelta, and built from there.
 function modLevelFiles(modDir) {
   let names = [];
-  try { names = fs.readdirSync(path.join(modDir, 'levels'), { withFileTypes: true }).filter(e => e.isFile() && MOD_LEVEL.test(e.name)).map(e => e.name).sort(); } catch (_) { return []; }
-  return names.map(name => ({ id: slug(name.replace(MOD_LEVEL, '')), file: path.join(modDir, 'levels', name) })).filter(level => ID.test(level.id));
+  try { names = fs.readdirSync(path.join(modDir, 'levels'), { withFileTypes: true }).filter(e => e.isFile()).map(e => e.name).sort(); } catch (_) { return []; }
+  const levels = names.filter(name => MOD_LEVEL.test(name)).map(name => ({ id: slug(name.replace(MOD_LEVEL, '')), file: path.join(modDir, 'levels', name) }));
+  for (const name of names.filter(name => /\.ini$/i.test(name))) {
+    const ini = readIni(path.join(modDir, 'levels', name));
+    if (!/^https:\/\//i.test(ini.download || '')) continue;
+    const id = slug(name.replace(/\.ini$/i, '')), file = path.join(modDir, 'levels', `${name.replace(/\.ini$/i, '')}.xdelta`);
+    const had = levels.find(level => level.id === id);
+    if (had && !/\.xdelta$/i.test(had.file)) continue; // a level file of its name: that one
+    if (had) Object.assign(had, { download: ini.download, pick: ini.patch || '', rebuild: ini.build || '' });
+    else levels.push({ id, file, download: ini.download, pick: ini.patch || '', rebuild: ini.build || '' });
+  }
+  return levels.filter(level => ID.test(level.id));
+}
+
+// A file's SHA-1, read a piece at a time (an xdelta patch can be hundreds of MB).
+function sha1Of(file) {
+  const hash = crypto.createHash('sha1'), piece = Buffer.alloc(1 << 20), fd = fs.openSync(file, 'r');
+  try { for (let n; (n = fs.readSync(fd, piece, 0, piece.length, null)) > 0;) hash.update(piece.subarray(0, n)); } finally { fs.closeSync(fd); }
+  return hash.digest('hex');
+}
+
+// The levels built from one of a mod's files: their folders' ids (a pack's several).
+function builtFrom(levelsDir, modId, levelId) {
+  let names = [];
+  try { names = fs.readdirSync(levelsDir, { withFileTypes: true }).filter(e => e.isDirectory() && !e.name.startsWith('.') && !e.name.includes('.old-')).map(e => e.name); } catch (_) { return []; }
+  return names.filter(name => { const release = releaseOf(path.join(levelsDir, name)); return release?.mod === modId && (release.modLevel || name) === levelId; });
+}
+
+// Sets name, author and description in each built level's level.ini from the ini beside the mod's file, if it has one,
+// and gives each the picture beside it (<id>.png: its picture.png, for the Levels page and Map Teleport).
+function creditLevels(levelsDir, ids, file) {
+  const picture = file.replace(MOD_LEVEL, '.ini').replace(/\.ini$/i, '.png');
+  if (fs.existsSync(picture))
+    for (const id of ids) try { fs.copyFileSync(picture, path.join(levelsDir, id, 'picture.png')); } catch (_) { /* gone meanwhile */ }
+  const credit = readIni(file.replace(MOD_LEVEL, '.ini'));
+  const keys = ['name', 'author', 'description'].filter(key => credit[key]);
+  if (!keys.length) return;
+  for (const id of ids) {
+    const ini = path.join(levelsDir, id, 'level.ini');
+    let lines = [];
+    try { lines = fs.readFileSync(ini, 'utf8').split(/\r?\n/); } catch (_) { continue; }
+    for (const key of keys) {
+      // a pack's levels keep their own names
+      if (key === 'name' && ids.length > 1) continue;
+      const at = lines.findIndex(line => line.slice(0, line.indexOf('=')).trim() === key);
+      const line = `${key} = ${credit[key].replace(/[\r\n]+/g, ' ')}`;
+      if (at >= 0) lines[at] = line; else lines.splice(Math.min(1, lines.length), 0, line);
+    }
+    fs.writeFileSync(ini, lines.join('\n'));
+  }
 }
 
 function releaseOf(dir) {
@@ -265,13 +326,15 @@ function releaseOf(dir) {
 
 // mods: [{ id, name, version, dir, enabled }]. build(input, id, release) builds a level into the levels folder (as
 // install() does); without it, levels are only put aside, back or removed. Returns what was built, failed or skipped.
-async function syncModLevels(levelsDir, mods, build = null) {
+// fetchPatch(url, pick, file, name): a level hack downloaded into the mod's levels folder (its ini's download), when it is not
+// there yet or its link changed (<id>.xdelta.link holds the link it came from).
+async function syncModLevels(levelsDir, mods, build = null, { fetchPatch = null } = {}) {
   const result = { built: [], failed: [], skipped: [] };
   const wanted = new Map();
   for (const mod of mods) for (const level of modLevelFiles(mod.dir)) {
     const other = wanted.get(level.id);
     if (other) result.skipped.push({ id: level.id, mod: mod.id, reason: `${other.mod.name || other.mod.id} brings a level of that name too` });
-    else wanted.set(level.id, { mod, file: level.file });
+    else wanted.set(level.id, { mod, file: level.file, download: level.download, pick: level.pick, rebuild: level.rebuild });
   }
   let names = [];
   try { names = fs.readdirSync(levelsDir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name); } catch (_) {}
@@ -281,7 +344,7 @@ async function syncModLevels(levelsDir, mods, build = null) {
     if (!ID.test(id)) continue;
     const dir = path.join(levelsDir, name), release = releaseOf(dir);
     if (!release?.mod) continue;
-    const want = wanted.get(id), target = path.join(levelsDir, id), away = path.join(levelsDir, ASIDE + id);
+    const want = wanted.get(release.modLevel || id), target = path.join(levelsDir, id), away = path.join(levelsDir, ASIDE + id);
     if (!want || want.mod.id !== release.mod) fs.rmSync(dir, { recursive: true, force: true }); // its mod is gone, or no longer brings it
     else if (!want.mod.enabled && !aside) { fs.rmSync(away, { recursive: true, force: true }); fs.renameSync(dir, away); }
     else if (want.mod.enabled && aside) {
@@ -290,8 +353,42 @@ async function syncModLevels(levelsDir, mods, build = null) {
     }
   }
   if (!build) return result;
-  for (const [id, { mod, file }] of wanted) {
+  for (const [id, { mod, file, download, pick, rebuild }] of wanted) {
     if (!mod.enabled) continue;
+    if (/\.xdelta$/i.test(file)) {
+      // a level hack's patch, in the mod or downloaded into it first from where its makers share it (again when its link
+      // changes): built in its own way (build gets { patchFile }), its levels named by the hack
+      let source;
+      try {
+        if (download) {
+          const linked = crypto.createHash('sha1').update(`${download}\n${pick}`).digest('hex');
+          // (build = n in its ini: built again from the same download when raised, as for a change in how it is built)
+          source = rebuild ? `${linked}:${rebuild}` : linked;
+          const link = `${file}.link`;
+          let had = '';
+          try { had = fs.readFileSync(link, 'utf8').trim(); } catch (_) { /* not yet */ }
+          if (!fs.existsSync(file) || had !== linked) {
+            if (!fetchPatch) throw new Error('it is not downloaded yet');
+            fs.rmSync(link, { force: true });
+            await fetchPatch(download, pick, file, readIni(file.replace(MOD_LEVEL, '.ini')).name || mod.name || id);
+            fs.writeFileSync(link, `${linked}\n`);
+          }
+        } else source = sha1Of(file);
+      } catch (error) { result.failed.push({ id, mod: mod.id, error: error.message }); continue; }
+      const built = builtFrom(levelsDir, mod.id, id);
+      if (built.length && built.every(name => releaseOf(path.join(levelsDir, name))?.source === source && fs.existsSync(path.join(levelsDir, name, 'stage0.szs')))) {
+        creditLevels(levelsDir, built, file); // (its credit may have changed)
+        continue;
+      }
+      try {
+        await build({ patchFile: file, name: readIni(file.replace(MOD_LEVEL, '.ini')).name || mod.name || id }, id, { tag: mod.version ? `v${String(mod.version).replace(/^v/i, '')}` : '', asset: path.basename(file), mod: mod.id, source, modLevel: id });
+        const now = builtFrom(levelsDir, mod.id, id);
+        for (const name of built) if (!now.includes(name)) fs.rmSync(path.join(levelsDir, name), { recursive: true, force: true });
+        creditLevels(levelsDir, now, file);
+        result.built.push(id);
+      } catch (error) { result.failed.push({ id, mod: mod.id, error: error.message }); }
+      continue;
+    }
     const dir = path.join(levelsDir, id), release = releaseOf(dir);
     if (fs.existsSync(dir) && !release) { result.skipped.push({ id, mod: mod.id, reason: 'a level of your own has that name' }); continue; }
     let data;
@@ -302,6 +399,7 @@ async function syncModLevels(levelsDir, mods, build = null) {
     try { input = JSON.parse(data.toString('utf8')); } catch (_) { result.failed.push({ id, mod: mod.id, error: `${path.basename(file)} is not a level file` }); continue; }
     try {
       await build(input, id, { tag: mod.version ? `v${String(mod.version).replace(/^v/i, '')}` : '', asset: path.basename(file), mod: mod.id, source });
+      creditLevels(levelsDir, [id], file);
       result.built.push(id);
     } catch (error) { result.failed.push({ id, mod: mod.id, error: error.message }); }
   }
@@ -342,7 +440,10 @@ function list(levelsDir, modNames = {}) {
   });
   for (const level of present)
     if (!level.pack && !rows.some(row => row.id === level.id)) rows.push({ id: level.id, name: level.name, author: level.author, description: level.description, repository: '', installed: level });
-    else if (level.pack && !rows.some(row => row.id === level.pack)) rows.push({ id: level.id, name: level.name, author: level.author, description: level.description, repository: '', installed: { ...level, pack: '' } });
+    else if (level.packName && !rows.some(row => row.id === level.pack)) { // one row for them all, as the catalog's
+      const levels = present.filter(other => other.pack === level.pack).map(other => other.name).sort();
+      rows.push({ id: level.pack, name: level.packName, author: level.author, description: level.description, repository: '', installed: { ...level, id: level.pack, name: level.packName, levels } });
+    } else if (level.pack && !rows.some(row => row.id === level.pack)) rows.push({ id: level.id, name: level.name, author: level.author, description: level.description, repository: '', installed: { ...level, pack: '' } });
   return { folder: levelsDir, levels: rows };
 }
 
@@ -376,4 +477,4 @@ function pageUrl(id) {
   return entry ? (entry.repository ? `https://github.com/${entry.repository}` : entry.download) : null;
 }
 
-module.exports = { modLevelFiles, syncModLevels, writeRatings, catalogUrl, normalizeCatalog, catalog, refreshCatalog, latestRelease, downloadFile, downloadZip, directLink, driveConfirm, zipLevels, installZip, isZip, install, installed, remove, list, picture, pageUrl, newer };
+module.exports = { modLevelFiles, syncModLevels, writeRatings, catalogUrl, normalizeCatalog, catalog, refreshCatalog, latestRelease, downloadFile, downloadZip, directLink, driveConfirm, zipLevels, installZip, isZip, install, installPack, installed, remove, list, picture, pageUrl, newer };

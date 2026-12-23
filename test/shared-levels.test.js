@@ -130,3 +130,90 @@ test('levels a mod brings are built from its levels/ folder, put aside while it 
   assert.deepEqual(levels.installed(levelsDir).map(l => l.id), ['mine']);
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('a level hack\'s xdelta patch a mod brings: built once, its levels (one or a pack) credited, put aside and removed with the mod', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mod-hacks-'));
+  const levelsDir = path.join(root, 'levels'), modDir = path.join(root, 'community-level-pack');
+  fs.mkdirSync(path.join(modDir, 'levels'), { recursive: true });
+  fs.writeFileSync(path.join(modDir, 'levels', 'yoshis-dreamscape.xdelta'), 'patch one');
+  fs.writeFileSync(path.join(modDir, 'levels', 'yoshis-dreamscape.ini'), 'author = tealmoony\ndescription = Yoshi is asleep.\n');
+  fs.writeFileSync(path.join(modDir, 'levels', 'arcade-2.xdelta'), 'patch two');
+  fs.writeFileSync(path.join(modDir, 'levels', 'arcade-2.ini'), 'name = Not used for a pack\nauthor = Augs\n');
+  assert.deepEqual(levels.modLevelFiles(modDir).map(l => l.id), ['arcade-2', 'yoshis-dreamscape']);
+  const level = (out, name) => { fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'stage0.szs'), 'x'); fs.writeFileSync(path.join(out, 'level.ini'), `id = x\nname = ${name}\nauthor = \n`); };
+  const builds = [];
+  const build = async (input, id, release) => {
+    builds.push([id, path.basename(input.patchFile), release.modLevel]);
+    assert.ok(input.patchFile && release.source && release.mod === 'community-level-pack');
+    if (id === 'arcade-2') for (const n of ['01', '02']) levels.install(levelsDir, `arcade-2-world-${n}`, { ...release, pack: 'arcade-2-pack', packName: 'Arcade 2' }, out => level(out, `World ${n}`));
+    else levels.install(levelsDir, 'yoshis-dreamscape-level', release, out => level(out, "Yoshi's Dreamscape"));
+  };
+  const mod = { id: 'community-level-pack', name: 'Community Level Pack', version: '1.0.0', dir: modDir, enabled: true };
+  const result = await levels.syncModLevels(levelsDir, [mod], build);
+  assert.deepEqual(result.built.sort(), ['arcade-2', 'yoshis-dreamscape']);
+  assert.deepEqual(levels.installed(levelsDir).map(l => [l.id, l.name, l.author]).sort(),
+    [['arcade-2-world-01', 'World 01', 'Augs'], ['arcade-2-world-02', 'World 02', 'Augs'], ['yoshis-dreamscape-level', "Yoshi's Dreamscape", 'tealmoony']]);
+  assert.equal(levels.installed(levelsDir).find(l => l.id === 'yoshis-dreamscape-level').description, 'Yoshi is asleep.');
+  // unchanged: none built again (a pack's levels named otherwise than its file are known by it)
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.equal(builds.length, 2);
+  // switched off and on: put aside and back, without building
+  await levels.syncModLevels(levelsDir, [{ ...mod, enabled: false }]);
+  assert.deepEqual(levels.installed(levelsDir), []);
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.equal(builds.length, 2);
+  assert.equal(levels.installed(levelsDir).length, 3);
+  // its file changed: built again
+  fs.writeFileSync(path.join(modDir, 'levels', 'yoshis-dreamscape.xdelta'), 'patch one, v2');
+  await levels.syncModLevels(levelsDir, [mod], build);
+  assert.deepEqual(builds.slice(2).map(b => b[0]), ['yoshis-dreamscape']);
+  // the mod removed: all its levels go
+  await levels.syncModLevels(levelsDir, []);
+  assert.deepEqual(levels.installed(levelsDir), []);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test('a level hack a mod names by its link (levels/<id>.ini, download =): downloaded into the mod\'s levels folder, built once, credited, again for a new link', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mod-dl-'));
+  const levelsDir = path.join(root, 'levels'), modDir = path.join(root, 'yoshis-dreamscape');
+  fs.mkdirSync(path.join(modDir, 'levels'), { recursive: true });
+  const ini = path.join(modDir, 'levels', 'yoshis-dreamscape.ini'), patch = path.join(modDir, 'levels', 'yoshis-dreamscape.xdelta');
+  fs.writeFileSync(ini, 'download = https://gamebanana.com/dl/1365733\nauthor = tealmoony\ndescription = Yoshi is asleep.\n');
+  fs.writeFileSync(path.join(modDir, 'levels', 'other.ini'), 'author = nobody\n'); // no link: no level
+  fs.writeFileSync(path.join(modDir, 'levels', 'yoshis-dreamscape.png'), 'png');
+  assert.deepEqual(levels.modLevelFiles(modDir).map(l => [l.id, path.basename(l.file), l.download, l.pick]), [['yoshis-dreamscape', 'yoshis-dreamscape.xdelta', 'https://gamebanana.com/dl/1365733', '']]);
+  const fetched = [], builds = [];
+  const fetchPatch = async (url, pick, file) => { fetched.push([url, pick]); fs.writeFileSync(file, `patch from ${url}`); };
+  const build = async (input, id, release) => {
+    builds.push([id, fs.readFileSync(input.patchFile, 'utf8')]);
+    levels.install(levelsDir, 'yoshis-dreamscape', release, out => { fs.mkdirSync(out); fs.writeFileSync(path.join(out, 'stage0.szs'), 'x'); fs.writeFileSync(path.join(out, 'level.ini'), 'name = Yoshi\n'); });
+  };
+  const mod = { id: 'yoshis-dreamscape', name: "Yoshi's Dreamscape", version: '1.0.0', dir: modDir, enabled: true };
+  // without a way to download: not built, said why
+  let result = await levels.syncModLevels(levelsDir, [mod], build);
+  assert.deepEqual(result.failed.map(f => f.error), ['it is not downloaded yet']);
+  result = await levels.syncModLevels(levelsDir, [mod], build, { fetchPatch });
+  assert.deepEqual(fetched, [['https://gamebanana.com/dl/1365733', '']]);
+  assert.deepEqual(builds, [['yoshis-dreamscape', 'patch from https://gamebanana.com/dl/1365733']]);
+  assert.ok(fs.existsSync(patch) && fs.existsSync(`${patch}.link`));
+  assert.equal(levels.installed(levelsDir)[0].author, 'tealmoony');
+  assert.equal(fs.readFileSync(path.join(levelsDir, 'yoshis-dreamscape', 'picture.png'), 'utf8'), 'png');
+  // its credit changed: written over, nothing downloaded or built again
+  fs.writeFileSync(ini, 'download = https://gamebanana.com/dl/1365733\nauthor = tealmoony and friends\n');
+  await levels.syncModLevels(levelsDir, [mod], build, { fetchPatch });
+  assert.deepEqual([fetched.length, builds.length], [1, 1]);
+  assert.equal(levels.installed(levelsDir)[0].author, 'tealmoony and friends');
+  // build = 2: built again from the download it has
+  fs.writeFileSync(ini, 'download = https://gamebanana.com/dl/1365733\nbuild = 2\nauthor = tealmoony\n');
+  await levels.syncModLevels(levelsDir, [mod], build, { fetchPatch });
+  assert.deepEqual([fetched.length, builds.length], [1, 2]);
+  builds.pop();
+  // a new link (an update): downloaded and built again
+  fs.writeFileSync(ini, 'download = https://gamebanana.com/dl/9999999\npatch = hotfix\nauthor = tealmoony\n');
+  await levels.syncModLevels(levelsDir, [mod], build, { fetchPatch });
+  assert.deepEqual(fetched[1], ['https://gamebanana.com/dl/9999999', 'hotfix']);
+  assert.equal(builds[1][1], 'patch from https://gamebanana.com/dl/9999999');
+  await levels.syncModLevels(levelsDir, []);
+  assert.deepEqual(levels.installed(levelsDir), []);
+  fs.rmSync(root, { recursive: true, force: true });
+});

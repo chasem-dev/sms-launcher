@@ -65,7 +65,8 @@ function readTree(buffer) {
     for (let i = 0; i < count; i++) {
       const e = entries + (first + i) * 20, flags = data[e + 4], entryName = name(data.readUInt32BE(e + 4) & 0xffffff);
       if (entryName === '.' || entryName === '..') continue;
-      if (flags & 0x02) dir.entries.push({ dir: read(data.readUInt32BE(e + 8)) });
+      // (a folder by the name its entry gives, as the game finds it: wszst writes the folders' own names wrongly)
+      if (flags & 0x02) dir.entries.push({ dir: Object.assign(read(data.readUInt32BE(e + 8)), { name: entryName }) });
       else {
         const start = dataStart + data.readUInt32BE(e + 8);
         dir.entries.push({ file: { name: entryName, flags, id: data.readUInt16BE(e), data: data.subarray(start, start + data.readUInt32BE(e + 12)) } });

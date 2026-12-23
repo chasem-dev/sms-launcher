@@ -32,6 +32,8 @@ const nat = require('./nat');
 const rooms = require('./rooms');
 const nativeMods = require('./native-mods');
 const sharedLevels = require('./shared-levels');
+const levelHack = require('./level-hack');
+const patchDownload = require('./patch-download');
 const ratings = require('./ratings');
 const levelPatch = require('./level-patch');
 const iconStore = require('./achievement-icons');
@@ -1480,10 +1482,15 @@ function syncModLevels({ build = true } = {}) {
       if (!slot) throw new Error('your game has no free stage slot for custom levels');
       const name = String(input?.name || '').trim() || id;
       showLevelBuilding({ name, done: 0, total: 0 });
-      try { await buildLevelInput(library, slot, input, id, release, (done, total) => showLevelBuilding({ name, done, total })); }
-      finally { showLevelBuilding(null); }
+      try {
+        if (input?.patchFile) {
+          showLevelBuilding({ name, done: 0, total: 100, kind: 'patch' });
+          await installHackFile(input.patchFile, release, (hack, done, total) => showLevelBuilding({ name, done, total, kind: 'patch' }));
+        }
+        else await buildLevelInput(library, slot, input, id, release, (done, total) => showLevelBuilding({ name, done, total }));
+      } finally { showLevelBuilding(null); }
     } : null;
-    const result = await sharedLevels.syncModLevels(levelsDirectory(), mods, builder);
+    const result = await sharedLevels.syncModLevels(levelsDirectory(), mods, builder, { fetchPatch: build ? fetchModPatch : null });
     for (const id of result.built) log(`Levels: built ${id} from its mod, in ${path.join(levelsDirectory(), id)}.`);
     for (const failed of result.failed) log(`Levels: could not build ${failed.id} from the ${failed.mod} mod: ${failed.error}.`);
     for (const skipped of result.skipped) log(`Levels: the ${skipped.mod} mod's ${skipped.id} is left out: ${skipped.reason}.`);
@@ -1532,10 +1539,8 @@ async function installSharedLevel(id) {
 }
 
 // A zip of finished levels (level.ini and stage archives, as other tools make them) from the player's computer.
-async function installLevelZip(window) {
-  const picked = await dialog.showOpenDialog(window, { title: 'Install a level zip', properties: ['openFile'], filters: [{ name: 'Level zip', extensions: ['zip'] }] });
-  if (picked.canceled || !picked.filePaths.length) return null;
-  const file = picked.filePaths[0], data = fs.readFileSync(file);
+async function installLevelZip(file) {
+  const data = fs.readFileSync(file);
   if (!sharedLevels.isZip(data)) throw new Error('That file is not a zip.');
   const levels = sharedLevels.zipLevels(data);
   if (!levels.length) throw new Error('The zip has no level in it (a folder with a level.ini and a stage0.szs).');
@@ -1548,10 +1553,7 @@ async function installLevelZip(window) {
 
 // A World editor level file (.smsworld, as the Levels page downloads them) from the player's computer: built from their own
 // disc into the levels folder, under the id its name gives (the same as the editor's Export, Custom level (install)).
-async function installLevelFile(window) {
-  const picked = await dialog.showOpenDialog(window, { title: 'Install a level file', properties: ['openFile'], filters: [{ name: 'World editor level', extensions: ['smsworld'] }] });
-  if (picked.canceled || !picked.filePaths.length) return null;
-  const file = picked.filePaths[0];
+async function installLevelFile(file) {
   let input;
   try { input = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { throw new Error('That file is not a World editor level file.'); }
   const library = worldLib();
@@ -1572,6 +1574,108 @@ async function installLevelFile(window) {
   }
   log(`Levels: installed ${id} from ${file}.`);
   return { ...sharedLevelsState(), installedIds: [id] };
+}
+
+// A level hack shared as an xdelta patch of the disc (level-hack.js), from the player's computer: applied to their own disc
+// in a temporary file beside the levels folder, and the level it holds installed. In a worker, as it reads a whole disc.
+function buildLevelHack(job, onProgress) {
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(path.join(__dirname, 'level-hack-worker.js'), { workerData: job });
+    let done = false;
+    worker.on('message', message => {
+      if (message.percent !== undefined) { onProgress(message.percent, message.stages); return; }
+      done = true;
+      if (message.error) reject(Object.assign(new Error(message.error), message.code ? { code: message.code } : {}));
+      else resolve(message.built);
+    });
+    worker.on('error', reject);
+    worker.on('exit', code => { if (!done) reject(new Error(`The level patch stopped (${code}).`)); });
+  });
+}
+async function installLevelPatch(file) {
+  const built = await installHackFile(file, { tag: '', asset: path.basename(file) });
+  return { ...sharedLevelsState(), installedIds: [built.levels ? `${built.name} (${built.levels.length} levels)` : built.name] };
+}
+// A level hack's xdelta patch applied to the player's disc and its levels installed with `release` (the Levels page's
+// Install a level, or a mod's levels/ folder: syncModLevels). onBuilding(name, done, total) follows it.
+async function installHackFile(file, release, onBuilding = null) {
+  const library = worldLib(), slot = levelSlotOf(library), folder = levelsDirectory();
+  if (!slot) throw new Error('Your game has no free stage slot for custom levels.');
+  fs.mkdirSync(folder, { recursive: true });
+  // (what one cut short, the launcher closed meanwhile, left behind)
+  for (const name of fs.readdirSync(folder)) if (/^\.(level-patch|building-patch)-/.test(name)) fs.rmSync(path.join(folder, name), { recursive: true, force: true });
+  const space = fs.statfsSync(folder), free = space.bavail * space.bsize;
+  if (free < levelHack.DISC_SIZE * 1.25) throw new Error(`Installing a level patch needs 1.8 GB free on the drive with the launcher's files, for a moment. There is ${(free / 1e9).toFixed(1)} GB.`);
+  const key = crypto.randomUUID(), temp = path.join(folder, `.level-patch-${key}.iso`), dir = path.join(folder, `.building-patch-${key}`);
+  const show = fields => { if (operation) { Object.assign(operation, fields); broadcast('activity', activityState()); } };
+  log(`Levels: applying ${file} to your disc.`);
+  try {
+    const built = await buildLevelHack({ rom: library.rom, patchFile: file, slot, dir, temp }, (percent, stages) => {
+      show(percent < 100
+        ? { detail: `Applying the patch to a copy of your disc… ${percent}%`, percent }
+        : { detail: stages ? `Making its levels… ${stages.done} of ${stages.total}` : 'Taking the level out of it…', percent: stages ? Math.floor(stages.done / stages.total * 100) : null });
+      if (onBuilding) onBuilding(path.basename(file, path.extname(file)), percent < 100 ? percent : 100, 100);
+    });
+    if (built.levels) sharedLevels.installPack(folder, built, release, dir); // (a level for each of its worlds)
+    else sharedLevels.install(folder, built.id, release, out => fs.renameSync(dir, out));
+    for (const level of built.levels || [built]) {
+      log(`Levels: installed ${level.name} (${level.stages.join(', ')}; ${level.shines} Shines, ${level.music} music tracks) in ${path.join(folder, level.id)}.`);
+      if (level.without?.length) log(`Levels: ${level.name}: ${level.without.join(', ')} has no Shine, so the episodes after it stay locked.`);
+    }
+    const { moves } = built.levels ? built.levels[0] : built;
+    if (moves.length) log(`Levels: ${built.name} has its own settings for how Mario moves and more, kept in its stages:\n${moves.map(line => `  ${line}`).join('\n')}`);
+    if (built.left.length) log(`Levels: the patch also changes ${built.left.join(', ')}, which its level doesn't lead to: left out.`);
+    return built;
+  } finally {
+    fs.rmSync(temp, { force: true });
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// A level hack a mod names by where its makers share it (its levels/<id>.ini: download, patch): downloaded and its xdelta
+// patch taken out of the zip into the mod's levels folder (`file`).
+async function fetchModPatch(url, pick, file, name) {
+  const got = `${file}.download`, part = `${file}.part`;
+  name = name || path.basename(file, path.extname(file));
+  try {
+    log(`Levels: downloading ${name} from ${url} into ${path.dirname(file)}.`);
+    showLevelBuilding({ name, done: 0, total: 0, kind: 'download' });
+    await patchDownload.download(url, got, (input, options) => net.fetch(input, options), percent => {
+      showLevelBuilding({ name, done: Math.max(0, percent), total: percent >= 0 ? 100 : 0, kind: 'download' });
+    });
+    await patchDownload.extractPatch(got, part, pick);
+    fs.renameSync(part, file);
+  } finally {
+    showLevelBuilding(null);
+    fs.rmSync(got, { force: true });
+    fs.rmSync(part, { force: true });
+  }
+}
+
+// The Levels page's Install a level: one file from the player's computer, installed the way its kind is: a zip of finished
+// levels (installLevelZip), a World editor level file or level patch (.smsworld, .smslevel: installLevelFile), or a level
+// hack's xdelta patch of the disc (installLevelPatch). By its name's ending, else by what it starts with.
+const LEVEL_KINDS = { zip: ['zip'], file: ['smsworld', 'smslevel'], patch: ['xdelta', 'xdelta3', 'vcdiff'] };
+function levelKindOf(file) {
+  const ext = path.extname(file).slice(1).toLowerCase();
+  for (const [kind, exts] of Object.entries(LEVEL_KINDS)) if (exts.includes(ext)) return kind;
+  const head = Buffer.alloc(4), fd = fs.openSync(file, 'r');
+  try { fs.readSync(fd, head, 0, 4, 0); } finally { fs.closeSync(fd); }
+  if (head[0] === 0x50 && head[1] === 0x4b) return 'zip';                       // PK
+  if (head[0] === 0xd6 && head[1] === 0xc3 && head[2] === 0xc4) return 'patch'; // VCDIFF
+  if (head.toString('latin1').trimStart().startsWith('{')) return 'file';
+  return null;
+}
+async function installLevel(window) {
+  const picked = await dialog.showOpenDialog(window, { title: 'Install a level', properties: ['openFile'], filters: [
+    { name: 'Levels (zip, World editor file, xdelta patch)', extensions: Object.values(LEVEL_KINDS).flat() },
+    { name: 'All files', extensions: ['*'] }] });
+  if (picked.canceled || !picked.filePaths.length) return null;
+  const file = picked.filePaths[0], kind = levelKindOf(file);
+  if (kind === 'zip') return installLevelZip(file);
+  if (kind === 'file') return installLevelFile(file);
+  if (kind === 'patch') return installLevelPatch(file);
+  throw new Error('That file is not a level: pick a level zip, a World editor level file (.smsworld) or a level patch (.xdelta).');
 }
 
 async function installNativeMod(id) {
@@ -3375,8 +3479,7 @@ function registerHandlers() {
   ipcMain.handle('shared-levels', () => sharedLevelsState());
   ipcMain.handle('shared-levels-latest', () => sharedLevelsLatest());
   ipcMain.handle('shared-level-install', (_event, id) => exclusive('Download level', () => installSharedLevel(String(id))));
-  ipcMain.handle('level-zip-install', event => exclusive('Install level zip', () => installLevelZip(BrowserWindow.fromWebContents(event.sender))));
-  ipcMain.handle('level-file-install', event => exclusive('Install level file', () => installLevelFile(BrowserWindow.fromWebContents(event.sender))));
+  ipcMain.handle('level-install', event => exclusive('Install level', () => installLevel(BrowserWindow.fromWebContents(event.sender))));
   ipcMain.handle('shared-level-remove', (_event, id) => { sharedLevels.remove(levelsDirectory(), String(id)); return sharedLevelsState(); });
   ipcMain.handle('shared-level-picture', (_event, id) => sharedLevels.picture(levelsDirectory(), path.join(app.getPath('userData'), 'level-pictures'), String(id), (url, options) => net.fetch(url, options)));
   ipcMain.handle('open-shared-level-page', (_event, id) => {

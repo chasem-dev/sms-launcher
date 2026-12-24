@@ -1,0 +1,100 @@
+250|Det har aldrig varit så ljust på torget förut!
+251|Tack för mitt livs spänning, wahaha!
+252|Så DET är vad allt ståhej om städer handlar om! Nu fattar jag!
+253|Det här är det!!⏎⏎⏎Det här är Delfinos skinande öga! Äntligen!
+254|Jag minns inte ens varför jag var arg längre, haha!
+255|Du har verkligen räddat oss alla. Tusen tack!
+256|Alla bekymmer bara sköljs bort, eller hur?
+257|Jag längtar efter att träffa alla mina vänner igen!
+258|Du hade rätt hela tiden! Shines kom faktiskt tillbaka!
+259|Nä, det var du som hade rätt från början! Shines skulle inte lämna oss!
+260|Titta hur den glänser! Skimrar! Gnistrar, till och med!
+261|Du har verkligen hjälpt oss att laga allt! Vi har dig att tacka för allt!
+262|Ska jag ta dig ut{choice1:Ja}{choice2:Nej}⏎till flygfältet?⏎Det är helt gratis!
+263|Jag önskar er alla en trygg resa tillbaka till Svampriket!
+264|Nåja, kanske nästa gång! Kom ihåg att mitt pris alltid är ett leende!
+265|Jag känner att jag kan göra vad som helst nu!⏎⏎Jag ska ta simlektioner. Jag lovar!
+266|Ska jag ta dig ut{choice1:Ja}{choice2:Nej}⏎till kryssaren?⏎Det är helt gratis!
+267|Du har verkligen rört allas våra hjärtan. Vi står i skuld till dig! Såg du {color:4}Shine-porten{color:0}?⏎⏎Det legendariska skenet har bara setts en gång i historien! Det är Shine Sprites sätt att tacka dig för harmonin på ön. Och vi sjunger verkligen med dem! Du finns i våra önskningar.
+268|Redo att åka hem? Jag saknar slottet!
+269|Nåväl...⏎⏎⏎Semestern är äntligen slut. Och vilket äventyr vi hade! Jag kunde inte ha önskat mig en mer magisk tid. Vårt plan är redo att flyga hem.⏎⏎Gå dit när du är redo. Vi följer efter dig. Jag längtar efter att berätta för Daisy om allt roligt vi hade! Tack för att du skapade så många fina minnen med mig. Jag kommer att värna om dem för alltid.
+270|Det är dags! Det är dags! Glöm inte att säga hej då till alla dina vänner!
+271|Hittade du alla öns hemligheter? Är du helt säker?
+272|Tack för allt du har gjort för oss!
+273|Du hjälpte oss verkligen! Jag ber om ursäkt för allt besvär.
+274|Äntligen! Alla Shine Sprites har kommit tillbaka till oss!
+275|Du är alltid välkommen tillbaka till Isle Delfino!
+276|Välkommen tillbaka! Jag är så glad att du är oskadd! Den här semestern har varit en virvelvind av bisarra händelser, eller hur? Och nu går inte ens båten till hotellet! Toadsworth och de andra har redan åkt i förväg. Jag ska utforska staden en stund och vänta. Varför tar du inte lite tid och tittar på öns sevärdheter?
+277|Åh, jag får den där känslan igen. Det här är inte bra. Har något hemskt hänt igen? Det känns så! Snälla, undersök det åt mig...
+278|Shine-porten ligger i norr och fyren i öster. Båthuset ligger i väster och vi är i söder.
+279|Har du vant dig vid den där FLUDD-grejen nu? Du kan också byta till svävläge med X-knappen!
+280|Jag kan inte föreställa mig vad den stackars prinsessan går igenom... Snälla, rädda henne!
+281|Prinsessan åkte till den där ön!⏎⏎Jag tror den heter Ananas eller något sådant... Hur tror du att du kan ta dig dit?
+282|Mår prinsessan bra?
+283|Åh, du milde! Såg du det där? En vattenfontän! Den kom ner som en flodvåg! ...Och den verkar varm!
+284|H-h-helgedomen!!⏎⏎⏎Helgedomen är helt förstörd!⏎⏎Vad ska hända med Shine Sprites??
+285|Hallå där! Vill du{choice1:Ja}{choice2:Nej}⏎segla tillbaka till⏎Delfino Plaza?
+286|Nej men god dag, min herre!⏎⏎⏎Tåget är redo att lämna stationen. Kliv bara ombord, ingången är baktill.
+287|Ena stunden brinner min ryggsäck...⏎⏎I nästa stund är det jag som brinner i den här galna lavan! Lycka till med att rädda de andra! Skynda!
+288|Tack för att du räddade mig!⏎⏎⏎Du vet, jag har en tendens att ramla i kladd... Men jag hade inte väntat mig att ramla i lavakladd!
+289|Jag är glad att alla är i säkerhet nu...⏎⏎{color:2}Jag längtar efter att sätta eld på min ryggsäck igen!{color:0} Haha!
+290|Förhoppningsvis ramlar jag inte i mer kladd nu!...
+291|Alltså, om jag gick vilse någonstans högt och läskigt... Då hoppas jag verkligen att en cool kille som du skulle rädda mig!
+292|Jag ska berätta allt om det här för mamma när jag kommer hem!
+293|Det här får mig att undra varför vi bor på en aktiv vulkan?
+294|Det var kanske inte så farligt. Alla är i alla fall i säkerhet!
+295|Ärligt talat, nu när alla är i säkerhet...⏎⏎Är hela grejen ganska rolig!
+296|Jag tar bara på mig en lösmustasch! Då är det fixat!
+297|Hallå, nu när konflikten är löst...⏎⏎Du borde prova paprikorna! De är riktigt starka!
+298|Tänk att jag gick vilse i lava den här gången! Det var i alla fall inte någonstans högt upp och läskigt!...
+299|Nåja, dags för mig att ge mig av!
+300|10 pt2
+301|Vad- va- vad ska jag göra? Åh! Du ser kapabel ut! Jag gick förbi när jag såg en fruktansvärd tragedi! Stadsborna var täckta av lava från Corona Mountain! Det var ett skådespel, verkligen chockerande! Jag försökte städa upp... Men insåg snabbt att det var för mycket för mig. Jag ser att du har den där {color:4}vattenpumpliknande{color:0} grejen! Kan du använda den för att rädda stadsborna innan det är för sent? Skynda! De klarar sig inte hur länge som helst!
+302|Varför tvekar du? Jag gjorde fel, va?
+303|Klarade du det? Tack och lov, jag trodde de var förlorade! Ta den här {color:4}belöningen{color:0} som ett tecken på min tacksamhet!
+304|Hela den här händelsen kommer att traumatisera mig!...
+305|Jag skulle bara förbi och hälsa på min tvillingbror! Jag visste att det var en dålig idé att komma hit. Jag är i alla fall i säkerhet!
+306|Jag trodde att det var ute med mig, herrn!
+307|Jag försökte bara hämta mer mat från mitt förrådsskjul! Nu är allt bränt, och jag får köpa nytt lager...
+308|När jag såg det lilla utbrottet spruta ur sidoöppningarna... Trodde jag att jag skulle vara säker högt upp!... Vem kunde ana att lavan skulle nå hit?
+309|Min vackra mustasch! Mina underbara glasögon! Nåja, du räddade mig i alla fall.
+310|Ärligt talat har paprikorna jag säljer mer sting än den här lavan.
+311|Alltså, den där lavan var något i hästväg! Tack för hjälpen!
+312|Grrraaah!! Det här ska du få betala för!
+313|Nej men god dag, min herre!⏎⏎⏎Hoppa ombord på Delfino Express för en snabb resa vart som helst! Ingången är baktill.
+314|De här bananerna är visserligen goda...⏎⏎Men det jag verkligen skulle vilja ha just nu är några brinnande paprikor! Jag vet att det redan är så varmt här uppe...⏎⏎Hör här, kan du hjälpa mig?⏎⏎Hitta en paprika och ta hit den till mig. Jag lovar att det ska bli MYCKET värt besväret.
+315|Va? Jag trodde att ett blått mynt var en fin belöning! Shine Sprites växer inte på träd, vet du...
+316|Hej där! Jag har en viktig tjänst att be dig om. Jag och min son vill lyssna på grym musik! Men jag hittade inga bra högtalare på marknaden! Om jag ger dig {color:4}5 mynt{color:0}, kan du lista ut hur man får tag på högtalare? Kan du? Toppen!⏎⏎⏎Det finns en dam som säljer saker billigt...
+317|Hon borde ha något att byta mot 5 mynt. Jag hoppas att det går bra på din resa!
+318|Jag längtar efter att lyssna på grym musik med min son! Åh, hittade du inte damen på marknaden? Hon sitter på andra sidan bron vid affärerna...
+319|Wow! Vilken jättehögtalare! Den har till och med bashögtalare! Jag står i skuld till dig, här är en {color:4}Shine Sprite{color:0} för besväret!
+320|Dags att vandra hem... tack igen!
+321|De där förbaskade ungarna med sina vattenstrålar gör jorden lerig. Jag försökte bara gå över vägen och snubblade i en jättesörja!
+322|Åh, jag ser att du har 5 mynt, hm? Låt mig se... Jag har den här fantastiska mixern, perfekt för {color:4}tropiska{color:0} {color:3}smoothies{color:0}! Du sa att du vill byta den med någon annan? Det finns en kille på en klippa som älskar smoothies!
+323|Tyvärr, jag har inget mer att sälja!⏎⏎Åh, har du glömt vart du ska ta mixern? Inga problem! Han är uppe på klippan...
+324|Alltså, jag önskar verkligen att jag hade en {color:3}mixer{color:0} att göra smoothies med!
+325|Wow, tack för mixern! Här, du kan få den här lådan! Den är full av grejer som vem som helst skulle vilja ha! Det finns faktiskt en kille i närheten som skulle älska den!
+326|Jag längtar efter att fylla mitt soldränkta tropiska paradis... Inte med saftiga skaldjur, utan med läcker frukt! Va- säger du att du har gått vilse? Killen är uppe på den översta klippan!
+327|Brorsan, vad jag skulle ge för en låda med vikter och garn! Va? Fråga inte varför jag vill ha så specifika grejer!
+328|Grymt! Nu kan jag bygga en supersäker träningsmaskin!... Ifrågasätt inte min skicklighet! Jag vet att jag kan göra den säker! Hur som helst, här är en jättehögtalare att byta med. Jag behöver den inte, men någon annan gör säkert det!
+329|Med min maskin blir folk superbiffiga på nolltid!
+330|Han borde gärna byta mixern mot något annat! Lycka till på din resa!
+331|Han borde gärna byta lådan mot något annat! Lycka till!
+332|Jag skojar inte-⏎⏎⏎Den råa hettan från solen här uppe satte just eld på mina svampar. Jag går hem.
+333|31
+334|...⏎⏎⏎Det finns ingenting här, jag svär.
+335|Loppmarknaden är alltid ett toppenställe att hitta fynd på. Jag kommer hit varje månad och går alltid hem med något. Du hittar säkert massor av fina saker om du letar runt.
+336|Puh...⏎⏎⏎Jag har suttit fast här uppe i en timme nu.⏎⏎Jag blev rädd efter att ha åkt ner för den första linbanan... Och nu är jag för feg för att åka resten av vägen! Det är bäst att jag kommer över min rädsla snart, för jag har inget vatten här uppe.
+337|Mamma letar alltid efter ett bra fynd. När vi kommer hit för att byta får jag leka i vattenspridarna. Och när vi åker hem tar vi det stora tåget, tut-tut! Jag är glad att mamma får fina saker, men egentligen gillar jag bara resan.
+338|Den här klippsidan är så torr. Vattenspridarna är perfekta! Jag kan springa runt med de andra barnen utan att bli för varm. Kom ihåg att hålla dig sval och dricka vatten, lustiga herrn!
+339|Om du letar efter någon i stan har du nog ingen tur. Alla är oftast nere på marknaden den här tiden. Jag? Äsch, jag har aldrig varit den som prutar hårt. Jag kanske tar ett mellanmål eller två, men jag nöjer mig med en lugn promenad. Morgnarna här uppe får mig verkligen att känna mig ganska ungdomlig!
+340|Jag längtar efter att lyssna på grym musik med min son!
+341|Nej men god dag, min herre!⏎⏎⏎Snälla, avslöja mig inte, jag vet att den där tjejen inte hittar mig här!
+342|Efter att ha ätit de där brinnande starka paprikorna...⏎⏎Är jag helt enkelt för snabb för att bli tagen nu!
+343|Vänta, är det du som har den? Tusan, jag var så säker på att det här skulle funka!
+344|Äsch, även efter att ha ätit de där starka paprikorna... Tålde jag inte hettan. Vad ironiskt!
+345|Wow, är det du som jagar?⏎⏎Jag trodde det var den där tjejen! Hmpf!
+346|Äsch, jag borde ha satt eld på mig själv! Då hade du inte kunnat ta mig! ja!
+347|Jag funderade på att gömma mig i kladdet jag hela tiden ramlar i... Men den här skrevan får duga!
+348|Va? Jag trodde det var tjejen som jagade oss?... Nåja.
+349|Hur kunde du ta mig? Jag känner den här klippan alldeles för väl för det!

@@ -1,0 +1,100 @@
+650|Jag är så glad att jag knep den här durianen från den där snorkiga damen. Den är så stor att jag inte behöver betala för mat resten av resan.
+651|Det här ser inte ut att vara tillräckligt mycket Shine-kraft. När du har samlat 10 {color:4}Shine Sprites{color:0}, kom och säg till.
+652|Är inte det här underbart?⏎⏎⏎Vår vän Daisy har startat ett eget kryssningsföretag! Vi måste se till att skicka henne en egen tackgåva.
+653|Nåväl, den här semestern är verkligen i "skeppsskick", ja ja! Inget slår att utforska nya kulturer och vidga sina vyer!
+654|Åh nej, var du tvungen att ta min durian?⏎⏎Jag är bara en liten kille, varför gör du så här...?
+655|Hallå, den kom tillbaka! Den måste verkligen älska mig eller något.
+656|När ska han komma tillbaka från sin lunchrast? Det finns jobb att göra, och jag gör det inte ensam!
+657|Säg inget till kaptenen, men jag har börjat limma fast borden i golvet. Vi kunde knappt hålla maten kvar på tallrikarna när båten gungade.
+658|Den måltiden satt fint! Jag ska gå tillbaka och ta en portion till! Åh, hmm...⏎⏎⏎Nåja, jag får väl laga hålen i lastrummets rör i morgon.
+659|Nåväl Mario, vart ska vi resa härnäst?
+660|Vilken fin utsikt över öppna havet. Varför inte ta en stund och njuta av den?
+661|{close}{right}Jag är en kastare!{left}speed:20{right} {left}spe
+662|{close}{right}Jag är kanske liten, men⏎jag ger aldrig upp!{left}speed:30{right} {left}spe
+663|{close}{right}Håll inte igen!⏎Grrrarrgaah!{left}speed:30{right} {left}spe
+664|{close}{right}Högre! Högre!{left}speed:20{right} {left}spe
+665|{close}{right}Nu är jag bara en⏎vanlig förbipasserande.{left}speed:30{right} {left}spe
+666|{close}{right}Tjenare!⏎Jag är en kastare!⏎⏎Det är bäst att du⏎är försiktig när du⏎pratar med starka⏎piantor. Vissa kastar⏎dig rakt upp, men de⏎flesta kastar dig⏎bakåt. När det gäller⏎att kasta folk är jag...⏎Ja, jag är en kastare!{left}speed:50{right} {left}spe
+667|Hallå, ser du jättejuicepressen på taket till den här hyddan? Det är så vi gör våra speciella juicesmoothies. Förresten, var någon där ute i Sand Cabana? Åh, förbaskat! Ägaren är nog ute och går med sin son.
+668|Ahhh, välkommen! Isle Delfinos nya hjälte, antar jag? Vi har hört mycket om dig! Ja, och bara gott! Själv är jag bara en gammal man som inte älskar något annat än att fiska. Men på sistone har jag haft ett hemskt problem... Titta där uppe, är du snäll.
+669|Åh, är du hjälten? Den där killen där nere är min lärare... jag menar, min farfar! He he! Den där korken ligger längre fram... Var försiktig, bara! Det sitter en konstig kille uppe på den. Han börjar kasta sprängämnen på dig om du kommer för nära! Jag tänkte att du kanske behövde hjälp, så jag skaffade den här språngbrädan åt dig. Om du sprutar på den krymper den och blir lätt att bära. Använd den!
+670|Utmärkt! Bra gjort, hjälte!⏎⏎Du har fått vårt vattenfall att bli som vanligt igen! Bravo! Vad säger du? Havet är fortfarande smutsigt? Konstigt... Det verkar som att min teori var helt fel! Hyo ho ho HACKPTH! Det gör inget. Jag tror att jag har ett spår till den verkliga orsaken... Det här är kanske ingen stor belöning, men... Jag ska avslöja en av Noki Bays djupaste hemligheter för dig!
+671|Nu när vårt vattenfall är som vanligt igen kan jag öppna verksamheten igen! Tack, herr hjälte! Som tack får du gärna använda mina båtar när du vill! ...Helt gratis, förstås! Jag har dock inga åror... Du får nog använda din pump för att ta dig fram, hm?
+672|Åh, vår hjälte! Äntligen ger du dig av till havets botten! Farfar väntar på dig där uppe. Åh, glöm inte att ta på dig den här...
+673|Vår gode hjälte, du har blivit bunden till vårt öde, är jag rädd. En väg till en annan värld har öppnats ovanför vårt vackra land. Du ska väl dit? Självklart! Du måste dit! Jag ber om ursäkt för att jag har dragit in dig i allt det här! Lycka till! Vi hejar på dig härifrån! Farväl!
+674|Nokiernas hjälte! Vårt folk har äntligen kommit tillbaka! Som tack har vi förberett en fin skatt åt dig. Den ligger på havets botten, så åk dit och hämta den. Kom bara ihåg att hålla koll på din livsmätare!
+675|Vi har väntat på dig!⏎⏎Farfar är högst upp, som vanligt. Ta på dig den här igen, okej?
+676|Jag står i skuld till dig, gode hjälte! Nu är min verksamhet igång igen! Använd gärna mina båtar gratis när du vill, ja? Jag har dock inga åror, så du får använda din FLUDD!
+677|Trevligt att träffas, herrn!⏎⏎Tack så mycket för att du har gjort vår vackra vik ren igen!
+678|Så, du har kommit.⏎⏎⏎Det verkar som att några kvardröjande rädslor har tagit sig... in i din dröm som ballonger.⏎⏎{speed:10}Konstigt.{speed:0}⏎⏎⏎Spräck {color:4}20/30{color:0} innan du vaknar, annars kan det bli en {color:2}mardröm!{color:0} Jag finns här om du behöver hjälp.
+679|Om du har svårt att sikta, försök trycka lätt på {R}... innan du skjuter för att träffa bättre med raketerna!
+680|Underbart, Mario! Nu kan du fortsätta sova lugnt. Kanske berättar du allt om ditt äventyr för mig när du vaknar...
+681|Marios dröm
+682|5 Shines, 12 blå
+683|Du! Ja, du! Är inte det där borgmästarens vän? Va?! Men det är ju du, eller hur? Jag är så förvirrad...
+684|Den där gungan rör sig inte ens om du knuffar på den. Den är helt enkelt för stor. Hallå! Det är en rejäl apparat du har med dig!
+685|??????⏎⏎⏎Vaa?? Vaddå? D-du ser ut som det där d-djuret jag såg... Du stal min f-favoritburk!⏎⏎Kom tillbaaakaaa!!!
+686|Hihihi!!!⏎⏎⏎De här speciella lysande svamparna smakar suuuperbra!! Och de är mina, aaallihop MINA! Ahehehehehaaaaa!! J-jag önskar bara att de fina regnbågsdjuren g-gick någon annanstans...
+687|Jag gillar inte den där killen.⏎⏎⏎Han står bara där och dansar hela dagen och skriker åt elden. Han verkar inte fientlig mot oss...⏎⏎Så vi får väl vara tacksamma. Men undrar vad som skulle hända om alla eldar slocknade...
+688|Det är praktiskt att byns vattenfall där uppe rinner precis förbi här. Det gör det superlätt att bada och tvätta händerna precis utanför. ...⏎⏎⏎Du tror väl inte att jag förorenar vårt vatten?
+689|Vi gör alla vårt bästa för att överleva tills någon räddar oss. De flesta av oss har klarat sig ganska bra hittills... Det är väl den naturliga piantainstinkten från våra förfäder. Men några av flyktingarna har, öh... ja... Jag tror inte att de kommer att återvända till Pianta Village på ett tag.
+690|JaG äR eN kAsTaRe!!!{close}
+691|Ända sedan vi blev strandsatta i den här gropen...⏎⏎Har jag haft som hobby att vakta fiskarna i den här dammen! Men nyligen har de här {color:2}Cheep-Cheeparna{color:0} invaderat den! De hotar de inhemska fiskarna och försöker äta upp dem! Om du kan få bort {color:2}Cheep-Cheeparna{color:0} från dammen... Ger jag dig en {color:4}Shine Sprite{color:0} för besväret! En hungrig {color:5}dinosaurie{color:0} skulle definitivt äta upp {color:2}Cheep-Cheeparna{color:0}... Lycka till!
+692|Du klarade det! Nu är de inhemska fiskarna trygga i sin damm. Tusen tack!
+693|LEVE DEN STORA SHINE SPRITE!! Hakuna-ma-ka-haa... DEN STORA SHINE SPRITE GER OSS VÄRME OCH LJUS! DÅRAKTIGA DÖDLIGE, DU KAN INTE BETVINGA DEN MÄKTIGA SHINE.
+694|Efter att ha fastnat här nere har jag en kris... Jag kan inte se alla nya avsnitt av mitt favoritprogram! De skulle precis sända säsongsfinalen men jag missade den! Hmpf! En vacker dag ska jag klättra upp ur den här gropen... ...och äntligen förverkliga min dröm om att bli en stor tv-stjärna! Då kommer alla att ha en tv att se mitt program på. Till och med här nere! Vet inte hur jag ska göra det... men vänta bara, du ska få se, haha!
+695|Min bror precis utanför vill vara med på tv.⏎⏎Han skryter alltid om att han ska slå igenom från kust till kust. En gång sa han att han hade erbjudits en roll i vår turistreklam. Du vet den... "Saftiga skaldjur"?⏎⏎Hur som helst, det är kanske bara jag, men att sitta fast här nere... Det känns som en dokusåpa. Tänka sig.
+696|Jag har studerat den här väggen i... jag tror några veckor nu? Vi har alla tappat tidsuppfattningen här nere, men vad ska man göra? De här inskriptionerna har verkligen hållit mig sysselsatt... Men jag är förbryllad över vad några av dem betyder. Jag kan inte avgöra om det här verkligen är urgamla skrifter... ...eller bara tanklöst klotter från flyktingarna. Jag fortsätter rota här ett tag, men det kan ta en stund...
+697|Det finns ett jättemonster som lurar precis utanför lägret. Dess steg är så kraftiga att hela djungelgolvet skakar! De flesta av oss stannar här uppe i trädtopparna där det inte når... Faktum är att de flesta flyktingarna inte ens lämnar sina tält. Men en kille har modigt samlat förnödenheter åt oss alla. Han har dock inte kommit tillbaka på ett tag, och jag kan inte låta bli att oroa mig... Säg, herrn... kan du gå och se hur det är med honom?⏎⏎Om du hittar monstret också är allt du kan göra till stor hjälp.
+698|Åh, hej där!⏎⏎⏎Jag hoppas att jag inte skrämde dig för mycket. Är någon orolig för mig? Jag har bara letat svamp att äta. Bara vissa är säkra... Va?⏎⏎⏎Nej, de lysande är INTE säkra att äta. Tro mig...
+699|Hm...⏎⏎⏎Jag slår vad om att om vi piantor kunde hoppa högre...⏎⏎Kunde vi använda de där flugsvamparna för att ta oss ut. Du kan hoppa högt, så det borde inte vara något problem för dig, herr Hoppare!
+700|Jag minns inte när jag senast såg min mamma.⏎⏎Jag hoppas att hon fortfarande mår bra där uppe i byn.⏎⏎Min fru och jag ramlade över byns kant för några månader sedan, tror jag... Men den här killen verkar ha varit här nere mycket längre. Så länge vi inte slutar som han vet jag att jag kommer att träffa mamma igen.
+701|Det var det. Den här killen har tappat alla sina kulor.
+702|Jag kan inte tro den här kundservicen, allt är för dyrt! Nåväl, då tar jag mina affärer någon annanstans!
+703|Bra jobbat. Jag trodde inte att du skulle klara det.
+704|Kan du fatta den här killen? Vet han inte att det är en myt? Han tror säkert på tandfén också.
+705|Hi kyler. the npc's⏎dont work until you⏎talk to me first.⏎Sunscript issue.⏎⏎⏎This npc doesnt exist⏎in mission 3/4 so⏎dont bother changing⏎this one.
+706|Är du redo för⏎utmaningen?{choice1:Ja}{choice2:Nej}
+707|Toppen, lycka till!
+708|Va? Var du inte snabb nog? Vänta, jag nollställer klockan.
+709|Hmpf, vilket racingevenemang. De har fortfarande inte kommit igång! Jag kanske tvättar bilarna åt ägaren och sticker härifrån. Undrar om han fortfarande erbjuder det där {color:3}blå myntet{color:0} för jobbet? Det skulle vara min egen personliga återbetalning för att jag slösat min tid.
+710|Äntligen fick jag en av de där cataquackerna att ge mig en ordentlig luftfärd. Jag landade med ansiktet först i sanden. Så pinsamt. Kan du visa mig hur du gör?
+711|Puh, slutet gott, allting gott.⏎⏎Jag är glad att småttingarna blev sams, men nu är jag upprörd över att rampen står här! Jag får dem inte att sluta hoppa från den. Ingen säkerhet alls! Var är polisen som var här tidigare?⏎⏎Jag borde be honom utreda om den här trafikfaran är laglig!
+712|Min väninna insåg hur kul rampen är och förlät mig. Jag ska inte reta henne mer, på riktigt!
+713|Ärligt talat, herrn, tror jag att det är bäst för oss båda.
+714|Suck... Min man har oroat sig hela dagen för att hitta en snäcka. Jag ville bara umgås med honom, men det gick åt skogen. Vänta... tror du att han försöker hitta en att ge till mig? Åååh, så gulligt!
+715|Har du provat att susa från rampen än, herrn? Du MÅSTE prova! Det är jättekul!⏎⏎Gör ett sånt där snurrhopp och släpp loss!
+716|Jag skäms lite för att jag skrattade åt det där barnet nu. De har i alla fall fått kläm på superhopprampen. Säg, du tror väl inte att du också skulle kunna få en skjuts?
+717|Hallå kompis! Jag minns dig, du hjälpte mig att ta tid på racerbanan! Sedan du hjälpte mig senast har jag lyckats skaffa en ny himmelsbana! Den är inte klar än, och jag behöver din hjälp igen... Se till att du har {color:4}turbomunstycket{color:0}, och tryck på den här knappen för att starta. Klockan startar när den trycks in, se till att åka fort! Jag ger dig exakt {color:5}25 sekunder{color:0} att nå slutet av min bana. Lycka till, kompis!
+718|Vad håller du på med? Du förstör testet! Skynda dig, mannen!
+719|Snyggt jobbat med banan, brorsan! Du fick det att se alldeles för lätt ut. Jag ska se till att den blir svårare för Mario Kart-ligan! Mina banor ska bli de svåraste i hela Grand Prix!!!
+720|MANUSKRIPTEN! SANNINGEN FINNS I MANUSKRIPTEN!! Alla Delfinius hemligheter ligger säkert i hans personliga bok! Det sägs att han för att hålla sin legend vid liv... ...lade boken i en flaska och kastade den i havet! VI MÅSTE HITTA DEN LEGENDARISKA BOKEN I FLASKAN!
+721|32
+722|33
+723|34
+724|Jag är inte ens säker på att jag kan skicka tillbaka rören nu. Nåja... vill du rulla dem nerför stranden med mig?
+725|M-men... jag ska ju upprätthålla freden! Inte störa den! Vad är jag för en polis?
+726|Jag lovar att låta havsdjuren vara! Jag tillbringar dagen med att studera växtlivet i stället! Beundra deras rika texturer, prova deras många dofter... Gör det mig till vegetarian?
+727|Se där. Jag hade varenda handling jag behövde. Den här strandremsan är öppen för godkända gaturacingevenemang. Paragraf 5 i Peach Beachs stadsordning tillåter det.
+728|Jag har varit här hela dagen och har inte hittat ett enda snäckskal. Vet du var de är allihop?⏎⏎I presentbutiken!
+729|...Jag tror att min hud blir skrynklig.
+730|Kan du fatta den här killen? Vet han inte att det är en gammal myt? Han tror säkert fortfarande på tandfén.
+731|Herregud, priset på frukt här är galet! Den här tropiska semesterorten är ju i princip ananasens hem! Hur kan man ta 30 mynt just här av alla ställen?! Du håller väl med mig, herrn? Det här är upprörande.
+732|Bra jobbat! Jag trodde inte att du skulle klara det. Jag får väl ge dig en ännu svårare utmaning nästa gång.
+733|Varför pratar du med mig? Gå och krossa!!
+734|Hallå du! Känner du igen det här ansiktet? Just det! Jag är {color:5}lådkillen{color:0}! Du vet det kanske inte, men jag jobbar som chef för lådfrakt! {speed:10}Åh,{speed:0} du undrar varför det står en massa lådor bakom oss? Tja, det ena ledde till det andra och jag ställde till en stor röra med dem! Jag har en stor tjänst att be dig om...⏎⏎Kan du hjälpa till att städa upp den här hemska lådkatastrofen? Min kund äger den här banan och blir arg om han ser röran! Den enda som kan städa upp i tid är du! Vi har redan flyttat ut lasten ur lådorna... Så allt du behöver göra är att {color:4}krossa allihop{color:0} snabbt! Min kund kommer tillbaka om {color:2}4 minuter{color:0}...⏎⏎Kom och prata med mig när du är klar!
+735|Det här är inte rätt tillfälle att börja prata!... Tiden håller på att ta slut!
+736|Wow! Du är verkligen ett proffs på att krossa lådor! Tusen tack!
+737|Om alla mina gubbar var lika bra på att frakta som du är på att krossa... Skulle jag vara den rikaste pianta världen någonsin har skådat! Gå och hämta din belöning för ett väl utfört jobb, tack!
+738|Jag längtar efter att hoppa in i en bil och ta en sväng. Det var några "säkerhetsåtgärder" de pratade om... ...men vem bryr sig om sånt?⏎⏎Killen som ställde upp dem sa att alla måste tvättas först. Han tjatade och tjatade om säkerhet, {speed:8}TRÅKIGT!{speed:0} Alltså, vem vill göra allt det där jobbet för ett{color:3} blått mynt{color:0}? Inte värt det alls.
+739|Jag vill verkligen bli slungad upp av en cataquack för skojs skull. De röda gör ont, dock!⏎⏎Min farbror blev kastad så högt en gång att han bröt benet när han landade! Det är nog bäst att stanna på den här delen av stranden ett tag.
+740|Om jag nu måste vakta ungarna är det i alla fall på en avkopplande strand. Om jag var hemma i Rogueport skulle jag aldrig släppa dem ur sikte. Men här kan jag varva ner och ta det lugnt ett tag.
+741|Jag ska hälla sand i min väns blad.⏎⏎Det är väl vad nära vänner gör?⏎⏎De får reta varandra?
+742|Jag tror inte att det här samtalet leder någonstans snart. Min chef låter oss inte förlora ett öre, den snålskaften... Om jag ger den här killen ett bra pris vet jag inte vad chefen gör med mig. Han hackar mig som en melon och ger mig till cheep cheeparna!
+743|Den här sidan av stranden har inte riktigt den bästa utsikten. Men det gör inget. Jag är hellre här där det är tyst. Njuter av den avkopplande stämningen utan småbarnens skrik.
+744|Aaaahh!! Jag vill inte ha sand i mina blad!
+745|Den här rampen är en olycka som väntar på att hända. ...⏎⏎⏎Jag tar ett mellanmål och tittar på.
+746|{speed:2}ALLA SKA FÅ VETA SANNINGEN OM DELFINIUS!{speed:0} Genom åren har många frågat...⏎⏎"Är legenderna sanna?"⏎⏎"Fanns Delfinius verkligen?"⏎⏎Ja, jag har svaret åt dig.⏎⏎Om Delfinius inte fanns, varför är då alla de här öarna havsdjur? TÄNK PÅ DET!⏎⏎⏎Bara någon som sägs ha styrkan hos 10 000 cataquacker... ...kunde ha huggit ut de här öarna i formen av havsdjur.
+747|De här rören verkar vara i utmärkt skick. Galvaniserat stål med{code:1a05000000}... Va? Vad är det här...?⏎⏎{speed:2}{color:2}BLYFÄRG!{color:0} Åh nej, vi kan inte ta emot den här leveransen!{speed:4} De här warprören kan inte installeras. Transportverket skulle märka det direkt.
+748|Det här bilracet äcklar mig.⏎⏎Kör för fort, lämnar bananskal överallt... Och det kallar de roligt?⏎⏎⏎Jag är kanske polisen i tjänst, men vem som helst ser att det här är ett problem. Det här tramset gör staden osäker för fotgängare! Jag ska slå ner på det här, mina ord.
+749|Havslivet i arkipelagen är så underbart! Att bara blicka ut över havet... och studera deras rika färger. Njuta av deras fylliga storlek. Beundra deras saftiga drag! Säg, plötsligt blir jag hungrig.

@@ -1,0 +1,100 @@
+450|Inte en chans, stussarna har den här killen i fickan. Jag höjer till 300!
+451|Den här killen torkar golvet med oss!⏎⏎Vi kanske borde lämna honom ifred?
+452|...⏎⏎⏎Bah! Det är jag som har sista ordet här!⏎⏎Gör dig redo att möta våra bästa kämpar, Stussyndikatet!!
+453|Han klarade det! Alla våra tränade stussar är slut!
+454|Jag går inte in där härnäst. Släpp förbi honom, boss!
+455|Jag gillar din stil, lilleman! Du har mycket mod!
+456|...argh. Jag vet när jag är slagen.⏎⏎Som du vill. Du överraskade mig, lilleman.⏎⏎Vi låter dig utforska hotellet som du vill. Den här Shine var tänkt åt arenamästaren. Det är väl du nu.
+457|Ta de här... vi känner igen dig från och med nu.
+458|...Jag erkänner, man kan lära sig ett och annat av dig.
+459|Så du tror att du är smart, va? Tror du att du är tuffare än oss?
+460|Vi borde slå in skallen på honom. Det här hotellet är vårt!
+461|Vad säger du, storbossen? Ska vi visa killen hur det går till?
+462|Hotel Lacrima tillhör oss, maffian.⏎⏎Det gör du klokt i att komma ihåg, grabben!⏎⏎Jag känner din sort. En girig liten blåmyntsgrabbare. Vi styr ekonomin här, hör du det? Om du tror att du är så tuff, varför provar du inte det här? Grabbar, ta fram Stusskvadronen!!
+463|Han besegrade stussarna!!
+464|Den här killen kanske faktiskt är ganska tuff. Vi måste ta i mer!
+465|Vänta, jag vill se hur det här slutar.
+466|Ha! Tror du att det var svårt? Du har inte sett någonting än! Stussenaten ska lära dig att inte bråka med piantamaffian!!
+467|Vem var den där killen nyss?
+468|Har storbossen bjudit in den här killen också?
+469|Du milde! Jag trodde att jag var riktigt bra gömd här nere!
+470|12
+471|13
+472|Jag börjar bli trött på alla de här nya rekryterna...
+473|Du försöker väl inte tjalla på oss...?
+474|Det verkar som att vår mästare har fått riktig konkurrens, he!
+475|Jag kanske borde slå vad om den här drabbningen också, wa-haha!
+476|Vad var det för stor pensel han höll i?⏎⏎Undrar hur mycket den skulle gå för?
+477|Det finns en {color:4}Shine Sprite{color:0} inlåst i mitt rum.⏎⏎Hör du hur den glittrar?⏎⏎Personalen hittar fortfarande ingen extranyckel.⏎⏎Jag har hört dem prata om att bända upp dörren.
+478|...Och sen går vi till arkadhallen...⏎⏎...och sen lyssnar vi på pianisten...⏎⏎...och sen tittar vi på några filmer! Och sen...
+479|Köksmästaren är lika sur som vanligt. Men den andra killen har i alla fall slutat pressa oss så hårt. Så jag tror att jag är redo att avsluta det här passet!⏎⏎Jag undrar bara varför Lilleman fortfarande står och skriker där borta. Vad i hela världen försöker han laga?
+480|Aaaaargh!! Den här rätten är på väg att bli bränd... Jag har inte rätt ingrediens för att göra klart måltiden! Om jag bara hade något {color:2}starkt{color:0}...
+481|Bah! Nu måste jag börja på nästa! Var är min personal??
+482|Har du någonsin sett ett så flott ställe?⏎⏎Jag önskar att jag kunde ta med frun och barnen och bo här för alltid!
+483|Fråga inte.
+484|Det finns en {color:4}Shine Sprite{color:0} inlåst i mitt rum.⏎⏎Hör du hur den glittrar?⏎⏎Jag tappade min nyckel och personalen hittar inga extranycklar. Du kanske kan ta dig in via brandtrappan på baksidan?
+485|Det kommer ett kusligt drag genom den där ventilen. Jag kan nästan höra musik genom den...!⏎⏎Nej, inte pianot på nedervåningen. Det låter som... {color:5}a cappella{color:0}.
+486|Har du inget bättre för dig?
+487|Min bästa väninna och jag turnerar runt ön tillsammans! Hon kommer snart, och vi tänker festa här hela natten. Festlivet för oss! Wiii-hi!
+488|Wahoooo!! Så många bra spel att spela, jag kan inte bestämma mig! Jag vill verkligen prova det där i hörnet.⏎⏎Men det verkar vara ur funktion just nu.
+489|Välkommen till Hotel Lacrima! Vi hoppas att du trivs. Allt vi ber om är att du uppför dig väl här! Snälla. Verkligen. Ögon iakttar dig.⏎⏎Va?⏎⏎⏎Bry dig inte om isblocket med det {color:3}blå myntet{color:0}.⏎⏎De skickas till alla receptioner på ön. Du har säkert sett ett på flygfältet. Fråga mig inte varför.
+490|Allt är verkligen gudomligt. Jag kan inte tänka mig en mer romantisk kväll.
+491|Suck...⏎⏎⏎De lugnande tonerna från ett kraftfullt piano tar mig alltid tillbaka. Svunna dagar av ung kärlek och passionerat hjärtklappning. Jag kunde ha varit hans. Ibland undrar jag varför jag gick...? Ändå sitter jag här igen och spelar för det som varit. Längtar så länge... Jag känner mig som om jag är med honom igen.
+492|Jag är glad att du gillar allt hittills! Jag sparade länge till den här resan.
+493|Om du vet ditt eget bästa så sticker du.
+494|Jag tror att min mat är... lite för lite tillagad, he-he. Kan du säga till kocken?⏎⏎Han verkade lite stressad, nu när jag tänker på det.
+495|Vilken röra!⏎⏎⏎Ingen kom till jobbet för att alla är trötta på kocken. Lilleman där borta skäller order på alla hela tiden. Den nya killen kanske trycker på? Vem vet. Men det är "raska på" hit och "raska på" dit! Om han inte slutar med det överdrivna tjatet... Så ska jag "raska på" jaga den lilla kocken rakt ut ur det här stora köket!
+496|Lyssna på hur hon spelar...⏎⏎Ensamt, eller hur?⏎⏎⏎Jag vet att jag skulle kunna bli en bra partner för henne.⏎⏎Men hon verkar aldrig ha tid.⏎⏎Jag vill bara se henne le.
+497|Männen i svart försöker stoppa mig, men jag fruktar ingen! ...Ändå är det bäst att ta det säkra före det osäkra.⏎⏎Jag har en utmaning åt dig, men du får vänta. Kom tillbaka när de där översittarna har blivit ödmjuka, så kan vi spela!
+498|Ingen av grabbarna är här just nu.⏎⏎Kan inte spela poker, kan inte spela biljard... Vilket slöseri! Stick härifrån, jag är inte på humör.
+499|Bah! Nu måste jag börja på nästa! Och varför är min personal fortfarande försvunnen? Jag behöver hjälp!!
+500|Hur mycket tror du att den där kristallkronan är värd?
+501|Alltså, jag visste inte att hon inte tittar på skräck, okej? Jag trodde att jag kunde hjälpa henne att bli lite tuffare, fattar du? Jag gick för långt, och nu får jag betala priset.
+502|Det finns en {color:4}Shine Sprite{color:0} inlåst i mitt rum.⏎⏎Hör du hur den glittrar?⏎⏎Personalen hittar fortfarande ingen extranyckel.⏎⏎Jag har hört dem prata om att bända upp dörren. Jag tror att jag tältar utomhus i natt.
+503|Så fullkomligt ansvarslöst!⏎⏎Någon borde laga det där innan någon klåpare klättrar in!⏎Åh, titta inte på mig sådär.
+504|Äkta trä! Det är inte spånskiva trots allt! Undrar hur mycket det här skulle gå för på nätet?
+505|Klar med uppackningen!⏎⏎⏎Förväntan tar livet av mig. När kommer hon?
+506|Välkommen till Hotel Lacrima! Vi hoppas att du trivs. De senaste klagomålen om negativ aura har åtgärdats. Stämningen är mycket gladare och mer välkomnande nu! Va?⏎⏎⏎Bry dig inte om isblocket med det {color:3}blå myntet{color:0}.⏎⏎De skickas till alla receptioner på ön. Du har säkert sett ett på flygfältet. Fråga mig inte varför.
+507|Jag önskar att han förstod att jag bara vill umgås med honom.
+508|Killen i soffan verkar intresserad av mig, antar jag. Ska jag chansa igen?⏎⏎Jag skulle inte stå ut med att förlora ännu en älskare. Är det ens värt att försöka? Suck...⏎⏎⏎Spela vidare, åttioåtta tangenter.
+509|Hallå herrn! Vill du prova min utmaning i bollkastning? Jag fick {color:4}4{color:0} bollar i korgen på en minut.⏎⏎Om du får {color:4}5{color:0} eller fler ger jag dig en pokal! Okej då, kasta på!
+510|Hallå! Du vann! Snyggt, herrn.
+511|Äsch. Bättre lycka nästa gång, haha!
+512|Jag måste nog öva mer.
+513|...Och sen går vi till arkadhallen...⏎⏎...och sen lyssnar vi på pianisten...⏎⏎...och sen tittar vi på några filmer! Och sen...
+514|Nåja, du får väl gå förbi.
+515|Det tar lång tid att få min beställning. Har något gått fel? Jag hoppas att inget har fattat eld...
+516|Såg jag just en {color:3}skugga{color:0} flyga förbi här? Den försvann ner i golvet! Vart tog den vägen?
+517|Hon tittade på mig för en minut sedan.⏎⏎Jag tror att hon är rädd för att chansa.⏎⏎Har hon blivit sårad förut? Har hon sårat någon? Jag hade inte trott att jag skulle hamna mitt i en såpopera...
+518|...Du kan väl inte råka kunna black jack?
+519|...Alla vill bara ha pizza i stället, eller hur?
+520|Känner jag lukten av pizza?
+521|Wahoooo!! Så många bra spel att spela, jag kan inte bestämma mig! Det där i hörnet verkar ganska bra, om du frågar mig. Det ser ut som om det kunde {color:5}suga in dig{color:0}!
+522|Hallå du! Den här ynkliga kocken duger inte. Så jag har bestämt mig för att sälja pizzor i stället!⏎⏎Du ska leverera allihop, hör du det? Ju snabbare du levererar varje pizza, desto bättre dricks får du. Slöa inte, kompis! Jag håller koll på klockan!
+523|Du har {color:2}2:30{color:0} på dig att leverera allt. Raska på, raska på!
+524|...Kan du vara snäll och låta pianot vara?
+525|Fick du levererat allt? Visa mig stålarna!
+526|Jaaa, det är grejer det.⏎⏎Va?⏎⏎⏎Nej, det här är maffi- öh, jag menar, hotellets kvällsvinst! Vad menar du med att "du trodde att dricksen var din"? Det här är vad du faktiskt tjänade...
+527|Va? Din otacksamma snobb! Ville du ha mer än så? ...Okej, whatever. Jag kan väl ge dig den här lilla bonusen.
+528|Stick härifrån, vi betalar ingen arbetsskadeersättning till volontärer.
+529|Åh, jag räknade verkligen med att få en varm pizza också...
+530|Hejjj, pizzan är rykande varm också! Vilken kväll!
+531|Nåja, resten av kvällen har i alla fall varit okej.
+532|Det här har verkligen varit en perfekt dejt.
+533|Åh nej... Först var min paprika inte genomstekt... ...och nu är min pizza kall. Jag tror att jag går.
+534|Inget slår en varm pizza när suget sätter in, ja minsann!
+535|Åh... Jag hoppades att en färsk pizza skulle pigga upp henne. Nu vet jag inte vad jag ska göra...
+536|Det här är perfekt! Hon älskar varm pizza!⏎⏎Nu ser hon att jag verkligen är ledsen. Tack!
+537|Nämen! Det är sista gången jag beställer pizza från det här hotellet. Rumstemperatur? Nej tack.
+538|Ahh... tack. Jag var riktigt utsvulten!
+539|Jag hoppades överraska min vän med god pizza. Men nu är den kall... Vi får väl mumsa på popcorn i stället.
+540|Åh, bellissimo! Min vän kom just och nu har vi pizza! Det här blir grymt! Tusen tack.
+541|Hallå, vad är det här? Min pizza är kall!
+542|Hallå, wow, pizza! Det här är den bästa kvällen någonsin!
+543|38
+544|39
+545|Jag visste inte att vi sålde pizza här...
+546|40
+547|41
+548|42
+549|43

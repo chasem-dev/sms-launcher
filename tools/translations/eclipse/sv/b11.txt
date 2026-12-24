@@ -1,0 +1,146 @@
+1050|Skulle grönsaker ens ha någon marknad på Isle Delfino?
+1051|Åh, välkommen mäster Mario! Ni har kommit för att träna, antar jag? Ah ja, de här dörrarna leder till sann upplysning! I slutet av varje väg ligger en bit som öppnar templets port. Genom att klara de här utmaningarna förfinar ni er skicklighet... och hjälper oss att ta oss ut ur templet så att jag kan återgå till att fiska. Lycka till!
+1052|Vad väntar ni på, mäster Mario?⏎⏎Gå och var en hjälte och klara utmaningarna så att jag kan gå och fiska!
+1053|Ah ja, det verkar som att ni har avslutat er träning{speed:40}...{speed:7}äntligen.{speed:0} Kom gärna tillbaka om ni vill vässa er skicklighet. Det gör ni genom att slå sönder {color:3}"?"{color:0}-blocket där uppe... var var det nu igen? Det verkar som att jag har glömt!⏎⏎Glöm inte heller att besöka spelets {color:5}inställningsmeny{color:0}, ja? Där hittar ni många användbara saker, det är jag säker på!
+1054|Varför tvekar ni? Njut av resan som ligger framför er!{code:1a05000000}....{speed:0} Ni vill väl inte följa med och fiska?
+1055|Ah, det verkar som att ni måste ta er upp för de här molnen. Jag önskar att jag kunde följa med, det verkar inte finnas någon fisk här...
+1056|För inte så länge sedan var den här gamle mannen väldigt rik, ja! Men jag var aldrig särskilt bra på roulette...
+1057|Ah, det verkar som att er mekaniska följeslagare har gått vilse! Ingen fara, lilla syrsa! Ni verkar vara ganska vig... Prova att långhoppa över luckorna med {color:3}{Z}{color:0} och {color:5}{A}{color:0}!
+1058|För 7,99 kan du köra griddyn!⏎⏎Gjort med omsorg⏎- UncleMeat
+1059|Visste du... Turbomunstycket åker snabbare ju längre ner du trycker på R-knappen.
+1060|Digitale Isle
+1061|5 Shines,  8 blå
+1062|Arrr... Har du nånsin tänkt på tevespel som piratbyte?
+1063|AHA!! Jag har hittat det! Det finns en riktig skatt här! Nu måste jag bara gräva upp den...
+1064|Torped-Ted? Nu sätter du bara ihop ord, haha.
+1065|Jag tror att jag börjar tappa greppet om alltihop.
+1066|...Puh, mina lediga dagar här är ganska tråkiga...
+1067|Jag kanske bara borde låta bloopererna vara?
+1068|Har du det trevligt?
+1069|Oj då. Chefen kommer nog och letar efter mig. Jag måste äta klart lunchen innan han hittar mig!
+1070|Jag tror att jag bara väntar här.
+1071|Undrar om de där skeppen fortfarande kan segla...⏎⏎Seglen ser hela ut. Undrar varför de inte driver iväg?
+1072|Ah, min gode herre! Ni kanske kan hjälpa mig...⏎⏎Vi har äntligen fått lagunen röjd, förstår ni. Vilket betyder att vi kan återuppta räddningsuppdraget för vår ubåt! Den drev iväg någonstans utanför kusten.⏎⏎Om ni hittar den, kan ni hoppa in och berätta om den fortfarande fungerar?
+1073|Jag uppskattar verkligen att du hjälper oss.⏎⏎...Va? Inkallelse? Vilken inkallelse?
+1074|Jag kommer inte hem i första taget, eller hur? Säg... kan du fylla moppskurken?⏎⏎Jag tror att jag lämnade ett {color:3}blått mynt{color:0} i en av dem. Hittar du det är det ditt.
+1075|Tror du att jag kunde hjälpa till mer?
+1076|Jo ho ho, kamrat! Du står på däcket på mitt skepp! "Vad är det med den lustiga rösten?" hör jag dig säga! Det är inget fel med en dag av sjörövarsnack på de sju haven!
+1077|Jag hittade hela den här skatten! Jag!!⏎⏎Du kan få den, förresten... Jag är ute efter ett större byte.
+1078|Har du sett något intressant under dina vattenäventyr?
+1079|Vi använder de här servrarna för att lagra en databas över allt marint liv i Delfino. Vi försöker registrera allt vi kan hitta! Det var därför vi byggde ubåten, trots allt. Vi vill utforska havsbotten med nokierna!
+1080|Jag bor faktiskt här på basen.⏎⏎Det är ett tufft liv, men jag trivs ändå.
+1081|De här jobbiga bloopererna tar sig hela tiden ut ur tankarna! Vi kanske borde studera mindre ilskna havsdjur?
+1082|Det är ganska underhållande att se de här killarna klanta till sina jobb.
+1083|Hallå du! Givakt, sjöman! Eller... öh... hur det nu går. Vi har ett problem, förstår du?⏎⏎När vi testade vår nya ubåt råkade vi, öh, trycka på fel knapp... Och nu kryllar hela lagunen av livsfarliga minor! Använd raketerna som vi har mycket strategiskt utplacerat. Nej, det är inget brott mot historien! Tillbaka i ledet, sjöman!! Va? Vill du inte?⏎⏎Bwahahaha!!!⏎⏎⏎Synd för dig, sjöman! Du har officiellt blivit inkallad!
+1084|Schhh... Säg inte till någon att jag är här.⏎⏎Jag har lunchrast och vill inte bli störd.
+1085|Jag väntar på att min man ska sluta jobbet. Vi har en middagsdejt planerad, men de arbetar ihjäl honom!
+1086|Hur länge tror du att de där gamla skeppen har legat där?
+1087|Något måste göras åt de där minorna. Vi kommer att jämna hela stranden med marken om vi inte kan desarmera dem!
+1088|Min man här är kapten på basen.⏎⏎Han tar sitt jobb på stort allvar, så till den grad att han inte kan sova! Och nu med den här katastrofen är jag orolig för honom...
+1089|Tills den här krisen är löst får jag inte stämpla ut. Min fru väntar på mig där uppe, och jag vill inte låta henne vänta. Säg... kan du fylla moppskurken?⏎⏎Jag tror att jag lämnade ett {color:3}blått mynt{color:0} i en av dem. Hittar du det är det ditt.
+1090|Det kanske inte ser ut så, men jag gör min del för att hjälpa till! Om vi inte underhåller basen kommer förfallet att ställa till det ordentligt för oss!
+1091|Ohoj, kamrat! Vem är den där vågade äventyraren?
+1092|Vad skriker alla om där nere? Kommer de efter min skatt??
+1093|Jag får ett utslag! Något nytt dök just upp på stranden. Det ser ut som... du?? Hur är det möjligt?
+1094|Något stör signalerna här nere.
+1095|Jag är för trött för att bry mig om ståhejet.
+1096|Du har en särskild min i ansiktet.⏎⏎Har något hänt?
+1097|Oj! Se upp!
+1098|När allt tumult håller alla sysselsatta... ...kan jag stanna på lunchrast extra länge! Hurra!
+1099|Nej! Jag kom nästan undan!
+1100|Vem är det där nere?
+1101|Försöker den där killen kladda ner de gamla skeppen? Du måste stoppa honom!
+1102|Är det en inkräktare där uppe? Vem gav honom tillstånd??
+1103|Vad händer?
+1104|Inte ens DET räcker för att jag ska få gå hem?⏎⏎Säg... kan du fylla moppskurken?⏎⏎Jag tror att jag lämnade ett {color:3}blått mynt{color:0} i en av dem. Hittar du det är det ditt.
+1105|Jag får en känsla av att jag blir utanför något viktigt.
+1106|Arrrgh, din skurk! Ta bort dina smutsiga stövlar från mitt däck!
+1107|Den är här någonstans, jag vet att den är det!...
+1108|Dorrie, säger du?
+1109|Vilka hemligheter tror du finns på havets botten?
+1110|Jag tror att jag borde köpa några bra böcker att läsa.
+1111|Det är lönlöst att försöka fånga de här hala bläckfiskarna.
+1112|14
+1113|Hallå, någon hittade mig äntligen!⏎⏎Jag tittar på den här gamla skattkartan som var borttappad här inne. Jag tror att det finns en förlorad skattbild där ute någonstans! Allt jag kan lista ut är att den gömdes i sanden... Om du letar önskar jag dig lycka till!
+1114|Hallå du! Jag har ett annat viktigt jobb åt dig! Va? Självklart har din inkallelse inte gått ut än! Är du tokig? Hur som helst, när vi försökte desarmera minorna säkert... Sköt vi en massa av våra kanonkulor ut i havet! Vi träffade till och med vår egen bas med de där rackarna{speed:10}...{speed:0} otroligt. Jobbet är enkelt. Ta tillbaka kanonkulorna till den här lådan! Vi räknade till {color:5}5{color:0} kanonkulor totalt... vilket slöseri! Manöver, och lycka till, sjöman! Hooyah!
+1115|Vad står du och väntar på? Sätt fart, sjöman!
+1116|Tack för att du gjorde mitt jo- öh, jag menar, ditt jobb, sjöman! Ta den här hedersmedaljen för din tjänstgöring!
+1117|(Lättlurad...)
+1118|Vem är den där lilla krabaten egentligen?
+1119|20
+1120|21
+1121|22
+1122|23
+1123|Hallå du! Givakt, sjöman! Eller... öh... hur det nu går. Vi har ett problem, förstår du?⏎⏎När vi testade vår nya ubåt råkade vi, öh, trycka på fel knapp... Och nu kryllar hela lagunen av livsfarliga minor! Använd raketerna som vi har mycket strategiskt placerat på de gamla skeppen. Nej, det är inget brott mot historien! Tillbaka i ledet, sjöman!! Va? Vill du inte?⏎⏎Bwahahaha!!!⏎⏎⏎Synd för dig, sjöman! Du har officiellt blivit inkallad!
+1124|Nå, ska du göra jobbet? Jag har hela dagen på mig, he.
+1125|Snyggt gjort, sjöman! Ta fem och spring sedan tjugo varv!
+1126|27
+1127|28
+1128|29
+1129|Mmm... tonfiskmacka, min favorit!
+1130|30
+1131|Suck... han blir sen igen, eller hur?⏎⏎Det är inte hans fel, jag önskar bara att de tog det lugnare med honom...
+1132|Vilka bombastiska strider utkämpades på de här skeppen för så länge sedan? Vilka äventyr hade våra förfäder när de först landade? Det svindlar verkligen för tanken!
+1133|Nu måste vi bara samla ihop de lösa kanonkulorna. Sedan kan vi bärga ubåten!
+1134|Vi gör i alla fall framsteg.
+1135|Suck... tillbaka till jobbet.⏎⏎⏎Säg... kan du fylla moppskurken?⏎⏎Jag tror att jag lämnade ett {color:3}blått mynt{color:0} i en av dem. Hittar du det är det ditt.
+1136|Japp! Min roll här på basen är verkligen livsviktig!
+1137|Böj mina spantar! Ohoj, mina gossar! Svinga min sabel... öh... Gå på min planka?
+1138|Jag borde ha tagit med en spade.
+1139|En jätteål i ett sjunket skeppsvrak? Var det en muräna?
+1140|Undrar hur mycket data de här grejerna ens kan lagra?
+1141|Jag vill ta en tupplur, men det är för mycket oväsen!
+1142|Åh toppen, nu finns det stussar också?
+1143|Alla har inte djup öhistoria att dela med sig av, vet du. Vissa av oss sköter bara vårt.
+1144|Givakt, sjöman! Du behövs för ett nytt uppdrag! Den här tanken var förr fylld med amfibiska stussraser. Men de lyckades rymma och är på fri fot!
+1145|De har börjat mutera av miljön de utsätts för. Ge dem en ordentlig stampning för att betvinga dem så att vi kan låsa in dem igen. Hooyah!
+1146|Nå? De där stussarna slår inte ut sig själva. Åh, fast... hm... Det kanske de faktiskt skulle göra...
+1147|Det räcker! Tack för din upprepade tjänstgöring! (Inte för att du hade något val...)
+1148|Kommer kaptenen ens? Är jag säker här?
+1149|Hur har din dag varit?
+1150|De är inte ens förankrade i havsbotten!
+1151|Hittade du något inne i ubåten?⏎⏎...⏎⏎⏎...Hur sa?
+1152|Jag tror att vi behöver ta en paus.
+1153|Kroppen känns som bly. Jag vill så gärna gå hem. Säg... kan du fylla moppskurken?⏎⏎Jag tror att jag lämnade ett {color:3}blått mynt{color:0} i en av dem. Hittar du det är det ditt.
+1154|Vänta lite... är jag oanvändbar trots allt??
+1155|...Hör här, jag orkar bara hålla på så där en viss tid.
+1156|Haha! Jag sa ju att jag skulle gräva upp den!⏎⏎...⏎⏎⏎...Hur får jag upp den nu...?
+1157|Blev du uppslukad av en val en gång? Nu har jag hört allt...
+1158|Jag skickade just ett nytt larm, men jag tror att kaptenen går. Vi har upptäckt ett dolt föremål i ett av skeppsskroven! Det kan vara ganska sällsynt, så varför inte gå på upptäcktsfärd och hitta det?
+1159|Jag måste fixa mina sovvanor.
+1160|Glöm det, jag låter dem bara hålla på.
+1161|Åh, jag ser att du fick upp den! Enligt piratkoden... Betyder det att skatten är din nu! Nåja!
+1162|Trots första intrycket är jag glad att du är här.
+1163|...Har de glömt mig?
+1164|Min man ringde just. Han håller äntligen på att avsluta sitt pass. Vi borde ändå hinna till vår dejt!
+1165|Faktiskt har jag tappat intresset.
+1166|Nåja, då var det nog dags för i dag. Dags att gå hem och vila.
+1167|Puh... Jag är glad att han missade nästa larm.
+1168|Äntligen får jag gå, äntligen får jag gå! Hurraaaa!!
+1169|Jag tror att jag kanske borde diska...
+1170|Smaaart! Mixtrar med Sunshines kollision? Ja, spelet är buggigt. Buggar här, buggar där... Det är så mycket att hålla koll på, eller hur? :)
+1171|Jag är hungrig. Har du någon pizza?⏎⏎Vad menar du med att "yoshier äter frukt"?⏎⏎Jag äter vad jag vill!
+1172|Jag säger ju att de är grönsaker, inte frukt!⏎⏎De växer i jorden som morötter och potatis!
+1173|Den här bassängen runt Super Happy Tree är full av dess magi. Så länge trädet växer rinner vattnet nedströms... ...och byns växter slutar aldrig bära frukt! Obegränsat med frukt åt alla, ett sant yoshiparadis.
+1174|Hör här, de är frukt!⏎⏎⏎De har kärnor, eller hur? Det är bara frukter som har sånt!
+1175|Vi kan spotta olika sorters juice beroende på vad vi äter. Och sedan kan vi göra juiceblock som gör olika saker! Jag har alltid de här sällsynta paprikorna till hands precis av den anledningen.
+1176|Hurra! Tack vare dig växte Super Happy Tree upp igen! Men nu är det en klamberinvasion!⏎⏎Kan du hjälpa oss igen?
+1177|Jag ville sätta upp en ny ytterdörr.⏎⏎Jag tror inte att det orangea kladdet var den bästa idén.
+1178|De där jobbiga spindlarna! Jag väntar här inne tills de går. Säg, jag har precis fått den nya leksaken där borta.⏎⏎Du kan låna den om du vill. Jag har inte så mycket användning för den.
+1179|Saftiga skaldjur, säger du?
+1180|Det är något med den där elden som gör mig orolig.⏎⏎Det blir väl så när man har sett sin by brinna ner.
+1181|Jag vet inte om jag gillar de här taggiga frukterna.⏎⏎De smakar inte tillräckligt gott för att jag ska stå ut med den hemska lukten. Vill du ha den?
+1182|Är inte molnen som rullar förbi vackra?⏎⏎Deras skuggor gör att stranden blir ljus och mörk om vartannat!
+1183|Vad betyder pyroman?
+1184|Min vän är fortfarande där ute någonstans. Du måste rädda honom!
+1185|Trots omständigheterna måste jag erkänna... Lukten från den brinnande veden är god.
+1186|Jag är glad att vi är i säkerhet på den här ön och så...⏎⏎Men vår by är totalt förstörd. Vad ska vi göra...?
+1187|Det här är okej.
+1188|Åh, gudskelov! Någon är här för att hjälpa till! Vi kom till den här ön för länge sedan efter att vårt gamla hem invaderades. Men nu har den där elaka blomman börjat bränna allt! Snälla, hjälp oss!
+1189|Jag har hört berättelser om en legendarisk yoshihjälte. Han kunde flyga genom luften och spruta eld som den där elakingen! Känner du honom?
+1190|Tror du att vi måste hitta en annan ö att fly till?
+1191|Tack för att du räddade mig! Gå nu och ta den där otäcka blomkillen.
+1192|Säg inget till någon, men vi njuter faktiskt av skådespelet.
+1193|Yoshier är utmärkta juicespottare.⏎⏎Vi släckte elden på den här ön bara genom att spotta juice på den!
+1194|Undrar hur våra frukter smakar förkolnade?
+1195|Inga data

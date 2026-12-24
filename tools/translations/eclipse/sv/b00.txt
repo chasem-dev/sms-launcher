@@ -1,0 +1,50 @@
+0|Fantastiskt! Nu kan du grunderna i raketmunstycket!
+1|Svävmunstycket har en ny skjutsförmåga! Tryck på {A} direkt efter {R} för extra höjd!
+2|Bra jobbat! Nu vet du hur man använder det utökade svävmunstycket!
+3|Den plattformen är liten... Medan du raketdyker, tryck på {L} för att stampa i marken!
+4|Hallå! Den här Shine Sprite ser sjuk ut... var försiktig!
+5|Den verkar fastna en stund efter markstampen. Analyserar...
+6|Jag förstår! Försök dyka in i den efter markstampen för att bedöva den!
+7|Skynda! Använd markstampen för att skada den förvrängda Shine Sprite!
+8|Utmärkt! Fortsätt attackera så borde striden vara över snart!
+9|Titta! Shine Sprite försöker slita sig loss! En träff till borde räcka!
+10|Nu kan den här Shine Sprite återigen ge ljus åt Isle Delfino...
+11|Jag slår vad om att Delfino Express blir väldigt användbar för att resa runt ön!
+12|Wow! Vilken fin utsikt! Isle Delfino är verkligen så vacker som alla säger...
+13|Otroligt! Vi blev inkallade bara sådär! Att desarmera minor borde vara deras jobb!..
+14|Den här sjömannen är väldigt lat... Han kanske borde städa ön själv?
+15|Basen måste ha superhemlig teknik för att hålla tillbaka havet!
+16|Sjömännen har... en intressant syn på vad ett krigsfartyg består av.
+17|Undrar om det finns en nyckel till kistan någonstans i skeppets last?
+18|Den här hyddan är toppen! Det är alltid trevligt att uppleva de lokala affärerna!
+19|Något är konstigt med det här stället... Det känns... olycksbådande?
+20|Det verkar som att vi måste slåss mot maffian!
+21|Att bli invigd i maffian med de här solglasögonen är faktiskt ganska coolt!
+22|Vilken cool arkadhall! Booty Scooting ser riktigt kul ut. Vi kanske kan spela det?
+23|Jag såg Shadow Mario gå in på hotellet! Undrar om han ska till maffian?
+24|Det är pizzadags! Vi måste få fram dem till kunderna snabbt!
+25|Där är han! Vad försöker han åstadkomma med maffian?..
+26|Trädkronorna är precis ovanför oss! Synd att utsikten förstörs av den tjocka dimman...
+27|De här piantorna verkar lite... rastlösa? Ska vi undvika att prata med dem?
+28|Ett dopp i poolen är ett uppfriskande tillskott till den här kryssningen!
+29|Hallå! Jag märkte att ett av hyttfönstren är öppet... Tänk om vi gick in?
+30|Det här skrovet verkar ha hemligheter... Undrar vart de där rören leder?
+31|Petey är tillbaka! Kan han ha lärt sig spotta eld och lava nu?
+32|Den här ön har en sån glad stämning! Inte konstigt att yoshierna är så snälla!
+33|Invånarna i Red Lily verkar hålla tanookierna högt!
+34|Generatorn är igång igen! Den här höga staden verkar drivas av... bubblor!
+35|Wooo! Det är ett jättekasino! Jag har alltid velat testa att spela!
+36|Vad är det här för rum? Det är så fridfullt... och ändå... spöklikt..?
+37|Är Bowser tillbaka igen? Jag vet att vi kan rädda Isle Delfino, Mario!
+38|Vi måste hitta ett sätt att bedöva Bowser för en motattack!
+39|Bra jobbat! Det gjorde ont på Bowser, fortsätt!
+40|Det är två träffar hittills! Han kan inte hålla ut för evigt!
+41|Hans clownbil gnistrar... Tänk om vi sköljde honom med vatten?
+42|En träff till på Bowser borde göra slut på honom! Skynda dig, Mario!
+43|Ja! Vi klarade det, Mario! Jag tvivlar på att Bowser kommer tillbaka efter det här nederlaget!
+44|Vi borde träffa prästen, han vill berätta om den nya Shine Spritens födelse!
+45|Nu när han är bedövad, försök kasta bomberna på honom för att göra stor skada!
+46|De verkar undvika dig nu!
+47|Hallå, har du provat att använda en vattenfylld tunna?
+48|B-bara två g-gånger till, skynda!
+49|Bara två varv kvar på banan! Gör ditt bästa!

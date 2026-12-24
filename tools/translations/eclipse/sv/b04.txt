@@ -1,0 +1,100 @@
+350|Ärligt talat är jag inte förvånad att hon fick dig att jaga! Du är ju väldigt atletisk!
+351|Alltså, jag trodde det var hon som jagade! Bra jobbat ändå!
+352|Det här är inte rättvist! Det var hon som skulle ha den! Du är för bra!
+353|Vänta, vad är poängen med att ta det lugnt om det är du som har den?... Nåja, hon fick i alla fall vinna!
+354|Ah! Du tog mig!
+355|Va?? Inte rättvist!
+356|Tusan, du tog mig så lätt!
+357|Va? Varför tog du mig? Åh, är det du som har den? Hm...
+358|Tror du att om jag sätter eld på min ryggsäck... Så blir hon för rädd för att ta mig? Haha!
+359|Snyft... hallå, herrn. Det är inte roligt att leka kull just nu. Förstår du, de tvingade mig att {color:2}ha den{color:0}, men jag är bara ett barn! De tar inte ens det lugnt med mig...⏎⏎...⏎⏎⏎{color:2}KULL! DU HAR DEN!{color:0} Jag har slutat leka, men försök ta de andra!
+360|Som sagt, jag leker inte. Gå och ta de andra, din tok!
+361|Wow, du tog verkligen alla! Du är fantastisk!
+362|35
+363|36
+364|37
+365|Den här skylten gömmer mig perfekt!
+366|Ingen känner den här klippan bättre än jag!
+367|Vem kunde ana att jag skulle gömma mig här? Först var jag höjdrädd, nu älskar jag höjder!
+368|Det här hörnet är det perfekta gömstället. Hon kommer aldrig att hitta mig!
+369|Hon kommer inte kunna ta mig, hon halkar på det här vattnet!
+370|Jag ville springa längre bort...⏎⏎Men alla andra leker för allvarligt för henne.
+371|Det här är radiotornet vi alla står på.⏎⏎När det är ur funktion har vi inget sätt att nå de evakuerade. Jag vet inte ens om min fru och mina barn är i säkerhet just nu.
+372|H-hallå! Du! Vad gör du här uppe??⏎⏎Fattar du inte att det pågår en katastrof, soldat?? Nej, jag gömmer mig inte! Det här är, öh, en strategisk utkiksplats! Tillbaka i ledet, sjöman! Annars anmäler jag dig för, öh... (Kaptenen kommer att flå mig...)⏎⏎Waaaa!! Säg inte till någon att jag var här uppe! Snälla!
+373|Snälla, Mario... Du förstår inte hur allvarligt det här är. Torget är förstört och de andra städerna kan snart bli det också. Allt är i obalans och Eldhelgedomen är borta. Om vi inte blir av med Bowser nu...⏎⏎Kanske föds nya Shine Sprites {color:2}aldrig någonsin igen.{color:0}
+374|Snälla... vår framtid ligger i dina händer...
+375|HAHA!! Där fick du, Bowser! Såg du hur fyrverkeriet sprakade?!
+376|D-du klarade det!⏎⏎⏎Du klarade det faktiskt!!⏎⏎⏎Nu när Bowser är borta är Shine Sprites här! Med kraften från alla {color:4}239{color:0} kan vi kalla på den nyfödda. Med den samlade styrkan hos {color:4}240{color:0} Shine Sprites... Kan de utföra ett mirakel och återställa hela ön! Där, Mario! Toppen av Corona... Titta!!
+377|Haha! Han är borta för gott! Bra gjort!⏎⏎Jag måste skynda till Warship Island och hitta min familj.
+378|Jag är en skam för Isle Delfino... Jag är inte skapt för det här. När jag kommer ner härifrån ska jag gå till kaptenen. Livet är för kort för att slösa på att försöka vara någon jag inte är. Hallå sjöman... tack för att du hjälpte mig så mycket. Du är öns riktiga hjälte.
+379|Puh...⏎⏎⏎Vi överlevde...
+380|Jag kanske borde göra så att kanonen faktiskt kan skjuta! Mm... men vad ska turisterna tycka?⏎⏎Beslut, beslut...
+381|Se upp, din buffel! De där Bullet Bills är riktigt jobbiga! Vi lyckades evakuera alla, men hur blir det med oss? Vi kan inte slå tillbaka de här grejerna!⏎⏎Några ljusa idéer?
+382|Vill du använda kanonen för att slå till mot Bowser? Samma här, kompis. Men den här gamla grejen funkar inte så.
+383|Mario! Där är du. Medan du var borta kom Bowser tillbaka! Han fick för sig att anfalla staden. Vi försökte slå tillbaka, men vi har ingen chans mot honom! Nu när du är här har vi en överraskning åt dig.
+384|Vi har strategiskt placerat järnlådor runt torget. De har raketer inuti som du kan använda för att besegra Bowser! Det enda problemet är, öh... att vi inte får upp dem. Barnsäkra lås är svåra, okej?! Jösses... Hur som helst får du nog spränga upp dem på något sätt. Bowser kanske ovetande kan hjälpa oss här...?
+385|Allt är raserat. Vad ska vi göra?
+386|Bwahaha!! Du trodde att du hade besegrat mig, eller hur? Du förstörde min sons semester, Mario!⏎⏎Vi skulle ha en familjeåterförening, men du förstörde alltihop!
+387|Så nu betalar jag tillbaka. Om min son inte får någon semester... FÅR INGEN DET!!
+388|{speed:15}Så, {speed:0}{speed:8}du brydde dig⏎verkligen om att⏎besöka de{speed:0} {speed:15}{color:2}fördömda{color:0}?{speed:0}⏎{speed:8}Välsignad vare...{speed:0}⏎{speed:5}{color:4}Skaparen{color:0}{speed:0}{speed:8} har ett⏎budskap till dig.{speed:0}⏎{speed:20}. . .{speed:0}⏎⏎⏎{color:4}"Det är verkligen⏎en ära att se själar⏎som du komma så⏎långt..."{color:0}⏎{color:4}"Vilken gudomlig⏎resa det här har⏎blivit..."{color:0}⏎⏎{color:4}"Mina ögon har vilat⏎på allas unika⏎upplevelse..."{color:0}⏎{color:4}"Och jag log..."{color:0}⏎⏎⏎{color:4}"Jag skrattade..."{color:0}⏎⏎⏎{color:4}"Jag grät..."{color:0}⏎⏎⏎{color:4}"Jag var arg..."{color:0}⏎⏎⏎{color:4}"Jag var glad..."{color:0}⏎⏎⏎{color:4}"Det finns något⏎vackert i det, vet⏎du..."{color:0}⏎⏎{color:4}"Att se detsamma⏎i själarna hos dem⏎som delade resan..."{color:0}⏎{color:4}"Så tack..."{color:0}⏎⏎⏎{color:4}"För att du blåste⏎nytt liv i de⏎trötta..."{color:0}⏎⏎{color:4}"Och för att du⏎delade den här⏎resan med oss..."{color:0}⏎⏎{color:4}"Välsignelse."{color:0}⏎⏎⏎{speed:20}. . .{speed:0}⏎⏎⏎{speed:8}Jag hoppas att du⏎fann det du sökte,⏎resenär...{speed:0}⏎{speed:8}Gå nu, och låt oss⏎vila så som det var⏎vårt öde.{speed:0}
+389|(...Ett ljud kommer⏎inifrån den här {color:2}gamla⏎stenen{color:0}...)⏎{color:3}Du ser trött ut,⏎resenär.{color:0}⏎⏎{color:3}Fast du har kommit⏎långt tynger resan⏎framför dig tungt.{color:0}⏎{color:3}Du måste vara så⏎väldigt trött. När⏎ska du vila?{color:0}⏎{color:3}Även jag har varit⏎på en lång resa,⏎en egen vandring.{color:0}⏎{color:3}Och nu har jag kommit⏎för att vila här...⏎och vaka över ön.{color:0}⏎{color:3}När jag ser solen gå⏎ner varje kväll känner⏎jag bitterljuv saknad.{color:0}⏎{color:3}Ön har nog glömt⏎mitt arv.{color:0}⏎⏎{color:3}Jag är bara en⏎kvarleva, en avlägsen⏎påminnelse om⏎kulturens historia.{color:0}⏎{color:3}Folket lever vidare,⏎och jag undrar vad jag⏎verkligen betydde⏎för dem...{color:0}⏎{color:3}Var det allt förgäves?⏎Är jag inget mer än⏎ett glömt minne?{color:0}⏎{color:3}...Men du, resenär...{color:0}⏎⏎⏎{color:3}Jag känner din omsorg⏎och uppskattning.{color:0}⏎⏎{color:3}Precis som jag ger⏎du av dig själv för⏎att stötta dina⏎medmänniskor.{color:0}⏎{color:3}Du förstår hur⏎prövande ett liv i⏎andras tjänst kan⏎vara.{color:0}⏎{color:3}Men när man ser⏎glädjen och stoltheten⏎i kulturen man⏎tar del av...{color:0}⏎{color:3}Då sköljs de⏎tvivlen bort.{color:0}⏎⏎{color:3}Det här är slutet på⏎min resa, men din är⏎långt ifrån över.{color:0}⏎{color:3}För mitt arv vidare,⏎resenär. Hjälp dina⏎medmänniskor⏎att blomstra.{color:0}⏎{color:3}När din tid kommer⏎att gå vidare och⏎lämna över facklan⏎igen...{color:0}⏎{color:3}Vet att de som⏎följer i dina⏎fotspår...{color:0}⏎{color:3}...aldrig kommer⏎att glömma det goda⏎du lämnade åt dem⏎att föra vidare.{color:0}⏎{color:3}Fatta mod, trötta⏎resenär...{color:0}⏎⏎{color:3}Du har förtjänat⏎din vila...{color:0}
+390|{speed:5}(Den {color:2}vittrade⏎stenstatyn{color:0} har⏎inget mer att säga{speed:20}...){speed:0}{speed:0}
+391|{close}Hallå, du är killen på efterlysningen!⏎⏎Stick, grabben! Woooooooooo!!{speed:50} {speed:0}
+392|Pappa sa att han skulle komma hem den här veckan.⏎⏎Han är alltid så upptagen... Han jobbar på Warship Island. Pappa sa åt mig att inte berätta för någon, men det finns en hemlig bas där. Om du stöter på honom... säg kanske att jag sa att jag älskar honom.
+393|Vi har just fått en ny leverans durianer från Yoshi Village. Vi måste lasta in dem i de stora tankarna där nere. Känns som slöseri med tid ändå.⏎⏎Tankarna fastnar hela tiden, så vad är poängen? Min rygg kommer att döda mig efter det här passet.
+394|Hej! Har du åkt det här tåget förut?⏎⏎Jag reser mycket med min familj på det.⏎⏎Vi får se massor av coola platser.⏎⏎Jag gillar att prova mat på olika ställen.⏎⏎Det här tåget har fin utsikt.⏎⏎Så jag får se coola saker.⏎⏎För inte så länge sedan bodde vi på ett tropiskt hotell med en strand. Jag svär att jag såg ett spöke!⏎⏎⏎Nån skämtade nog med mig.⏎⏎Jag gillar skämt och spratt.⏎⏎Vill du höra ett skämt??⏎⏎⏎Vad säger en noki när den inte kan bestämma sig?... Nokej då!⏎⏎⏎Jag har ett till!⏎⏎⏎Vilken är piantornas viktigaste regel?⏎⏎Trädfrihet!⏎⏎Mamma sa att jag hade "utegångsförbud".⏎⏎För att ha utegångsförbud kommer jag verkligen långt med det här tåget.
+395|De borde verkligen ha byggt ett avlopp för havsvattnet här nere.
+396|Det visade sig att jag väntade på fel tåg. Haha!
+397|Vi kanske upptäcker en ny ö!
+398|Jag tror att jag är obeslutsam.
+399|Den har ingen bensin i sig, älskling...
+400|Vaddå? När får den åka?
+401|Flås flås...⏎⏎⏎N-nej! Jag är inte trött än!
+402|Jag måste sluta innan jag får blåsor.
+403|Hejsan kompis! Vill du åka?⏎⏎Bry dig inte om killen i hörnet... han stör dig inte.
+404|...Du får väl komma och gå som du vill.
+405|Storbossen säger att du har fritt fram på hela hotellet nu. Ganska stor ära.
+406|Storbossen sa att du vann i fightingringen. Du kanske kan lära mig några grepp nån gång?
+407|Tyvärr, alla båtar är i trafik just nu.
+408|Den där turbogrejen låter dig åka snabbare än båtarna, va? Riktigt bra för att springa ifrån folk, antar jag...
+409|Hm.⏎⏎⏎Plötsligt patrullerar killarna i kostym inte lika mycket längre. Vad gjorde du med dem?
+410|Undrar vilka andra galna ställen som väntar där ute?
+411|Om högvattnet stiger mer kommer jag att sköljas bort helt. Den som planerade det här hotellet... Prioriterade verkligen stil och flärd framför en stabil konstruktion.
+412|Min flickvän borde vara på det här tåget...⏎⏎Fast jag kom ju sent hit.⏎⏎Jag kanske missade henne?
+413|Jag längtar efter att utforska världen med dig, gamle vän!
+414|Undrar om det är bättre att ta en fruktsallad här ute... ...eller vänta tills middagen serveras inne?
+415|Vilken söt liten båt! Undrar hur snabbt den går?
+416|Åh, vad roligt! Vi ska på en romantisk båttur i kvällningen!
+417|Wiii! Jag älskar att rusa över stranden!⏎⏎Att känna den fuktiga sanden mellan tårna vid varje flygande steg. Jag känner mig så fri!
+418|Min väninna övertalade mig att komma hit och träna med henne. Jag är glad att jag gjorde det, jag behövde verkligen en dag borta.
+419|...Alla som kliver på eller av det här tåget måste passera mig.
+420|EJ! Ska du gå in? Låt mig syna dig först.⏎........⏎⏎⏎Okej, gå in du. Men håll dig borta från köket.
+421|Lämna mig ifred, jag är upptagen...
+422|Vill du hyra en båt? Nej? Försvinn då ur min åsyn.
+423|De där båtfolket borde sköta sig...
+424|Ser du killarna i kostym där borta vid stranden? Jag tror att de har något fuffens för sig, men jag kan inte riktigt lista ut varför. De verkar bara misstänkt samordnade.
+425|Säg, vän, en vacker dag ska vi korsa den gamla horisonten.
+426|Hallå där, herrn.⏎⏎⏎Storbossen har order om att du ska hjälpa oss med de här blocken. Vi är väldigt noga med hur våra vattenmeloner är formade. Ser du formen jag har här?⏎⏎Du ska få den där högen att se ut som min. Och klanta inte till det nu!
+427|Hallå!! Jag sa åt dig att inte göra så!⏎⏎Gå in en stund så att jag kan ställa ut fler.
+428|Ärligt talat, hur svårt kan det vara att bara följa order?
+429|Hallå, inte illa! Storbossen blir nöjd. Ta den här betalningen.
+430|Låt melonerna vara nu, bossen vill se dem.
+431|Allvarligt, mannen???
+432|Bossen säger att du är okej med oss nu.
+433|Bry dig inte om vad som finns i lådorna. Storgubben vill inte ens att vi ska veta.
+434|Är det dåligt att erkänna att du skrämmer mig?
+435|Jag hoppas att våra andra stussar återhämtar sig.⏎⏎De var inte bara kämpar, vet du.⏎⏎Vi ser dem som husdjur och vänner också.
+436|Den där stora killen där nere är en sällsynt stussart. De finns bara djupt nere i Pianta Villages grop. Om du någonsin går ner dit hoppas jag att du hittar ut igen! Ha-ha!
+437|Hah! Tack vare dig vann jag vadet!
+438|Storbossen har verkligen en svaghet för stussar.⏎⏎Det sägs i undre världen att han föder upp en mästarkämpe. Men jag vet inte... Jag tror att han bara vill ha en stor en att gosa med.
+439|Jag hade fru och barn, vet du.⏎⏎Undrar om de fortfarande har det bra...
+440|Jag hörde att du besegrade alla våra stussar! Är det sant?
+441|Hallå! Hur kom du upp hit så fort??⏎⏎Lär mig hoppa sådär, wa-ha!
+442|Det är ett tufft jobb... men det lönar sig.
+443|Ibland undrar jag om jag verkligen är skapt för allt det här. Men jag kan inte bara gå härifrån nu. Jag är med på riktigt.
+444|Finns det nån särskild anledning till att du hela tiden kommer hit ner, din kräk?
+445|Du besegrade våra stussar rejält förra gången. Så nu tränar vi nya rekryter! He-he!
+446|Ärligt talat är jag förvånad att ingen på övervåningen har märkt att vi är här. ...Eller så har de det, och är bara för rädda för att säga något, ha! Delfinopolisen rör oss inte ens.⏎⏎Faktum är, och jag kan inte bekräfta ryktet...⏎⏎Men jag har hört viskningar om att storgubben mutar dem.
+447|Hallå! Nån kräk har brutit sig in här! Ta honom!!
+448|Hallå grabbar, kolla in den här killen som kommer insläntrande.
+449|200 på att den nya vinner!

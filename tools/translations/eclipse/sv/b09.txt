@@ -1,0 +1,100 @@
+850|Kan du fatta den här killen? Vet han inte att det är en myt? Han tror säkert på tandfén också.
+851|Herregud, priset på frukt här är galet!⏎⏎Det här är en tropisk semesterort, i princip ananasens hem. Hur kan man ta 30 mynt just här av alla ställen? Du håller väl med mig? Det här är upprörande.
+852|Bra jobbat. Jag trodde inte att du skulle klara det.
+853|Varför pratar du med mig? Kör, för sjutton!!!
+854|Räckte inte 40 lådor? Vad sägs om 2 varv längs stranden? Och för att göra det svårare för dig, herr Våghals, inför jag en tidsgräns.
+855|Så, är du redo för⏎utmaningen?{choice1:Ja}{choice2:Nej}
+856|Va? Var du inte snabb nog? Vänta, jag nollställer klockan.
+857|Jag kan inte vänta längre. När får vi köra?
+858|Jag vill verkligen bli slungad av en cataquack för skojs skull, men de röda gör ont. Min farbror blev biten så hårt att han låg sängliggande i en månad. Bäst att stanna på den här delen av stranden ett tag.
+859|Nåja, de fick lära sig läxan den hårda vägen. Det här är inte riktigt vad jag ville göra på min lediga dag. Men ibland får man göra uppoffringar för dem man älskar.
+860|Jag är en så dålig vän. Jag hoppas att hon förlåter mig.
+861|Jag tror inte att det här samtalet leder någonstans snart. Min chef låter oss inte förlora ett öre.⏎⏎Om jag ger honom rabatt vet jag inte vad chefen gör med mig. Han hackar mig som en ananas och ger mig till cheep cheeparna.
+862|Den här sidan av stranden har kanske inte den bästa utsikten. Men det gör inget. Jag är hellre här där det är tyst. Njuter bara av stämningen.
+863|{speed:100}AJJJJJJAJ!{close}
+864|HA HA HA! Åh, du missade det precis. Den lilla krabaten flög iväg. Fick sand i ögonen och gick rakt uppför rampen utan att märka det. Jag skrattar bara jag tänker på det. HA HA!
+865|Om du är snabb nog ger jag dig en stjärna.
+866|Vad håller du på med? Det här är ingen tid för småprat! Skynda dig!
+867|Tyvärr brorsan, men det räcker inte.⏎⏎Jag behöver någon riktigt snabb som bevisar att min tid går att klara! Kom gärna tillbaka och försök igen!
+868|Wow! Bra jobbat, du slog kvaltiden!⏎⏎Nu vet jag att det funkar för det riktiga loppet. Tusen tack!
+869|{speed:2}ALLA SKA FÅ VETA SANNINGEN OM DELFINIUS!{speed:0} Genom åren har många frågat...⏎⏎ "Är legenderna sanna?"⏎⏎"Fanns Delfinius verkligen?"⏎⏎Ja, jag har svaret åt dig.⏎⏎Om Delfinius inte fanns, hur kan då de här öarna vara havsdjur? TÄNK PÅ DET!⏎⏎⏎Bara någon som enligt legenden hade styrkan hos 10 000 cataquacker... skulle vara stark nog att hugga ut de här öarna till havsdjur.
+870|De här rören verkar vara i utmärkt skick. Galvaniserat stål med{code:1a05000000}... {speed:2}{color:2}BLYFÄRG!{color:0} Åh nej, vi kan inte ta emot den här leveransen, den duger inte. {speed:4} De här warprören kan inte installeras. Det tropiska transportverket skulle märka det direkt.
+871|Jag tog honom på bar gärning.⏎⏎Han borde ha vetat att gaturace är olagligt i de här trakterna.
+872|Djurlivet i Marino-arkipelagen är så underbart. Oftast när jag ser bläckfisk ligger den på en middagstallrik.
+873|Det verkar som att de fick tag på mig.⏎⏎Snabbt, ta mitt {color:3}blåa mynt{color:0}, jag vill inte att den här killen får ett öre. Spola bara av den där bilen ordentligt.
+874|Vad är skönare än ljudet av vågor som slår mot strandkanten? Jag skulle kunna stanna här i timmar.
+875|Ibland gillar jag att låta vågorna skölja över fötterna. Det är avkopplande.
+876|⏎Block som är i linje med startplattformen är säkra.
+877|Åh, en ny besökare! Välkommen till Isle Meduse, hem för den största hamnen på just den här breddgraden! Jag är borgmästare i den här lilla staden, trevligt att träffas! Vi är så glada att få besökare till vårt hem. Det var länge sedan. Väldigt, väldigt länge sedan... Åh, ursäkta mig. Varsågod, utforska!
+878|Femton år har jag jobbat här. Det är hårt arbete, men det lönar sig efter ett väl utfört jobb. Vad jag gör, frågar du? Är det inte uppenbart? Hur tror du att stranden blir så slät? Jag borstar den, förstås! Från soluppgång till solnedgång finns det ingen vila för en enkel strandsopare. Förutom under min rast. Som just nu.
+879|Var har min söta lilla pojke tagit vägen? Jag har inte sett honom på hela dagen. Han är gammal nog att klara sig själv, men jag blir så orolig. Ursäkta, min herre, kan du hitta honom och ta tillbaka honom till mig? Jag vet att det låter lite konstigt, men du skulle bli belönad.
+880|Säger du att mamma vill⏎att jag ska komma hem?⏎Jag tänker inte gå!⏎Jag har för kul här.⏎Vad ska du göra, bära⏎hem mig? {choice1:Ja}{choice2:Nej}
+881|Mamma vill att jag ska hem?⏎Ha! Som om jag skulle⏎gå någonstans med dig,⏎din nolla. Vad ska du⏎göra åt det? Tror du att⏎en slapp gubbe som du⏎kan bära mig? {choice1:Ja}{choice2:Nej}
+882|Vänta va
+883|Ha, jag visste det!
+884|Det här är inte mitt barn! Vad är det för fel på dig?! Kidnappa ett barn!?! Du borde skämmas!
+885|Tack så mycket! Här, ta det här! Det är det minsta jag kan göra.
+886|Det är du! Jag kan inte tro att det verkligen är... Åh. Du är inte Wario. Försvinn, jag är inte intresserad av att prata med Wario-kopior.
+887|Var är du, min gule prins? Jag vill överösa dig med kärlek! Jag skulle aldrig ha en dålig dag så länge du var i närheten.
+888|Är du fortfarande här? Försvinn.⏎⏎Du besudlar blotta tanken på min riddare i gyllene rustning.
+889|Vet du, ibland undrar jag hur det skulle vara på de andra öarna där ute. Äsch, det är säkert tråkigt. Vad skulle de ens ha? Det är inte som att det finns något storslaget äventyr där ute.
+890|Tjenixen, läget? Välkommen till min lilla surfhydda. Vi har de bästa brädorna för att riva vågorna! Helt värt slantarna, kompis. Du borde testa någon gång!
+891|Hörru tjejen, har du hört om Pluto? Sjukt, va?
+892|Den här killen har stått här och upprepat den repliken varje gång jag tittar åt hans håll. Jag låtsas hela tiden att jag inte märker honom, så att han tittar bort snabbt och låtsas att han inte sa något tills jag tittar åt hans håll igen. Det här kan vara den värsta dagen i mitt liv.
+893|Oroa dig inte för mig, jag mår bra. Jag hörde av en vän långt borta att det mjukar upp baksidan av låren att springa som om man brinner! Det svider rejält, dock, huhuhu!
+894|Har du hört den här idioten? Han pratar strunt, ska du veta! Vilken fräckhet!
+895|Hör här, allt jag säger är att jag aldrig har sett Batman och Bruce Wayne i samma rum
+896|Vilken fin bänk!
+897|Folk här retar mig hela tiden för att jag sätter fisk i den här dammen. De kommer inte att skratta när min fiskarmé ställer upp vid min sida! ...Jag kanske behöver en ny hobby.
+898|Jag måste verkligen komma förbi de här damerna för att gå hem... Jag vill inte vara till besvär. Det har ju bara gått två timmar...
+899|Vi har väntat så länge på att den söta mannen ska prata med oss. Är han inte intresserad? Ska vi flytta på oss? Män är så förvirrande.
+900|Jag vet inte varför, men jag har aldrig varit så avslappnad som när jag står på exakt den här platsen. De varma tegelstenarna, den milda fontänen, de klara växterna. Det är.. perfekt.
+901|Krossa alla lådor inom tidsgränsen.⏎⏎⏎Lycka till!!!
+902|Du milde... allt det här resandet in i målningar är galenskap! Jag är för gammal för sådana lättsinniga dumheter...
+903|När får vi äntligen åka hem?
+904|Vet du, det är något med dina ögon som jag inte står ut med. Hur du bara stirrar på mig medan jag försöker föra ett samtal... Det ger mig rysningar.
+905|Gör det inte...⏎⏎⏎Tänk inte ens tanken!
+906|...Hör här, jag har slut på intressanta saker att säga, okej? Det är väldigt gulligt av dig att tillbringa så många timmar med oss... Men det kanske är dags att spela ett annat spel?
+907|En dag till, en försäljning till.⏎⏎Jag behöver en hobby.
+908|Jag gillar aktivitet och spänning lika mycket som vem som helst... Men det här ändlösa bygget är för mycket för mig. Hur lång tid ska det ta för dem att bli klara? Det känns som att de har hållit på med ombyggnaden i flera år! De borde gå och bygga en motorväg eller något.
+909|Wa-hooo! Båttur, båttur! Alla älskar en båttur! ...Så vart ska vi?
+910|Känner du någonsin att det inte finns något bortom horisonten? Alltså, ibland tittar jag ut över havet, och jag bara... Jag vet inte. Det känns som att jag tar en båt till ingenstans. Som att det inte finns något sätt för mig att komma härifrån.⏎⏎......⏎⏎⏎Jag slutar.
+911|...Jag trodde att vi hade blivit av med all brottslighet på Isle Delfino?! Varför är den här affischen tillbaka? Är det någon som skojar med mig...?
+912|Nåväl!⏎⏎⏎Nåväl, nåväl, nåväl...⏎⏎⏎Nåväl nu!⏎⏎⏎"Nåväl vad?"⏎⏎⏎Må väl!⏎Wahaha!!
+913|When the moon hits your eye, like a-⏎⏎Åh, kan du den också?
+914|Hem! Hem! Jag vill tillbaka!
+915|Vi kanske sitter fast i skärselden, ja...⏎⏎Men det gör inget, för vi är fortfarande tillsammans!
+916|En evighet i kosmiskt fängelse är inte så illa trots allt! Inte när man har sin bästa vän som hjälper en igenom!
+917|Länge sen sist, sjöfarare! Dina segel ser fyllda ut i dag, vän! Fisk och skepp står på menyn för den här lunchen till sjöss. Jag ville berätta ett vågskämt, men det skulle inte gå hem. Var och en blir salig på sin båt, antar jag. Håll dig i skeppsskick, kompis!
+918|Okej, lita på mig nu, jag ser visionen...! ...Blå.⏎⏎⏎En {color:3}blå{color:0} kanon. Va? Va?? Jag visste att du skulle fatta.
+919|...Vänta. Varför lära sig simma när jag bara kan skaffa en motorbåt?
+920|Det här är för mycket portalhoppande för mig på en dag. Skynda dig och hitta den där Power Star så att vi kan åka härifrån! Alla de här liknande kopiorna av våra resebilder gör mig tokig...
+921|Jag vill åka hem... Jag saknar mitt rum!
+922|Jag vill tillbaka till slottet nu...
+923|Hallå...⏎⏎⏎Kan du gå bort till taket där borta och... öh... Jag vet inte, sparka runt de där durianerna eller något? Vi måste snabbt hitta något att göra, annars kommer borgmästaren efter oss.
+924|Jag bryr mig inte alls om borgmästaren. Han äter säkert en privat lunch på sitt gods just nu.
+925|Känner du solskenet?⏎⏎Lyser det upp din dag?⏎⏎...Vadå?
+926|...Har du några tvåor?⏎⏎⏎Inte jag heller.
+927|Battle Fort⏎21 november 2004⏎27 februari 2020⏎⏎Rhythm, SuperXnot,⏎Henk_wasmachine
+928|Sunshine Isles⏎21 november 2004⏎19 februari 2020⏎Rhythm, GoogleCheese,⏎SuperXnot, Yoshi2 och⏎Henk_Wasmachine
+929|Gillar du den här delen av moden? Kolla in Solarshine, en mod gjord av en annan medlem i vårt team.
+930|Starshine Beach
+931|7 Shines, 2 blå
+932|Hur kom den där grejen upp dit?! Någon måste slå ner den, annars kan vi inte bygga klart helikopterplattan!
+933|Vilken hemsk syn...⏎⏎⏎Bara flaxar runt och sprutar slemmigt bläck överallt... Usch... Jag kommer att kräkas...
+934|När jag beställde den här leveransen "nyfångade skaldjur"... Var det inte det här jag hade tänkt mig.
+935|Jag har precis flyttat hit från torget nedanför berget. Jag hoppades kunna slå mig ner i ett avkopplande lantliv... Men de där läskiga studsande huvudena dök upp i dag! Är det så här det kommer att vara här? Jag hoppas verkligen inte det.
+936|Vad- är- det- där- för- {color:2}grejer???{color:0}⏎⏎Vidriga gamla troll, om jag någonsin sett några...⏎⏎Som de bara hoppar omkring och ler mot alla... usssch... Jag tror att jag stannar här borta tills de går.
+937|Ser du den {color:4}stora väderkvarnen{color:0} där borta?⏎⏎Ursprungligen låg den mycket närmare byn i närheten. Men efter att ett jordskred skapade sjön...⏎⏎...flyttades den till stadig mark uppe på kullen. Du skulle ha sett den gamla byn, den var riktigt gullig, he! Faktum är att hela den här dalen har vuxit mycket de senaste åren.
+938|De ska snart riva de här gamla fågelholkarna. De vill bygga stadigare väderkvarnar av trä, tror jag. Jag kommer att sakna de gamla grejerna, visst, men...⏎⏎Det är väl ingen idé att stå i vägen för framsteg. Jag kanske åker till Pianta Village och skådar fåglar! Jag har hört att det finns fina fåglar som gärna håller till ovanför gropen...
+939|Tycker du att det är konstigt att piranhabonerna kommer ut ur den andra grottan... ...men inte den här? Varför är det så, va?⏎⏎Tja, det är bättre för mig!⏎⏎Jag ska gå och spana in den grottan. Undrar vad som finns där inne?
+940|Byns grundare säger att de där huvudena ser ut som ett de en gång såg. Fast det satt på en mycket större varelse som spottade kladd! Jag skulle inte vilja se en sådan sak, skulle du?⏎⏎Du tror väl inte att den kan... komma tillbaka?
+941|Jag har jobbat på mina recept på druvprodukter på sistone. Du ser att de växer rikligt runt sjön. Tyvärr börjar druvor gå ur modet. De flesta vill bara ha bananer eller papaya nu... Om affärerna inte tar fart kanske jag måste slå igen butiken. Vilket betyder att alla vinrankor vid sjön försvinner...
+942|Hallå du!⏎⏎⏎Vad var det där för snurrgrej du just gjorde?⏎⏎På repet, när du snurrade runt genom att spruta vatten och hoppa av? Det var rätt häftigt. Har du kommit på ett namn på det än? Kan du lära mig hur man gör? Ha ha!
+943|Ha! Min granne tror att hennes barn är så himla fantastiska. Efter att vi byggde upp byn igen springer de bara dubbelt så långt bort! Jag tror att jag är redo att skaffa egna barn. Jag ska visa vilken fantastisk mamma jag kan vara!⏎⏎Vänta bara!!{speed:50} {speed:0}
+944|Vi har precis fått flotta nya vindflöjlar uppsatta på våra hyddor. Nu genereras elektricitet rakt in i våra hem! Waha!
+945|Vad är grejen med de här piranhabonerna?⏎⏎Jag hörde att de invaderade den här byn för flera år sedan... Men nu har de börjat hoppa ut ur grottan där borta! Jag slår vad om att om vi fick dem att sluta...⏎⏎...skulle Kullgrottan bli ett ganska coolt häng.
+946|Jag tror att jag vill bygga om min hydda.⏎⏎Tror du att detaljer i kastanjeträ skulle se fina ut?
+947|{close}Grrr... Jag kan inte ens ta min morgonpromenad med allt det här som pågår! De här piranhabonerna trampar ner allt i sin väg! Även mig!!!{speed:50} {speed:0}
+948|Mario! E. Gadd projicerar oss tillbaka i tiden!
+949|Ah, mäster Mario! Spännande, eller hur?⏎⏎En historielektion som man faktiskt kan besöka! Strålande, säger jag. Förresten, professor E. Gadd berättade för mig... Att revan i tid och rum bara finns runt Delfino Plaza... Så du kan inte besöka andra platser som du annars kunde. Men han såg till att påminna mig om att berätta... Att det kan finnas nya, dolda områden innanför torgets murar. Se dig omkring, mäster Mario!...⏎⏎Jag är säker på att E. Gadd råkade släppa in några Shine Sprites här.

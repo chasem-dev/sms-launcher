@@ -1,7 +1,9 @@
 {
   "_instructions": "Players see this file in the launcher. Add each player-visible change here in the same commit: launcher changes to beta.launcher, game changes Beta now builds to beta.game. Releases move beta into a new entry (npm run update:game does it). One plain sentence for players per line, no commit hashes or PR numbers. See AGENTS.md.",
   "beta": {
-    "launcher": [],
+    "launcher": [
+      "Language: Svenska, a Swedish translation of Super Mario Sunshine and Super Mario Eclipse, menus and pictures included, built from your own disc the first time you play it. With Eclipse on, only the languages Eclipse plays can be chosen."
+    ],
     "game": []
   },
   "releases": [

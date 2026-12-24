@@ -1,5 +1,5 @@
 {
-  "_about": "The language packs the Language setting offers (chasem-dev/sms-hd-texture-extras releases). The launcher downloads them itself, so a new language needs only a new release and this file. \"community\": not from the official game; \"note\": what the Language setting says about it (else that some menus and pictures stay in English).",
+  "_about": "The language packs the Language setting offers (chasem-dev/sms-hd-texture-extras releases). The launcher downloads them itself, so a new language needs only a new release and this file. \"community\": not from the official game; \"note\": what the Language setting says about it (else that some menus and pictures stay in English); \"build\": a translation the launcher carries (scripts/<build>: text.po for the translation kit and pictures/), built from the player's own disc (its build.txt raised when the way it is built changes, so installed ones are built again), with \"md5\" that folder's (each file's path from it, a 0 byte and its contents, in path order; the catalog test checks it). \"eclipse\": that language's own pack for Super Mario Eclipse, as \"build\" (built from the Eclipse disc; the game plays it as <code>-eclipse).",
   "name": "Super Mario Sunshine language packs v1.3.0",
   "page": "https://github.com/chasem-dev/sms-hd-texture-extras#language-packs",
   "languages": {
@@ -53,6 +53,18 @@
       "file": "sms-language-pt-br-1.3.0.zip",
       "md5": "2b7d423664c11363e0577119f0d3bb67",
       "size": 968520
+    },
+    "sv": {
+      "name": "Svenska",
+      "english": "Swedish",
+      "community": true,
+      "note": "Svenska is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "translations/sv",
+      "md5": "3c3b758dfaf9eec62dc216a625413f96",
+      "eclipse": {
+        "build": "translations/sv-eclipse",
+        "md5": "8447598e30c66172e2d607e2a90a7dc5"
+      }
     }
   }
 }

@@ -374,15 +374,27 @@ function gameLanguagePacks(root) {
 
 function languagePacksSupported(root) { return Boolean(gameLanguagePacks(root)); }
 
-// Whether the game in `root` can play `code`'s pack.
+// The catalog's pack for `code`: a language, or "<language>-eclipse", the pack a
+// language has of its own for Super Mario Eclipse (its entry's "eclipse": a
+// translation of Eclipse's text, built from the player's Eclipse disc).
+function languagePack(code) {
+  if (LANGUAGE_PACKS[code]) return LANGUAGE_PACKS[code];
+  const base = /^(.+)-eclipse$/.exec(code || '');
+  const lang = base && LANGUAGE_PACKS[base[1]];
+  return lang?.eclipse ? { ...lang.eclipse, name: lang.name, english: lang.english, forEclipse: true } : null;
+}
+
+// Whether the game in `root` can play `code`'s pack (only a game that plays any
+// installed pack plays an Eclipse one).
 function languageAvailable(root, code) {
   if (code === 'en') return true;
   const game = gameLanguagePacks(root);
-  return Boolean(LANGUAGE_PACKS[code] && game && (game.any_language || game.languages?.[code]));
+  const pack = languagePack(code);
+  return Boolean(pack && game && (game.any_language || (!pack.forEclipse && game.languages?.[code])));
 }
 
 function languagePackInstalled(root, code) {
-  return holdsRelease(languagePackDirectory(root, code), LANGUAGE_PACKS[code]);
+  return holdsRelease(languagePackDirectory(root, code), languagePack(code));
 }
 
 // The languages for the Settings list: code, name in its own language, and
@@ -391,14 +403,17 @@ function languageChoices(root) {
   return LANGUAGES.map(code => code === 'en' ? { code, name: 'English', available: true }
     : { code, name: LANGUAGE_PACKS[code].name, english: LANGUAGE_PACKS[code].english,
       community: Boolean(LANGUAGE_PACKS[code].community), note: LANGUAGE_PACKS[code].note || '',
+      eclipse: Boolean(LANGUAGE_PACKS[code].eclipse),
       available: !root || languageAvailable(root, code) });
 }
 
-// The language the game plays in. Eclipse has no language packs and its own
-// text is English, so it always plays in English; the chosen language is kept
-// for Super Mario Sunshine.
+// The language the game plays in. Eclipse's text is its own, so it plays a
+// language only when that language has a pack for Eclipse ("<code>-eclipse"),
+// else English; the chosen language is kept for Super Mario Sunshine.
 function gameLanguage(settings) {
-  return !settings.eclipse && LANGUAGES.includes(settings.language) ? settings.language : 'en';
+  if (!LANGUAGES.includes(settings.language)) return 'en';
+  if (!settings.eclipse) return settings.language;
+  return LANGUAGE_PACKS[settings.language]?.eclipse ? `${settings.language}-eclipse` : 'en';
 }
 
 // The pack to download for these settings: a language other than English
@@ -416,6 +431,8 @@ function pinnedDownloads(root) {
   return [
     { directory: eclipseMapsDirectory(root), pinned: pinnedRelease(root, 'eclipse-maps.json') },
     ...Object.keys(LANGUAGE_PACKS).map(code => ({ directory: languagePackDirectory(root, code), pinned: LANGUAGE_PACKS[code] })),
+    ...Object.keys(LANGUAGE_PACKS).filter(code => LANGUAGE_PACKS[code].eclipse)
+      .map(code => ({ directory: languagePackDirectory(root, `${code}-eclipse`), pinned: languagePack(`${code}-eclipse`) })),
   ];
 }
 
@@ -556,6 +573,10 @@ function modList(settings, customCutscenes) {
 function texturePackFolders(settings, root, customTextures) {
   const folders = [];
   if (customTextures && customTexturesPresent(customTextures)) folders.push(customTextures);
+  // a language pack built with HD pictures of its own (textures/, named for the textures it puts in)
+  const language = gameLanguage(settings);
+  const languageTextures = language !== 'en' && path.join(languagePackDirectory(root, language), 'textures');
+  if (settings.textures && languageTextures && fs.existsSync(languageTextures)) folders.push(languageTextures);
   if (settings.textures && settings.eclipse && fs.existsSync(path.join(eclipseTexturesDirectory(root), '.release')))
     folders.push(eclipseTexturesDirectory(root));
   if (settings.textures) folders.push(texturePackDirectory(root));
@@ -758,10 +779,14 @@ function commandFor(root, action, args = [], platform = process.platform, enviro
   const textureProgress = launcherScript('texture-progress.py');
   const installLanguage = launcherScript('install-language.py');
   const resumeDownloads = launcherScript('resume_downloads.py');
-  // a language pack: [code, name, url, md5, size] from the catalog
-  const pack = action === 'language' ? LANGUAGE_PACKS[args[0]] : null;
+  // a language pack: [code, name, url, md5, size] from the catalog, or [code, name, --build, folder, md5, disc]
+  const pack = action === 'language' ? languagePack(args[0]) : null;
   if (action === 'language' && !pack) throw new Error(`There is no language pack "${args[0]}".`);
-  const packArgs = pack ? [args[0], pack.name, pack.url, pack.md5, String(pack.size)] : [];
+  // a translation the launcher carries is built from the disc (args[1]) instead
+  if (pack?.build && !args[1]) throw new Error(`The ${pack.english} language is built from your disc, and no disc is set.`);
+  const packArgs = !pack ? []
+    : pack.build ? [args[0], pack.name, '--build', launcherScript(pack.build), pack.md5, args[1]]
+      : [args[0], pack.name, pack.url, pack.md5, String(pack.size)];
   if (platform !== 'win32') {
     const file = ['python', 'textures', 'texture-extras', 'eclipse-maps', 'eclipse-textures', 'language', 'cutscenes'].includes(action) ? 'python3' : path.join(root, `${action}.sh`);
     const commandArgs = action === 'python' ? [textureProgress, path.join(root, 'tools', 'mods', 'get.py'), 'eclipse', '--iso', ...args]
@@ -851,7 +876,7 @@ module.exports = { PORT_URL, ECLIPSE_ISO, platformInfo, isPort, validateRom, nor
   customCutsceneDirectory, customCutsceneMovies, customCutscenesPresent, textureExtrasDirectory, textureExtrasSupported, textureExtrasInstalled, textureExtrasWanted,
   eclipseMapsDirectory, eclipseMapsSupported, eclipseMapsInstalled, eclipseMapsWanted,
   eclipseTexturesDirectory, eclipseTexturesSupported, eclipseTexturesInstalled, eclipseTexturesWanted, pinnedRelease,
-  LANGUAGES, LANGUAGE_PACKS, gameLanguage, languagePackDirectory, languagePacksSupported, languageAvailable, languageChoices,
+  LANGUAGES, LANGUAGE_PACKS, languagePack, gameLanguage, languagePackDirectory, languagePacksSupported, languageAvailable, languageChoices,
   languagePackInstalled, languagePackWanted, holdsRelease, pinnedDownloads,
   cutscenePackDirectory, cutscenePackInstalled, cutscenePackSupported, cutscenePackRequirements, wantsCutscenes, hdVisualsInstalled, buildEnvironment, eclipseMovieEnvironment, gameDisc, binaryPath,
   useLauncherScripts, launcherScript, commandFor, eclipseBuildCommand, eclipseRunCommand, gameRuntimeFolders, playableInstall, windowsPathLimit, longPathProblem };

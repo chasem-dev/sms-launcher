@@ -1,0 +1,100 @@
+750|Hallå, du där. Kan du hjälpa en kille?⏎⏎Jag har precis pumpat däcken och tankat bilarna. Men oj, vad trött jag är! Kan du tvätta alla de här gokartbilarna? Jag lämnade ett {color:3}blått mynt{color:0} på ett av sätena någonstans... Så se det som din betalning, okej?
+751|Vad är skönare än ljudet av brusande havsvågor? Ingenting, så är det! Wahaha!
+752|Ibland gillar jag att låta vågorna skölja över fötterna. Det är avkopplande.
+753|Han håller fortfarande på! Nu har jag hört allt.
+754|Vad menar du med att kupongen inte gäller?! Jag kräver ersättning!!
+755|Bra jobbat! Jag trodde inte att du skulle klara det.
+756|Räcker inte 40 lådor? Vad sägs om 2 varv längs stranden? Och för att göra det svårare för dig, herr Våghals... Inför jag en {color:2}tidsgräns!!{color:0}
+757|Så, är du redo för⏎utmaningen?{choice1:Ja}{choice2:Nej}
+758|Va? Var du inte snabb nog? Vänta, jag nollställer klockan.
+759|Jag kan inte vänta längre. När får vi köra?
+760|...Jag gör det.⏎⏎⏎Jag ska gå och bli kastad av en av cataquackerna.
+761|Nåja, de fick lära sig läxan den hårda vägen, antar jag. Det här är inte riktigt vad jag ville göra på min lediga dag. Men man får väl göra uppoffringar för dem man älskar.
+762|Buhuuu!! Förlåt! Jag ville bara skoja med dig. Jag trodde att du skulle skratta! Jag är en så dålig vän...
+763|Hör här, kompis, jag försöker göra det här så enkelt som möjligt.
+764|Suck... de där barnen skriker igen.⏎⏎Jag hoppas att de inte kommer hitåt.⏎⏎Min man har letat efter något i sanden. Så jag får sköta mig själv. Jag börjar tro att det var en dålig idé att komma hit.
+765|Buhuuuuu!! Jag sa ju att jag inte ville ha sand på mig! Och nu är jag rädd för den stora rampen!
+766|HAHAHA! Åh, du missade det precis. Den lilla krabaten flög iväg! Hon fick sand i ögonen och började gå uppför rampen... ZZZHHHOOOOMM!!⏎⏎⏎Jag skrattar bara jag tänker på det. HA HA!
+767|Tja brorsan! Jag äger den här banan... {color:2}{speed:3}Peach Beach!{speed:0}{color:0} Säg, du ser ganska snabb ut med det där {color:4}turbomunstycket!{color:0} Du kan hjälpa mig att sätta en bra kvaltid! Du måste bevisa att {color:5}40 sekunder{color:0} är en realistisk varvtid. Om du gör det ger jag dig den här coola {color:4}Shine Sprite!{color:0} Kör över startlinjen för att börja. Ha så kul!
+768|{speed:2}DELFINIUS LEVER VIDARE!!{speed:0}⏎⏎⏎Har du någonsin funderat över den stora piantastatyn? Den bygger på den forntida hjälten Delfinius gestalt! Legenden säger att hans ande bor i statyn. Det är hans närvaro som lockar Shines till arkipelagen! Delfinius vakar över oss alla!!
+769|Jag försökte skicka tillbaka de här dåliga rören till fastlandet. Men nästa lastfartyg kommer först om en vecka! Så nu kommer rören att rosta här ute i vädret. Vad ska jag göra nu...?
+770|Ah-HA! Ertappad på bar gärning!⏎⏎Han borde ha vetat att gaturace är olagligt i de här trakterna.
+771|Jag kanske borde dyka utanför kusten...⏎⏎Då kan jag umgås med alla saftiga skaldj- öh, djur!
+772|Det här är löjligt... Jag fick tillstånd direkt från borgmästaren! Jag ska hämta handlingarna och visa killen bevis. Allt här följer reglerna fullständigt!
+773|Någon sa en gång att man kan höra havet i en snäcka. Så nu letar jag efter ett skal att ta med hem som souvenir!
+774|Japp, jag skulle kunna sitta här och låta vattnet skölja över tårna hela dagen.
+775|Samla 10 mynt på 2 minuter! Lycka till!
+776|0
+777|1
+778|10
+779|Slottet är stängt för allmänheten. Öppnar när Mario och prinsessan är klara med sin semester. -Toadsworth-
+780|Visdomsord:⏎⏎Power Stars räknas inte till ditt slutliga antal Shines.
+781|Slottet är stängt för allmänheten. Öppnar igen när Mario och prinsessan är klara med sin semester. -Toadsworth-
+782|15
+783|16
+784|17
+785|18
+786|2
+787|3
+788|4
+789|5
+790|6
+791|7
+792|8
+793|9
+794|Allt packat och klart, Mario?⏎⏎Vi har planerat den här semestern länge nu. Vi är alla så glada att du kunde följa med oss! Luigi ansluter senare, så vi bestämmer vart vi ska och meddelar honom. Hade du några semestermål i tankarna? Jag vet att du har väntat länge på den här resan. Vad som än händer hoppas jag bara att du har jättekul! Nu åker vi!
+795|Nåväl, mäster Mario! Redo att ge er upp i luften? Tack så hjärtligt för att ni väntade medan vi gjorde oss klara. Ert tålamod har varit ovärderligt för oss alla. Ja minsann!
+796|Vi kanske stöter på Yoshi och hans vänner!
+797|Luigi möter oss senare! Är inte det toppen?
+798|Undrar vilken mat vi får prova?
+799|Mario! Redo att flyga?
+800|Är du redo att åka?⏎⏎⏎Öva gärna på dina rörelser först om du behöver friska upp minnet.
+801|Struntprat, säger jag!⏎⏎⏎De här nymodiga "tevespelen" är rena dumheter...
+802|Puh...⏎⏎⏎Det var ett virvlande äventyr, tycker du inte? Men jag är glad att jag fick dela det med dig.⏎⏎Tillsammans med semesterbilderna jag tog med hem... Lade jag vantarna på en massa {color:5}sällsynta målningar{color:0} från en skum försäljare. Han försökte sälja dem som sällsynta konstnärliga tolkningar... Men jag tror att de faktiskt är {color:4}förlorade bitar av historien{color:0}! Nu när de hänger på väggarna har de fått slottets stjärnkraft. Jag tror att du kanske kan titta in i en {color:4}annan tidslinje{color:0} nu. Hur tror du att vår semester kunde ha varit där inne?
+803|Ser du där? Den där {color:5}målningen{color:0} av Dolpic-stället! Den ser lite annorlunda ut än i resebroschyren. Vad är det med den?
+804|Vi har nyligen byggt om prinsessans eget akvarium. Gillar du det?
+805|Jag tror att den här {color:5}målningen{color:0} är en konstnärlig återskapning av det där Bianca-stället. Undrar varför den är så mycket mindre?
+806|Välkommen hem! Hoppas att du hade ett fint äventyr. Prinsessan köpte en massa {color:5}målningar{color:0} av någon kille hon träffade. Tydligen har de {color:4}historiskt{color:0} värde... men jag vet inte. De ser alla ut som övergivna {color:4}halvfärdiga verk{color:0}. Vad tror du att de betyder?
+807|Gamle Toadsworth är bara sur för att jag slog honom i Mario Party.
+808|11
+809|Förhoppningsvis träffade du massor av trevliga människor på resan! Hade de något intressant att säga?
+810|Tyvärr, jag tror inte att de klassiska banorna finns här just nu.
+811|Du kan skilja resebilderna från de {color:5}sällsynta målningarna{color:0}. Ser du hur de vickar? Det är stjärnkraften!
+812|Vad är det här för äckligt, färgliknande kladd?⏎⏎Prinsessan har en något... unik smak för inredning.
+813|Varför tror du att det här hörnet av källaren finns? Det leder ingenstans.
+814|test 5⏎NCPMonte A
+815|Säg, ser du vinrankorna som hänger runt byn? De hålls uppe av ett nät som man kan stå på. Så om du inte har vatten kan du ändå ta dig upp på taken.
+816|Beta Bianco⏎Ca feb. 2002⏎2022⏎Rhythm, Inkstar, Sunn⏎JustGio, Epicwade⏎UncleNate
+817|De här piranhabonerna dök plötsligt upp i dag. De verkar komma från väderkvarnen längre fram. Vi kan inte gå någonstans om de bara rullar nerför backen så här...
+818|Titta på den här röran!⏎⏎⏎Nån dum växt spydde över hela min trädgård i morse! Barnen river ner huset, min man är borta i dag... Och här kommer du och drar in skit överallt! Nu måste jag börja om från början!⏎⏎Försvinn från min gräsmatta!!
+819|Säg, herrn...⏎⏎⏎Vill du undvika röran här nere? Jag förstår dig... Du kan prova att använda linorna som genväg till toppen. Se bara upp för pokeyerna som har slagit rot på våra tak.
+820|Försök inte klappa de pyrande stussarna. Det var en dålig idé.
+821|Övergiven bana
+822|Håll det hemligt, capisce 
+823|Turister verkar komma varje dag.⏎⏎Jag har inget emot dem, men jag oroar mig för borgmästaren. Han har blivit besatt av att få fem stjärnor i betyg. Jag hoppas att han inte offrar öns historiska själ.
+824|Den gamla trotjänaren här har snurrat i vinden i evigheter. Men de gamla trädelarna håller äntligen på att gå sönder. Jag är ledsen att se den försvinna, men vårt samhälle är beroende av vindkraft. Vi behöver den nya väderkvarnen så fort som möjligt, he.
+825|De här böljande kullarna brukar vara ganska sömniga. Jag hör att staden i närheten har ombyggnadsplaner. Vi kommer väl så småningom att breda ut oss över sluttningen. Synd, ärligt talat. Jag gillar lugnet.
+826|Vill du tillbaka till Dolpic Town? Gå bara rakt igenom här. Trevlig resa!
+827|Hmpf!⏎⏎⏎Min älskling Nico ville stanna i den där smutsiga staden! Jag skickade hennes pappa för att hämta henne, men han har vandrat iväg. Vilken dag!
+828|Hör du det höga stampandet uppe på kullen? De där hemska varelserna dök upp från ingenstans! Kan du vara en kompis och hjälpa oss att bli av med dem?
+829|Super Galaxys hemlighet
+830|Ah, god dag, min herre!⏎⏎⏎Jag ser att fler resenärer börjar hitta till den här enkla ön. Brisen är så härlig här... Undrar vad vi ska kalla den?
+831|Det kommer så många nya besökare varje dag! Jag startar en handelsbod i hopp om att få staden att växa. Behöver du något medan du är här?⏎⏎Röda mynt, hm?⏎⏎⏎Tyvärr, min herre. Vi tar emot pengar, vi ger inte bort dem, haha!
+832|Jag tror inte att vi har någon användning för en sådan sak.⏎⏎Men vi kanske kan använda den till något annat?⏎⏎Tror du att kokosnötter skulle vara ett bättre alternativ?
+833|Jag har bjudit mina kompisar att besöka den här avlägsna ön. Vi ska utforska labyrinten under jorden och leta efter skatter!
+834|Jag hör att det finns en skatt i labyrinten bakom fängelset under jorden. Något fräckt väntar säkert den som når slutet. Men undrar om det gömmer sig något i själva labyrinten? Håll ögonen öppna, herrn, och se var du sätter fötterna!
+835|Iiih, det här blir så kul! Vi ska hjälpa så många människor!
+836|Säg bara var jag hittar de där odågorna! Jag slår ner dem en efter en!
+837|Dutt di du!⏎⏎⏎Jag älskar att spela musik när en vänlig vind blåser förbi. Jag önskar att jag hade en partner att väcka vinden med.
+838|Wiii! Det är så kul att gömma sig bland blommorna! Undrar om mina vänner kommer och letar efter mig?
+839|do you want coin?⏎{choice1:yes}⏎{choice2:no}
+840|said yes
+841|Said No
+842|Jag är typ polis i de här trakterna.⏎⏎Va? Varför jag sitter i fängelse? Förutom spöket, menar du? Tja, jag är bara ett barn... Jag kunde inte låta bli, ärligt! Jag stal en chokladkaka.⏎⏎Så jag gjorde det rätta och angav mig själv. Hahaha!
+843|Okej tjejer, nog med att stå och hänga.⏎⏎Det är dags att ta upp våra fyra svärd och skydda vårt nya hem!
+844|Nu ska vi inte förhasta oss. Vi vill hjälpa folk, inte skada dem.
+845|Ja, så ska det låta!
+846|Hej där, främling! Om du ger mig{color:5} 30 rupier{color:0} säljer jag en av de där flotta {color:2}röda{color:0} till ett kraftigt rabatterat pris, min vän. Hoppas vi ses igen!
+847|Jag tror att utkikstornet här skulle kunna bli en fin väderkvarn.
+848|Det ser ut som att det en gång låg en bombaffär här.
+849|Jag har hört att det finns en hemlig bana för experter här. Jag hittar den bara inte.

@@ -1,0 +1,100 @@
+150|Beta Vaporwave
+151|Nya Plaza
+152|Beta Memphis
+153|Byteshandelns bryderier
+154|Klättringen till Erto Peak
+155|Röda mynt i centrum
+156|Mellan sten och hårda bud
+157|Skjulets hemlighet
+158|Erto-utbrottet
+159|Shadow Marios kladdiga vandring
+160|Kull på topparna
+161|Stormigt raseri
+162|Shine på fyrens topp
+163|Röda mynt som glittrar i solen
+164|Källarens hemlighet
+165|Fyrminigolf
+166|Il Piantissimos öde rusning
+167|Shadow Mario vid fyren
+168|Blooperbanan längs kusten
+169|Kaos på minfältet
+170|Kanonkuleleverans
+171|Ovanpå krigsfartyget
+172|Tornöarnas röda mynt
+173|(Ubåts)marinbiologins hemlighet
+174|Amfibieanfall i akvariet
+175|Shadow Mario på kajerna
+176|Inlåst bland nycklarna
+177|ERTO ROCK
+178|LIGHTHOUSE ISLAND
+179|WARSHIP ISLAND
+180|HOTEL LACRIMA
+181|PIANTA PIT
+182|DAISY CRUISER
+183|MARIOS DRÖM
+184|LANCIA FREDDA PEAKS
+185|VAPORWAVE
+186|YOSHI VILLAGE
+187|OANVÄND
+188|RED LILY CITY
+189|PEACH BEACH
+190|SPETTRO CASINO
+191|PEACHS SLOTT
+192|ISLE DELFINO
+193|ÖVNING
+194|Välkommen till Isle Delfino!⏎⏎Kom fram och få gratis resetips! Om du hoppar direkt efter att du landat en markstamp... ...kan du nå extra högt! Trevlig resa, kompis!
+195|Vad är det som händer?⏎⏎⏎Kom inte du nyss springande här med en stor pensel? Och nu har du den där tunga apparaten med dig... Konstigt...{color:2}{color:0}{color:0}{color:2}{color:0}
+196|Behöver du något, din lustigkurre?
+197|Hallå, gubben. Vem är du?⏎⏎Vad är det för konstig vattenpistol du har med dig? Hi hi!
+198|{close}Du! Det är du som har klottrat över hela byn! Du kanske har lurat de andra, men jag ser rakt igenom dig! Ut med dig och städa upp den där röran, din ligist!{speed:50} {speed:0}
+199|Hallå, lustigkurre...⏎⏎⏎Tror du att jag kan få låna din tokiga sprutare?
+200|Hallå, hoppgubbe! Du ser lustig ut! ...Men lite cool också.
+201|Är du den nya killen jag har hört talas om?
+202|Jag tror inte att den här gamla helgedomen kommer hålla så mycket längre. Varje år nöter lavan sakta bort grusvägen. En enda naturkraft kan räcka för att utplåna alltihop. Du tror väl inte att det händer snart?
+203|Ska du tillbaka till Delfino Plaza?
+204|Shine Sprites har verkligen befäst sitt gamla tempel! Det här stället skulle klara vilken attack som helst nu, he he.
+205|Du har verkligen rört allas våra hjärtan. Vi står i skuld till dig! Såg du {color:4}Shine-porten{color:0}?⏎⏎Det legendariska skenet har bara setts en gång i historien! Det är Shine Sprites sätt att tacka dig för harmonin på ön. Och vi sjunger verkligen med dem! Du finns i våra önskningar.
+206|Jag gillar flanörstussar lika mycket som vilken pianta som helst... ...men alla Shines är tillbaka nu. Kan inte stussarna bara gå hem?
+207|Och fortfarande lever lerbåtarna vidare! Wahaha!!
+208|Nu när alla Shines har kommit tillbaka är det dags att festa! Vi ska ställa till med en jättefestival för att välkomna dem hem.
+209|God dag, resenär! Det här är {color:4}Eldhelgedomen{color:0}.⏎⏎Shine Sprites föds i lavapölen här under vulkantoppen. När solen skiner ner genom hålet på altaret... ...och ön är i balans och i fred... ...då stiger en nyfödd Shine upp ur den bubblande hettan! Vi har räknat {color:5}239{color:0} Shine Sprites hittills.⏎⏎Nästa ska komma vilken dag som helst nu.⏎⏎Men med ön i det här skicket och Shine Sprites borta? Det här kan bli slutet för Eldhelgedomen...
+210|Varför är det alltid flanörstussar??⏎⏎Först invaderade de städerna, och nu är de i templet? Var kommer de alla ifrån??
+211|Tro det eller ej, de här lerbåtarna tål till och med lava! De klarar inte att nudda en enda vägg, nej...⏎⏎Men hallå! Lavasäkra! Det måste väl räknas för något?
+212|När allt arbete är gjort visar vi vår vördnad vid altaret. Det är brukligt att låta Shine Sprites veta hur mycket vi bryr oss! Men jag tror inte att de har känt sig särskilt uppskattade på sistone...
+213|Åh. Snälla mamma! Bara en kula till!
+214|Nu får det räcka, barn, jag tror att ni har ätit nog med glass för i dag.
+215|Snälla mamma? Det är så varmt... Jag kan inte ens simma än!
+216|Hurra! Inga fler solglasögon och tröjor att sälja till turister! Nu lever jag det goda livet!
+217|Puh! Det har verkligen blivit ljusare och varmare, eller hur?
+218|Det är två barn som har kommit hit hela tiden!
+219|Vad sägs om en kula? Du ser ut att behöva en paus själv!
+220|Den måltiden satt fint! Jag ska gå tillbaka och ta en portion till! Åh, hmm...⏎⏎⏎Nåja, jag får väl laga hålen i lastrummets rör i morgon.
+221|Daisy Cruiser
+222|6 Shines, 13 blå
+223|Välkommen ombord, min herre!⏎⏎Kryssaren har kanske kommit ut från kusten, men vi behöver mer kraft. Vi kan få datorerna att fungera igen med {color:4}100 Shines{color:0}. Det borde också få igång den gamla arkadmaskinen. Med {color:4}120{color:0} kan vi åka till ett avlägset isigt sagoland! {color:4}140{color:0} borde ta oss till en stad på en skyhög klippspira. Om du får {color:4}160{color:0} öppnar en strand som prinsessan hyr! Och med {color:4}180{color:0} kan du besöka Delfinos yoshiers tropiska hem! Din möda ska inte vara förgäves, min herre.⏎⏎Med Shine Sprites kraft kan vi åka längre ut till havs! Hjälp oss att göra det här till en kryssning att minnas!
+224|Förbaskade gamla grej! Jag får inte den här apparaten att fungera ordentligt...
+225|Man måste hålla noga uppsikt på en resa som den här. Om någon faller överbord måste vi kunna rädda dem!
+226|Peachs flygplans hemlighet
+227|I den här takten kommer jag aldrig hem...⏎⏎Kan du inte göra något? Snälla, hjälp oss!
+228|Åh, min herre, lämnar ni oss redan?⏎⏎Snälla, tänk om! Stanna hos oss bara en liten stund till.
+229|Ett väldigt ovanligt ägg kom hit i dag. Vem kan det tillhöra...? Ah! Är det möjligen ditt, kompis?
+230|Varsågod och ha det trevligt på kasinot. Piccolon släpper in dig.
+231|Ah! Den här vägen, tack!
+232|Tack vare vår kompis är vårt hotell återigen mysigt och respektabelt!
+233|Åh, min herre! Det är väl lite tidigt att gå, eller hur?
+234|Åh, hej! Kom inte du förbi här för en stund sedan?
+235|Nåväl, min gode herre! Ha det trevligt, är ni snäll!
+236|Psst! Kompis! Vill du hjälpa mig att städa? Nähä?
+237|Ser man på! Är det inte du! Har du övat på hoppet? Kom ihåg att du kan hoppa efter en markstamp för extra höjd!
+238|Hör nu! Har du sett kryssningsfartyget precis utanför kusten? Om du letar efter prinsessan så har hon redan åkt i förväg. Vi kanske alla borde vandra dit och ta en tur?
+239|Wow! Såg du det stora skeppet?
+240|Jag är så glad att Peach är i säkerhet igen!
+241|Så...⏎⏎⏎Eldhelgedomen är borta. Jag kan inte längre hålla utkik efter nya Shines. Jag uppskattar allt arbete du har lagt på att få tillbaka resten... ...men jag är inte säker på att det ens spelar någon roll till slut. Med templet förstört kan nyfödda Shines försvinna. Det är för tidigt att säga.
+242|Vem kunde ha anat att det var Bowser hela tiden?
+243|Du har verkligen blivit bra på att hitta runt på ön!
+244|Undrar vilka andra hemligheter som finns att hitta?
+245|Nåväl... har du haft det trevligt?⏎⏎Jag är då alldeles utmattad!⏎⏎Om du är redo, gå bort till flygfältet.⏎⏎Vårt plan väntar där. Det är dags att äntligen åka hem!
+246|Hem! Hem!
+247|Det är helt tack vare dig! Förlåt för allt besvär vi ställde till för dig.
+248|Till och med jag kommer i feststämning när Shines kommer ut och leker!
+249|Vilket vackert sken!

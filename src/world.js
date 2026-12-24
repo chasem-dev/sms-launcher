@@ -1245,7 +1245,9 @@ function cleanProject(input, scenes, nested = false) {
       // the Shine that is its own (its number), which the episode select shows as got or not
       ...Number.isInteger(episode?.shine) && episode.shine >= 0 && episode.shine < 120 ? { shine: episode.shine } : {},
       // Mario without FLUDD in it (level.ini's no_fludd)
-      ...episode?.noFludd === true && !nested ? { noFludd: true } : {} }));
+      ...episode?.noFludd === true && !nested ? { noFludd: true } : {},
+      // its name in other languages (level.ini's episode0.sv = ...)
+      ...!nested && translations(episode?.names, 40) ? { names: translations(episode.names, 40) } : {} }));
   const paint = {};
   for (const [triangle, code] of Object.entries(input.paint || {}))
     if (/^\d{1,7}$/.test(triangle) && Number.isInteger(code) && code >= 0 && code <= 0xffffff) paint[triangle] = code;
@@ -1271,6 +1273,9 @@ function cleanProject(input, scenes, nested = false) {
     // who made it, a line about it and its picture (a custom level's, for Map Teleport's Custom levels page)
     ...!nested && typeof input.author === 'string' && input.author.trim() ? { author: input.author.replace(/[\r\n]+/g, ' ').trim().slice(0, 40) } : {},
     ...!nested && typeof input.description === 'string' && input.description.trim() ? { description: input.description.replace(/[\r\n]+/g, ' ').trim().slice(0, 200) } : {},
+    // its name and description in other languages (level.ini's name.sv = ..., the game shows the one in its language)
+    ...!nested && translations(input.names, 60) ? { names: translations(input.names, 60) } : {},
+    ...!nested && translations(input.descriptions, 200) ? { descriptions: translations(input.descriptions, 200) } : {},
     // the mods a player needs to play it (Map Teleport's Custom levels page won't let them in
     // without): each by its id, with the name its Mods menu shows and the oldest version that does
     ...!nested && Array.isArray(input.requires) && input.requires.length ? { requires: input.requires.slice(0, 16).flatMap(mod =>
@@ -1284,6 +1289,15 @@ function cleanProject(input, scenes, nested = false) {
 // A level made outside the editor (a premade level file) can name what it places by the catalog's
 // key ("CoinRed", "Shine", "HamuKuri") instead of where on the disc it comes from: each such
 // entry takes the first catalog item with that key (or else that type), as placing it would.
+// A text in other languages ({ sv: '...', 'pt-br': '...' }), each a line of up to `most` letters; null with none
+function translations(texts, most) {
+  if (!texts || typeof texts !== 'object' || Array.isArray(texts)) return null;
+  const out = {};
+  for (const [code, text] of Object.entries(texts))
+    if (/^[a-z]{2}(-[a-z]{2})?$/i.test(code) && typeof text === 'string' && text.trim()) out[code.toLowerCase()] = text.replace(/[\r\n]+/g, ' ').trim().slice(0, most);
+  return Object.keys(out).length ? out : null;
+}
+
 function resolvePremade(catalog, input) {
   if (!input || !Array.isArray(input.added)) return input;
   const items = catalog?.items || [];

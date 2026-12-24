@@ -89,7 +89,7 @@
   },
   "dependencies": {
     "electron-updater": "^6.8.9",
-    "tar": "^7.5.22",
+    "tar": "^8.0.2",
     "three": "^0.186.1"
   },
   "devDependencies": {

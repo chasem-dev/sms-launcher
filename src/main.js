@@ -1044,12 +1044,15 @@ async function downloadAchievementIcons() {
 // again next time.
 async function updateLanguagePack(root, settings) {
   if (!port.languagePackWanted(root, settings)) return;
-  const name = port.LANGUAGE_PACKS[settings.language]?.english || settings.language;
+  const code = port.gameLanguage(settings), pack = port.languagePack(code);
+  const name = pack?.english || code;
   try {
     await ensureBuildTools();
-    const cmd = port.commandFor(root, 'language', [settings.language], process.platform, toolEnv());
+    // a translation the launcher carries is built from the disc it translates
+    const disc = !pack?.build ? undefined : pack.forEclipse ? path.join(root, port.ECLIPSE_ISO) : port.validateRom(config.rom);
+    const cmd = port.commandFor(root, 'language', [code, disc], process.platform, toolEnv());
     await launch(cmd.command, cmd.args, { cwd: cmd.cwd, env: cmd.env }, 'Install language pack');
-    if (!port.languagePackInstalled(root, settings.language)) throw new Error('the installer finished without it');
+    if (!port.languagePackInstalled(root, code)) throw new Error('the installer finished without it');
   } catch (error) {
     log(`The ${name} language pack was not installed (${error.message}); the game plays in English and setup tries again next time.`);
   }

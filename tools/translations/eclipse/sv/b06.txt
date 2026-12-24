@@ -1,0 +1,100 @@
+550|44
+551|45
+552|46
+553|...Jag tror att jag hellre jobbar för den nya killen än för Lilleman. Jag får faktiskt laga rolig mat, som pizza!⏎⏎Undrar vad mer han sysslar med vid sidan av?
+554|He, bossen gillar pizza. Jag borde sno en åt honom senare.
+555|Hallååå, raring!⏎⏎⏎Du känner kanske min man, Big Daddy från bloopersurfingen. Jag är Big Momma från Booty Scooting, och jag äger den här rutschbanan! Om du överlever och tar dig till slutet väntar ett pris! Jag ger dig till och med ett {color:4}hemligt pris{color:0} om du slår banrekordet. Lycka till!
+556|De kallar mig {color:3}Magplask-Kid{color:0}! Det där är min mamma. Ett tips, herrn: om du snabbt behöver få upp farten... Prova att dyka, eller att glida på magen! Ibland räcker inte rumpan till.
+557|Hallååå, raring!⏎⏎⏎Jag ser att du har kommit tillbaka till min Booty Scooting-bana. Du borde ha övat massor på att åka på rumpan nu... Om du klarar banan innan {color:4}1:40:00{color:0} har gått på klockan... Vinner du ett {color:4}hemligt pris{color:0} för att ha slagit rumpåkningsrekordet! Lycka till!
+558|Det hemliga priset mamma pratar om är en {color:4}Shine Sprite{color:0}. Hon vill att du ska slå rekordet genom att bara åka på rumpan... Men jag tror att {color:2}magglidning{color:0} skulle göra det mycket lättare! Hon får ju inte veta så länge du inte skvallrar på mig!
+559|Vad håller du på med, raring? Klockan tickar! Vill du inte vinna ett {color:4}pris{color:0}? Skynda dig!
+560|Va? Är du rädd? Magglidare är inga fegisar! Om du ska vara en fegis...⏎⏎Så glid inte på magen och förstör mitt rykte! Jag håller ögonen på dig.
+561|6 Shines,  12 blå
+562|Lancia Fredda Peaks
+563|Isgrottans hemlighet
+564|Puh, jag är glad att stormen är över.⏎⏎Vad orsakade den egentligen?
+565|Så trädet föll inte trots allt. Men ändå... Jag behöver ved. Bara så du vet.
+566|De här killarna uppskattar i alla fall musik också!
+567|Det är skönt att ha fans som är på samma nivå som en.
+568|Åh ja!! Jag har övat!
+569|Jag jobbar verkligen på att höja min musiknivå! Dutt-du-dutt!
+570|Det kanske är dags för ett dopp...!
+571|Ska du in i fyren?⏎⏎Var försiktig! Vi bygger fortfarande upp efter stormen.
+572|Äntligen kan jag få en bra smoothie nu!
+573|Jag önskar att de hade tv här, vet du?
+574|Ärligt talat gillar jag ljudet av regn.
+575|Nu när regnet är borta letar jag efter havsdjur igen!
+576|Regnet luckrade i alla fall upp jorden.
+577|Va? Nu finns det pirayaväxter överallt här också! Hjälpte regnet dem att växa?
+578|Glada dar, solig himmel, du-du-du! Passion växer framför dina ögon, du-de-du!
+579|Nu när regnet är över kan jag sköta min trädgård igen. Kan du hjälpa till att rensa bort pokeyerna och pirayaväxterna?
+580|Hallå! Ser du de där bloopererna? Varför åker du inte iväg och rider dem genom korallringarna runt ön!
+581|Som taket skramlar och skakar...⏎⏎Om vinden blir värre är jag rädd att taket flyger iväg!
+582|Tror du att de där träden kan falla på mitt hus?
+583|Kan vi snälla hitta skydd nu...?
+584|Min hud blir skrynklig...
+585|Hallå kompis! Vill du{choice1:Ja}{choice2:Nej}⏎åka över sundet⏎till Pinna Park?
+586|Tjenare, kompis! Vill du{choice1:Ja}{choice2:Nej}⏎åka över till⏎Ricco Harbor?
+587|Jag kallar det här min "regndans"! Haha!⏎⏎Säg, kan du göra mig en tjänst? Jag ska släcka lyktorna. Men jag är så slut av allt dansande.⏎⏎Det blir{color:3} något{color:0} för dig om du gör det.
+588|Åska, regn och blixtar... Vilken hemsk syn!
+589|Piantorna gillar kanske inte regnvädret... ...men vi nokier uppskattar vattnet väldigt mycket!
+590|Hallå, du! Jag behöver din hjälp...⏎⏎Som fyrvaktare är det min plikt att hålla den säker! Men när jag gick på min soldränkta lunchrast... Bröt sig något {color:2}konstigt{color:0} in i fyren! Och som om det inte vore nog skapade det allt det här hemska vädret! Snälla, för min lunchs skull, {speed:30}jag menar,{speed:0} för fyrens skull... Stoppa inkräktaren och ta tillbaka {color:4}solskenet{color:0}! Tusen tack!
+591|19
+592|Jag hoppades på en avkopplande dag med fruktsmoothies. Men baren är stängd på grund av ovädret.
+593|24
+594|25
+595|26
+596|Vad är det som händer?? Var kom den här stormen ifrån så plötsligt?
+597|Det är i alla fall torrt här under. Men hur går det för de andra?
+598|Alla strandens djur gömmer sig på grund av stormen! Vad kan ha orsakat ett sådant oväder?
+599|Även i den här stormen måste jag städa piren...
+600|Tycker du inte att det är konstigt att pokeyerna inte bryr sig om regnet? Alltså, kommer det inte in i ögonen på dem och så?
+601|Regn, regn, gå din väg, kom tillbaka en annan dag! Du di du...
+602|Det är förvånansvärt torrt här under.⏎⏎Tror du att jag drar till mig blixten?
+603|Vilken toppendag för ett vänskapligt lopp!
+604|Så typ... vad får du ut av det? Personlig tillfredsställelse?
+605|Har du inte ett lopp att springa?
+606|Hallå, kom igen! Din utmanare väntar!
+607|Du-du-du-du-duuu- de-du-da-diddly duuu!! Sluta inte nu!
+608|Skulle det kanske gå snabbare att gena genom snåren?
+609|Dricka smoothies och titta på ett lopp? Det går inte att slå!
+610|Vi möts igen, studsande simfena!⏎⏎Jag är Il Piantissimo, som du vet, och vi ska tävla till flaggan!
+611|Kan du slå mig? Knappast! Klara, färdiga... GÅ!
+612|Hur kan detta vara möjligt? Jag kan inte vara en urblåst räka... omöjligt! Du vinner den här gången, men jag ska gå om dig igen!
+613|Haha! Ja! Hurra! Du har ingen chans mot mig, usla brödrost. Kom tillbaka när du kan erbjuda en värdig utmaning. Försvinn!
+614|Iväg med dig! Jag måste fortsätta träna!
+615|Lopp är inte riktigt min grej.
+616|Hur blev du så atletisk?
+617|Inga djur vågar komma fram med allt det här stampandet.
+618|Man skulle kunna tro att jag fick ledigt från jobbet för en sån här händelse...
+619|Är det här verkligen snabbaste vägen till flaggan?
+620|Rusar genom sanden, la-de-da...⏎⏎Segern i dina händer, da-du-da!
+621|Nej! Kom inte hitåt! Målet är på andra sidan ön!
+622|Såg du den där konstiga killen som sprang omkring?
+623|Såg du den där jättestora penseln?
+624|Alla springer omkring på ön...
+625|Har något hänt? Missar vi spänningen?
+626|Helt bekymmerslös! Dutt-di-duuu!!
+627|Om du ska spola ner den nya killen... ...kan du dela med dig av lite vatten till mig?
+628|Någon slog ner min smoothie i havet!
+629|Vad väsnas alla om? Händer det något?
+630|Kom igen!! Jag trodde att jag hade tappat bort dig i snåren!
+631|Vem är den där killen? Så oförskämt!
+632|Den där ligisten som rusar omkring överallt har skrämt djuren!
+633|Mellan dig och killen som ser ut som du... Kommer jag aldrig att få bort de här smutsiga, sandiga fotspåren.
+634|Vem var det som sprang förbi nyss?
+635|Oroa dig inte... var glad... Dum di-dum.
+636|Undrar om den där konstiga killen har sett mig här bak än.
+637|Delfino Plaza har en tv-station.⏎⏎Varför kan vi inte få tv här ute??
+638|Hur vågar du låta bli att ge mig turisternas gratisdurian! Ge mig en durian nu, annars pratar jag med kaptenen!
+639|Durian... FÖRTÄRD!
+640|Jag har sparat till den här resan i evigheter.⏎⏎Äntligen lite ledigt från stressen med fruktståndet.
+641|Mamma låter oss inte äta glass. Inte rättvist!
+642|Nu får ni ge er, barn, ingen glass innan ni går i poolen.
+643|Jag vill ha min glass nu! Inte rättvist.
+644|Jag önskar att de andra ankringsåkarna var här och simmade med mig. Vattnet är inte detsamma utan dem.
+645|Hurra! Inga fler solglasögon och tröjor att sälja till turister! Nu lever jag det goda livet!
+646|Ge mig dina {color:4}Shines{color:0}, så kan jag få den här båten att åka till nya öar. Jag behöver bara 10 totalt.
+647|Vill du åka till⏎en ny ö?{choice1:Japp}{choice2:Nä}
+648|Nu åker vi!
+649|Nåja. Jag finns här när du behöver mig.

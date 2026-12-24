@@ -96,6 +96,11 @@ function copyScripts(from, base) {
   try {
     fs.mkdirSync(directory, { recursive: true });
     for (const name of fs.readdirSync(from)) {
+      // a folder of them (the translation kit): copied whole, over the last copy
+      if (fs.statSync(path.join(from, name)).isDirectory()) {
+        fs.cpSync(path.join(from, name), path.join(directory, name), { recursive: true, force: true });
+        continue;
+      }
       const temporary = path.join(directory, `${name}.${process.pid}.tmp`);
       fs.copyFileSync(path.join(from, name), temporary);
       fs.renameSync(temporary, path.join(directory, name));

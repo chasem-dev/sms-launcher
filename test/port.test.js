@@ -2,6 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -550,7 +551,7 @@ test('the game plays in English unless another language is chosen', t => {
   const root = gameWithLanguages(t, ANY);
   assert.equal(port.normalizeSettings({}).language, 'en');
   assert.equal(port.normalizeSettings({ language: 'klingon' }).language, 'en');
-  assert.deepEqual(port.LANGUAGES, ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt-br']);
+  assert.deepEqual(port.LANGUAGES, ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt-br', 'sv']);
   for (const code of port.LANGUAGES) {
     const settings = port.normalizeSettings({ language: code });
     assert.equal(settings.language, code);
@@ -563,7 +564,9 @@ test('Eclipse always plays in English and keeps the chosen language for Super Ma
   for (const code of port.LANGUAGES) {
     const eclipse = port.normalizeSettings({ language: code, eclipse: true });
     assert.equal(eclipse.language, code);
-    assert.equal(port.buildEnvironment(eclipse, '/my/disc.iso', root).SMS_LANGUAGE, 'en');
+    // a language with a pack of its own for Eclipse plays it, as <code>-eclipse
+    const forEclipse = port.LANGUAGE_PACKS[code]?.eclipse ? `${code}-eclipse` : 'en';
+    assert.equal(port.buildEnvironment(eclipse, '/my/disc.iso', root).SMS_LANGUAGE, forEclipse);
     assert.equal(port.buildEnvironment({ ...eclipse, eclipse: false }, '/my/disc.iso', root).SMS_LANGUAGE, code);
   }
 });
@@ -572,8 +575,18 @@ test('the catalog lists every language with a release to install', () => {
   for (const [code, pack] of Object.entries(port.LANGUAGE_PACKS)) {
     assert.match(code, /^[a-z]{2,3}(-[a-z]{2,4})?$/);
     assert.ok(pack.name && pack.english, code);
-    assert.match(pack.url, /^https:\/\/github\.com\/chasem-dev\/sms-hd-texture-extras\/releases\/download\//);
     assert.match(pack.md5, /^[0-9a-f]{32}$/);
+    for (const built of [pack, pack.eclipse].filter(p => p?.build)) {          // carried by the launcher, built from the disc
+      const folder = path.resolve(__dirname, '..', 'scripts', built.build);
+      const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name))
+        : [path.relative(folder, path.join(d, e.name)).split(path.sep).join('/')]);
+      const hash = crypto.createHash('md5');
+      for (const file of walk(folder).sort()) { hash.update(file + '\0'); hash.update(fs.readFileSync(path.join(folder, file))); }
+      assert.ok(fs.existsSync(path.join(folder, 'text.po')), `${code}: ${built.build}/text.po`);
+      assert.equal(hash.digest('hex'), built.md5, `${code}: md5 of ${built.build}`);
+    }
+    if (pack.build) continue;
+    assert.match(pack.url, /^https:\/\/github\.com\/chasem-dev\/sms-hd-texture-extras\/releases\/download\//);
     assert.ok(Number.isInteger(pack.size) && pack.size > 0, code);
   }
   assert.equal(port.LANGUAGE_PACKS.pl.community, true);
@@ -595,7 +608,7 @@ test('a language plays only in a game that has it, and older games stay in Engli
   assert.equal(port.buildEnvironment(french, '/my/disc.iso', older).SMS_LANGUAGE, 'en');
   assert.equal(port.languagePackWanted(first, polish), false);                  // nothing to download for it
   assert.deepEqual(port.languageChoices(first).map(l => [l.code, l.available]),
-    [['en', true], ['fr', true], ['de', true], ['es', true], ['it', true], ['pl', false], ['pt-br', false]]);
+    [['en', true], ['fr', true], ['de', true], ['es', true], ['it', true], ['pl', false], ['pt-br', false], ['sv', false]]);
   assert.equal(port.languageAvailable(any, 'pt-br'), true);
   assert.equal(port.languageChoices(any).find(l => l.code === 'pt-br').note, port.LANGUAGE_PACKS['pt-br'].note);
   assert.ok(port.languageChoices(null).every(l => l.available));               // before setup: offer them all
@@ -623,6 +636,26 @@ test('a language pack is downloaded when that language is chosen and the catalog
     assert.deepEqual(port.commandFor(root, 'language', ['pl'], platform).args,
       [path.join(scripts, 'texture-progress.py'), path.join(scripts, 'install-language.py'), 'pl', pl.name, pl.url, pl.md5, String(pl.size)]);
   assert.throws(() => port.commandFor(root, 'language', ['xx'], 'linux'), /no language pack "xx"/);
+  const sv = port.LANGUAGE_PACKS.sv;                                            // carried, built from the disc
+  assert.deepEqual(port.commandFor(root, 'language', ['sv', '/games/sms.iso'], 'linux').args,
+    [path.join(scripts, 'texture-progress.py'), path.join(scripts, 'install-language.py'), 'sv', sv.name, '--build', path.join(scripts, sv.build), sv.md5, '/games/sms.iso']);
+  assert.throws(() => port.commandFor(root, 'language', ['sv'], 'linux'), /built from your disc/);
+  // a built pack's HD pictures are a texture pack while it plays, with HD textures on
+  const svRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sms-sv-'));
+  fs.mkdirSync(path.join(port.languagePackDirectory(svRoot, 'sv'), 'textures'), { recursive: true });
+  const svSettings = port.normalizeSettings({ language: 'sv', textures: true });
+  assert.equal(port.buildEnvironment(svSettings, '/d.iso', svRoot).SMS_TEXTURE_PACKS.split(';')[0],
+    path.join(port.languagePackDirectory(svRoot, 'sv'), 'textures'));
+  assert.ok(!port.buildEnvironment({ ...svSettings, textures: false }, '/d.iso', svRoot).SMS_TEXTURE_PACKS.includes('languages'));
+  const svEclipse = port.languagePack('sv-eclipse');                           // Eclipse's own, from its disc
+  assert.equal(svEclipse.forEclipse, true);
+  assert.equal(port.languagePack('fr-eclipse'), null);
+  assert.deepEqual(port.commandFor(root, 'language', ['sv-eclipse', '/games/eclipse.iso'], 'linux').args.slice(2),
+    ['sv-eclipse', sv.name, '--build', path.join(scripts, sv.eclipse.build), sv.eclipse.md5, '/games/eclipse.iso']);
+  const eclipseSv = port.normalizeSettings({ language: 'sv', eclipse: true });
+  assert.equal(port.gameLanguage(eclipseSv), 'sv-eclipse');
+  assert.equal(port.languagePackWanted(root, eclipseSv), true);
+  assert.equal(port.gameLanguage({ ...eclipseSv, language: 'fr' }), 'en');
   for (const platform of ['linux', 'darwin'])
     assert.deepEqual(port.commandFor(root, 'python', ['/games/sms.iso'], platform).args,
       [path.join(scripts, 'texture-progress.py'), path.join(root, 'tools', 'mods', 'get.py'), 'eclipse', '--iso', '/games/sms.iso']);

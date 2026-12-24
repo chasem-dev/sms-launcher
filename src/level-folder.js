@@ -60,6 +60,10 @@ function writeLevelFolder(library, project, slot, dir, onProgress = null) {
   });
   const id = project.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'my-level';
   const line = text => String(text || '').replace(/[\r\n]+/g, ' ').trim();
+  // the texts in other languages a level file may carry ({ sv: '...', 'pt-br': '...' }): name.sv = ..., the game
+  // shows the one in its language
+  const translated = (key, texts) => Object.entries(texts && typeof texts === 'object' ? texts : {})
+    .filter(([code, text]) => /^[a-z]{2}(-[a-z]{2})?$/i.test(code) && line(text)).map(([code, text]) => `${key}.${code.toLowerCase()} = ${line(text)}\n`).join('');
   // its Shines and blue coins, for the pause menu's count of them (what it has of its own, of how many)
   // each Shine once: the same Shine (its number) in several stages, such as a sublevel's versions, is one
   const shineCount = new Set(numbered.flatMap(stage => stage.added.filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine))).size;
@@ -69,13 +73,13 @@ function writeLevelFolder(library, project, slot, dir, onProgress = null) {
     const theirs = numbered.slice(main.length).filter((_, j) => usedBy[j].includes(i)).flatMap(sub => sub.added);
     const own = [...stage.added, ...theirs].filter(a => a.type === 'Shine' && Number.isInteger(a.shine)).map(a => a.shine);
     const shine = own.includes(episodes[i].shine) ? episodes[i].shine : own.length ? own[0] : -1;
-    return `episode${i} = ${line(episodes[i].name)}\nepisode${i}_shine = ${shine}\n`;
+    return `episode${i} = ${line(episodes[i].name)}\n` + translated(`episode${i}`, episodes[i].names) + `episode${i}_shine = ${shine}\n`;
   }).join('') : '';
   // its picture, for Map Teleport's Custom levels page (the editor's, 480 by 270)
   if (project.picture) fs.writeFileSync(path.join(dir, 'picture.png'), Buffer.from(project.picture.slice(project.picture.indexOf(',') + 1), 'base64'));
   // the mods it needs: modN = id|oldest version|name (Map Teleport checks them before letting a player in)
   const modLines = (project.requires || []).map((mod, i) => `mod${i} = ${mod.id}|${mod.version || ''}|${mod.name}\n`).join('');
-  fs.writeFileSync(path.join(dir, 'level.ini'), `id = ${id}\nname = ${line(project.name)}\nauthor = ${line(project.author)}\ndescription = ${line(project.description)}\n`
+  fs.writeFileSync(path.join(dir, 'level.ini'), `id = ${id}\nname = ${line(project.name)}\n` + translated('name', project.names) + `author = ${line(project.author)}\ndescription = ${line(project.description)}\n` + translated('description', project.descriptions)
     + `shines = ${shineCount}\nblue_coins = ${blueIds.size}\n` + episodeLines + modLines
     // its stages' own objects made to work (the World editor's choice): the game loads what they need
     + ([project, ...(project.sublevels || [])].some(stage => stage.stageObjects) ? 'stage_objects = 1\n' : '')

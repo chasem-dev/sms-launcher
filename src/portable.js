@@ -9,8 +9,11 @@ const FOLDER = 'SMS-Launcher-Portable';
 const PATH_KEYS = ['repo', 'rom', 'installRoot', 'saveDirectory'];
 
 // electron-builder's portable stub runs the app from a temporary copy and
-// passes the folder the .exe was opened from.
+// passes the folder the .exe was opened from. RecompLauncher passes the folder
+// it keeps the game's data in (RECOMPLAUNCHER_DATA), on every system: then
+// everything goes there, as in the portable build.
 function root(env = process.env, platform = process.platform) {
+  if (env.RECOMPLAUNCHER_DATA) return path.resolve(env.RECOMPLAUNCHER_DATA);
   const directory = env.PORTABLE_EXECUTABLE_DIR;
   return platform === 'win32' && directory ? path.join(directory, FOLDER) : null;
 }

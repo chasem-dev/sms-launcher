@@ -19,6 +19,19 @@ test('only the Windows portable build gets a portable folder beside the exe', ()
   assert.equal(portable.root(env, 'linux'), null);
 });
 
+test('RecompLauncher\'s data folder is the portable folder on every system', () => {
+  const data = path.resolve('/games/sms-launcher/recompdata');
+  for (const platform of ['win32', 'linux', 'darwin']) {
+    assert.equal(portable.root({ RECOMPLAUNCHER_DATA: data }, platform), data);
+    assert.equal(portable.root({ ...env, RECOMPLAUNCHER_DATA: data }, platform), data);
+  }
+  const repo = path.join(data, 'sms-pc-port');
+  assert.equal(saves.saveDirectory(repo, { RECOMPLAUNCHER_DATA: data }, 'linux'), path.join(data, 'saves', 'card-a'));
+  assert.equal(saves.saveDirectory(repo, { RECOMPLAUNCHER_DATA: data, SMS_SAVE_DIR: 'custom' }, 'linux'), path.join(repo, 'custom'));
+  assert.equal(saves.backupRoot({ RECOMPLAUNCHER_DATA: data }, 'linux'), path.join(data, 'Save Backups'));
+  assert.equal(portable.root({ RECOMPLAUNCHER_DATA: '' }, 'linux'), null);
+});
+
 test('portable saves and backups stay in the portable folder', () => {
   const repo = path.join(root, 'sms-pc-port');
   assert.equal(saves.saveDirectory(repo, env, 'win32'), path.join(root, 'saves', 'card-a'));

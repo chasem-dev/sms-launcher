@@ -1,8 +1,18 @@
 {
   "_instructions": "Players see this file in the launcher. Add each player-visible change here in the same commit: launcher changes to beta.launcher, game changes Beta now builds to beta.game. Releases move beta into a new entry (npm run update:game does it). One plain sentence for players per line, no commit hashes or PR numbers. See AGENTS.md.",
   "beta": {
-    "launcher": [],
-    "game": []
+    "launcher": [
+      "Surround: with Surround picked in the game's Options, the game's settings menu now chooses Original (as on the GameCube), Enhanced (sounds placed round Mario, beside and above him) or Atmos, and the launcher keeps that choice and the Surround Music, Walls, Doppler, Room Echo, Dynamic Range and Azimuth settings."
+    ],
+    "game": [
+      "Surround now plays the game's back sounds behind you on speakers or a headset with Windows' spatial sound (Dolby Atmos, Windows Sonic, DTS); they were dropped before.",
+      "Surround (Enhanced): sounds are heard from where Mario is, placed beside and above him too, with the room's reverb all round; Surround (Original) keeps the GameCube's way.",
+      "Surround (Atmos): with Windows' spatial sound (Dolby Atmos, Windows Sonic, DTS), each sound is its own object, moving round you as it moves round Mario; without it Atmos plays as Enhanced. Atmos is the default, with Surround Music at 75.",
+      "Surround (Enhanced and Atmos): sounds behind walls are muffled, the sea, waves and wind are all round you, Mario's steps come from below him, fast things change pitch as they pass, and caves and rooms echo more than the open air; coins, Shines and the episode select sound as the game has them.",
+      "Surround (Enhanced and Atmos): new game settings, Surround Music, Surround Walls, Surround Doppler and Surround Room Echo, set how far the music spreads around you and how strong each effect is.",
+      "Dynamic Range: a new game setting, from Maximum (the game's own) through Wide, Medium and Narrow to Midnight, which makes quiet sounds louder and loud ones softer.",
+      "Azimuth: with Surround Enhanced or Atmos, a new game setting for how far to the side, 30 to 90 degrees, a sound beside Mario is placed; 90 suits headphones."
+    ]
   },
   "releases": [
     {

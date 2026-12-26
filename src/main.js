@@ -1266,7 +1266,7 @@ async function prepareGame() {
 }
 
 const PLAYER_SETTINGS = [
-  'volume', 'musicVolume', 'sfxVolume', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'keyBindings', 'padBindings', 'softTrigger', 'stickDeadzone', 'rumbleStrength', 'fluddTrigger', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse',
+  'volume', 'musicVolume', 'sfxVolume', 'surround', 'surroundMusic', 'surroundWalls', 'surroundDoppler', 'surroundRoom', 'dynamicRange', 'azimuth', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'keyBindings', 'padBindings', 'softTrigger', 'stickDeadzone', 'rumbleStrength', 'fluddTrigger', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse',
   'coopSplit', 'mouseSensitivity', 'rawMouse', 'skipMovies', 'skipIntro', 'language', 'heatHaze', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'overlay', 'fullscreenMode', 'exclusiveResolution', 'display', 'vsync',
   'msaa', 'fxaa', 'anisotropic', 'sharpen', 'fsrMode', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter',
   'renderer', 'eclipseSunshineMovies'

@@ -1,0 +1,60 @@
+1140|Grønne svampe⏎er meget værd,⏎men de er sjældne...
+1141|Pustet og blødt...⏎Tag fat og sig⏎farvel...
+1142|Hvem i alverden er⏎den her "Il Piantissimo"?⏎En spøgefugl, det er, hvad han er!⏎Lad det være sagt, at⏎Piantafolket ikke har⏎noget med ham at gøre!⏎Den ballademager⏎giver os et dårligt ry!
+1143|Har du brug for noget?⏎Jeg har INGEN interesse i⏎fjollede lege.
+1144|Hva'? Hvad? Hm?⏎Synes du, at du⏎burde være heroppe?
+1145|Il Piantissimo er⏎en tumpe!
+1146|Hvad er det, der sker?⏎Kappes du?
+1147|Hallo der! Intet⏎fjol her! Det er lidt⏎farligt, forstår du?
+1148|Godt klaret! Wow!⏎Du må være træt.⏎
+1149|Gad vide, om jeg står i⏎vejen her...
+1150|Pianta-kilden⏎er varm, varm, varm!
+1151|Jeg har set borgmesteren⏎dukke op af det her⏎hul før.
+1152|Il Piantissimo! Jeg ville ønske,⏎at den fyr var lidt⏎mere hensynsfuld!
+1153|Wow! Det er en smuk⏎dag i dag også.
+1154|Når natten falder på,⏎løber der vand⏎derovre...
+1155|Piantafolket er⏎bare IKKE så slanke!⏎Altså, seriøst!
+1156|Hvor er du⏎energisk!
+1157|Hvorfor glider du⏎rundt på⏎maven?
+1158|Den gynge bliver kun⏎skubbet af⏎vinden... eller?⏎Vent lidt! Brugte⏎du vandpumpen⏎til at skubbe den?
+1159|Er du blevet træt af⏎at kappes?
+1160|Jeg sværger, at jeg så en kæmpe-⏎stor fugl flyve rundt.
+1161|Pianta-kilden⏎er varm som bare pokker!
+1162|Hvordan kommer man⏎bedst ned herfra,⏎for resten?
+1163|Jeg ville ønske, at solen⏎gik ned, så⏎kilden blev fyldt.
+1164|Gad vide, om den her lille⏎nogensinde vil⏎forlade byen...
+1165|Kappedes du ikke med⏎Il Piantissimo?
+1166|Min kusine bor på⏎Delfino Plaza. Jeg håber,⏎hun trives der...
+1167|Den er virkelig stor...⏎Den er endda højere⏎end borgmesterens hus.
+1168|Pianta-kilden⏎er den varmeste på egnen!
+1169|Det er mig, Il Piantissimo!⏎Og hør nu! Kan du se⏎flaget derovre?
+1170|Nu skal du og jeg⏎kappes om, hvem der⏎kommer derhen først! Ja!⏎Min personlige rekord er⏎{value:0}⏎Imponerende, hva'?⏎Er du klar?⏎Parat!⏎AFSTEEEEED!!
+1171|Grrrr! Ja, GRRRR!⏎Det var ikke dårligt!⏎Du er hurtig! Ja!⏎Måske⏎undervurderede jeg dig⏎en lille smule. Måske.⏎Prøv igen, når⏎du har øvet dig⏎mere. Indtil da...
+1172|Du er intet andet end⏎en ren amatør! Du⏎er som en tyk snegl!⏎Kom nu! Tag dig⏎sammen og vis, hvad⏎du kan, overskæg!⏎Jeg venter, når⏎du er klar til at prøve⏎igen! Indtil da...
+1173|Det er alt, hvad jeg har⏎at sige til dig!⏎Af sted nu!
+1174|Åh NEJ! Der er mere⏎af det varme griseri!⏎Var det dig...?⏎Nej, det kan⏎ikke have været...
+1175|Hallo, dig! Hold op med⏎at løbe rundt og⏎stå i vejen for mig!
+1176|Selv om du bare⏎laver sjov, er det varme griseri⏎farligt! Så hold op!
+1177|Jeg tror, jeg prøver⏎at holde mig vågen til daggry...
+1178|Dunfestivalen⏎begynder i morgen!⏎Endelig!
+1179|Hvorhen, åh hvorhen fløj⏎hun mon af...?⏎⏎På en dunfjer⏎på den blå himmel...
+1180|Dun dun dunet...
+1181|Pust pust pustet...
+1182|Pustet blødt dun...⏎Hvor er det bløde...?
+1183|Jeg tror, jeg går⏎ned for første gang⏎i lang, lang tid...
+1184|Først og fremmest,⏎svin ikke⏎det her sted til!
+1185|Dig! Ja, dig!⏎Er det ikke Mario?⏎⏎Hva'?! Mario?⏎Jeg er så forvirret...
+1186|Hvorfor i alverden⏎har du løbet⏎sådan rundt?
+1187|Hvis du bliver ved sådan,⏎kommer du til at⏎slide dig selv op.
+1188|Nu begynder jeg⏎at blive rigtig opstemt!
+1189|Jubii! Wahoo!⏎Jeg kan ikke sidde⏎stille længere!
+1190|Vi behøver vel ikke⏎bekymre os om⏎sjasket længere?
+1191|Stod du bag alt⏎det brændende sjask?
+1192|Moooooooor!⏎Sjasket er tilbage!
+1193|Jeg har ikke den⏎fjerneste anelse om, hvordan⏎man kommer ned herfra...
+1194|Aaah! Hvor dejligt.⏎Hvor skønt. Blødt.⏎Ssssssssssvalt!⏎Den her kilde rammer⏎altid plet. Den er⏎så forfriskende!
+1195|Bare rolig!⏎Vi er i sikkerhed her!
+1196|{close}I morgen er det nu!⏎Wa-hooooooo!{speed:50} {speed:0}
+1197|Trods alt besværet⏎elsker jeg⏎festivaltider!
+1198|Præcis som jeg troede,⏎finder jeg kun⏎røde svampe.
+1199|Hvem er det egentlig,⏎du kappes med?

@@ -1,0 +1,60 @@
+540|{close}Kaste! Kaste! Kaste!⏎Det er det, jeg kan!!⏎⏎Jooooorgggh!{speed:50} {speed:0}
+541|Hvad, er du en⏎slags mønt-⏎samler? Sejt!
+542|Vandfyldte ballon-⏎bomber, hva'? Lyder⏎godt, synes jeg!
+543|Poinker bliver fulde af⏎vand, og så siger⏎de BANG! Hi hi!
+544|Det her er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Du ved, hvordan det er...⏎INGEN MÅ GÅ⏎FORBI HER!
+545|Åh! Åh! Hvor frygteligt!⏎Jeg troede, vi⏎var færdige med det her!⏎Jeg vil ikke engang⏎åbne øjnene og se⏎alt slimet!
+546|Så det var det,⏎al ballade⏎handlede om?⏎Hele byen er⏎i oprør!
+547|Åh nej! Det væsen⏎dukkede op igen og⏎ødelagde alt!⏎Der løb sjask den⏎her vej, og slim⏎den vej...⏎Jeg tror, det faldt i søvn⏎oppe på højderne⏎nord for byen...
+548|Jeg så et monster med⏎et kæmpestort⏎kranium! Det var enormt!⏎Det væsen kan⏎ikke være naturligt!
+549|Se! Jeg tror,⏎storhoved-monstret⏎sover derovre.⏎Hvis det vågner,⏎hærger det sikkert⏎igen!⏎Kan vi ikke bare⏎skaffe os af med det,⏎mens det sover?⏎Vi skal bare bruge⏎noget at bonke⏎det med...
+550|Uha, jeg kiggede op og⏎så den her beskidte ting⏎flyve ind fra havnen!⏎Men jeg fandt et godt⏎skjulested. Her kan jeg⏎slappe af...⏎
+551|Bianco Hills er et⏎ret interessant⏎sted, hva'?⏎Her falder der sjask⏎og sker alle mulige⏎mærkelige ting!
+552|{close}Jeg kan se, hvad du⏎vil, bare på⏎blikket...⏎God tur!⏎Hungrayayararrr!{speed:50} {speed:0}
+553|Hej! Jeg så det! Det er⏎storhovedet fra⏎den store vindmølle!⏎Det er tilbage!
+554|Det her er⏎{color:4}klippekildens grotte{color:0}.⏎Skal jeg sige det?⏎INGEN MÅ GÅ⏎FORBI HER!
+555|Jeg troede, at roen⏎endelig ville⏎vende tilbage til byen...⏎Men så længe du⏎er her, har jeg⏎mine tvivl...
+556|Ved du, det er, som om⏎der kommer den ene⏎katastrofe efter den anden.⏎Ikke fordi det er⏎din skyld eller noget...
+557|Det her var engang et⏎roligt sted, men nu⏎er der alt for meget ballade!
+558|På det seneste virker⏎alt helt ude af⏎balance, ved du?
+559|Det her kommer måske⏎pludseligt, men lyt⏎og lyt godt efter!⏎Lad os sige, at du⏎hænger⏎i et reb...⏎Sprøjt bare lidt⏎vand, så begynder⏎du at gynge, ikke?⏎Hvis du har god⏎timing og gør⏎det flere gange...⏎...begynder du at snurre⏎rundt om rebet. Jeg⏎lover, det er sandt!⏎Hvis du så slipper⏎en fuld stråle⏎vand løs...⏎...får du vild⏎fart, som du⏎kan bruge til at hoppe!⏎Ja! Det er det,⏎jeg kalder⏎supersnurrehoppet!⏎Du kan komme utroligt⏎langt med det. Ærligt.⏎Det er utroligt!⏎Spørg mig ikke, hvordan jeg⏎ved det her. Jeg ved⏎det ikke rigtig selv...
+560|Jeg maser altid på⏎ungerne om at sige, hvor⏎de skal hen.⏎Men du ved, at de⏎aldrig gør det! Børn er⏎sådan nogle små rødder!⏎Nogle ting⏎ændrer sig aldrig!{speed:50} {speed:0}
+561|Jeg føler mig ikke engang⏎sikker midt i byen⏎længere.⏎Men det er vel bedre⏎end at være alene.
+562|Hvis der fandtes en klub⏎for folk, der tit får⏎sjask på sig...⏎...tror jeg, at jeg⏎havde gode chancer for at⏎blive klubbens formand.
+563|Jeg gik herhen for at⏎se, hvordan det står til, men⏎der sker ingenting.⏎Nu prøver jeg bare⏎at finde ud af, hvordan jeg⏎kommer hjem...
+564|{close}Hvad? Igen? Du kan⏎lide det her i smug,⏎kan du ikke!⏎Raargraar!{speed:50} {speed:0}
+565|Det ser ud til, at du⏎virkelig har vænnet dig⏎til tingene her.
+566|WAAAAAH!⏎Undskyld, mor!⏎⏎Åh, det er bare dig.
+567|Undskyld, hr.!⏎⏎⏎Virkelig, undskyld.⏎Vær sød ikke at sige⏎noget til min mor, okay?
+568|Det her er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Og den er... åben!⏎Værsgo at gå ind!
+569|Hallo... har du en⏎tvilling eller sådan noget?
+570|Hej, så jeg ikke⏎dig lige hoppe⏎forbi her?
+571|Der går en mærkelig⏎type rundt⏎i byen!⏎Tror du, at HAN har⏎noget at gøre med⏎de forsvundne børn?
+572|Jeg tror ikke, at⏎børnene ville være gået⏎et farligt sted hen...⏎...men den mærkelige⏎type, der løber⏎rundt, bekymrer mig.
+573|Jeg leder efter⏎børnene, men jeg tror⏎ikke, at de er her...
+574|{close}Hej, har du set⏎mine børn? Jeg kan⏎ikke finde nogen af dem!⏎Jeg må finde ud af,⏎hvor de er blevet af...⏎⏎Af vejen!{speed:50} {speed:0}
+575|Hvad er det for ballade⏎her? Sker der⏎noget slemt?
+576|Der er vel værre⏎ting end sjask⏎på hovedet...⏎At få sjask ind⏎i bukserne ville være⏎meget mere ulækkert.
+577|Jeg er glad for, at jeg⏎kom helt herop...⏎⏎Men nu ryster⏎benene. Gad vide, om⏎jeg kan komme ned?
+578|{close}Ved du hvad, jeg begynder at⏎blive ret træt herude.⏎⏎Men jeg ved, hvad⏎jeg skal gøre...⏎Hurrgraaaah!{speed:50} {speed:0}
+579|Hej, løb du⏎lige forbi her?
+580|Hvor mærkeligt...⏎Jeg kan ikke finde min søster.
+581|Jeg kan ikke komme ud⏎herfra! Buhu! Snøft!
+582|Det her er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Den er åben, så gå⏎bare ind!
+583|Argh!⏎Det her glemmer jeg ikke!!
+584|Jeg troede, vi havde⏎ryddet op i det hele, og⏎nu det her!⏎Hvad i alverden⏎foregår der i denne⏎by?
+585|Ved du, du har⏎gjort så meget⏎for os, men jeg spekulerer...⏎Kan selv du⏎klare dette⏎uhyre?
+586|Ved du hvad, jeg har aldrig⏎set søen sådan her⏎før!
+587|Hvis søen bliver ved med⏎at være sådan, er det slut⏎for byen...
+588|Siden søen blev sådan⏎her, er alle blad-⏎bådene rådnet.⏎De går i stykker, når⏎man træder på dem nu.⏎Det er... ikke godt.
+589|{close}Du kommer for sent til din⏎kastetid!!⏎Kom her!⏎Graaahyaaar!{speed:50} {speed:0}
+590|Nu er det her⏎alt for meget...
+591|Åh, søen er⏎helt sjasket til!
+592|Det her er en⏎fantastisk udsigt!
+593|{close}Er det VIRKELIG nødvendigt⏎at blive kastet?⏎Giv dig!⏎Raaagraaaah!{speed:50} {speed:0}
+594|Intet så beskidt⏎kan nogensinde blive⏎som før igen...
+595|Vi leger⏎skjul!⏎⏎Gad vide, hvor min⏎lillesøster⏎gemmer sig...
+596|Han finder mig aldrig⏎her, vel? ⏎⏎Sig ikke noget til min bror!⏎Hi hi!
+597|Kender du klippekildens⏎grotte på den anden⏎side af søen?⏎Noget ulækkert griseri⏎løb pludselig ud af⏎den uden varsel!⏎Nu er vores smukke⏎sø forurenet.⏎Det er så ulækkert!
+598|Ugh... Jeg har ikke spist⏎noget endnu i dag...
+599|Snart bliver jeg varm!⏎...Men det er tit⏎der, jeg begynder at tabe...

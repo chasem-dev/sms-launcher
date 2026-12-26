@@ -1,18 +1,7 @@
-# Svenska (Swedish)
+# The packs' pictures (Swedish, Danish, Norwegian)
 
-The Swedish translation the launcher carries (scripts/translations/sv for Super Mario Sunshine,
-sv-eclipse for Super Mario Eclipse): text.po and pictures/, built from the player's own disc by
-scripts/install-language.py. These are the tools it was made with.
-
-- `make.py` and `make_eclipse.py` draw the pictures in the style of the game's own (render.py,
-  tex.py), matching the English ones: the translation kit's images/ (KIT in render.py) and, for
-  Eclipse, the Eclipse disc's (ECLIPSE_PICTURES, from eclipse/dump.py). Fonts: Luckiest Guy,
-  Nunito and Fredoka (SIL Open Font License, npm @fontsource/*; paths in render.py and make.py).
-  `python3 -c "import make, make_eclipse; make.export('../../scripts/translations/sv/pictures');
-  make_eclipse.export('../../scripts/translations/sv-eclipse/pictures', '../../scripts/translations/sv/pictures')"`
-- `common/`: the level names (names.py) and the line layout (fludd.py: FLUDD's fixed bubble,
-  people's bubbles in pages of 3 lines), used by finalize.py (Sunshine) and eclipse/build.py.
-- `eclipse/`: dump.py pulls Eclipse's text and pictures off its disc; extract.py makes the list
-  of its lines; build.py makes sv-eclipse/text.po from the translations in eclipse/sv.
-
-After changing a translation, set its md5 in src/language-packs.json (the catalog test names it).
+`make.py` draws a pack's pictures (scripts/translations/<code>/pictures; sv, da or nb: `PACK_LANG=da`, each language's words in its WORDS) in the style of the
+game's own, read from the translation kit's English PNGs (its `images/`, path in render.py's KIT),
+with the fonts Luckiest Guy and Nunito (SIL Open Font License, npm @fontsource/luckiest-guy and
+@fontsource/nunito; paths in render.py). `python3 make.py`, then `python3 -c "import make; make.export('../../scripts/translations/sv/pictures')"`,
+and set the catalog's md5 (src/language-packs.json; the catalog test says the right one).

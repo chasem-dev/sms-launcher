@@ -1,0 +1,100 @@
+250|Det har aldri vært så lyst på torget før!
+251|Takk for mitt livs spenning, wahaha!
+252|Så DET er hva alt oppstyret om byer handler om! Nå skjønner jeg!
+253|Det er dette!!⏎⏎⏎Dette er Delfinos skinnende øye! Endelig!
+254|Jeg husker ikke engang hvorfor jeg var sint lenger, haha!
+255|Du har virkelig reddet oss alle. Tusen takk!
+256|Alle bekymringer bare skylles bort, ikke sant?
+257|Jeg gleder meg til å treffe alle vennene mine igjen!
+258|Du hadde rett hele tiden! Shines kom faktisk tilbake!
+259|Nei, det var du som hadde rett fra starten! Shines ville ikke forlate oss!
+260|Se hvordan den skinner! Glitrer! Gnistrer, til og med!
+261|Du har virkelig hjulpet oss å fikse alt! Vi har deg å takke for alt!
+262|Skal jeg ta deg ut{choice1:Ja}{choice2:Nei}⏎til flyplassen?⏎Det er helt gratis!
+263|Jeg ønsker dere alle en trygg reise tilbake til Soppriket!
+264|Nåja, kanskje neste gang! Husk at prisen min alltid er et smil!
+265|Jeg føler at jeg kan gjøre hva som helst nå!⏎⏎Jeg skal ta svømmetimer. Jeg lover!
+266|Skal jeg ta deg ut{choice1:Ja}{choice2:Nei}⏎til krysseren?⏎Det er helt gratis!
+267|Du har virkelig rørt alle hjertene våre. Vi står i gjeld til deg! Så du {color:4}Shine-porten{color:0}?⏎⏎Det legendariske skjæret er bare sett én gang i historien! Det er Shine Sprites måte å takke deg for harmonien på øya. Og vi synger virkelig med dem! Du er i ønskene våre.
+268|Klar til å dra hjem? Jeg savner slottet!
+269|Nåvel...⏎⏎⏎Ferien er endelig over. Og for et eventyr vi hadde! Jeg kunne ikke ønsket meg en mer magisk tid. Flyet vårt er klart til å fly hjem.⏎⏎Gå dit når du er klar. Vi følger etter deg. Jeg gleder meg til å fortelle Daisy om alt det morsomme vi hadde! Takk for at du skapte så mange fine minner med meg. Jeg skal ta vare på dem for alltid.
+270|Det er på tide! Det er på tide! Ikke glem å si ha det til alle vennene dine!
+271|Fant du alle øyas hemmeligheter? Er du helt sikker?
+272|Takk for alt du har gjort for oss!
+273|Du hjalp oss virkelig! Jeg ber om unnskyldning for alt bryet.
+274|Endelig! Alle Shine Sprites har kommet tilbake til oss!
+275|Du er alltid velkommen tilbake til Isle Delfino!
+276|Velkommen tilbake! Jeg er så glad for at du er uskadd! Denne ferien har vært en virvelvind av bisarre hendelser, ikke sant? Og nå går ikke engang båten til hotellet! Toadsworth og de andre har allerede dratt i forveien. Jeg skal utforske byen en stund og vente. Hvorfor bruker du ikke litt tid på å se øyas severdigheter?
+277|Å, jeg får den følelsen igjen. Dette er ikke bra. Har noe forferdelig skjedd igjen? Det føles sånn! Vær så snill, undersøk det for meg...
+278|Shine-porten ligger i nord og fyret i øst. Båthuset ligger i vest, og vi er i sør.
+279|Har du vent deg til den FLUDD-greia nå? Du kan også bytte til svevemodus med X-knappen!
+280|Jeg kan ikke forestille meg hva den stakkars prinsessen går gjennom... Vær så snill, redd henne!
+281|Prinsessen dro til den øya!⏎⏎Jeg tror den heter Ananas eller noe sånt... Hvordan tror du at du kan komme deg dit?
+282|Har prinsessen det bra?
+283|Å, du store! Så du det? En vannfontene! Den kom ned som en flodbølge! ...Og den ser varm ut!
+284|H-h-helligdommen!!⏎⏎⏎Helligdommen er helt ødelagt!⏎⏎Hva skal skje med Shine Sprites??
+285|Hallo der! Vil du{choice1:Ja}{choice2:Nei}⏎seile tilbake til⏎Delfino Plaza?
+286|Nei, god dag, min herre!⏎⏎⏎Toget er klart til å forlate stasjonen. Bare gå om bord, inngangen er bak.
+287|Det ene øyeblikket brenner ryggsekken min...⏎⏎Det neste er det jeg som brenner i denne sprø lavaen! Lykke til med å redde de andre! Skynd deg!
+288|Takk for at du reddet meg!⏎⏎⏎Vet du, jeg har en tendens til å falle i gris... Men jeg hadde ikke ventet å falle i lavagris!
+289|Jeg er glad for at alle er i sikkerhet nå...⏎⏎{color:2}Jeg gleder meg til å sette fyr på ryggsekken min igjen!{color:0} Haha!
+290|Forhåpentligvis faller jeg ikke i mer gris nå!...
+291|Altså, hvis jeg gikk meg bort et sted høyt og skummelt... Da håper jeg virkelig at en kul fyr som deg ville redde meg!
+292|Jeg skal fortelle mamma alt om dette når jeg kommer hjem!
+293|Dette får meg til å lure på hvorfor vi bor på en aktiv vulkan?
+294|Det var kanskje ikke så ille. Alle er i alle fall i sikkerhet!
+295|Ærlig talt, nå som alle er i sikkerhet...⏎⏎Er hele greia ganske morsom!
+296|Jeg tar bare på meg en løsbart! Da er det fikset!
+297|Hallo, nå som konflikten er løst...⏎⏎Du burde prøve paprikaene! De er skikkelig sterke!
+298|Tenk at jeg gikk meg bort i lava denne gangen! Det var i alle fall ikke et sted høyt oppe og skummelt!...
+299|Nåja, på tide for meg å dra!
+300|10 pt2
+301|Hv- hva- hva skal jeg gjøre? Å! Du ser dyktig ut! Jeg gikk forbi da jeg så en forferdelig tragedie! Byfolket var dekket av lava fra Corona Mountain! Det var et syn, virkelig sjokkerende! Jeg prøvde å rydde opp... Men innså fort at det var for mye for meg. Jeg ser at du har den {color:4}vannpumpeaktige{color:0} greia! Kan du bruke den til å redde byfolket før det er for sent? Skynd deg! De klarer seg ikke hvor lenge som helst!
+302|Hvorfor nøler du? Jeg gjorde feil, hva?
+303|Klarte du det? Gudskjelov, jeg trodde de var fortapt! Ta denne {color:4}belønningen{color:0} som et tegn på min takknemlighet!
+304|Hele denne hendelsen kommer til å traumatisere meg!...
+305|Jeg skulle bare innom og besøke tvillingbroren min! Jeg visste at det var en dårlig idé å komme hit. Jeg er i alle fall i sikkerhet!
+306|Jeg trodde det var ute med meg, herr!
+307|Jeg prøvde bare å hente mer mat fra forrådsskuret mitt! Nå er alt brent, og jeg må kjøpe nytt lager...
+308|Da jeg så det lille utbruddet sprute ut av sideåpningene... Trodde jeg at jeg ville være trygg høyt oppe!... Hvem kunne ant at lavaen skulle nå hit?
+309|Den vakre barten min! De nydelige brillene mine! Nåja, du reddet meg i alle fall.
+310|Ærlig talt har paprikaene jeg selger mer sting enn denne lavaen.
+311|Altså, den lavaen var noe for seg selv! Takk for hjelpen!
+312|Grrraaah!! Dette skal du få betale for!
+313|Nei, god dag, min herre!⏎⏎⏎Hopp om bord på Delfino Express for en rask tur hvor som helst! Inngangen er bak.
+314|Disse bananene er riktignok gode...⏎⏎Men det jeg virkelig skulle hatt akkurat nå, er noen brennende paprikaer! Jeg vet at det allerede er så varmt her oppe...⏎⏎Hør her, kan du hjelpe meg?⏎⏎Finn en paprika og ta den hit til meg. Jeg lover at det skal bli VELDIG verdt bryet.
+315|Hva? Jeg trodde en blå mynt var en fin belønning! Shine Sprites vokser ikke på trær, vet du...
+316|Hei der! Jeg har en viktig tjeneste å be deg om. Jeg og sønnen min vil høre på rå musikk! Men jeg fant ingen gode høyttalere på markedet! Hvis jeg gir deg {color:4}5 mynter{color:0}, kan du finne ut hvordan man får tak i høyttalere? Kan du? Toppen!⏎⏎⏎Det er en dame som selger ting billig...
+317|Hun burde ha noe å bytte mot 5 mynter. Jeg håper det går bra på reisen din!
+318|Jeg gleder meg til å høre på rå musikk med sønnen min! Å, fant du ikke damen på markedet? Hun sitter på den andre siden av brua ved butikkene...
+319|Wow! For en kjempehøyttaler! Den har til og med basshøyttalere! Jeg står i gjeld til deg, her er en {color:4}Shine Sprite{color:0} for bryet!
+320|På tide å vandre hjem... takk igjen!
+321|De fordømte ungene med vannstrålene sine gjør bakken gjørmete. Jeg prøvde bare å gå over veien og snublet i en kjempesørpe!
+322|Å, jeg ser at du har 5 mynter, hm? La meg se... Jeg har denne fantastiske blenderen, perfekt for {color:4}tropiske{color:0} {color:3}smoothies{color:0}! Du sa at du vil bytte den med noen andre? Det er en fyr på en klippe som elsker smoothies!
+323|Beklager, jeg har ikke mer å selge!⏎⏎Å, har du glemt hvor du skal ta blenderen? Ikke noe problem! Han er oppe på klippen...
+324|Altså, jeg skulle virkelig ønske at jeg hadde en {color:3}blender{color:0} å lage smoothies med!
+325|Wow, takk for blenderen! Her, du kan få denne kassen! Den er full av ting som hvem som helst vil ha! Det er faktisk en fyr i nærheten som ville elsket den!
+326|Jeg gleder meg til å fylle mitt solfylte tropiske paradis... Ikke med saftig sjømat, men med deilig frukt! Hv- sier du at du har gått deg bort? Fyren er oppe på den øverste klippen!
+327|Bro, hva jeg ikke ville gitt for en kasse med vekter og garn! Hva? Ikke spør hvorfor jeg vil ha så spesifikke ting!
+328|Rått! Nå kan jeg bygge en supertrygg treningsmaskin!... Ikke tvil på ferdighetene mine! Jeg vet at jeg kan gjøre den trygg! Uansett, her er en kjempehøyttaler å bytte med. Jeg trenger den ikke, men noen andre gjør sikkert det!
+329|Med maskinen min blir folk superbiffete på null tid!
+330|Han vil sikkert gjerne bytte blenderen mot noe annet! Lykke til på reisen!
+331|Han vil sikkert gjerne bytte kassen mot noe annet! Lykke til!
+332|Jeg tuller ikke-⏎⏎⏎Den rå heten fra sola her oppe satte nettopp fyr på soppene mine. Jeg går hjem.
+333|31
+334|...⏎⏎⏎Det er ingenting her, jeg sverger.
+335|Loppemarkedet er alltid et toppsted å gjøre kupp på. Jeg kommer hit hver måned og går alltid hjem med noe. Du finner sikkert masse fine ting hvis du ser deg rundt.
+336|Puh...⏎⏎⏎Jeg har sittet fast her oppe i en time nå.⏎⏎Jeg ble redd etter å ha kjørt ned den første taubanen... Og nå er jeg for feig til å kjøre resten av veien! Det er best jeg kommer over frykten min snart, for jeg har ikke noe vann her oppe.
+337|Mamma leter alltid etter et godt kupp. Når vi kommer hit for å bytte, får jeg leke i vannsprederne. Og når vi drar hjem, tar vi det store toget, tut-tut! Jeg er glad for at mamma får fine ting, men egentlig liker jeg bare turen.
+338|Denne klippesiden er så tørr. Vannsprederne er perfekte! Jeg kan løpe rundt med de andre barna uten å bli for varm. Husk å holde deg kjølig og drikke vann, morsomme herr!
+339|Hvis du leter etter noen i byen, har du nok uflaks. Alle er som regel nede på markedet på denne tiden. Jeg? Æsj, jeg har aldri vært typen som pruter hardt. Kanskje jeg tar et mellommåltid eller to, men jeg nøyer meg med en rolig spasertur. Morgenene her oppe får meg virkelig til å føle meg ganske ungdommelig!
+340|Jeg gleder meg til å høre på rå musikk med sønnen min!
+341|Nei, god dag, min herre!⏎⏎⏎Vær så snill, ikke avslør meg, jeg vet at den jenta ikke finner meg her!
+342|Etter å ha spist de brennende sterke paprikaene...⏎⏎Er jeg rett og slett for rask til å bli tatt nå!
+343|Vent, er det du som har den? Pokker, jeg var så sikker på at dette skulle funke!
+344|Æsj, selv etter å ha spist de sterke paprikaene... Tålte jeg ikke heten. Så ironisk!
+345|Wow, er det du som har den?⏎⏎Jeg trodde det var den jenta! Hmpf!
+346|Æsj, jeg burde satt fyr på meg selv! Da hadde du ikke kunnet ta meg! ja!
+347|Jeg tenkte på å gjemme meg i griset jeg hele tiden faller i... Men denne sprekken får holde!
+348|Hva? Jeg trodde det var jenta som jaget oss?... Nåja.
+349|Hvordan kunne du ta meg? Jeg kjenner denne klippen altfor godt til det!

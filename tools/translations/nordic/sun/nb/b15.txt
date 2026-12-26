@@ -1,0 +1,60 @@
+900|Når vi har svettet⏎litt, hopper vi i⏎havet!
+901|Jeg kunne tjent litt⏎penger hvis jeg hadde åpnet⏎en bod her...
+902|Il Piantissimo er⏎så... himla ukul!
+903|En spesiell juice som⏎hjelper deg å slå⏎Il Piantissimo?⏎Dessverre, vi⏎vet ikke hvordan man⏎lager sånne...
+904|Hæ? Sier du at⏎hvilken vei som helst går an⏎så lenge du finner målet?
+905|Den legendariske⏎Sandfuglen er borte...⏎⏎Hvis bare den hadde⏎kunnet bli hos oss⏎en liten stund...
+906|Målet er...⏎den veien!!
+907|Å være frisk er det⏎viktigste!⏎Gwah ha ha haaa!
+908|⏎Sand Cabana⏎⏎Slå Il Piantissimo!⏎Målet er på haugen!⏎
+909|Vet du, jeg liker⏎faktisk ikke så⏎svette karer...⏎Du du DU!
+910|Gjør deres beste, karer!⏎Du du du...
+911|Duttan duttan!⏎Du-di-bopp!⏎
+912|Å ja! Å ja!⏎Noen ganger må jeg⏎bare danse! Unnskyld!
+913|Jeg er Il Piantissimo!⏎Og nå skal vi⏎løpe om kapp til flagget!
+914|Det er et løp til⏎målflagget! Og bare⏎én kan vinne!⏎Forresten er⏎nåværende rekord⏎{value:1}.⏎Er du klar?⏎Ferdig...⏎GÅÅÅÅÅÅÅÅÅ!
+915|Puh puh haaah...⏎Du er ganske god!⏎Du har litt fart!⏎Du har steget en⏎tanke i min⏎aktelse! En tanke!⏎Vi møtes igjen!⏎Og... adjø!
+916|Din seige lille⏎deigklump! Jeg må⏎le av deg! Ha! ⏎Neste gang får du vise⏎hva du virkelig⏎er god for, om jeg får be!⏎Jeg vet at vi skal⏎løpe om kapp igjen! Ciao!
+917|Det var alt jeg ville⏎si! Av gårde med⏎deg nå! Forsvinn!
+918|Ikke si at du⏎kjeder deg. Bare gi litt⏎vann nå og da.
+919|Jeg tror ikke vi har⏎noen sånne festivaler!
+920|Hallo, mamma!⏎Har korallrevet⏎festival?
+921|Korallrevet er fint⏎å se herfra...⏎og trygt også!
+922|Jeg sa vel hvor dårlig⏎svømmer denne fyren var,⏎ikke sant? Ha ha ha ha!
+923|Ehm, du? Du⏎vet hvor korallrevet⏎er, ikke sant?⏎Det er noe som⏎glitrer der ute...⏎Jeg er sikker på det.⏎Det blikket⏎i øynene dine! Jeg har sett⏎det før! Ta dem!
+924|NEI! NEI! Det er fint å⏎se på, men det⏎stedet er farlig!
+925|Mamma, får jeg gå og leke⏎på korallrevet?
+926|Korallrevet?⏎⏎⏎Ja, det er det steinete⏎stedet ute i vannet.⏎⏎Ja, til venstre for⏎butikken! Akkurat!
+927|Jeg hørte at noen⏎har funnet røde mynter i⏎korallrevet...⏎Men der ute er det fisker⏎som drar deg ned⏎til havbunnen!
+928|Hmm, kanskje jeg bare⏎kjøper en liten fugl...
+929|Vær så snill, ikke tråkk på⏎dynknoppene i⏎farten, herr Mann!
+930|Vannmelon-⏎festivalen er snart⏎her! Jeg gleder meg!
+931|Mammaaa! Når begynner⏎vannmelon-⏎festivalen?
+932|Snart begynner⏎vannmelon-⏎festivalen!⏎Vannmeloner er best⏎når man spiser dem ute⏎på stranden, vet du!⏎For når man⏎får en kjerne, kan man⏎bare spytte den ut!⏎Ptfuuuuu!⏎Jeg elsker det!
+933|Når det gjelder⏎vannmeloner, blir denne⏎fyren en helt ny person!
+934|Hallo! Du! Slutt⏎å true meg! Hæ?⏎Var det ikke deg?
+935|Jeg ser virkelig mye⏎til deg i dag!
+936|Hallo, du! Hvordan⏎delte du deg i to?!
+937|På tide å gjøre seg klar⏎til festivalen!
+938|{close}Og jeg som akkurat⏎hadde det så koselig!{speed:50} {speed:0}
+939|Denne lille er⏎for liten. Jeg vil⏎kjøpe en større fugl...
+940|⏎Sand Cabana⏎⏎Vannmelon-⏎festivalen er snart⏎her! Er du klar?⏎
+941|⏎Surf Cabana⏎⏎Vannmelon-⏎festivalen er snart⏎her! Er du klar?⏎
+942|Pokker også!⏎Dette er ikke over!
+943|Jeg tror jeg har den⏎største vannmelonen⏎akkurat nå...⏎Men hva gjør jeg hvis⏎noen kommer med⏎en større?! Å nei!
+944|Jeg ville kjøpe noen⏎smoothier til⏎barna, men nå...
+945|Jaaa! JAAAAA! ⏎Vannmelonfestival!⏎Nå kjører vi! Nå kjører vi!
+946|Jeg er ikke med i⏎konkurransen i år.⏎Nei. Dessverre.⏎Jeg er fornøyd med å sitte⏎og spise vannmelon...
+947|Han vil ikke være⏎med fordi han⏎hater å tape!
+948|Vannmelon-⏎festivalen er nå⏎ÅÅÅÅÅÅÅÅÅPEN!⏎Hvorfor må jeg stå⏎her? Jeg vil heller⏎drikke en smoothie!
+949|Den som spiser⏎vannmelon med salt⏎strødd på...⏎...får ikke være med i⏎denne konkurransen. Nei.⏎Strengt forbudt.⏎Hvorfor? Jeg vet ikke⏎hvorfor, det er bare en regel⏎vi alltid har hatt...
+950|Hallo, du! Skal du⏎ikke være med i⏎vannmelonkonkurransen?
+951|Jeg vil ta den⏎største vannmelonen⏎og lage smoothier!⏎Skikkelig gode!⏎Og gi dem til⏎Shine Sprites!⏎Som takk for⏎alt de gjør for oss!⏎Skjønner du?
+952|Har du sett oppe i⏎haugene ennå?
+953|Eieren av denne⏎butikken er besatt av⏎vannmeloner!
+954|Fyren ved siden av meg⏎tvang en mynt på meg,⏎og så...⏎Ja, han fikk meg til å⏎bytte vannmelon⏎med ham. Ja!⏎Min var så mye⏎større enn hans!⏎For en slemming!
+955|Nå, hva sier du?⏎Min er størst,⏎ikke sant? Ikke sant?⏎Denne er⏎klar, du! Helt klar!⏎Wah ha ha har!
+956|Nå kan jeg lage den⏎beste melonjuicen⏎til Shine Sprites!⏎Den årlige tradisjonen er⏎reddet, takket være deg!
+957|⏎Sand Cabana⏎⏎Vannmelonfestivalen⏎begynner nå vest for⏎stranden!⏎
+958|⏎Surf Cabana⏎⏎Vannmelonfestivalen⏎begynner her!⏎
+959|Bare rull⏎vannmelonen din over⏎brygga til butikken.⏎Du du du DU!

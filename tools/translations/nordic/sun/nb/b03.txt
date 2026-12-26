@@ -1,0 +1,60 @@
+180|Gåten om de røde myntene 2
+181|Sandslottets hemmelighet
+182|Speilkaos! Vipp, smell, bang!
+183|Wiggler ohoi! Full fart forover!
+184|Sandfuglen blir født
+185|Il Piantissimos sandløp
+186|Røde mynter i korallrevet
+187|Det er Shadow Mario! Etter ham!
+188|Vannmelonfestivalen
+189|Gåten om de røde myntene
+190|???
+191|Slipp løs fossen
+192|Bossen i de lumske ruinene
+193|Røde mynter i en flaske
+194|Eely-Mouths tannlege
+195|Il Piantissimos surfeløp
+196|Skjellets hemmelighet
+197|Stopp, Shadow Mario!
+198|Den røde myntfisken
+199|Kjedechompere på frifot
+200|Il Piantissimos ville klatring
+201|Griseinferno
+202|Chain Chomps bad
+203|Hemmeligheten under byen
+204|Piantaer i nød
+205|Shadow Mario herjer
+206|Myntjakt på dunfestivalen
+207|Mecha-Bowser dukker opp!
+208|Strandkanonens hemmelighet
+209|Piratskipenes røde mynter
+210|De visne solsikkene
+211|Pariserhjulet løper løpsk
+212|Yoshikarusellens hemmelighet
+213|Shadow Mario i parken
+214|Berg-og-dal-bane-ballonger
+215|Gåten om de røde myntene 2⏎
+216|Gooper Blooper bryter løs
+217|Bloopersurfesafari
+218|Den innesperrede Shine Sprite
+219|Ricco-tårnets hemmelighet
+220|Gooper Blooper vender tilbake
+221|Røde mynter på vannet
+222|Shadow Mario er tilbake
+223|Yoshis fruktventyr
+224|Mantastormen
+225|Hotellobbyens hemmelighet
+226|Det mystiske Hotel Delfino
+227|Casino Delfinos hemmelighet
+228|King Boo der nede
+229|Skrubb Sirena Beach
+230|Shadow Mario sjekker inn
+231|Røde mynter på hotellet
+232|Skadet
+233|Sett et gyldig minnekort i spor A.
+234|Opprette spillfil på⏎minnekortet i⏎spor A?
+235|Dataene er skadet.⏎Slette dataene?
+236|Dataene er skadet.⏎Vil du slette dataene⏎og lagre?
+237|Dataene på⏎minnekortet i spor A⏎er skadet og må⏎formateres.⏎Formatere nå?
+238|Minnekortet i spor A⏎er formatert for en⏎annen region. Formatere nå?
+239|Formatering sletter⏎alle filer på⏎minnekortet.⏎Er det greit?

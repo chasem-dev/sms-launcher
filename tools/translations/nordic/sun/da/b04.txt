@@ -1,0 +1,60 @@
+240|Vil du høre min⏎forklaring igen?
+241|Gem?
+242|Du har samlet alle⏎Shine Sprites!⏎Vil du gemme?
+243|Opretter fil...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+244|Tryk på A-knappen for⏎at fortsætte uden at gemme.
+245|Hukommelseskortet i plads A er⏎beskadiget og kan ikke bruges.⏎Sæt et andet hukommelseskort i⏎eller tryk på A-knappen for⏎at fortsætte uden at gemme.
+246|Kunne ikke gemme.⏎⏎⏎Der er intet⏎hukommelseskort⏎i plads A.
+247|Der er ikke plads nok⏎på hukommelseskortet i plads A. Super⏎Mario Sunshine skal bruge 1 fil og⏎7 blokke for at gemme. Sæt et andet⏎hukommelseskort i eller tryk på A-knappen⏎for at fortsætte uden at gemme.
+248|Enheden i plads A understøttes⏎ikke.⏎
+249|Kunne ikke gemme.⏎⏎Der er ingen gemt fil⏎til dette spil på⏎hukommelseskortet i plads A.
+250|Kan ikke gemme på hukommelseskortet⏎i plads A. Sæt det⏎oprindelige hukommelseskort i eller⏎tryk på A-knappen for at⏎fortsætte uden at gemme.
+251|Hukommelseskortet i plads A⏎virker ikke med den gemte fil⏎til Super Mario Sunshine.⏎Sæt et andet hukommelseskort i⏎eller tryk på A-knappen for⏎at fortsætte uden at gemme.
+252|⏎Fejl... Der er ikke⏎oprettet nogen fil.
+253|⏎Fejl... Formateringen mislykkedes.
+254|Kunne ikke gemme.
+255|Formaterer...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+256|Ny
+257|Gemmer...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+258|Gem i hvilken fil?
+259|Gem og fortsæt
+260|Fortsæt
+261|Gem og afslut
+262|Tilbage til titelskærmen
+263|Filen er oprettet.
+264|Formateringen lykkedes.
+265|Gemt.⏎Spil videre?
+266|Du fik en blå mønt!⏎⏎Saml ti af dem, og⏎besøg så bådhuset⏎på Delfino Plaza.
+267|Du fik svævedysen!⏎⏎Hold {R} inde⏎for at flyve gennem luften.
+268|Du fik raketdysen!⏎⏎Lad op med {R}⏎og skyd afsted!
+269|Du fik turbodysen!⏎⏎Tryk og hold {R}⏎for at suse afsted!
+270|Du blev venner med Yoshi!⏎⏎Lad ham spise med {B}.
+271|SHINE!⏎Gem?
+272|Disse data er beskadigede.⏎Vil du slette⏎dataene?
+273|Vil du oprette en fil⏎til dette spil⏎på hukommelseskortet⏎i plads A?
+274|Slet dataene?
+275|Hukommelseskortet i⏎plads A er formateret⏎til en anden region.⏎Formatér nu?
+276|Kunne ikke gemme.⏎Begynd at spille alligevel?
+277|Overskriv dataene?
+278|Kopierer fil...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+279|Opretter fil...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+280|Sletter fil...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+281|Gå til hukommelseskortskærmen⏎for at håndtere filer.
+282|Vælg en fil for at fortsætte⏎uden at gemme.⏎
+283|Hukommelseskortet i⏎plads A er beskadiget⏎og kan ikke bruges.
+284|Der er intet⏎hukommelseskort i⏎plads A.
+285|Der er ikke plads nok⏎på hukommelseskortet⏎i plads A. Super Mario Sunshine⏎skal bruge 1 fil og 7 blokke⏎for at gemme.
+286|Hukommelseskortet i plads A⏎har ingen gemt fil til⏎dette spil.
+287|Enheden i plads A⏎understøttes ikke.
+288|Hukommelseskortet i plads A⏎virker ikke med⏎Super Mario Sunshine.
+289|Hukommelseskortet i plads A er⏎beskadiget og kan ikke bruges.
+290|Gemmer...⏎Rør ikke⏎hukommelseskortet eller⏎POWER-knappen.
+291|Vælg data.
+292|Hvor vil du⏎kopiere dataene hen?
+293|Kopieringen er færdig.
+294|Slettet.
+295|Formateringen er færdig.
+296|En enkel flyveplads⏎bygget på små holme⏎i vandet nær⏎Delfino Plaza.⏎Man kommer til⏎fastlandet med⏎små både.
+297|Her går turisterne⏎fra borde, i Isle⏎Delfinos største by.⏎Blandt seværdighederne⏎er Shine-porten og⏎den store Pianta-statue.
+298|Denne grønne by⏎med villaer ligger ved⏎foden af⏎Corona Mountain.⏎Dens kendte vindmøller⏎drejer roligt i den⏎milde havbrise.
+299|Isle Delfinos havneby⏎har både i alle⏎størrelser og en⏎blomstrende turisme.⏎Fiskemarkedet har⏎den friskeste fisk⏎i hele egnen.

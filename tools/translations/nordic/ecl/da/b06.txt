@@ -1,0 +1,100 @@
+550|44
+551|45
+552|46
+553|...Jeg tror, jeg hellere vil arbejde for den nye fyr end for Lille mand. Jeg får faktisk lov at lave sjov mad, som pizza!⏎⏎Gad vide, hvad han ellers laver ved siden af?
+554|He, bossen kan lide pizza. Jeg burde snuppe en til ham senere.
+555|Hallooo, skat!⏎⏎⏎Du kender måske min mand, Big Daddy fra bloopersurfingen. Jeg er Big Momma fra Booty Scooting, og jeg ejer den her rutsjebane! Hvis du overlever og når til enden, venter der en præmie! Jeg giver dig endda en {color:4}hemmelig præmie{color:0}, hvis du slår banerekorden. Held og lykke!
+556|De kalder mig {color:3}Maveplask-Kid{color:0}! Det der er min mor. Et tip, hr.: hvis du hurtigt skal have farten op... Så prøv at dykke eller glide på maven! Nogle gange er numsen ikke nok.
+557|Hallooo, skat!⏎⏎⏎Jeg kan se, du er kommet tilbage til min Booty Scooting-bane. Du burde have øvet dig masser i at køre på numsen nu... Hvis du klarer banen, før {color:4}1:40:00{color:0} er gået på uret... Vinder du en {color:4}hemmelig præmie{color:0} for at have slået numsekørselsrekorden! Held og lykke!
+558|Den hemmelige præmie, mor taler om, er en {color:4}Shine Sprite{color:0}. Hun vil have, at du slår rekorden ved kun at køre på numsen... Men jeg tror, at {color:2}maveglidning{color:0} ville gøre det meget lettere! Hun får jo ikke noget at vide, så længe du ikke sladrer om mig!
+559|Hvad laver du, skat? Uret tikker! Vil du ikke vinde en {color:4}præmie{color:0}? Skynd dig!
+560|Hvad? Er du bange? Maveglidere er ingen kujoner! Hvis du vil være en kujon...⏎⏎Så lad være med at glide på maven og ødelægge mit ry! Jeg holder øje med dig.
+561|6 Shines,  12 blå
+562|Lancia Fredda Peaks
+563|Isgrottens hemmelighed
+564|Pyh, jeg er glad for, at stormen er ovre.⏎⏎Hvad skyldtes den egentlig?
+565|Så træet faldt alligevel ikke. Men stadigvæk... Jeg har brug for brænde. Bare så du ved det.
+566|De her fyre sætter i hvert fald også pris på musik!
+567|Det er rart at have fans, der er på samme niveau som én selv.
+568|Åh ja!! Jeg har øvet mig!
+569|Jeg arbejder virkelig på at hæve mit musikniveau! Dut-du-dut!
+570|Måske er det tid til en dukkert...!
+571|Skal du ind i fyret?⏎⏎Pas på! Vi er stadig ved at genopbygge efter stormen.
+572|Endelig kan jeg få en god smoothie nu!
+573|Jeg ville ønske, de havde tv her, ved du?
+574|Helt ærligt kan jeg godt lide lyden af regn.
+575|Nu hvor regnen er væk, leder jeg efter havdyr igen!
+576|Regnen løsnede i hvert fald jorden.
+577|Hvad? Nu er der også piranhaplanter overalt her! Hjalp regnen dem med at vokse?
+578|Glade dage, solrig himmel, du-du-du! Passion vokser for dine øjne, du-de-du!
+579|Nu hvor regnen er ovre, kan jeg passe min have igen. Kan du hjælpe med at fjerne pokeyerne og piranhaplanterne?
+580|Hallo! Ser du de bloopere? Hvorfor tager du ikke af sted og rider på dem gennem koralringene rundt om øen!
+581|Som taget rasler og ryster...⏎⏎Hvis vinden bliver værre, er jeg bange for, at taget flyver væk!
+582|Tror du, de træer kan falde ned på mit hus?
+583|Kan vi ikke nok finde ly nu...?
+584|Min hud bliver rynket...
+585|Hallo makker! Vil du{choice1:Ja}{choice2:Nej}⏎sejle over sundet⏎til Pinna Park?
+586|Davs, makker! Vil du{choice1:Ja}{choice2:Nej}⏎sejle over til⏎Ricco Harbor?
+587|Jeg kalder det her min "regndans"! Haha!⏎⏎Sig mig, kan du gøre mig en tjeneste? Jeg skal slukke lygterne. Men jeg er så træt af al den dansen.⏎⏎Der bliver{color:3} noget{color:0} til dig, hvis du gør det.
+588|Torden, regn og lyn... Sikket et forfærdeligt syn!
+589|Piantaerne kan måske ikke lide regnvejret... ...men vi nokier sætter stor pris på vandet!
+590|Hallo, dig! Jeg har brug for din hjælp...⏎⏎Som fyrpasser er det min pligt at holde det sikkert! Men da jeg holdt min solbeskinnede frokostpause... Brød noget {color:2}mærkeligt{color:0} ind i fyret! Og som om det ikke var nok, skabte det alt det her forfærdelige vejr! Vær sød, for min frokosts skyld, {speed:30}jeg mener,{speed:0} for fyrets skyld... Stop den ubudne gæst og tag {color:4}solskinnet{color:0} tilbage! Tusind tak!
+591|19
+592|Jeg håbede på en afslappende dag med frugtsmoothies. Men baren er lukket på grund af uvejret.
+593|24
+594|25
+595|26
+596|Hvad er det, der sker?? Hvor kom den her storm fra så pludseligt?
+597|Det er i hvert fald tørt herunder. Men hvordan går det med de andre?
+598|Alle strandens dyr gemmer sig på grund af stormen! Hvad kan have skabt sådan et uvejr?
+599|Selv i den her storm skal jeg gøre molen ren...
+600|Synes du ikke, det er mærkeligt, at pokeyerne er ligeglade med regnen? Altså, kommer det ikke ind i øjnene på dem og sådan?
+601|Regn, regn, gå din vej, kom tilbage en anden dag! Du di du...
+602|Det er overraskende tørt herunder.⏎⏎Tror du, jeg tiltrækker lynet?
+603|Sikken en fantastisk dag til et venskabeligt løb!
+604|Så altså... hvad får du ud af det? Personlig tilfredsstillelse?
+605|Har du ikke et løb at løbe?
+606|Hallo, kom nu! Din udfordrer venter!
+607|Du-du-du-du-duuu- de-du-da-diddly duuu!! Stop ikke nu!
+608|Ville det måske gå hurtigere at skyde genvej gennem krattet?
+609|Drikke smoothies og se et løb? Det kan ikke slås!
+610|Vi mødes igen, hoppende svømmefinne!⏎⏎Jeg er Il Piantissimo, som du ved, og vi skal kappes til flaget!
+611|Kan du slå mig? Næppe! Klar, parat... START!
+612|Hvordan kan det være muligt? Jeg kan ikke være en udbrændt reje... umuligt! Du vinder den her gang, men jeg skal nok overhale dig igen!
+613|Haha! Ja! Hurra! Du har ingen chance mod mig, elendige brødrister. Kom tilbage, når du kan byde på en værdig udfordring. Forsvind!
+614|Af sted med dig! Jeg må blive ved med at træne!
+615|Løb er ikke rigtig min ting.
+616|Hvordan blev du så atletisk?
+617|Ingen dyr tør komme frem med al den trampen.
+618|Man skulle tro, jeg fik fri fra arbejde til sådan en begivenhed...
+619|Er det her virkelig den hurtigste vej til flaget?
+620|Suser gennem sandet, la-de-da...⏎⏎Sejren i dine hænder, da-du-da!
+621|Nej! Kom ikke herhen! Målet er på den anden side af øen!
+622|Så du den mærkelige fyr, der løb rundt?
+623|Så du den kæmpestore pensel?
+624|Alle løber rundt på øen...
+625|Er der sket noget? Går vi glip af spændingen?
+626|Helt bekymringsfri! Dut-di-duuu!!
+627|Hvis du skal skylle den nye fyr væk... ...kan du så dele lidt vand med mig?
+628|Nogen slog min smoothie ned i havet!
+629|Hvad larmer alle om? Sker der noget?
+630|Kom nu!! Jeg troede, jeg havde mistet dig i krattet!
+631|Hvem er den fyr? Så uforskammet!
+632|Den bølle, der farer rundt overalt, har skræmt dyrene!
+633|Mellem dig og fyren, der ligner dig... Får jeg aldrig de her beskidte, sandede fodspor væk.
+634|Hvem var det, der løb forbi lige før?
+635|Bare rolig... vær glad... Dum di-dum.
+636|Gad vide, om den mærkelige fyr har set mig herbagved endnu.
+637|Delfino Plaza har en tv-station.⏎⏎Hvorfor kan vi ikke få tv herude??
+638|Hvor vover du at lade være med at give mig turisternes gratis durian! Giv mig en durian nu, ellers taler jeg med kaptajnen!
+639|Durian... FORTÆRET!
+640|Jeg har sparet op til den her rejse i en evighed.⏎⏎Endelig lidt fri fra stresset med frugtboden.
+641|Mor lader os ikke spise is. Ikke fair!
+642|Nu holder I op, børn, ingen is, før I går i poolen.
+643|Jeg vil have min is nu! Ikke fair.
+644|Jeg ville ønske, at de andre badering-folk var her og svømmede med mig. Vandet er ikke det samme uden dem.
+645|Hurra! Ikke flere solbriller og trøjer at sælge til turister! Nu lever jeg det gode liv!
+646|Giv mig dine {color:4}Shines{color:0}, så kan jeg få den her båd til at sejle til nye øer. Jeg har kun brug for 10 i alt.
+647|Vil du sejle til⏎en ny ø?{choice1:Jep}{choice2:Næ}
+648|Så sejler vi!
+649|Nå. Jeg er her, når du har brug for mig.

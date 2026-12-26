@@ -1,0 +1,100 @@
+150|Beta Vaporwave
+151|Ny Plaza
+152|Beta Memphis
+153|Byttehandelens bryderier
+154|Klatringen til Erto Peak
+155|Røde mønter i centrum
+156|Mellem sten og hårde bud
+157|Skurets hemmelighed
+158|Erto-udbruddet
+159|Shadow Marios klistrede vandring
+160|Tagfat på toppene
+161|Stormende raseri
+162|Shine på fyrets top
+163|Røde mønter, der glimter i solen
+164|Kælderens hemmelighed
+165|Fyrminigolf
+166|Il Piantissimos øde ræs
+167|Shadow Mario ved fyret
+168|Bloopersporet langs kysten
+169|Kaos på minefeltet
+170|Kanonkuglelevering
+171|Oven på krigsskibet
+172|Tårnøernes røde mønter
+173|(Ubåds)havbiologiens hemmelighed
+174|Amfibieangreb i akvariet
+175|Shadow Mario på kajerne
+176|Låst inde blandt nøglerne
+177|ERTO ROCK
+178|LIGHTHOUSE ISLAND
+179|WARSHIP ISLAND
+180|HOTEL LACRIMA
+181|PIANTA PIT
+182|DAISY CRUISER
+183|MARIOS DRØM
+184|LANCIA FREDDA PEAKS
+185|VAPORWAVE
+186|YOSHI VILLAGE
+187|UBRUGT
+188|RED LILY CITY
+189|PEACH BEACH
+190|SPETTRO CASINO
+191|PEACHS SLOT
+192|ISLE DELFINO
+193|ØVELSE
+194|Velkommen til Isle Delfino!⏎⏎Kom herhen og få gratis rejsetips! Hvis du hopper lige efter, at du er landet efter et jordstamp... ...kan du nå ekstra højt! God rejse, makker!
+195|Hvad er det, der sker?⏎⏎⏎Kom du ikke lige løbende her med en stor pensel? Og nu har du det tunge apparat med dig... Mærkeligt...{color:2}{color:0}{color:0}{color:2}{color:0}
+196|Har du brug for noget, din spøgefugl?
+197|Hallo, gamle. Hvem er du?⏎⏎Hvad er det for en mærkelig vandpistol, du har med dig? Hi hi!
+198|{close}Dig! Det er dig, der har smurt hele byen til! Du har måske narret de andre, men jeg ser lige igennem dig! Ud med dig og ryd op i det rod, din bølle!{speed:50} {speed:0}
+199|Hallo, spøgefugl...⏎⏎⏎Tror du, jeg kan få lov at låne din skøre sprøjte?
+200|Hallo, hoppefyr! Du ser sjov ud! ...Men også lidt sej.
+201|Er du den nye fyr, jeg har hørt om?
+202|Jeg tror ikke, den her gamle helligdom holder ret meget længere. Hvert år slider lavaen langsomt grusvejen væk. En enkelt naturkraft kan være nok til at udslette det hele. Du tror vel ikke, det sker snart?
+203|Skal du tilbage til Delfino Plaza?
+204|Shine Sprites har virkelig befæstet deres gamle tempel! Det her sted ville klare ethvert angreb nu, he he.
+205|Du har virkelig rørt alle vores hjerter. Vi står i gæld til dig! Så du {color:4}Shine-porten{color:0}?⏎⏎Det legendariske skær er kun set én gang i historien! Det er Shine Sprites måde at takke dig for harmonien på øen. Og vi synger virkelig med dem! Du er i vores ønsker.
+206|Jeg kan lide slentrestusser lige så meget som enhver pianta... ...men alle Shines er tilbage nu. Kan stusserne ikke bare gå hjem?
+207|Og stadig lever mudderbådene videre! Wahaha!!
+208|Nu hvor alle Shines er kommet tilbage, er det tid til fest! Vi holder en kæmpe festival for at byde dem velkommen hjem.
+209|Goddag, rejsende! Det her er {color:4}Ildhelligdommen{color:0}.⏎⏎Shine Sprites fødes i lavapølen her under vulkantoppen. Når solen skinner ned gennem hullet på alteret... ...og øen er i balance og i fred... ...så stiger en nyfødt Shine op af den boblende hede! Vi har talt {color:5}239{color:0} Shine Sprites indtil videre.⏎⏎Den næste skulle komme en af dagene.⏎⏎Men med øen i den her tilstand og Shine Sprites væk? Det her kan blive enden på Ildhelligdommen...
+210|Hvorfor er det altid slentrestusser??⏎⏎Først invaderede de byerne, og nu er de i templet? Hvor kommer de alle sammen fra??
+211|Tro det eller ej, de her mudderbåde tåler endda lava! De kan ikke klare at røre en eneste væg, nej...⏎⏎Men hallo! Lavasikre! Det må da tælle for noget?
+212|Når alt arbejdet er gjort, viser vi vores ærbødighed ved alteret. Det er skik at lade Shine Sprites vide, hvor meget vi holder af dem! Men jeg tror ikke, de har følt sig særlig værdsat på det seneste...
+213|Åh. Søde mor! Bare én kugle til!
+214|Nu er det nok, børn, jeg tror, I har spist is nok for i dag.
+215|Søde mor? Det er så varmt... Jeg kan ikke engang svømme endnu!
+216|Hurra! Ikke flere solbriller og trøjer at sælge til turister! Nu lever jeg det gode liv!
+217|Pyh! Det er virkelig blevet lysere og varmere, ikke?
+218|Der er to børn, der er kommet her hele tiden!
+219|Hvad med en kugle? Du ser ud til selv at trænge til en pause!
+220|Det måltid gjorde godt! Jeg går tilbage og tager en portion til! Åh, hmm...⏎⏎⏎Nå, jeg må vel lappe hullerne i lastrummets rør i morgen.
+221|Daisy Cruiser
+222|6 Shines, 13 blå
+223|Velkommen om bord, min herre!⏎⏎Krydseren er måske kommet ud fra kysten, men vi har brug for mere kraft. Vi kan få computerne til at virke igen med {color:4}100 Shines{color:0}. Det burde også få gang i den gamle arkademaskine. Med {color:4}120{color:0} kan vi tage til et fjernt isnende eventyrland! {color:4}140{color:0} burde bringe os til en by på et himmelhøjt klippespir. Hvis du får {color:4}160{color:0}, åbner en strand, som prinsessen lejer! Og med {color:4}180{color:0} kan du besøge Delfinos yoshiers tropiske hjem! Din møje skal ikke være forgæves, min herre.⏎⏎Med Shine Sprites kraft kan vi sejle længere ud på havet! Hjælp os med at gøre det her til et krydstogt, man husker!
+224|Forbandede gamle ting! Jeg kan ikke få det her apparat til at virke ordentligt...
+225|Man må holde godt øje på en rejse som den her. Hvis nogen falder over bord, skal vi kunne redde dem!
+226|Peachs flys hemmelighed
+227|I det her tempo kommer jeg aldrig hjem...⏎⏎Kan du ikke gøre noget? Vær sød at hjælpe os!
+228|Åh, min herre, forlader De os allerede?⏎⏎Tænk dig nu om! Bliv hos os bare lidt længere.
+229|Et meget usædvanligt æg kom her i dag. Hvem kan det tilhøre...? Ah! Er det måske dit, makker?
+230|Værsgo at hygge dig på kasinoet. Piccoloen lukker dig ind.
+231|Ah! Denne vej, tak!
+232|Takket være vores makker er vores hotel igen hyggeligt og respektabelt!
+233|Åh, min herre! Det er vel lidt tidligt at gå, ikke?
+234|Åh, hej! Kom du ikke forbi her for lidt siden?
+235|Nå, min gode herre! Hav det godt!
+236|Psst! Makker! Vil du hjælpe mig med at gøre rent? Nej?
+237|Se nu her! Er det ikke dig! Har du øvet dig på hoppet? Husk, at du kan hoppe efter et jordstamp for ekstra højde!
+238|Hør nu! Har du set krydstogtskibet lige ud for kysten? Hvis du leder efter prinsessen, er hun allerede taget i forvejen. Måske skulle vi alle vandre derhen og tage en tur?
+239|Wow! Så du det store skib?
+240|Jeg er så glad for, at Peach er i sikkerhed igen!
+241|Så...⏎⏎⏎Ildhelligdommen er væk. Jeg kan ikke længere holde udkig efter nye Shines. Jeg sætter pris på alt det arbejde, du har lagt i at få resten tilbage... ...men jeg er ikke sikker på, at det overhovedet betyder noget i sidste ende. Med templet ødelagt kan nyfødte Shines forsvinde. Det er for tidligt at sige.
+242|Hvem skulle have troet, at det var Bowser hele tiden?
+243|Du er virkelig blevet god til at finde rundt på øen!
+244|Gad vide, hvilke andre hemmeligheder der er at finde?
+245|Nå... har du hygget dig?⏎⏎Jeg er i hvert fald helt udmattet!⏎⏎Hvis du er klar, så gå hen til flyvepladsen.⏎⏎Vores fly venter der. Det er tid til endelig at tage hjem!
+246|Hjem! Hjem!
+247|Det er helt takket være dig! Undskyld for alt det besvær, vi voldte dig.
+248|Selv jeg kommer i feststemning, når Shines kommer ud og leger!
+249|Sikket smukt skær!

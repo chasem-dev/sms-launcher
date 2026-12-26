@@ -1,0 +1,60 @@
+1080|{close}Gør noget nyttigt!⏎Av!{speed:50} {speed:0}
+1081|Borgmesteren blev⏎tilbage et sted⏎derovre!
+1082|Jeg spekulerer bare på, hvem⏎der stod bag alt⏎det her vanvid...
+1083|Jeg håber, at det hele⏎ordner sig...
+1084|Åh nej!⏎Jeg var væk et⏎øjeblik, og se nu...⏎Jeg tror ikke mine egne øjne!⏎Endnu et fint rod!⏎Og det er ordentligt!⏎Nogle af byens folk⏎sidder fast i det⏎brændende griseri!⏎Og jeg havde lige⏎evakueret alle⏎for lidt siden!⏎Hvad i alverden⏎sker der? Jeg tror, jeg⏎måske begynder at græde.⏎Undskyld, at jeg plager⏎dig igen og igen,⏎men vær sød...⏎Kan du finde⏎tid til at hjælpe os⏎igen?⏎Ti af byens folk sidder⏎fast i slimet.⏎Du må skynde dig!
+1085|Hvad med de andre⏎Piantaer, der stadig er⏎derude...?
+1086|Hjælp mine venner!
+1087|Børn har ikke⏎nogen mønter...
+1088|Du må skynde dig!⏎Det haster!
+1089|Skynd dig! Skynd dig!
+1090|Hurtigere! Hurtigere!
+1091|Mine venner er⏎i knibe!
+1092|Sikket et rod...
+1093|Er det nu det rette tidspunkt at⏎gøre rent? For mig?
+1094|Hvad med mine venner,⏎der stadig sidder fast⏎derude?
+1095|Jeg tror, nogle af mine⏎kammerater stadig sidder⏎fast derude et sted!
+1096|Vær sød at hjælpe mine kammerater!
+1097|Hvad med mine⏎venner, der sidder fast⏎i griseriet...?
+1098|Skynd dig at hjælpe⏎dem allesammen!
+1099|Har alle det godt?
+1100|Nogle af mine venner⏎sidder stadig fast der⏎ude et sted...
+1101|Mooooooor!
+1102|Mine venner!⏎De er i knibe!
+1103|I frugttræet...⏎Mønter?
+1104|Hvad med mine venner,⏎der stadig er⏎derude...?
+1105|Farfaaaar!
+1106|Åååh, det er en⏎høj svamp!
+1107|Du må skynde dig!
+1108|Mine venner er i⏎sådan en knibe!
+1109|Ti af byens folk sidder⏎fast i griseriet!⏎Vær sød at hjælpe dem!
+1110|Du er Pianta Villages⏎redningsmand!⏎Vi står i gæld til dig!⏎Som belønning⏎skal du have det her!
+1111|Vi glemmer aldrig⏎vores gæld til dig.⏎Formodentlig...
+1112|Så går vi!⏎Borgmesteren venter!
+1113|Kom, lad os gå hen og⏎hilse på borgmesteren!
+1114|Borgmesteren venter!
+1115|Kom ikke for sent!⏎Borgmesteren venter!
+1116|Mor, det føles, som om⏎det snart er tid⏎til dunfestivalen!
+1117|Hvor er dunet?⏎Det bløde dun?
+1118|Jeg elsker at danse!
+1119|Jeg får ikke skæld ud for⏎at være oppe sent⏎og øve til festivalen...
+1120|Jeg vil virkelig lære⏎dun-dun-dansen.⏎Ja! Dun!
+1121|Hvorhen, åh hvorhen fløj⏎hun mon af...?⏎⏎På en dunfjer⏎på den blå himmel...
+1122|Blødt dun...⏎Dunet dun...
+1123|Blødt dun...⏎Dun di dun...
+1124|Kan du se det⏎kæmpetræ her?⏎⏎Det har vokset her⏎siden længe før nogen⏎kan huske.
+1125|Pustet dun dun...⏎Pustet pustet dunet...
+1126|Alle er virkelig⏎opstemte, ikke?
+1127|Alle er så vildt⏎festlige. Jeg siger bah!⏎Men hvad kan man gøre?
+1128|Jeg er ikke det mindste⏎glad. Nej, slet⏎ikke. Ikke glad.
+1129|Hej, knægt.⏎⏎⏎Hele byen⏎gør sig klar til den⏎årlige dunfestival.⏎Selv vi gamle⏎bliver opstemte⏎inden. He he.⏎Åh, og før jeg⏎glemmer det... Jeg... er⏎IKKE borgmesteren.⏎Hvis du leder efter⏎ham, er han nok ved⏎den gule svamp.
+1130|Dunfestivalen er⏎her snart! Jeg er så⏎glad! Jubii!
+1131|Jeg vil udfordre den⏎Il Piantissimo⏎en dag. Åh ja.
+1132|Det her er mellem mig⏎og dig, okay? Du⏎må ikke sige noget...⏎Kender du borgmesterens⏎kone? Hun har et⏎hemmeligt pengegemme.⏎Men gå ikke op⏎på borgmesterens⏎gule svamp...⏎Og hvis du gør, så sprøjt⏎ikke vand mod⏎månen.⏎Jeg vil ikke have, at de⏎ved, at jeg har sagt noget!
+1133|Mor! Begynder⏎dunfestivalen ikke⏎snart?
+1134|Gad vide, om Yoshi⏎dukker op?
+1135|Aaah! Hvor dejligt.⏎Hvor skønt. Perfekt!⏎Det her er sssvalt!⏎Den her kilde rammer⏎altid plet. Den er⏎så forfriskende.
+1136|Den kommer snart!⏎Jeg er så opstemt!
+1137|Ja, det er det,⏎farfar kan lide...
+1138|{close}Festivalen er her⏎snart. Jubii!{speed:50} {speed:0}
+1139|Vær ikke så⏎afvisende! Jeg vil⏎også være med!

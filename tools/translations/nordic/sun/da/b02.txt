@@ -1,0 +1,60 @@
+120|Tryk og⏎hold {R} for⏎at lade⏎turbodysen⏎op og lave et⏎superspurt!
+121|Det ser ud⏎til, at Yoshi⏎er sulten!⏎Tryk {B}⏎nær frugt for⏎at fodre ham.
+122|Tryk {R} for⏎at sprøjte vand!
+123|Tryk {R} for at⏎fylde min tank!
+124|Fare!⏎Skynd dig at⏎tage mønter for⏎at fylde⏎helbredet op!
+125|Det her sted⏎er meget⏎beskidt!⏎Gør rent med⏎lidt vand!
+126|En kidnapning!⏎Stop⏎forbryderen⏎med lidt⏎vand!
+127|Han er på vej⏎mod torvet!⏎Fang ham!
+128|Hvis du vil⏎sprøjte vand,⏎mens du⏎bevæger dig, så tryk⏎let på {R}!
+129|Mario! Måske⏎skulle du⏎prøve svæve-⏎dysen⏎her!
+130|Prøv at⏎vaske det⏎"M" væk⏎for at øve⏎dig! Tryk {R}⏎for at sprøjte!
+131|Tryk {B} for⏎at vende⏎lågen!
+132|Stamp i⏎jorden for at⏎slå dig igennem⏎lågen!
+133|Det her er en⏎af mine dyser,⏎det... Åh, du⏎kan ikke bruge⏎den endnu. Det er⏎bare et hologram.
+134|Det her er en⏎af mine⏎dyser,⏎Gadd Science⏎svævedysen!
+135|Fare! Broen⏎er ødelagt!⏎Brug min⏎svævedyse⏎til at komme⏎over store huller!
+136|Når du hænger,⏎så tryk {A} for⏎at vende låger!
+137|...D.E.B.S. ALARM...Flere personer ser ud til at være forsvundet nær Den store Pianta-statue på Bianco-pladsen...
+138|...D.E.B.S. ALARM...Prinsesse Peach fra Svampekongeriget er tilsyneladende blevet kidnappet. Den mistænkte kidnapper blev sidst set flygte gennem det østlige frugtmarked...
+139|...D.E.B.S. ALARM...Frugtfragtskibet, som tidligere ikke kunne forlade havnen, har nu midlertidigt genoptaget sejladsen...
+140|...D.E.B.S. ALARM...Reparationerne af den tyfonskadede kloakåbning på den vestlige strand er færdige. En undersøgelse af Pinna Island indledes snart...
+141|...D.E.B.S. ALARM...Shine-forskere melder, at Shine Sprites fra Isle Delfinos legendariske Shine-port er forsvundet. Graffitien, der er dukket op på øen, nævnes som et muligt spor, men myndighederne vil ikke drage forhastede konklusioner...
+142|...D.E.B.S. ALARM...Prinsesse Peach fra Svampekongeriget er tilsyneladende blevet kidnappet... IGEN. Den mistænkte blev sidst set flygte mod vest med prinsessen på slæb...
+143|...D.E.B.S. ALARM...Ifølge vidner er en mystisk "skildpadde" dukket op nær den vestlige kloakåbning. Politiet mistænker en forbindelse til den seneste kidnapning og efterforsker sagen grundigt...⏎
+144|...D.E.B.S. ALARM...Den mystiske mand med overskæg er set løbe rundt i byen med en æglignende genstand. Manden med overskægget er også hovedmistænkt i den seneste kidnapning af prinsesse Peach fra Svampekongeriget...
+145|...D.E.B.S. ALARM...Den mystiske mand med overskæg er set løbe rundt i byen med en slags maskine. Manden med overskægget er også hovedmistænkt i den seneste kidnapning af prinsesse Peach fra Svampekongeriget...
+146|...D.E.B.S. ALARM...Isle Delfinos politi efterforsker en mulig forbindelse mellem den seneste tids graffiti og den tabte kontakt med Bianco Hills og Ricco Harbor...
+147|...D.E.B.S. ALARM...Delfino Plaza er for nylig blevet ramt af et vandfaldslignende skybrud i alle områder. Indbyggerne opfordres til at søge ly på hustagene for at undgå det stigende vand...
+148|...D.E.B.S. ALARM...Hegnet, der beskytter grotten bag Shine-porten, er tilsyneladende skyllet væk af den seneste oversvømmelse. Politiet advarer indbyggerne mod at komme nær grotteåbningen, da området kan være farligt...
+149|...D.E.B.S. ALARM...Oversvømmelsen efter den seneste tids rekordstore regn har trukket sig tilbage, og vandstanden er normal igen. Shine-porten er også blevet åbnet...
+150|...D.E.B.S ALARM...Shine-forskere melder, at Shine Sprites, som næsten helt forsvandt de seneste dage, hurtigt vender tilbage til deres traditionelle samlingssted, Shine-porten. I relaterede nyheder letter disen, der har dækket Isle Delfino, og sollyset genvinder sin gamle styrke. Der ventes klart vejr uden risiko for regn...
+151|...D.E.B.S. ALARM...Det meldes, at et ensomt Yoshi-æg er set på et hustag i nærheden. Oplysningen er ubekræftet...
+152|...D.E.B.S. ALARM...Mystiske kasser er set nær springvandet ved Delfino Plazas store Pianta-statue...
+153|...D.E.B.S. ALARM...Et mystisk lysbånd er dukket op ved byens centrale mole. Indbyggere er set stirre nysgerrigt op mod himlen...
+154|...D.E.B.S. ALARM...Det her er lige kommet ind. Bådhuset vest for byen er forsvundet. Isle Delfinos politi er overvældet af den seneste tids mærkelige hændelser og påpeger, at efterforskningen kan tage tid...
+155|...D.E.B.S. ALARM...Ifølge nye oplysninger er fyrtårnet på østkysten forsvundet. Efterforskningen er i gang...
+156|DELFINO AIRSTRIP
+157|DELFINO PLAZA
+158|BIANCO HILLS
+159|RICCO HARBOR
+160|GELATO BEACH
+161|PINNA PARK
+162|SIRENA BEACH
+163|PIANTA VILLAGE
+164|NOKI BAY
+165|CORONA MOUNTAIN
+166|Skalkort
+167|Testkort 1
+168|Testkort 2
+169|reserveret
+170|Indstillinger
+171|Vejen til den store vindmølle
+172|Ned med Petey Piranha!
+173|Hemmeligheden i grotten
+174|Røde mønter i vindmøllebyen
+175|Petey Piranha slår igen
+176|Den beskidte søs hemmelighed
+177|Shadow Mario på flugt
+178|Søens røde mønter
+179|Gåden om de røde mønter 1

@@ -1,0 +1,100 @@
+50|Han flygtede ind i graffitien! Skynd dig! Prøv at sprøjte vand på den!
+51|Hallo! Måske skulle du prøve svævedysen her!
+52|Turbodysen er meget hurtigere end før... Tryk på {R}-knappen for at suse fremad!
+53|Den her sti er smal... prøv at trykke let på {R}-knappen for at køre langsommere.
+54|Det her er et stort hul... prøv at bruge al min kraft til at hoppe over!
+55|Godt klaret! Nu kan du det grundlæggende i turbodysen!
+56|Raketdysen er god til højde... Tryk på {R}-knappen for at skyde op i luften!
+57|For mere fart fremad, så prøv at dykke efter raketten ved at trykke på {B}-knappen!
+58|For endnu mere fart fremad, så hop og dyk lige før starten for at styre den om!
+59|...D.E.B.S. ALARM...Delfino Plaza er blevet evakueret sikkert efter Bowsers overraskelsesangreb. Indbyggerne på Isle Delfino eskorteres lige nu til steder ud for kysten og til militærbasen på Warship Island. Vil Mario kunne stoppe Bowser og genskabe det paradis, vi engang havde?...
+60|...D.E.B.S. ALARM...Med hjertet i halsen venter indbyggerne på Isle Delfino på udfaldet af kampen mellem Mario og Bowser. Efter sigende prøver Bowser at forhindre fødslen af vores 240. Shine Sprite...
+61|...D.E.B.S. ALARM...Efter Bowsers seneste offensiv er det lykkedes indbyggerne på Isle Delfino at bruge Shine Sprites kraft til at genskabe Delfino Plaza i al sin fordums pragt...
+62|...D.E.B.S. ALARM...Efter sigende har Mario og hans bande gjort sig klar til at rejse tilbage til Svampekongeriget. Vi ønsker dem en god rejse og tager imod dem igen med åbne arme!...
+63|...D.E.B.S. ALARM...Til alle, der har støttet Super Mario Eclipse i tykt og tyndt: vi er evigt taknemmelige! Vi vil blive ved med at give gode oplevelser til folk som dig i mange år fremover!...
+64|Åh!! Mamma-fia!
+65|Sabotage i superværelset
+66|Booty Scooting-safari
+67|Boldkastningsekstravaganza
+68|Luftventilens hemmelighed
+69|Vandmelonbilledhuggerne
+70|Shadow Mario hærger vildt!
+71|Pizzatid!
+72|Mystisk monster i graven
+73|Kast, kast, af sted!
+74|Cheep-Cheep-invasion
+75|Lejrbålsoprydning
+76|Nedrivning ved svampene
+77|{left2}{left2}UBESTEMT{right2}{right2}
+78|Paraplyparkour
+79|Spark og løb!
+80|Fly og tog
+81|Ballonsprængerbanzai
+82|Rullende regnbueringe
+83|Æterisk elevatorflugt
+84|Månemesteren Mario
+85|Blæsevejr med blæserne
+86|Den lange kolde klatring
+87|Røde mønter på gletsjerne
+88|Isgrottens hemmelighed
+89|Dysedrilleri
+90|De mærkelige platformes gåde
+91|Geometrisk junglegym
+92|Memphis-mani
+93|Brændende kamp mod Fire Petey!
+94|Mumse-mængder muslinger!
+95|Yoshiernes røde mønter
+96|Den tilstoppede skorstens hemmelighed
+97|La Nokissias gydeakrobatik
+98|Røde mønter blandt røde liljer
+99|Borte med blæsten
+100|Elevatorens hemmelighed
+101|Lastrensning
+102|Hurtige prøver
+103|Det turbodrevne løb
+104|Fragtkassens hemmelighed
+105|Korthuset
+106|Skakmat!
+107|Jengajubel
+108|Det hjemsøgte tårns hemmelighed
+109|Slotsområdet
+110|Slotsområdet nat
+111|Slottet 1. sal
+112|Slottet 2. sal
+113|Slotskælderen
+114|Click Clock Wood
+115|Beta Bianco Hills
+116|Hemmeligt akvarium
+117|Kampfortet
+118|Sunshine Isles
+119|Beta Ricco Harbor
+120|E3 Bianco Hills
+121|E3 Dolpic Town
+122|Spaceworld Dolpic Town
+123|Super Monkey Ball
+124|Betaskallens hemmelighed
+125|Påskeægsøen
+126|Spaceworld Bianco Hills
+127|Super Galaxy
+128|Windfall Island
+129|Gamle Fyrø
+130|Bollente Crypt
+131|Arido Trail
+132|Arcobaleno Cove
+133|Sonnolento Grove
+134|Rugivosa Marsh
+135|Giovane Creek
+136|Marea Reef
+137|Ricco Station
+138|Delfino Express
+139|Templets prøvelser
+140|Kaptajnens kahyt
+141|Lancia Fredda Peaks v1
+142|Beta Yoshi Village
+143|Beta Delfino Square
+144|False Block Nexus
+145|Den flydende øflåde
+146|Isle Medusa
+147|Vandparken
+148|Åkandebladsforhindringsbanen
+149|N. Sanity Jungle

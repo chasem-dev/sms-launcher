@@ -1,0 +1,60 @@
+540|{close}Kaste! Kaste! Kaste!⏎Det er det jeg kan!!⏎⏎Jooooorgggh!{speed:50} {speed:0}
+541|Hva, er du en⏎slags mynt-⏎samler? Kult!
+542|Vannfylte ballong-⏎bomber, hva? Høres⏎bra ut, synes jeg!
+543|Poinker blir fulle av⏎vann, og så sier⏎de PANG! Hi hi!
+544|Dette er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Du vet hvordan det er...⏎INGEN FÅR GÅ⏎FORBI HER!
+545|Å! Å! Så fælt!⏎Jeg trodde vi⏎var ferdige med dette!⏎Jeg vil ikke engang⏎åpne øynene og se⏎alt slimet!
+546|Så det var det⏎alt oppstyret⏎handlet om?⏎Hele byen er⏎i opprør!
+547|Å nei! Det vesenet⏎dukket opp igjen og⏎ødela alt!⏎Det rant gris den⏎veien, og slim⏎den veien...⏎Jeg tror det sovnet⏎oppe på høydene⏎nord for byen...
+548|Jeg så et monster med⏎en kjempestor⏎hodeskalle! Den var enorm!⏎Det vesenet kan⏎ikke være naturlig!
+549|Se! Jeg tror⏎storhode-monsteret⏎sover der borte.⏎Hvis det våkner,⏎herjer det sikkert⏎igjen!⏎Kan vi ikke bare⏎bli kvitt det⏎mens det sover?⏎Vi trenger bare⏎noe å bonke⏎det med...
+550|Oi, jeg så opp og⏎så denne skitne tingen⏎fly inn fra havnen!⏎Men jeg fant et godt⏎gjemmested. Her kan jeg⏎slappe av...⏎
+551|Bianco Hills er et⏎ganske interessant⏎sted, hva?⏎Her faller det gris⏎og skjer alle mulige⏎rare ting!
+552|{close}Jeg ser hva du⏎vil bare på⏎blikket...⏎God tur!⏎Hungrayayararrr!{speed:50} {speed:0}
+553|Hei! Jeg så det! Det er⏎storhodet fra⏎den store vindmøllen!⏎Det er tilbake!
+554|Dette er⏎{color:4}klippekildens grotte{color:0}.⏎Må jeg si det?⏎INGEN FÅR GÅ⏎FORBI HER!
+555|Jeg trodde roen⏎endelig skulle⏎vende tilbake til landsbyen...⏎Men så lenge du⏎er her, har jeg⏎mine tvil...
+556|Vet du, det er som om⏎det kommer den ene⏎katastrofen etter den andre.⏎Ikke at det er⏎din skyld eller noe...
+557|Dette var en gang et⏎rolig sted, men nå⏎er det altfor mye oppstyr!
+558|I det siste virker⏎alt helt ute av⏎balanse, vet du?
+559|Dette kommer kanskje⏎plutselig, men hør⏎og hør godt etter!⏎Si at du⏎henger⏎i et tau...⏎Bare sprut litt⏎vann, så begynner⏎du å gynge, ikke sant?⏎Hvis du har god⏎timing og gjør⏎det flere ganger...⏎...så begynner du å snurre⏎rundt tauet. Jeg⏎lover, det er sant!⏎Hvis du så slipper⏎løs en full stråle⏎vann...⏎...får du vill⏎fart, som du⏎kan bruke til å hoppe!⏎Ja! Det er det⏎jeg kaller⏎supervirvelhoppet!⏎Du kan komme utrolig⏎langt med det. Ærlig.⏎Det er utrolig!⏎Ikke spør meg hvordan jeg⏎vet dette. Jeg vet⏎ikke helt selv...
+560|Jeg maser alltid på⏎ungene om å si hvor⏎de skal.⏎Men du vet at de⏎aldri gjør det! Barn er⏎sånne små rakkerunger!⏎Noen ting⏎endrer seg aldri!{speed:50} {speed:0}
+561|Jeg føler meg ikke engang⏎trygg midt i byen⏎lenger.⏎Men det er vel bedre⏎enn å være alene.
+562|Hvis det fantes en klubb⏎for folk som ofte får⏎gris på seg...⏎...tror jeg at jeg⏎hadde gode sjanser til å⏎bli klubbens leder.
+563|Jeg gikk hit for å⏎sjekke situasjonen, men⏎ingenting skjer.⏎Nå prøver jeg bare⏎å finne ut hvordan jeg⏎skal komme meg hjem...
+564|{close}Hva? Igjen? Du liker⏎dette i smug,⏎gjør du ikke!⏎Raargraar!{speed:50} {speed:0}
+565|Det ser ut som du⏎virkelig har vent deg⏎til situasjonen her.
+566|WAAAAAH!⏎Unnskyld, mamma!⏎⏎Å, det er bare deg.
+567|Unnskyld!⏎⏎⏎Virkelig, unnskyld.⏎Vær så snill, ikke si⏎noe til mamma, ok?
+568|Dette er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Og den er... åpen!⏎Vær så god, gå inn!
+569|Hallo... har du en⏎tvilling eller noe?
+570|Hei, så jeg ikke⏎deg nettopp hoppe⏎forbi her?
+571|Det går en rar⏎type rundt⏎i byen!⏎Tror du HAN har⏎noe å gjøre med⏎de forsvunne barna?
+572|Jeg tror ikke⏎barna ville gått⏎noe farlig sted...⏎...men den rare⏎typen som løper⏎rundt bekymrer meg.
+573|Jeg leter etter⏎barna, men jeg tror⏎ikke de er her...
+574|{close}Hei, har du sett⏎barna mine? Jeg finner⏎ingen av dem!⏎Jeg må finne ut⏎hvor de ble av...⏎⏎Flytt deg!{speed:50} {speed:0}
+575|Hva er det for oppstyr⏎her? Skjer det⏎noe galt?
+576|Det finnes vel verre⏎ting enn gris⏎på hodet...⏎Å få gris innenfor⏎buksa ville vært⏎mye ekligere.
+577|Jeg er glad jeg⏎kom meg helt hit opp...⏎⏎Men nå skjelver⏎beina. Lurer på om⏎jeg kommer meg ned?
+578|{close}Vet du, jeg begynner å bli⏎ganske sliten her ute.⏎⏎Men jeg vet hva⏎jeg må gjøre...⏎Hurrgraaaah!{speed:50} {speed:0}
+579|Hei, løp du⏎nettopp forbi her?
+580|Så rart...⏎Jeg finner ikke søsteren min.
+581|Jeg kommer meg ikke ut⏎herfra! Buhu! Snufs!
+582|Dette er⏎{color:4}klippekildens grotte{color:0}.⏎⏎Den er åpen, så bare⏎gå inn!
+583|Argh!⏎Dette glemmer jeg ikke!!
+584|Jeg trodde vi hadde⏎ryddet opp i alt, og⏎nå dette!⏎Hva i all verden⏎foregår i denne⏎landsbyen?
+585|Vet du, du har⏎gjort så mye⏎for oss, men jeg lurer...⏎Klarer selv du⏎dette⏎uhyret?
+586|Vet du, jeg har aldri⏎sett innsjøen sånn⏎før!
+587|Hvis innsjøen forblir⏎sånn, er det ute⏎med byen...
+588|Siden innsjøen ble sånn,⏎har alle løv-⏎båtene råtnet.⏎De går i stykker når⏎man tråkker på dem nå.⏎Det er... ikke bra.
+589|{close}Du er sen til⏎kastetiden din!!⏎Kom hit!⏎Graaahyaaar!{speed:50} {speed:0}
+590|Nå er dette⏎altfor mye...
+591|Å, innsjøen er⏎helt griset til!
+592|Nå er dette en⏎fantastisk utsikt!
+593|{close}MÅ du virkelig⏎bli kastet?⏎Gi deg!⏎Raaagraaaah!{speed:50} {speed:0}
+594|Ingenting så skittent⏎kan noen gang bli⏎som før igjen...
+595|Vi leker⏎gjemsel!⏎⏎Lurer på hvor⏎lillesøsteren min⏎gjemmer seg...
+596|Han finner meg aldri⏎her, gjør han vel? ⏎⏎Ikke si noe til broren min!⏎Hi hi!
+597|Kjenner du klippekildens⏎grotte på den andre⏎siden av innsjøen?⏎Noe ekkelt sørpe⏎rant plutselig ut av⏎den uten forvarsel!⏎Nå er den vakre⏎innsjøen vår forurenset.⏎Det er så ekkelt!
+598|Uff... Jeg har ikke spist⏎noe ennå i dag...
+599|Snart blir jeg varm!⏎...Men det er som regel⏎da jeg begynner å tape...

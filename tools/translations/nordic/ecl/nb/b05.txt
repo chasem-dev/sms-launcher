@@ -1,0 +1,100 @@
+450|Ikke sjans, stussene har denne fyren i lomma. Jeg høyner til 300!
+451|Denne fyren tørker gulvet med oss!⏎⏎Kanskje vi burde la ham være i fred?
+452|...⏎⏎⏎Bah! Det er jeg som har siste ord her!⏎⏎Gjør deg klar til å møte de beste kjemperne våre, Stussesyndikatet!!
+453|Han klarte det! Alle de trente stussene våre er ferdige!
+454|Jeg går ikke inn dit som neste. Slipp ham forbi, sjef!
+455|Jeg liker stilen din, lille mann! Du har mye mot!
+456|...argh. Jeg vet når jeg er slått.⏎⏎Som du vil. Du overrasket meg, lille mann.⏎⏎Vi lar deg utforske hotellet som du vil. Denne Shine var ment for arenamesteren. Det er vel deg nå.
+457|Ta disse... vi kjenner deg igjen fra nå av.
+458|...Jeg innrømmer, man kan lære et og annet av deg.
+459|Så du tror du er lur, hva? Tror du at du er tøffere enn oss?
+460|Vi burde slå inn skallen hans. Dette hotellet er vårt!
+461|Hva sier du, storsjefen? Skal vi vise fyren hvordan det gjøres?
+462|Hotel Lacrima tilhører oss, mafiaen.⏎⏎Det gjør du lurt i å huske, gutt!⏎⏎Jeg kjenner din sort. En grådig liten blåmyntsnapper. Vi styrer økonomien her, hører du? Hvis du tror du er så tøff, hvorfor prøver du ikke dette? Gutter, fram med Stusseskvadronen!!
+463|Han beseiret stussene!!
+464|Denne fyren er kanskje faktisk ganske tøff. Vi må ta i mer!
+465|Vent, jeg vil se hvordan dette ender.
+466|Ha! Tror du det var vanskelig? Du har ikke sett noe ennå! Stussesenatet skal lære deg å ikke kødde med piantamafiaen!!
+467|Hvem var den fyren nettopp?
+468|Har storsjefen invitert denne fyren også?
+469|Du store! Jeg trodde jeg var skikkelig godt gjemt her nede!
+470|12
+471|13
+472|Jeg begynner å bli lei av alle disse nye rekruttene...
+473|Du prøver vel ikke å tyste på oss...?
+474|Det ser ut som mesteren vår har fått ordentlig konkurranse, he!
+475|Kanskje jeg burde vedde på denne kampen også, wa-haha!
+476|Hva var det for en stor pensel han holdt?⏎⏎Lurer på hvor mye den ville gått for?
+477|Det er en {color:4}Shine Sprite{color:0} innelåst på rommet mitt.⏎⏎Hører du hvordan den glitrer?⏎⏎Personalet finner fortsatt ingen ekstranøkkel.⏎⏎Jeg har hørt dem snakke om å bryte opp døra.
+478|...Og så går vi til spillehallen...⏎⏎...og så hører vi på pianisten...⏎⏎...og så ser vi noen filmer! Og så...
+479|Kjøkkensjefen er like sur som vanlig. Men den andre fyren har i alle fall sluttet å presse oss så hardt. Så jeg tror jeg er klar til å avslutte denne vakta!⏎⏎Jeg lurer bare på hvorfor Lille mann fortsatt står og roper der borte. Hva i all verden prøver han å lage?
+480|Aaaaargh!! Denne retten holder på å bli brent... Jeg har ikke riktig ingrediens for å gjøre ferdig måltidet! Hvis jeg bare hadde noe {color:2}sterkt{color:0}...
+481|Bah! Nå må jeg begynne på den neste! Hvor er personalet mitt??
+482|Har du noen gang sett et så flott sted?⏎⏎Jeg skulle ønske jeg kunne ta med kona og barna og bo her for alltid!
+483|Ikke spør.
+484|Det er en {color:4}Shine Sprite{color:0} innelåst på rommet mitt.⏎⏎Hører du hvordan den glitrer?⏎⏎Jeg mistet nøkkelen min, og personalet finner ingen ekstranøkler. Kanskje du kan komme deg inn via brannstigen på baksiden?
+485|Det kommer et uhyggelig trekk gjennom den ventilen. Jeg kan nesten høre musikk gjennom den...!⏎⏎Nei, ikke pianoet i etasjen under. Det høres ut som... {color:5}a cappella{color:0}.
+486|Har du ikke noe bedre å gjøre?
+487|Bestevenninna mi og jeg turnerer rundt på øya sammen! Hun kommer snart, og vi skal feste her hele natta. Festlivet for oss! Wiii-hi!
+488|Wahoooo!! Så mange bra spill å spille, jeg klarer ikke å bestemme meg! Jeg har virkelig lyst til å prøve det i hjørnet.⏎⏎Men det ser ut til å være ute av drift akkurat nå.
+489|Velkommen til Hotel Lacrima! Vi håper du trives. Alt vi ber om, er at du oppfører deg pent her! Vær så snill. Virkelig. Øyne ser på deg.⏎⏎Hva?⏎⏎⏎Ikke bry deg om isblokken med den {color:3}blå mynten{color:0}.⏎⏎De sendes til alle resepsjoner på øya. Du har sikkert sett en på flyplassen. Ikke spør meg hvorfor.
+490|Alt er virkelig guddommelig. Jeg kan ikke tenke meg en mer romantisk kveld.
+491|Sukk...⏎⏎⏎De beroligende tonene fra et kraftig piano tar meg alltid tilbake. Svunne dager med ung kjærlighet og lidenskapelig hjertebank. Jeg kunne vært hans. Noen ganger lurer jeg på hvorfor jeg gikk...? Likevel sitter jeg her igjen og spiller for det som var. Lengter så lenge... Jeg føler meg som om jeg er sammen med ham igjen.
+492|Jeg er glad for at du liker alt så langt! Jeg sparte lenge til denne reisen.
+493|Hvis du vet ditt eget beste, så stikker du.
+494|Jeg tror maten min er... litt for lite tilberedt, he-he. Kan du si fra til kokken?⏎⏎Han virket litt stresset, nå som jeg tenker på det.
+495|For et rot!⏎⏎⏎Ingen kom på jobb fordi alle er lei av kokken. Lille mann der borte bjeffer ordre til alle hele tiden. Kanskje den nye fyren presser på? Hvem vet. Men det er "kjapp deg" hit og "kjapp deg" dit! Hvis han ikke slutter med det overdrevne maset... Så skal jeg "kjappe meg" med å jage den lille kokken rett ut av dette store kjøkkenet!
+496|Hør hvordan hun spiller...⏎⏎Ensomt, ikke sant?⏎⏎⏎Jeg vet at jeg kunne blitt en god partner for henne.⏎⏎Men hun ser aldri ut til å ha tid.⏎⏎Jeg vil bare se henne smile.
+497|Mennene i svart prøver å stoppe meg, men jeg frykter ingen! ...Likevel er det best å ta det sikre framfor det usikre.⏎⏎Jeg har en utfordring til deg, men du må vente. Kom tilbake når de bøllene har blitt ydmyke, så kan vi spille!
+498|Ingen av gutta er her akkurat nå.⏎⏎Kan ikke spille poker, kan ikke spille biljard... For et sløseri! Stikk herfra, jeg er ikke i humør.
+499|Bah! Nå må jeg begynne på den neste! Og hvorfor er personalet mitt fortsatt borte? Jeg trenger hjelp!!
+500|Hvor mye tror du den krystallkronen er verdt?
+501|Altså, jeg visste ikke at hun ikke ser på skrekk, ok? Jeg trodde jeg kunne hjelpe henne å bli litt tøffere, skjønner du? Jeg gikk for langt, og nå må jeg betale prisen.
+502|Det er en {color:4}Shine Sprite{color:0} innelåst på rommet mitt.⏎⏎Hører du hvordan den glitrer?⏎⏎Personalet finner fortsatt ingen ekstranøkkel.⏎⏎Jeg har hørt dem snakke om å bryte opp døra. Jeg tror jeg telter ute i natt.
+503|Så fullstendig uansvarlig!⏎⏎Noen burde fikse det før en eller annen klossmajor klatrer inn!⏎Å, ikke se sånn på meg.
+504|Ekte tre! Det er ikke sponplate likevel! Lurer på hvor mye dette ville gått for på nettet?
+505|Ferdig med utpakkingen!⏎⏎⏎Forventningen tar livet av meg. Når kommer hun?
+506|Velkommen til Hotel Lacrima! Vi håper du trives. De siste klagene om negativ aura er tatt hånd om. Stemningen er mye gladere og mer imøtekommende nå! Hva?⏎⏎⏎Ikke bry deg om isblokken med den {color:3}blå mynten{color:0}.⏎⏎De sendes til alle resepsjoner på øya. Du har sikkert sett en på flyplassen. Ikke spør meg hvorfor.
+507|Jeg skulle ønske han skjønte at jeg bare vil være sammen med ham.
+508|Fyren i sofaen virker interessert i meg, antar jeg. Skal jeg våge igjen?⏎⏎Jeg ville ikke tålt å miste enda en elsker. Er det i det hele tatt verdt å prøve? Sukk...⏎⏎⏎Spill videre, åttiåtte tangenter.
+509|Hallo herr! Vil du prøve utfordringen min i ballkasting? Jeg fikk {color:4}4{color:0} baller i kurven på ett minutt.⏎⏎Hvis du får {color:4}5{color:0} eller flere, gir jeg deg en pokal! Ok da, kast i vei!
+510|Hallo! Du vant! Flott, herr.
+511|Æsj. Bedre lykke neste gang, haha!
+512|Jeg må nok øve mer.
+513|...Og så går vi til spillehallen...⏎⏎...og så hører vi på pianisten...⏎⏎...og så ser vi noen filmer! Og så...
+514|Nåja, du får vel gå forbi.
+515|Det tar lang tid å få bestillingen min. Har noe gått galt? Jeg håper ikke noe har tatt fyr...
+516|Så jeg nettopp en {color:3}skygge{color:0} fly forbi her? Den forsvant ned i gulvet! Hvor ble den av?
+517|Hun så på meg for et minutt siden.⏎⏎Jeg tror hun er redd for å våge.⏎⏎Har hun blitt såret før? Har hun såret noen? Jeg hadde ikke trodd at jeg skulle havne midt i en såpeopera...
+518|...Du kan vel ikke tilfeldigvis spille blackjack?
+519|...Alle vil bare ha pizza i stedet, ikke sant?
+520|Lukter jeg pizza?
+521|Wahoooo!! Så mange bra spill å spille, jeg klarer ikke å bestemme meg! Det i hjørnet ser ganske bra ut, spør du meg. Det ser ut som om det kunne {color:5}suge deg inn{color:0}!
+522|Hallo du! Denne ynkelige kokken duger ikke. Så jeg har bestemt meg for å selge pizza i stedet!⏎⏎Du skal levere alle sammen, hører du? Jo raskere du leverer hver pizza, desto bedre tips får du. Ikke somle, kompis! Jeg holder øye med klokka!
+523|Du har {color:2}2:30{color:0} på deg til å levere alt. Kjapp deg, kjapp deg!
+524|...Kan du være så snill å la pianoet være?
+525|Fikk du levert alt? Vis meg pengene!
+526|Jaaa, det er greier, det.⏎⏎Hva?⏎⏎⏎Nei, dette er mafi- øh, jeg mener, hotellets kveldsfortjeneste! Hva mener du med at "du trodde tipsen var din"? Dette er hva du faktisk tjente...
+527|Hva? Din utakknemlige snobb! Ville du ha mer enn det? ...Ok, samma det. Jeg kan vel gi deg denne lille bonusen.
+528|Stikk herfra, vi betaler ingen yrkesskadeerstatning til frivillige.
+529|Å, jeg regnet virkelig med å få en varm pizza også...
+530|Heiii, pizzaen er rykende varm også! For en kveld!
+531|Nåja, resten av kvelden har i alle fall vært ok.
+532|Dette har virkelig vært en perfekt date.
+533|Å nei... Først var ikke paprikaen min gjennomstekt... ...og nå er pizzaen min kald. Jeg tror jeg går.
+534|Ingenting slår en varm pizza når suget melder seg, ja minsann!
+535|Å... Jeg håpet at en fersk pizza skulle muntre henne opp. Nå vet jeg ikke hva jeg skal gjøre...
+536|Dette er perfekt! Hun elsker varm pizza!⏎⏎Nå ser hun at jeg virkelig er lei meg. Takk!
+537|Nei, hør nå! Det er siste gang jeg bestiller pizza fra dette hotellet. Romtemperatur? Nei takk.
+538|Ahh... takk. Jeg var skikkelig sulten!
+539|Jeg håpet å overraske vennen min med god pizza. Men nå er den kald... Vi får vel knaske popcorn i stedet.
+540|Å, bellissimo! Vennen min kom nettopp, og nå har vi pizza! Dette blir rått! Tusen takk.
+541|Hallo, hva er dette? Pizzaen min er kald!
+542|Hallo, wow, pizza! Dette er den beste kvelden noen gang!
+543|38
+544|39
+545|Jeg visste ikke at vi solgte pizza her...
+546|40
+547|41
+548|42
+549|43

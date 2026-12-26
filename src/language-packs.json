@@ -65,6 +65,30 @@
         "build": "translations/sv-eclipse",
         "md5": "8447598e30c66172e2d607e2a90a7dc5"
       }
+    },
+    "da": {
+      "name": "Dansk",
+      "english": "Danish",
+      "community": true,
+      "note": "Dansk is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "translations/da",
+      "md5": "103b36db945be878ff18e4dd4e723463",
+      "eclipse": {
+        "build": "translations/da-eclipse",
+        "md5": "29df1b82e72fa2e96acf75932bd957a6"
+      }
+    },
+    "nb": {
+      "name": "Norsk (bokmål)",
+      "english": "Norwegian",
+      "community": true,
+      "note": "Norsk (bokmål) is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "translations/nb",
+      "md5": "914ac9963b2402118933300b5a6bd02c",
+      "eclipse": {
+        "build": "translations/nb-eclipse",
+        "md5": "5f1a089362ad06becb446805b725d6ea"
+      }
     }
   }
 }

@@ -1,0 +1,100 @@
+350|Helt ærligt er jeg ikke overrasket over, at hun fik dig til at fange! Du er jo meget atletisk!
+351|Altså, jeg troede, det var hende, der fangede! Godt klaret alligevel!
+352|Det her er ikke fair! Det var hende, der skulle have den! Du er for god!
+353|Vent, hvad er pointen med at tage den med ro, hvis det er dig, der har den?... Nå, hun fik i hvert fald lov at vinde!
+354|Ah! Du fangede mig!
+355|Hvad?? Ikke fair!
+356|Pokkers, du fangede mig så let!
+357|Hvad? Hvorfor fangede du mig? Åh, er det dig, der har den? Hm...
+358|Tror du, at hvis jeg sætter ild til min rygsæk... Så bliver hun for bange til at fange mig? Haha!
+359|Snøft... hallo, hr. Det er ikke sjovt at lege tagfat lige nu. Forstår du, de tvang mig til at {color:2}have den{color:0}, men jeg er bare et barn! De tager ikke engang den med ro med mig...⏎⏎...⏎⏎⏎{color:2}TAGFAT! DU HAR DEN!{color:0} Jeg er holdt op med at lege, men prøv at fange de andre!
+360|Som sagt, jeg leger ikke. Gå og fang de andre, dit fjols!
+361|Wow, du fangede virkelig alle! Du er fantastisk!
+362|35
+363|36
+364|37
+365|Det her skilt skjuler mig perfekt!
+366|Ingen kender den her klippe bedre end mig!
+367|Hvem skulle have troet, at jeg ville gemme mig her? Først var jeg højdeskræk, nu elsker jeg højder!
+368|Det her hjørne er det perfekte gemmested. Hun finder mig aldrig!
+369|Hun kan ikke fange mig, hun glider på det her vand!
+370|Jeg ville løbe længere væk...⏎⏎Men alle andre leger for alvorligt for hende.
+371|Det her er radiotårnet, vi alle står på.⏎⏎Når det er ude af drift, har vi ingen måde at nå de evakuerede på. Jeg ved ikke engang, om min kone og mine børn er i sikkerhed lige nu.
+372|H-hallo! Dig! Hvad laver du heroppe??⏎⏎Fatter du ikke, at der er en katastrofe i gang, soldat?? Nej, jeg gemmer mig ikke! Det her er, øh, en strategisk udkigspost! Tilbage i geleddet, matros! Ellers melder jeg dig for, øh... (Kaptajnen kommer til at flå mig...)⏎⏎Waaaa!! Sig ikke til nogen, at jeg var heroppe! Vær sød!
+373|Vær sød, Mario... Du forstår ikke, hvor alvorligt det her er. Torvet er ødelagt, og de andre byer kan snart blive det også. Alt er i ubalance, og Ildhelligdommen er væk. Hvis vi ikke slipper af med Bowser nu...⏎⏎Bliver nye Shine Sprites måske {color:2}aldrig nogensinde født igen.{color:0}
+374|Vær sød... vores fremtid ligger i dine hænder...
+375|HAHA!! Der fik du den, Bowser! Så du, hvordan fyrværkeriet knitrede?!
+376|D-du klarede det!⏎⏎⏎Du klarede det faktisk!!⏎⏎⏎Nu hvor Bowser er væk, er Shine Sprites her! Med kraften fra alle {color:4}239{color:0} kan vi kalde på den nyfødte. Med den samlede styrke fra {color:4}240{color:0} Shine Sprites... Kan de udføre et mirakel og genskabe hele øen! Der, Mario! Toppen af Corona... Se!!
+377|Haha! Han er væk for altid! Godt gået!⏎⏎Jeg må skynde mig til Warship Island og finde min familie.
+378|Jeg er en skam for Isle Delfino... Jeg er ikke skabt til det her. Når jeg kommer ned herfra, går jeg til kaptajnen. Livet er for kort til at spilde på at prøve at være en, jeg ikke er. Hallo matros... tak, fordi du hjalp mig så meget. Du er øens rigtige helt.
+379|Pyh...⏎⏎⏎Vi overlevede...
+380|Måske skulle jeg sørge for, at kanonen faktisk kan skyde! Mm... men hvad vil turisterne synes?⏎⏎Beslutninger, beslutninger...
+381|Pas på, dit bøvl! De Bullet Bills er virkelig irriterende! Det lykkedes os at evakuere alle, men hvad med os? Vi kan ikke slå de her ting tilbage!⏎⏎Nogen lyse idéer?
+382|Vil du bruge kanonen til at ramme Bowser? Også mig, makker. Men den her gamle ting virker ikke sådan.
+383|Mario! Der er du. Mens du var væk, kom Bowser tilbage! Han fik den idé at angribe byen. Vi prøvede at slå igen, men vi har ingen chance mod ham! Nu hvor du er her, har vi en overraskelse til dig.
+384|Vi har strategisk placeret jernkasser rundt om torvet. Der er raketter indeni, som du kan bruge til at besejre Bowser! Det eneste problem er, øh... at vi ikke kan få dem op. Børnesikre låse er svære, okay?! Jøsses... Nå, men du må nok sprænge dem op på en eller anden måde. Måske kan Bowser uden at vide det hjælpe os her...?
+385|Alt er raseret. Hvad skal vi gøre?
+386|Bwahaha!! Du troede, du havde besejret mig, ikke? Du ødelagde min søns ferie, Mario!⏎⏎Vi skulle have en familiegenforening, men du ødelagde det hele!
+387|Så nu betaler jeg igen. Hvis min søn ikke får nogen ferie... FÅR INGEN DET!!
+388|{speed:15}Så, {speed:0}{speed:8}du gjorde dig⏎virkelig den ulejlighed⏎at besøge de{speed:0} {speed:15}{color:2}fordømte{color:0}?{speed:0}⏎{speed:8}Velsignet være...{speed:0}⏎{speed:5}{color:4}Skaberen{color:0}{speed:0}{speed:8} har et⏎budskab til dig.{speed:0}⏎{speed:20}. . .{speed:0}⏎⏎⏎{color:4}"Det er virkelig⏎en ære at se sjæle⏎som dig nå så⏎langt..."{color:0}⏎{color:4}"Sikken en guddommelig⏎rejse det her er⏎blevet..."{color:0}⏎⏎{color:4}"Mine øjne har hvilet⏎på alles unikke⏎oplevelse..."{color:0}⏎{color:4}"Og jeg smilede..."{color:0}⏎⏎⏎{color:4}"Jeg lo..."{color:0}⏎⏎⏎{color:4}"Jeg græd..."{color:0}⏎⏎⏎{color:4}"Jeg var vred..."{color:0}⏎⏎⏎{color:4}"Jeg var glad..."{color:0}⏎⏎⏎{color:4}"Der er noget⏎smukt ved det,⏎ved du..."{color:0}⏎⏎{color:4}"At se det samme⏎i sjælene hos dem,⏎der delte rejsen..."{color:0}⏎{color:4}"Så tak..."{color:0}⏎⏎⏎{color:4}"Fordi du pustede⏎nyt liv i de⏎trætte..."{color:0}⏎⏎{color:4}"Og fordi du⏎delte den her⏎rejse med os..."{color:0}⏎⏎{color:4}"Velsignelse."{color:0}⏎⏎⏎{speed:20}. . .{speed:0}⏎⏎⏎{speed:8}Jeg håber, du⏎fandt det, du søgte,⏎rejsende...{speed:0}⏎{speed:8}Gå nu, og lad os⏎hvile, sådan som det⏎var vores skæbne.{speed:0}
+389|(...En lyd kommer⏎inde fra den her {color:2}gamle⏎sten{color:0}...)⏎{color:3}Du ser træt ud,⏎rejsende.{color:0}⏎⏎{color:3}Selvom du er kommet⏎langt, tynger rejsen⏎foran dig tungt.{color:0}⏎{color:3}Du må være så⏎meget træt. Hvornår⏎vil du hvile?{color:0}⏎{color:3}Også jeg har været⏎på en lang rejse,⏎min egen vandring.{color:0}⏎{color:3}Og nu er jeg kommet⏎for at hvile her...⏎og våge over øen.{color:0}⏎{color:3}Når jeg ser solen gå⏎ned hver aften, føler⏎jeg bittersød længsel.{color:0}⏎{color:3}Øen har nok glemt⏎min arv.{color:0}⏎⏎{color:3}Jeg er bare et⏎levn, en fjern⏎påmindelse om⏎kulturens historie.{color:0}⏎{color:3}Folket lever videre,⏎og jeg spørger mig⏎selv, hvad jeg virkelig⏎betød for dem...{color:0}⏎{color:3}Var det hele forgæves?⏎Er jeg intet andet⏎end et glemt minde?{color:0}⏎{color:3}...Men du, rejsende...{color:0}⏎⏎⏎{color:3}Jeg mærker din omsorg⏎og påskønnelse.{color:0}⏎⏎{color:3}Ligesom jeg giver⏎du af dig selv for⏎at støtte dine⏎medmennesker.{color:0}⏎{color:3}Du forstår, hvor⏎prøvende et liv i⏎andres tjeneste kan⏎være.{color:0}⏎{color:3}Men når man ser⏎glæden og stoltheden⏎i den kultur, man⏎tager del i...{color:0}⏎{color:3}Så skylles de⏎tvivl væk.{color:0}⏎⏎{color:3}Det her er enden på⏎min rejse, men din er⏎langt fra slut.{color:0}⏎{color:3}Før min arv videre,⏎rejsende. Hjælp dine⏎medmennesker⏎med at blomstre.{color:0}⏎{color:3}Når din tid kommer⏎til at gå videre og⏎give faklen videre⏎igen...{color:0}⏎{color:3}Så vid, at de, der⏎følger i dine⏎fodspor...{color:0}⏎{color:3}...aldrig vil⏎glemme det gode,⏎du efterlod dem⏎at føre videre.{color:0}⏎{color:3}Fat mod, trætte⏎rejsende...{color:0}⏎⏎{color:3}Du har fortjent⏎din hvile...{color:0}
+390|{speed:5}(Den {color:2}forvitrede⏎stenstatue{color:0} har⏎ikke mere at sige{speed:20}...){speed:0}{speed:0}
+391|{close}Hallo, du er fyren på efterlysningen!⏎⏎Smut, knægt! Woooooooooo!!{speed:50} {speed:0}
+392|Far sagde, at han ville komme hjem i den her uge.⏎⏎Han har altid så travlt... Han arbejder på Warship Island. Far sagde, jeg ikke måtte fortælle det til nogen, men der er en hemmelig base der. Hvis du møder ham... så sig måske, at jeg sagde, at jeg elsker ham.
+393|Vi har lige fået en ny levering durianer fra Yoshi Village. Vi skal læsse dem ind i de store tanke dernede. Føles som spild af tid alligevel.⏎⏎Tankene sætter sig fast hele tiden, så hvad er pointen? Min ryg kommer til at slå mig ihjel efter den her vagt.
+394|Hej! Har du kørt med det her tog før?⏎⏎Jeg rejser meget med min familie med det.⏎⏎Vi får set masser af seje steder.⏎⏎Jeg kan lide at smage mad forskellige steder.⏎⏎Det her tog har en flot udsigt.⏎⏎Så jeg får set seje ting.⏎⏎For ikke så længe siden boede vi på et tropisk hotel med en strand. Jeg sværger, at jeg så et spøgelse!⏎⏎⏎Nogen lavede nok sjov med mig.⏎⏎Jeg kan lide vittigheder og narrestreger.⏎⏎Vil du høre en vittighed??⏎⏎⏎Hvad siger en noki, når den ikke kan beslutte sig?... Nokay da!⏎⏎⏎Jeg har en til!⏎⏎⏎Hvad er piantaernes vigtigste regel?⏎⏎Træfrihed!⏎⏎Mor sagde, at jeg havde "stuearrest".⏎⏎For at have stuearrest kommer jeg virkelig langt med det her tog.
+395|De burde virkelig have bygget et afløb til havvandet hernede.
+396|Det viste sig, at jeg ventede på det forkerte tog. Haha!
+397|Måske opdager vi en ny ø!
+398|Jeg tror, jeg er ubeslutsom.
+399|Der er ingen benzin i den, skat...
+400|Hvad så? Hvornår må den køre?
+401|Pust pust...⏎⏎⏎N-nej! Jeg er ikke træt endnu!
+402|Jeg må stoppe, før jeg får vabler.
+403|Hejsa makker! Vil du køre?⏎⏎Tag dig ikke af fyren i hjørnet... han forstyrrer dig ikke.
+404|...Du må vel komme og gå, som du vil.
+405|Storbossen siger, at du har fri adgang til hele hotellet nu. En ret stor ære.
+406|Storbossen sagde, at du vandt i kampringen. Måske kan du lære mig nogle greb en dag?
+407|Desværre, alle både er ude at sejle lige nu.
+408|Den turbo-ting lader dig sejle hurtigere end bådene, hva? Rigtig god til at løbe fra folk, går jeg ud fra...
+409|Hm.⏎⏎⏎Pludselig patruljerer fyrene i jakkesæt ikke lige så meget længere. Hvad gjorde du ved dem?
+410|Gad vide, hvilke andre skøre steder der venter derude?
+411|Hvis tidevandet stiger mere, bliver jeg skyllet helt væk. Den, der planlagde det her hotel... Prioriterede virkelig stil og pragt over en solid konstruktion.
+412|Min kæreste burde være på det her tog...⏎⏎Men jeg kom jo for sent herhen.⏎⏎Måske missede jeg hende?
+413|Jeg glæder mig til at udforske verden med dig, gamle ven!
+414|Gad vide, om det er bedre at tage en frugtsalat herude... ...eller vente, til middagen bliver serveret indenfor?
+415|Sikken en sød lille båd! Gad vide, hvor hurtigt den sejler?
+416|Åh, hvor sjovt! Vi skal på en romantisk bådtur i aftenskæret!
+417|Wiii! Jeg elsker at spurte hen over stranden!⏎⏎At mærke det fugtige sand mellem tæerne ved hvert flyvende skridt. Jeg føler mig så fri!
+418|Min veninde overtalte mig til at komme her og træne med hende. Jeg er glad for, at jeg gjorde det, jeg trængte virkelig til en dag væk.
+419|...Alle, der stiger på eller af det her tog, skal forbi mig.
+420|HEJ! Skal du ind? Lad mig lige se på dig først.⏎........⏎⏎⏎Okay, gå bare ind. Men hold dig væk fra køkkenet.
+421|Lad mig være, jeg har travlt...
+422|Vil du leje en båd? Nej? Så forsvind ud af mit syn.
+423|De bådfolk burde opføre sig ordentligt...
+424|Ser du fyrene i jakkesæt derovre ved stranden? Jeg tror, de har noget lusk for, men jeg kan ikke helt regne ud hvorfor. De virker bare mistænkeligt samordnede.
+425|Sig mig, ven, en skønne dag skal vi krydse den gamle horisont.
+426|Hallo der, hr.⏎⏎⏎Storbossen har givet ordre til, at du skal hjælpe os med de her blokke. Vi er meget omhyggelige med, hvordan vores vandmeloner er formet. Ser du den form, jeg har her?⏎⏎Du skal få den bunke til at ligne min. Og lad være med at kludre i det nu!
+427|Hallo!! Jeg sagde, du ikke måtte gøre sådan!⏎⏎Gå ind et øjeblik, så jeg kan stille flere ud.
+428|Helt ærligt, hvor svært kan det være bare at følge ordrer?
+429|Hallo, ikke dårligt! Storbossen bliver tilfreds. Tag den her betaling.
+430|Lad melonerne være nu, bossen vil se dem.
+431|Seriøst, mand???
+432|Bossen siger, at du er okay hos os nu.
+433|Tag dig ikke af, hvad der er i kasserne. Den store vil ikke engang have, at vi ved det.
+434|Er det slemt at indrømme, at du skræmmer mig?
+435|Jeg håber, vores andre stusser kommer sig.⏎⏎De var ikke bare kæmpere, ved du.⏎⏎Vi ser dem også som kæledyr og venner.
+436|Den store fyr dernede er en sjælden stusseart. De findes kun dybt nede i Pianta Villages grav. Hvis du nogensinde går derned, håber jeg, du finder ud igen! Ha-ha!
+437|Hah! Takket være dig vandt jeg væddemålet!
+438|Storbossen har virkelig en svaghed for stusser.⏎⏎Det siges i underverdenen, at han opdrætter en mesterkæmper. Men jeg ved ikke... Jeg tror bare, han vil have en stor en at kæle med.
+439|Jeg havde kone og børn, ved du.⏎⏎Gad vide, om de stadig har det godt...
+440|Jeg hørte, at du besejrede alle vores stusser! Er det sandt?
+441|Hallo! Hvordan kom du så hurtigt herop??⏎⏎Lær mig at hoppe sådan, wa-ha!
+442|Det er et hårdt job... men det kan betale sig.
+443|Nogle gange spekulerer jeg på, om jeg virkelig er skabt til alt det her. Men jeg kan ikke bare gå herfra nu. Jeg er med for alvor.
+444|Er der nogen særlig grund til, at du hele tiden kommer herned, dit kryb?
+445|Du besejrede vores stusser grundigt sidste gang. Så nu træner vi nye rekrutter! He-he!
+446|Helt ærligt er jeg overrasket over, at ingen ovenpå har opdaget, at vi er her. ...Eller også har de, og er bare for bange til at sige noget, ha! Delfinopolitiet rører os ikke engang.⏎⏎Faktisk, og jeg kan ikke bekræfte rygtet...⏎⏎Men jeg har hørt hvisken om, at den store bestikker dem.
+447|Hallo! Et eller andet kryb er brudt ind her! Tag ham!!
+448|Hallo drenge, se lige den her fyr, der kommer slentrende ind.
+449|200 på, at den nye vinder!

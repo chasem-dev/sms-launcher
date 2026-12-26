@@ -1,0 +1,60 @@
+240|Vil du høre⏎forklaringen min igjen?
+241|Lagre?
+242|Du har samlet alle⏎Shine Sprites!⏎Vil du lagre?
+243|Oppretter fil...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+244|Trykk på A-knappen for⏎å fortsette uten å lagre.
+245|Minnekortet i spor A er⏎skadet og kan ikke brukes.⏎Sett inn et annet minnekort⏎eller trykk på A-knappen for⏎å fortsette uten å lagre.
+246|Kunne ikke lagre.⏎⏎⏎Det er ikke noe⏎minnekort⏎i spor A.
+247|Det er ikke nok plass⏎på minnekortet i spor A. Super⏎Mario Sunshine trenger 1 fil og⏎7 blokker for å lagre. Sett inn et annet⏎minnekort eller trykk på A-knappen⏎for å fortsette uten å lagre.
+248|Enheten i spor A støttes⏎ikke.⏎
+249|Kunne ikke lagre.⏎⏎Det er ingen lagringsfil⏎for dette spillet på⏎minnekortet i spor A.
+250|Kan ikke lagre på minnekortet⏎i spor A. Sett inn det⏎opprinnelige minnekortet eller⏎trykk på A-knappen for å⏎fortsette uten å lagre.
+251|Minnekortet i spor A⏎fungerer ikke med lagringsfilen⏎for Super Mario Sunshine.⏎Sett inn et annet minnekort⏎eller trykk på A-knappen for⏎å fortsette uten å lagre.
+252|⏎Feil... Ingen fil⏎er opprettet.
+253|⏎Feil... Formateringen mislyktes.
+254|Kunne ikke lagre.
+255|Formaterer...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+256|Ny
+257|Lagrer...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+258|Lagre i hvilken fil?
+259|Lagre og fortsett
+260|Fortsett
+261|Lagre og avslutt
+262|Tilbake til tittelskjermen
+263|Filen er opprettet.
+264|Formateringen lyktes.
+265|Lagret.⏎Spille videre?
+266|Du fikk en blå mynt!⏎⏎Samle ti av dem og⏎besøk så båthuset⏎på Delfino Plaza.
+267|Du fikk svevedysen!⏎⏎Hold inne {R}⏎for å fly gjennom luften.
+268|Du fikk rakettdysen!⏎⏎Lad med {R}⏎og skyt av gårde!
+269|Du fikk turbodysen!⏎⏎Trykk og hold {R}⏎for å suse av gårde!
+270|Du ble venn med Yoshi!⏎⏎La ham spise med {B}.
+271|SHINE!⏎Lagre?
+272|Disse dataene er skadet.⏎Vil du slette⏎dataene?
+273|Vil du opprette en fil⏎for dette spillet⏎på minnekortet⏎i spor A?
+274|Slette dataene?
+275|Minnekortet i⏎spor A er formatert⏎for en annen region.⏎Formatere nå?
+276|Kunne ikke lagre.⏎Begynne å spille likevel?
+277|Overskrive dataene?
+278|Kopierer fil...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+279|Oppretter fil...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+280|Sletter fil...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+281|Gå til minnekortskjermen⏎for å håndtere filer.
+282|Velg en fil for å fortsette⏎uten å lagre.⏎
+283|Minnekortet i⏎spor A er skadet⏎og kan ikke brukes.
+284|Det er ikke noe⏎minnekort i⏎spor A.
+285|Det er ikke nok plass⏎på minnekortet⏎i spor A. Super Mario Sunshine⏎trenger 1 fil og 7 blokker for⏎å lagre.
+286|Minnekortet i spor A⏎har ingen lagringsfil for⏎dette spillet.
+287|Enheten i spor A⏎støttes ikke.
+288|Minnekortet i spor A⏎fungerer ikke med⏎Super Mario Sunshine.
+289|Minnekortet i spor A er⏎skadet og kan ikke brukes.
+290|Lagrer...⏎Ikke rør⏎minnekortet eller⏎POWER-knappen.
+291|Velg data.
+292|Hvor vil du⏎kopiere dataene?
+293|Kopieringen er ferdig.
+294|Slettet.
+295|Formateringen er ferdig.
+296|En enkel flyplass⏎bygd på små holmer⏎i vannet nær⏎Delfino Plaza.⏎Man kommer seg til⏎fastlandet med⏎små båter.
+297|Her går turistene⏎av fergene, i Isle⏎Delfinos største by.⏎Blant severdighetene⏎er Shine-porten og⏎den store Pianta-statuen.
+298|Denne frodige landsbyen⏎med villaer ligger ved⏎foten av⏎Corona Mountain.⏎De kjente vindmøllene⏎snurrer rolig i den⏎milde havbrisen.
+299|Isle Delfinos havneby⏎har båter i alle⏎størrelser og en⏎blomstrende turisme.⏎Fiskemarkedet har⏎den ferskeste fisken⏎i hele distriktet.

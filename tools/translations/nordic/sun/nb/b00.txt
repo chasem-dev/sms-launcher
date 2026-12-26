@@ -1,0 +1,60 @@
+0|Hei sann! Kast en mynt{choice1:Ja}{choice2:Nei}⏎til meg, så kaster⏎jeg deg skikkelig!
+1|{close}Jiiihaaa!⏎Og avgååååårde med deg!{speed:50} {speed:0}
+2|En eneste mynt kan⏎ha kraften til å⏎endre skjebnen din...
+3|!!!FEIL!!!⏎Meldingen kunne⏎ikke lastes inn.
+4|!!!FEIL!!!⏎Ukjent⏎meldings-ID.
+5|Halloooooo!⏎Vil du jobbe for⏎meg en liten stund?⏎Jeg vil så gjerne⏎ha litt frukt.⏎Jeg har lyst på...
+6|...bananer!⏎Gi meg {value:4:0},⏎er du snill.
+7|...kokosnøtter!⏎Gi meg {value:4:1},⏎er du snill.
+8|...ananaser!⏎Gi meg {value:4:2},⏎er du snill.
+9|...durianer!⏎Gi meg {value:4:3},⏎er du snill.
+10|Bare kom med⏎frukten og legg den⏎i kurven, ok?
+11|Nå? Skal du gjøre⏎det eller ikke?⏎Jeg trenger litt...
+12|Godt jobbet!⏎Her er betalingen din!
+13|Kanskje jeg ber om⏎hjelpen din igjen...
+14|Knus alle kassene⏎innen 30 sekunder,⏎så vinner du en premie.⏎Vil du prøve?⏎{choice1:Ja}{choice2:Nei}
+15|Øv litt og⏎kom tilbake senere.
+16|Det var kjempebra!⏎Du er best!
+17|Åhh, så nære...
+18|Knus alle kassene{choice1:Ja}{choice2:Nei}⏎innen {value:2} sekunder,⏎så vinner du en premie.
+19|Hva er dette, hm?⏎Ikke engang 10 mynter?⏎Da får du ingenting!⏎Jeg kan ikke sette⏎ned prisene så mye.⏎Det ville vært galskap!⏎Du får heller komme⏎tilbake en annen gang.⏎Vi ses.
+20|Jeg kan bytte dem⏎mot Shine Sprites.⏎Du får {value:3}, ja?⏎Vil du det?⏎{choice1:Ja}{choice2:Nei}
+21|Virkelig? Mener du⏎det på alvor, ja?⏎⏎Ingen penger tilbake!⏎{choice1:Ja}{choice2:Nei}
+22|Jeg er så lei meg for⏎at jeg ikke kunne hjelpe.⏎Velkommen tilbake.
+23|Å... men det ser ut⏎som de er utsolgt.⏎Så dumt av meg!⏎Hvordan skal jeg nå⏎forsørge meg, hm?
+24|Velkommen! Velkommen!⏎⏎⏎Du er vel her for⏎DET DER, hm?⏎Ja, veldig bra.⏎Da trenger jeg⏎10 blå mynter⏎av deg.
+25|Samle 8 røde mynter⏎før tiden⏎renner ut!⏎⏎LYKKE TIL!⏎
+26|Jeg elsker solskinn,⏎men OI! Som det⏎blender!⏎Her, lille mann. Prøv⏎et par av mine egne⏎solbriller. Kule!
+27|Har du fått nok?
+28|Ja, he he...⏎Nå er du kjekk!⏎⏎Kom tilbake og snakk⏎med meg når du ikke⏎trenger dem lenger.⏎
+29|Stikk innom når det er⏎for lyst for deg,⏎ok, lille mann?
+30|Hei! Jeg tror du⏎trenger et par av⏎solbrillene mine...⏎Å, men...⏎På den andre siden er⏎du kanskje ikke klar.⏎Du må være litt⏎lenger her på⏎Isle Delfino.⏎Kom tilbake når du⏎tror du er klar⏎for et par. Ha det!
+31|Hei! Solbriller⏎er ikke nok for deg.⏎Nei da!⏎Du trenger også en⏎av de tropiske⏎skjortene mine. Vær så god!
+32|Oi, oi, oi!⏎⏎⏎Jeg har ikke sett noen⏎se så bra ut i klærne⏎mine på lenge!⏎Kom innom når du⏎vil levere dem⏎tilbake, ok?
+33|Er du ferdig nå?
+34|Rop på meg hvis du⏎vil låne noe⏎igjen, ok?
+35|Puh! Du reddet meg!⏎Tusen takk!
+36|Tusen takk, Mario!⏎Du reddet meg!
+37|Takk, Mario!
+38|Brrrrpth! Æsj!⏎Oi! Jeg trodde⏎det var ute med meg!⏎Hallo... Vent litt!⏎Det er deg! Hele dette⏎rotet er din skyld!
+39|Takk, vennen!
+40|Du har reddet meg.⏎Tusen takk, venn.
+41|Takk for hjelpen!
+42|Jippi!⏎Tusen takk!
+43|Ja, ja... Takk for⏎hjelpen, unge mann.
+44|Jiiihaa!⏎Takk!
+45|Pass deg for⏎griset!⏎Sprut på det!
+46|Trykk {L}⏎mens du⏎hopper for å⏎stampe i bakken!
+47|Pumpen⏎ser ikke ut⏎til å ha⏎noen effekt⏎når den beveger seg!
+48|Du må⏎finne en måte⏎å bekjempe⏎den på!
+49|Hvorfor ikke⏎prøve å dra⏎i den ved⏎å trykke {B}?
+50|Hopp for⏎å unngå⏎angrepene!⏎Bare tenk på⏎timingen...
+51|Det ser ut⏎til at du⏎ikke kan snu⏎den bare ved⏎å sprute!
+52|Nå har du⏎sjansen!⏎Angrip med⏎et stampe-⏎hopp!
+53|Overlat alt⏎til meg!⏎Jeg sier fra⏎hvis jeg ser⏎noe!
+54|En Bullet Bill⏎nærmer seg⏎bakfra!
+55|Du har⏎fått en⏎vannrakett!⏎Fort! Skyt⏎den mot Mecha-⏎Bowser!
+56|Fare!⏎Prøv å slukke⏎flammene⏎med vann!
+57|Hvis du spruter⏎vann på⏎den, deler den⏎seg!
+58|De deler seg⏎i mindre⏎deler!
+59|Nå er alle⏎ute etter⏎deg!⏎Se opp!

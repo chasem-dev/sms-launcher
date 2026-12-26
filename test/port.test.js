@@ -551,7 +551,7 @@ test('the game plays in English unless another language is chosen', t => {
   const root = gameWithLanguages(t, ANY);
   assert.equal(port.normalizeSettings({}).language, 'en');
   assert.equal(port.normalizeSettings({ language: 'klingon' }).language, 'en');
-  assert.deepEqual(port.LANGUAGES, ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt-br', 'sv']);
+  assert.deepEqual(port.LANGUAGES, ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt-br', 'sv', 'da', 'nb']);
   for (const code of port.LANGUAGES) {
     const settings = port.normalizeSettings({ language: code });
     assert.equal(settings.language, code);
@@ -608,7 +608,7 @@ test('a language plays only in a game that has it, and older games stay in Engli
   assert.equal(port.buildEnvironment(french, '/my/disc.iso', older).SMS_LANGUAGE, 'en');
   assert.equal(port.languagePackWanted(first, polish), false);                  // nothing to download for it
   assert.deepEqual(port.languageChoices(first).map(l => [l.code, l.available]),
-    [['en', true], ['fr', true], ['de', true], ['es', true], ['it', true], ['pl', false], ['pt-br', false], ['sv', false]]);
+    [['en', true], ['fr', true], ['de', true], ['es', true], ['it', true], ['pl', false], ['pt-br', false], ['sv', false], ['da', false], ['nb', false]]);
   assert.equal(port.languageAvailable(any, 'pt-br'), true);
   assert.equal(port.languageChoices(any).find(l => l.code === 'pt-br').note, port.LANGUAGE_PACKS['pt-br'].note);
   assert.ok(port.languageChoices(null).every(l => l.available));               // before setup: offer them all

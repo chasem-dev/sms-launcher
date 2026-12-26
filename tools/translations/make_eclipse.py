@@ -1,12 +1,13 @@
-"""Super Mario Eclipse's own pictures in Swedish; the ones it shares with
+"""Super Mario Eclipse's own pictures in the pack's language (make.LANG); the ones it shares with
 Super Mario Sunshine (same file, same picture) are the Sunshine pack's."""
 import os, sys, shutil, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
 import random
 import render as R, tex, make
-ECL = os.environ.get('ECLIPSE_PICTURES', 'eclipse-text/bti/')   # the Eclipse disc's pictures (eclipse/dump.py's zip, unpacked), to match
-OUT = 'out-eclipse'
+ECL = '/tmp/ecl/bti/'   # Allebale's dump (eclipse-text.zip): the English pictures, to match
+OUT = 'out-eclipse' if make.LANG == 'sv' else 'out-eclipse-' + make.LANG
+W = make.W
 
 def orig(p):
     sys.path.insert(0, '/tmp/hdx/tools')
@@ -21,8 +22,8 @@ def pause3():
     k = R.K
     im = Image.new('RGBA', (100 * k, 26 * k), (0, 0, 0, 0))
     st = dict(make.MENU_STYLE, r=1, shadow=(1, 2))
-    a = R.word('LÄMNA BANAN', (66, 14), 2, 11, MENU, **st, fit=True, margin=1, jitter=0.5)
-    b = R.word('STARTA OM', (66, 12), 2, 9, MENU, **st, fit=True, margin=1, jitter=0.5)
+    a = R.word(W['exit'], (66, 14), 2, 11, MENU, **st, fit=True, margin=1, jitter=0.5)
+    b = R.word(W['restart'], (66, 12), 2, 9, MENU, **st, fit=True, margin=1, jitter=0.5)
     im.alpha_composite(a, (33 * k, 0)); im.alpha_composite(b, (33 * k, 14 * k))
     icons(im, k)
     return im
@@ -61,20 +62,20 @@ def options():
     for (x, y) in [(36, 2), (74, 2), (32, 12), (80, 12), (36, 22), (74, 22)]:
         c = rnd.choice(cols); s = rnd.randint(5, 7) * k; x, y = x * k, y * k
         d.polygon([(x, y + s // 2), (x + s // 2, y), (x + s, y + s // 2), (x + s // 2, y + s)], fill=c + (255,), outline=(20, 20, 20, 255), width=k)
-    ny = R.word('NY', (36, 14), 2, 11, MENU, **dict(make.MENU_STYLE, r=1, shadow=(1, 2)), fit=True, margin=1)
+    ny = R.word(W['menu']['new'], (36, 14), 2, 11, MENU, **dict(make.MENU_STYLE, r=1, shadow=(1, 2)), fit=True, margin=1)
     im.alpha_composite(ny, (38 * k, 7 * k))
-    alt = R.word('ALTERNATIV', (112, 22), 3, 17, MENU, **make.MENU_STYLE, fit=True, margin=1)
+    alt = R.word(W['menu']['options'], (112, 22), 3, 17, MENU, **make.MENU_STYLE, fit=True, margin=1)
     im.alpha_composite(alt, (0, 27 * k))
     return im
 
 def banner():
     o, _ = orig('data/char_select.szs/timg/banner.bti')
     stops, t, b = R.profile(o)
-    return R.word('Välj spelare', o.size, t, b, stops, outline=(30, 10, 10), r=2.5, shadow=(2, 3), fit=True, margin=2)
+    return R.word(W['players'], o.size, t, b, stops, outline=(30, 10, 10), r=2.5, shadow=(2, 3), fit=True, margin=2)
 
 def pushstart(p):
     o, _ = orig(p); w, h = o.size
-    return R.word('TRYCK START', (w, h), 1, h - 3, [(255, 240, 60), (250, 225, 30)], outline=(0, 0, 0), r=0.01,
+    return R.word(W['press_start'], (w, h), 1, h - 3, [(255, 240, 60), (250, 225, 30)], outline=(0, 0, 0), r=0.01,
                   shadow=(0, 0), font=R.NUNITO % 700, jitter=0, fit=True, margin=0)
 
 NEW = [  # (file on the disc, picture, format, patch from x: None = whole)
@@ -84,11 +85,8 @@ NEW = [  # (file on the disc, picture, format, patch from x: None = whole)
     ('data/title.szs/timg/pushstart.bti', lambda: pushstart('data/title.szs/timg/pushstart.bti'), None),
     ('data/title.szs/timg/j_pushstart.bti', lambda: pushstart('data/title.szs/timg/j_pushstart.bti'), None),
 ]
-ECL_BANNERS = [('erto', 'ERTOKLIPPAN'), ('lacrima', 'HOTELL LACRIMA'), ('lancia', 'LANCIA FREDDA-TOPPARNA'),
-               ('lighthouse', 'FYRÖN'), ('lily', 'RÖDA LILJESTADEN'), ('mario_d', 'MARIOS DRÖM'),
-               ('monte_pit', 'PIANTAGROPEN'), ('peach_b', 'PEACHSTRANDEN'), ('spettro', 'SPETTRO KASINO'),
-               ('starglow', 'STJÄRNGLANSVÄGEN'), ('warship', 'KRIGSSKEPPSÖN'), ('waterpark', 'VATTENPARKEN'),
-               ('yoshi_v', 'YOSHIBYN')]
+ECL_BANNERS = [(n, W['ecl'][n]) for n in ('erto', 'lacrima', 'lancia', 'lighthouse', 'lily', 'mario_d', 'monte_pit',
+                                          'peach_b', 'spettro', 'starglow', 'warship', 'waterpark', 'yoshi_v')]
 for n, sv in ECL_BANNERS:
     p = 'data/select.szs/timg/sc_map_%s.bti' % n
     NEW.append((p, (lambda p, sv: lambda: make.banner(orig(p)[0], sv))(p, sv), None))

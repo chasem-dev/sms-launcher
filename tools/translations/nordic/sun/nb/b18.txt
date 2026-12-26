@@ -1,0 +1,60 @@
+1080|{close}Gjør noe nyttig!⏎Au!{speed:50} {speed:0}
+1081|Ordføreren ble⏎igjen et sted⏎der borte!
+1082|Jeg lurer bare på hvem⏎som sto bak alt⏎dette galskapet...
+1083|Jeg håper at alt⏎ordner seg...
+1084|Å nei!⏎Jeg var borte en⏎stund, og se nå...⏎Jeg tror ikke mine egne øyne!⏎Enda et fint rot!⏎Og det er skikkelig!⏎Noen av innbyggerne⏎sitter fast i den⏎brennende sørpa!⏎Og jeg hadde akkurat⏎evakuert alle⏎for en liten stund siden!⏎Hva i all verden⏎skjer? Jeg tror jeg⏎kanskje begynner å gråte.⏎Unnskyld at jeg plager⏎deg gang på gang,⏎men vær så snill...⏎Kan du ta deg⏎tid til å hjelpe oss⏎igjen?⏎Ti innbyggere sitter⏎fast i slimet.⏎Du må skynde deg!
+1085|Hva med de andre⏎Piantaene som er igjen⏎der ute...?
+1086|Hjelp vennene mine!
+1087|Barn har ikke⏎noen mynter...
+1088|Du må skynde deg!⏎Det haster!
+1089|Skynd deg! Skynd deg!
+1090|Fortere! Fortere!
+1091|Vennene mine er⏎i knipe!
+1092|For et rot...
+1093|Er dette rett tid å⏎vaske? For meg?
+1094|Hva med vennene mine⏎som fortsatt sitter fast⏎der ute?
+1095|Jeg tror noen av⏎kompisene mine fortsatt sitter⏎fast der ute et sted!
+1096|Vær så snill, hjelp kompisene mine!
+1097|Hva med⏎vennene mine som sitter fast⏎i sørpa...?
+1098|Skynd deg og hjelp⏎alle sammen!
+1099|Har alle det bra?
+1100|Noen av vennene mine⏎sitter fortsatt fast der⏎ute et sted...
+1101|Mammaaaaaaa!
+1102|Vennene mine!⏎De er i knipe!
+1103|I frukttreet...⏎Mynter?
+1104|Hva med vennene mine⏎som fortsatt er⏎der ute...?
+1105|Bestefaaaar!
+1106|Åååh, det er en⏎høy sopp!
+1107|Du må skynde deg!
+1108|Vennene mine er i⏎en sånn knipe!
+1109|Ti innbyggere sitter⏎fast i sørpa!⏎Hjelp dem, vær så snill!
+1110|Du er Pianta Villages⏎redningsmann!⏎Vi står i gjeld til deg!⏎Som belønning,⏎ta denne!
+1111|Vi kommer ikke til å glemme⏎gjelden vår til deg.⏎Antakelig...
+1112|Nå går vi!⏎Ordføreren venter!
+1113|Kom, vi går og⏎hilser på ordføreren!
+1114|Ordføreren venter!
+1115|Ikke kom for sent!⏎Ordføreren venter!
+1116|Mamma, det føles som⏎det snart er tid⏎for dunfestivalen!
+1117|Hvor er dunet?⏎Det myke dunet?
+1118|Jeg elsker å danse!
+1119|Jeg får ikke kjeft for⏎å være oppe sent⏎og øve til festivalen...
+1120|Jeg vil virkelig lære⏎dun-dun-dansen.⏎Ja! Dun!
+1121|Hvor, å hvor fløy⏎hun av gårde...?⏎⏎På en dunfjær⏎på den blå himmelen...
+1122|Mykt dun...⏎Dunete dun...
+1123|Mykt dun...⏎Dun di dun...
+1124|Ser du dette⏎kjempetreet her?⏎⏎Det har vokst her⏎siden lenge før noen⏎kan huske.
+1125|Pustete dun dun...⏎Pustete pustete dunete...
+1126|Alle er virkelig⏎oppspilte, ikke sant?
+1127|Alle er så himla⏎festlige. Jeg sier bah!⏎Men hva kan man gjøre?
+1128|Jeg er ikke det minste⏎glad. Nei, ikke⏎i det hele tatt. Ikke glad.
+1129|Hei, gutt.⏎⏎⏎Hele landsbyen⏎forbereder seg til den⏎årlige dunfestivalen.⏎Til og med vi gamlinger⏎blir oppspilte⏎før den. He he.⏎Å, og før jeg⏎glemmer det... Jeg... er⏎IKKE ordføreren.⏎Hvis du leter etter⏎ham, er han nok ved⏎den gule soppen.
+1130|Dunfestivalen er⏎snart her! Jeg er så⏎glad! Jippi!
+1131|Jeg skal utfordre den⏎Il Piantissimo⏎en dag. Å ja.
+1132|Dette er mellom meg⏎og deg, ok? Du⏎får ikke si noe...⏎Kjenner du ordførerens⏎kone? Hun har et⏎hemmelig pengegjemmested.⏎Men ikke gå opp⏎på ordførerens⏎gule sopp...⏎Og hvis du gjør det, ikke⏎sprut vann mot⏎månen.⏎Jeg vil ikke at de skal⏎vite at jeg sa noe!
+1133|Mamma! Begynner ikke⏎dunfestivalen⏎snart?
+1134|Lurer på om Yoshi⏎dukker opp?
+1135|Aaah! Så deilig.⏎Så herlig. Perfekt!⏎Dette er sssvalt!⏎Denne kilden treffer⏎alltid blink. Den er⏎så forfriskende.
+1136|Den kommer snart!⏎Jeg er så oppspilt!
+1137|Ja, det er det⏎bestefar liker...
+1138|{close}Festivalen er snart⏎her. Jippi!{speed:50} {speed:0}
+1139|Ikke vær så⏎avvisende! Jeg vil⏎også være med!

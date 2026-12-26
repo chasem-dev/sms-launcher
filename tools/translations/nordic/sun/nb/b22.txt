@@ -1,0 +1,60 @@
+1320|Vet du, dette var kanskje⏎ikke så god en⏎idé likevel...
+1321|Nå er alle bare⏎interessert i⏎berg-og-dal-banen!
+1322|Waaah! Jeg vedder på at⏎øynene snurrer rundt i⏎hodet på en!
+1323|Jeg tror du er for⏎ung for denne ennå.⏎Kom, nå går vi...
+1324|Uansett hvor mye jeg⏎ser på den, er det⏎ingenting galt.⏎Ingenting galt...
+1325|Velkommen til gjenåpningen⏎av⏎berg-og-dal-banen!⏎Vi har et spill der⏎man sprenger ballonger⏎med vannraketter!⏎Vil du prøve?{choice1:Ja}{choice2:Nei}
+1326|Pappa...⏎Er du redd?
+1327|Velkommen tilbake!
+1328|Du klarte det!!
+1329|Hvis du kan treffe alle⏎ballongene med⏎vannraketter⏎før berg-og-⏎dal-banen har kjørt tre⏎runder, vinner du!⏎Og da får du⏎en premie av oss!⏎Lykke til!
+1330|Og nå vil vi⏎åpne berg-og-⏎dal-banen igjen!
+1331|Jeg vil også kjøre⏎berg-og-dal-banen!
+1332|La la la! Lalalalala!⏎Jeg er Ducky fra⏎Buckies! Hi hi!⏎Berg-og-dal-banen er⏎nå morsomst av alt!
+1333|La di la! Da da!⏎Jeg er Plucky fra⏎Buckies! Ha ha!⏎Berg-og-dal-banen er⏎den beste av alle!
+1334|Wa di da! Wah!⏎Jeg er Lucky fra⏎Buckies! Wah ha!⏎Berg-og-dal-banen⏎rocker mest!
+1335|Tutti! Tutti!⏎Tuttelidu!⏎Bopp-di-bopp du!
+1336|Utrolig! For et⏎skue! Er dette et⏎nytt show hos oss?! ⏎Dere er fantastiske!⏎Den som ansatte dere⏎fortjener lønnsøkning!⏎Jeg elsker hvordan du spiller⏎den uredde helten, og⏎han er liksom...⏎en slem versjon av deg,⏎men dere ser⏎like ut og sånt!!⏎Som direktør for⏎denne parken vil jeg⏎sørge for at dere lykkes.⏎Så hva med at jeg⏎gir dere et⏎heltekjøretøy?⏎Følg meg!
+1337|Hæ?⏎Så du nettopp⏎noe?
+1338|Hvem i...?⏎Hvem var den fyren?
+1339|Enestående! ⏎Henrivende!⏎For en bragd!⏎Kanskje det gjør at⏎ryktet sprer seg og⏎lokker flere besøkende!
+1340|Hvem i...?⏎Hvem var den fyren?
+1341|Noe er muffens i⏎fraktområdet lengst⏎borte i havnen.⏎Man ser det ikke⏎helt herfra, men⏎jeg er sikker på det...
+1342|Se på det slimete⏎vannet! Det er ekkelt!⏎⏎Den vakre havnen vår⏎er ødelagt!!
+1343|{close}Vil du at jeg skal kaste⏎deg hele veien⏎over havnen?⏎Dessverre har jeg ikke⏎den slags⏎krefter ennå.{speed:50} {speed:0}
+1344|Det er storebroren min⏎der borte. Ser du ham?⏎⏎Han har øvd på⏎å kaste folk.⏎⏎Han har et stykke⏎igjen, men øvelse⏎gjør mester!
+1345|Hva i all verden⏎er dette for noe?⏎⏎Jeg får ikke engang⏎gjort jobben min!
+1346|Jeg vet at vi er midt⏎i en krise⏎og sånt, men...⏎Tror du at du⏎kan hjelpe til med å skrubbe⏎veggene også?⏎Når du har et⏎minutt til overs, altså.⏎Ingen hast.⏎
+1347|Griset kommer⏎ut av kassene⏎der borte.⏎Jeg er ikke sikker på at jeg⏎noen gang har sett noe så⏎ekkelt...
+1348|Jeg hørte at man kan⏎heve ubåten ved⏎å snurre den greia der...⏎Men hvordan i all verden⏎skal man⏎gjøre det?⏎Du vet vel ikke⏎tilfeldigvis det?
+1349|Hæ?! Tror du at⏎pila peker⏎den veien med vilje?⏎V-v-virkelig?
+1350|Vet du, det finnes⏎virkelig rare typer⏎der ute...⏎Å temme små Bloopers⏎er rart nok, men⏎å ri på dem?⏎Jeg sier deg, noen⏎er bare helt sprø!
+1351|Fyren på brygga?⏎Han er storpappaen⏎innen Blooper-surfing.⏎Det er ikke noe å⏎fnyse av, skal jeg⏎si deg!⏎Jeg? Nei, jeg rir⏎IKKE på Bloopers!⏎Nei takk!
+1352|{close}Vil du inn mot⏎stranden? Gjerne for⏎meg! Wooooooooo!!{speed:50} {speed:0}
+1353|Vet du, en dag...⏎⏎⏎Skal jeg kaste folk⏎rundt akkurat som⏎storebroren min! Bare vent!
+1354|Jeg er så himla glad⏎for at den store,⏎fæle Blooperen er borte!
+1355|Selv om den store⏎Blooperen er borte, er⏎vannet fortsatt et rot!
+1356|Hvor kommer griset⏎fra?
+1357|Jeg hørte at det er⏎Blooper-surfing⏎her i nærheten.⏎Vet du hvor?
+1358|Akkurat!⏎Jeg er storpappaen innen⏎Blooper-surfing!⏎Liker du å surfe?⏎Hopp opp på en Blooper og⏎gi det et forsøk!⏎Å, men én ting!⏎Storpappaen tar ikke noe⏎ansvar for ulykker.⏎Ta det rolig nå, kompis!
+1359|Dekket er selve⏎livet på et skip,⏎min landkrabbevenn!⏎Derfor polerer vi⏎det til det⏎skinner hver dag!
+1360|Hvis dekket er skittent,⏎kan en sjømann like gjerne⏎henge lua på knaggen!⏎Sånn er livet⏎for en sjømann,⏎min venn!⏎Og hallo, pass deg med⏎de skitne skoene!
+1361|Havnen er merkelig⏎stille i dag, hva?⏎⏎Jeg burde vel⏎sette pris på roen⏎og ensomheten...⏎Men ærlig talt⏎skulle jeg gjerne hatt⏎litt mer spenning.
+1362|Hallo! Dette er et⏎farlig sted å⏎klatre rundt på.⏎Og å henge i den⏎kroken? En ulykke⏎som venter på å skje!
+1363|{close}Oi! Du igjen!⏎⏎⏎Jeg tror jeg er klar til å⏎kaste deg over til⏎den andre siden. Kanskje...⏎Hur-ngaarrh!!{speed:50} {speed:0}
+1364|Storebroren min slår⏎hele tiden sin egen⏎rekord i lengde!⏎Han kaster folk⏎rundt som en galning!⏎Lengden varierer, men...⏎Han liker jo å gjøre det.
+1365|Urrrgh... Halsen⏎gjør så vondt. Jeg har⏎ikke lyst til å jobbe.
+1366|Den vakre havnen vår⏎er ren igjen! Å,⏎for en glad dag!⏎Likevel... har jeg en⏎rar følelse av⏎at noe skal skje...⏎Jeg er vel bare⏎en bekymret sjel!
+1367|Hvordan skulle noen⏎kunne klatre helt⏎dit opp!?
+1368|Ser du Shine⏎Sprite der oppe?⏎I buret?⏎Jeg fant den først!⏎Ganske kult, hva?⏎Wa ha ha ha ha!⏎Men hvordan i all verden⏎kommer jeg meg opp dit...?
+1369|Wow, du kom deg⏎helt hit!⏎Hei, forresten...⏎Har du snakket med⏎fyren på taket⏎der borte?
+1370|Hei, det er akkurat som⏎på film!⏎Kjenner du scenen?⏎Der noe står⏎på kumlokket, og⏎de ikke kan åpne det.
+1371|Jeg skal polere dette⏎dekket til sola⏎smiler tilbake!⏎Jeg er riktignok ikke helt der⏎ennå. Nei, ikke ennå.
+1372|Jeg skal polere til⏎jeg hører folks⏎sko knirke på det!⏎Hallo! Ikke gå der!
+1373|Oi, det ser ut som⏎det er bråk på gang!!
+1374|Nå er havet⏎helt skittent rundt⏎det tårnet!
+1375|{close}Vet du, forrige gang⏎fikk jeg deg nesten over!⏎Stol på meg denne gangen...⏎Hurngyarrr!{speed:50} {speed:0}
+1376|Jeg tror jeg skal begynne⏎å utfordre meg selv,⏎akkurat som storebroren min!
+1377|Vet du, jeg kan gi⏎en del ganske nyttig⏎info av og til.⏎Som den veggen⏎der borte? Den er... ehm,⏎glem det.
+1378|Jeg er så glad for at havet⏎ser rent ut⏎igjen!
+1379|Oi, så sterkt⏎sola skinner!

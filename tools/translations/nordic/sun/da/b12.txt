@@ -1,0 +1,60 @@
+720|Det var mærkeligt at⏎sidde fast i sjasket.⏎Det var ulækkert, men...⏎Jeg må indrømme, at⏎det var ret sødt.⏎Lidt ligesom slik...
+721|Det er din skyld, at⏎vores Shine Sprites tog af sted,⏎og himlen blev mørk!
+722|Sagde jeg det ikke⏎til dig...⏎INGEN GRATIS SMAGSPRØVER!!!
+723|At løbe rundt og⏎blive svedig⏎er dejligt, men...⏎Spis de her, så⏎bliver du lige så⏎svedig! Javel!
+724|Jeg hørte flere råb⏎om hjælp! Hvad er det,⏎der sker nu?
+725|Hva'? Hvad er det?⏎Endnu en hændelse?⏎Virkelig? For alvor?⏎Er kameraerne⏎der endnu? Hva'?⏎Uh, hvor spændende!
+726|Så det her er⏎den store Pianta!⏎Så... slående!⏎Hvor kom den⏎fra? Tal om⏎en dramatisk entré!
+727|Er det her⏎den store Pianta?⏎⏎Pyt! Hvad er det,⏎der er så stort ved den?⏎Det er bare... en sten.
+728|Så det er sandt... Vores⏎Shine Sprites har⏎virkelig forladt os...⏎Jeg tager det ret⏎hårdt, hvis jeg⏎skal være ærlig.⏎Hvis bare solen⏎kom tilbage og⏎gjorde os brune igen!
+729|Det er åbenbart sandt,⏎at Shine Sprites⏎er taget af sted...
+730|Av av av AV!⏎Ikke retfærdigt!⏎Helt uretfærdigt!⏎Man burde ikke⏎måtte bruge⏎sådan noget værktøj!
+731|Åh, jeg håber, at⏎der ikke sker vores⏎kære prinsesse noget...⏎Mester Mario!⏎Vær sød at hjælpe hende!
+732|Åh, Mario! Klarer⏎prinsessen den?
+733|Mario, klarer⏎prinsessen⏎den?
+734|Hvad kommer der⏎til at ske med⏎prinsessen, Mario?
+735|Prinsessen klarer⏎den vel,⏎ikke?
+736|Åh, Mario, klarer⏎prinsessen⏎den?
+737|Uha! Vandet trak sig⏎tilbage på et øjeblik!
+738|Siger du, at⏎oversvømmelsen gjorde⏎hele byen ren? Virkelig?⏎Er du helt⏎sikker på det?
+739|Wow! Det her sted er⏎helt rent! Alt er⏎så lyst og rent!
+740|Oversvømmelsen⏎forsvandt så hurtigt!⏎Har fiskene det godt?
+741|Det er virkelig⏎blevet meget lysere⏎her omkring...
+742|Durianerne er til⏎højre og kokosnødderne⏎til venstre.
+743|Det her vejr⏎føles vidunderligt!
+744|Det føles virkelig,⏎som om sollyset⏎er tilbage hos os!
+745|Kan det her være⏎slutningen på spillet?⏎⏎Jeg håber, der sker⏎noget mere!
+746|Byer er åbenbart⏎bare farlige...⏎Jeg foretrækker landet!
+747|Ja, jeg tager nok⏎snart tilbage til⏎Pianta Village.⏎Det er virkelig det⏎eneste sted for mig!
+748|Man ser ikke meget⏎graffiti her⏎længere...⏎Jeg kan vel tage⏎den her ned nu...
+749|Wow! Det her sted er⏎næsten lige så lyst, som⏎det plejede at være!⏎Nu er jeg klar til at⏎lade solen brænde mig⏎sprød igen.
+750|Jeg må sige, at du⏎også ser meget bedre ud⏎for tiden!
+751|Du burde besøge⏎mig på landet⏎en dag!
+752|Jeg tager så⏎mange svampe med, som⏎jeg kan!
+753|Uha, både er virkelig⏎praktiske, hva'?
+754|Vil du sejle ud⏎til den ø?⏎Er du sikker?⏎Okay, så!⏎Hop i og⏎hold dig for ørerne!
+755|Skal jeg sejle dig ud{choice1:Ja}{choice2:Nej}⏎til flyvepladsen?⏎Det koster kun 10 mønter...
+756|Til søs!⏎Tid til at⏎lægge fra og sejle!⏎Forvent ingen⏎sømandssange fra⏎denne kaptajn, kammerat!
+757|Måske næste gang!⏎Husk, at prisen⏎altid er 10 mønter!
+758|Jeg vil bare...⏎tilbage... til...⏎øen...
+759|Velkommen tilbage!⏎Vi er så glade for, at du⏎er uskadt, Mario!⏎Denne ferie har⏎været en hvirvelvind af⏎mærkelige hændelser, hva'?⏎Og nu sejler båden⏎ikke engang til hotellet!
+760|Denne ø ser ud til⏎at være ramt af⏎skæbnens ironi!⏎Åh ja, sandelig...
+761|Jeg så det med⏎egne øjne! Manden,⏎der tog⏎prinsessen, brugte⏎en pensel til at tegne⏎graffiti! Jeg så det!
+762|Jeg hørte, at det her⏎var en solrig ø,⏎men det er virkelig mørkt!⏎Er det, fordi de har⏎mistet deres såkaldte⏎"Shine Sprites"?
+763|Mario! Har du vænnet⏎dig til den FLUDD-⏎ting nu?⏎Du kan også skifte⏎den til svævetilstand⏎med X-knappen!
+764|For længe siden⏎boede der også Yoshier⏎på denne ø.
+765|Og gør væggene rene,⏎dovenlars!
+766|At løbe rundt og⏎blive svedig⏎er dejligt, men...⏎Spis de her, så⏎bliver du lige så⏎svedig! Javel!
+767|God frugt har brug for⏎solen for at leve...⏎I hvert fald vores.⏎Og med den fart⏎får vi måske aldrig⏎frugt igen.⏎Åh, hvor er alle⏎Shine Sprites⏎blevet af?!
+768|Hvornår får vi endnu⏎en skandaløs⏎hændelse?⏎Jeg keder mig sådan.⏎Der sker aldrig⏎noget sjovt her.
+769|Hvor er det mørkt!⏎Er det her dag?⏎⏎Byer er åbenbart⏎bare mørke hele⏎tiden, hva'?
+770|Hvor er nu den⏎store Shine?⏎⏎Guidebogen siger, at⏎den er som Isle Delfinos⏎lysende øje!
+771|Så du er sikkert⏎stadig indblandet⏎i lidt ballade...⏎Ikke? Som store⏎katastrofer og den slags?⏎Jep, jeg vidste det!
+772|Sludder!⏎Dine forfædre var⏎allesammen frisører!⏎Din løgner!
+773|Jeg lyver ikke!⏎Jeg har endda⏎set tegningerne!⏎Du hører bare ikke⏎efter, hvad jeg siger, din⏎syltede blæksprutte!
+774|Åh, jeg får den⏎fornemmelse igen.⏎Det her er ikke godt.⏎Er der sket noget⏎slemt igen?⏎Det føles sådan!⏎Mario, vær sød at tjekke⏎det for mig...
+775|Mester Mario! Har⏎De set⏎nyhedsmeddelelserne?⏎De kommer fra⏎Delfinos nød-⏎udsendelsessystem.⏎De fortæller,⏎hvad der sker⏎på øen!
+776|Shine-porten ligger⏎mod nord og fyrtårnet⏎mod øst.⏎Bådhuset ligger⏎mod vest, og⏎vi er i syd.⏎Tryk på⏎Z-knappen for at se⏎guidebogens kort!
+777|Hvad er det?⏎Vent lidt!⏎Jeg kan lugte det!⏎Der kommer til at⏎ske noget! Men hvor?!⏎Hvor er det?!
+778|Hvor er det mørkt!⏎Er det her dag?⏎Er alle byer mørke?
+779|Hvor er nu den⏎store Shine?⏎⏎Guidebogen siger, at⏎den er som Isle Delfinos⏎lysende øje!

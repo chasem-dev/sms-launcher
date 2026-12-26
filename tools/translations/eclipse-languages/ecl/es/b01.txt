@@ -1,0 +1,100 @@
+50|¡Ha huido al grafiti! ¡Rápido! ¡Échale agua!
+51|¡Eh! ¡Quizá deberías probar el Planeador aquí!
+52|El Turborreactor es mucho más rápido que antes... ¡Pulsa {R} para salir zumbando!
+53|Este camino es estrecho... pulsa {R} con suavidad para ir más despacio.
+54|Es un agujero enorme... ¡usa toda mi potencia para saltarlo!
+55|¡Bien hecho! ¡Ya conoces lo básico del Turborreactor!
+56|El Propulsor es ideal para ganar altura... ¡Pulsa {R} para salir disparado!
+57|Para ir más rápido hacia delante, ¡lánzate en plancha tras el cohete pulsando {B}!
+58|Para ir aún más rápido, ¡salta y lánzate justo antes del despegue para cambiar de dirección!
+59|...ALERTA D.E.B.S....Ciudad Delfino ha sido evacuada sin peligro tras el ataque sorpresa de Bowser. Los habitantes de Isla Delfino están siendo escoltados a lugares cercanos a la costa y a la base militar de la Isla del Buque. ¿Podrá Mario detener a Bowser y devolvernos el paraíso que teníamos?...
+60|...ALERTA D.E.B.S....Con el corazón en un puño, los habitantes de Isla Delfino esperan el resultado del combate entre Mario y Bowser. Al parecer, Bowser intenta impedir el nacimiento de nuestro Sol número 240...
+61|...ALERTA D.E.B.S....Tras la última ofensiva de Bowser, los habitantes de Isla Delfino han logrado usar el poder de los Soles para devolver a Ciudad Delfino todo su esplendor...
+62|...ALERTA D.E.B.S....Al parecer, Mario y su pandilla se preparan para volver al Reino Champiñón. ¡Les deseamos un buen viaje y los recibiremos de nuevo con los brazos abiertos!...
+63|...ALERTA D.E.B.S....A todos los que habéis apoyado a Super Mario Eclipse en lo bueno y en lo malo: ¡gracias para siempre! ¡Seguiremos ofreciendo grandes experiencias a gente como vosotros durante muchos años!...
+64|¡¡Oh!! ¡Mamma-fia!
+65|Sabotaje en la suite
+66|Safari Booty Scooting
+67|Extravagancia de lanzar pelotas
+68|El secreto del conducto de ventilación
+69|Escultores de sandías
+70|¡Mario Oscuro anda desatado!
+71|¡Hora de las pizzas!
+72|El monstruo misterioso de la fosa
+73|¡Lanza, lanza, vuela!
+74|La invasión de los Cheep-Cheep
+75|Limpieza de hogueras
+76|Demolición en las setas
+77|{left2}{left2}INDETERMINADO{right2}{right2}
+78|Parkour de paraguas
+79|¡Patea y corre!
+80|Aviones y trenes
+81|¡Revienta globos, banzai!
+82|Anillos arcoíris rodantes
+83|La escapada del ascensor etéreo
+84|Mario, el maestro lunar
+85|Vencer a los sopladores
+86|La larga subida helada
+87|Monedas Rojas en los glaciares
+88|El secreto de la cueva de hielo
+89|Líos de boquillas
+90|El enigma de las plataformas peculiares
+91|Jungla geométrica
+92|Memphismanía
+93|¡Combate ardiente contra Floro de Fuego!
+94|¡Montones de almejas!
+95|Las Monedas Rojas de los Yoshis
+96|El secreto de la chimenea atascada
+97|Las acrobacias callejeras de La Nokissia
+98|Monedas Rojas entre lirios rojos
+99|Lo que el viento se llevó
+100|El secreto del ascensor
+101|Limpieza de la bodega
+102|Pruebas veloces
+103|La carrera turbo
+104|El secreto del contenedor
+105|Castillo de naipes
+106|¡Jaque mate!
+107|Fiesta del Jenga
+108|El secreto de la torre encantada
+109|Jardines del castillo
+110|Jardines del castillo (noche)
+111|Castillo, planta 1
+112|Castillo, planta 2
+113|Sótano del castillo
+114|Click Clock Wood
+115|Monte Bianco beta
+116|Acuario secreto
+117|Fuerte de batalla
+118|Islas Sunshine
+119|Puerto Espresso beta
+120|Monte Bianco E3
+121|Dolpic Town E3
+122|Dolpic Town Spaceworld
+123|Super Monkey Ball
+124|El secreto de la concha beta
+125|Isla del Huevo de Pascua
+126|Monte Bianco Spaceworld
+127|Super Galaxy
+128|Windfall Island
+129|Antigua Isla del Faro
+130|Bollente Crypt
+131|Arido Trail
+132|Arcobaleno Cove
+133|Sonnolento Grove
+134|Rugivosa Marsh
+135|Giovane Creek
+136|Marea Reef
+137|Estación Espresso
+138|Delfino Express
+139|Las pruebas del templo
+140|El camarote del capitán
+141|Picos Lancia Fredda v1
+142|Aldea Yoshi beta
+143|Ciudad Delfino beta
+144|False Block Nexus
+145|La flotilla de islas flotantes
+146|Isla Medusa
+147|Parque acuático
+148|Circuito de nenúfares
+149|N. Sanity Jungle

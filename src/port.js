@@ -376,12 +376,16 @@ function languagePacksSupported(root) { return Boolean(gameLanguagePacks(root));
 
 // The catalog's pack for `code`: a language, or "<language>-eclipse", the pack a
 // language has of its own for Super Mario Eclipse (its entry's "eclipse": a
-// translation of Eclipse's text, built from the player's Eclipse disc).
+// translation of Eclipse's text, built from the player's Eclipse disc). A language
+// whose Sunshine pack is a download lends the Eclipse build that pack (sunshineUrl,
+// sunshineMd5) for the lines and pictures the two games share.
 function languagePack(code) {
   if (LANGUAGE_PACKS[code]) return LANGUAGE_PACKS[code];
   const base = /^(.+)-eclipse$/.exec(code || '');
   const lang = base && LANGUAGE_PACKS[base[1]];
-  return lang?.eclipse ? { ...lang.eclipse, name: lang.name, english: lang.english, forEclipse: true } : null;
+  if (!lang?.eclipse) return null;
+  return { ...lang.eclipse, name: lang.name, english: lang.english, forEclipse: true,
+    ...(lang.url ? { sunshineUrl: lang.url, sunshineMd5: lang.md5 } : {}) };
 }
 
 // Whether the game in `root` can play `code`'s pack (only a game that plays any
@@ -780,12 +784,14 @@ function commandFor(root, action, args = [], platform = process.platform, enviro
   const installLanguage = launcherScript('install-language.py');
   const resumeDownloads = launcherScript('resume_downloads.py');
   // a language pack: [code, name, url, md5, size] from the catalog, or [code, name, --build, folder, md5, disc]
+  // (and the Sunshine pack's url and md5 for an Eclipse pack that takes lines from it)
   const pack = action === 'language' ? languagePack(args[0]) : null;
   if (action === 'language' && !pack) throw new Error(`There is no language pack "${args[0]}".`);
   // a translation the launcher carries is built from the disc (args[1]) instead
   if (pack?.build && !args[1]) throw new Error(`The ${pack.english} language is built from your disc, and no disc is set.`);
   const packArgs = !pack ? []
-    : pack.build ? [args[0], pack.name, '--build', launcherScript(pack.build), pack.md5, args[1]]
+    : pack.build ? [args[0], pack.name, '--build', launcherScript(pack.build), pack.md5, args[1],
+      ...(pack.sunshineUrl ? [pack.sunshineUrl, pack.sunshineMd5] : [])]
       : [args[0], pack.name, pack.url, pack.md5, String(pack.size)];
   if (platform !== 'win32') {
     const file = ['python', 'textures', 'texture-extras', 'eclipse-maps', 'eclipse-textures', 'language', 'cutscenes'].includes(action) ? 'python3' : path.join(root, `${action}.sh`);

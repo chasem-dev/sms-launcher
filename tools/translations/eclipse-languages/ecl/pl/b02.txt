@@ -1,0 +1,100 @@
+150|Vaporwave beta
+151|Nowy plac
+152|Memphis beta
+153|Kłopoty z wymianą
+154|Wspinaczka na szczyt Erto
+155|Czerwone monety w centrum
+156|Między młotem a kowadłem
+157|Tajemnica szopy
+158|Erupcja Erto
+159|Maziowa wędrówka Mario Cienia
+160|Berek na szczytach
+161|Burzliwa nawałnica
+162|Blask na szczycie latarni
+163|Czerwone monety lśniące w słońcu
+164|Tajemnica piwnicy
+165|Minigolf przy latarni
+166|Samotny sprint Il Piantissimo
+167|Mario Cień przy latarni
+168|Przybrzeżny tor Blooperów
+169|Chaos na polu minowym
+170|Dostawa kul armatnich
+171|Na szczycie okrętu
+172|Czerwone monety wysp-wież
+173|Tajemnica biologii (pod)morskiej
+174|Desant na akwarium
+175|Mario Cień w dokach
+176|Zamknięty wśród kluczy
+177|SKAŁA ERTO
+178|WYSPA LATARNI
+179|WYSPA OKRĘTU
+180|HOTEL LACRIMA
+181|JAMA PIANT
+182|KRĄŻOWNIK DAISY
+183|SEN MARIO
+184|SZCZYTY LANCIA FREDDA
+185|VAPORWAVE
+186|WIOSKA YOSHI
+187|NIEUŻYWANE
+188|MIASTO CZERWONYCH LILII
+189|PLAŻA PEACH
+190|KASYNO SPETTRO
+191|ZAMEK PEACH
+192|WYSPA DELFINO
+193|TRENING
+194|Witaj na Wyspie Delfino!⏎⏎Podejdź tu po darmowe porady podróżnicze! Jeśli skoczysz zaraz po wylądowaniu z uderzenia w ziemię... ...wzbijesz się bardzo wysoko! Dobrej podróży, kolego!
+195|Co się dzieje?⏎⏎⏎Czy nie biegałeś tu przed chwilą z wielkim pędzlem? A teraz masz ze sobą to ciężkie urządzenie... Dziwne...{color:2}{color:0}{color:0}{color:2}{color:0}
+196|Potrzebujesz czegoś, żartownisiu?
+197|Cześć, staruszku. Kim jesteś?⏎⏎Co to za dziwny pistolet na wodę? Hi hi!
+198|{close}Ty! To ty zapaćkałeś całe miasto! Innych może oszukałeś, ale mnie nie nabierzesz! Wynocha i posprzątaj ten bałagan, łobuzie!{speed:50} {speed:0}
+199|Hej, żartownisiu...⏎⏎⏎Pożyczysz mi tę swoją szaloną sikawkę?
+200|Hej, skoczku! Wyglądasz zabawnie! ...Ale też trochę fajnie.
+201|To ty jesteś tym nowym, o którym słyszałem?
+202|Nie sądzę, żeby ta stara świątynia długo jeszcze wytrzymała. Co roku lawa powoli zjada żwirową ścieżkę. Jedna siła natury mogłaby wszystko zmieść. Chyba nie myślisz, że to stanie się wkrótce?
+203|Wracasz na Plac Delfino?
+204|Błyski naprawdę umocniły swoją starą świątynię! To miejsce wytrzymałoby teraz każdy atak, he he.
+205|Naprawdę poruszyłeś nasze serca. Jesteśmy twoimi dłużnikami! Widziałeś {color:4}Bramę Błysku{color:0}?⏎⏎Ten legendarny blask widziano tylko raz w historii! Tak Błyski dziękują ci za harmonię na wyspie. A my śpiewamy razem z nimi! Jesteś w naszych życzeniach.
+206|Lubię spacerujące Stu tak jak każda Pianta... ...ale wszystkie Błyski już wróciły. Czy Stu nie mogą po prostu iść do domu?
+207|A błotne łodzie wciąż pływają! Wahaha!!
+208|Teraz, gdy wszystkie Błyski wróciły, czas na świętowanie! Urządzimy wielki festiwal, by powitać je w domu.
+209|Dzień dobry, podróżniku! To jest {color:4}Świątynia Ognia{color:0}.⏎⏎Błyski rodzą się w sadzawce lawy tu, pod szczytem wulkanu. Gdy słońce świeci przez otwór w ołtarzu... ...a wyspa jest w równowadze i w pokoju... ...z bulgoczącego żaru wznosi się nowo narodzony Błysk! Do tej pory naliczyliśmy {color:5}239{color:0} Błysków.⏎⏎Następny powinien przyjść lada dzień.⏎⏎Ale z wyspą w takim stanie i bez Błysków? To może być koniec Świątyni Ognia...
+210|Dlaczego to zawsze są spacerujące Stu??⏎⏎Najpierw najechały miasta, a teraz świątynię? Skąd one się wszystkie biorą??
+211|Wierz lub nie, te błotne łodzie wytrzymują nawet lawę! Nie znoszą tylko dotknięcia żadnej ściany...⏎⏎Ale hej! Odporne na lawę! To chyba coś znaczy?
+212|Gdy praca jest skończona, oddajemy cześć przy ołtarzu. Taki jest zwyczaj, by pokazać Błyskom, jak bardzo nam na nich zależy! Ale chyba ostatnio nie czuły się zbyt docenione...
+213|Och. Mamusiu! Jeszcze tylko jedna gałka!
+214|Dość tego, dzieci, na dziś zjedliście już dość lodów.
+215|Mamusiu? Jest tak gorąco... A ja nawet nie umiem pływać!
+216|Hurra! Koniec sprzedawania okularów i swetrów turystom! Teraz żyję pełnią życia!
+217|Uff! Naprawdę zrobiło się jaśniej i cieplej, prawda?
+218|Dwoje dzieci ciągle tu przychodzi!
+219|Może gałkę? Wyglądasz, jakbyś też potrzebował przerwy!
+220|Ten posiłek dobrze mi zrobił! Idę po dokładkę! Och, hmm...⏎⏎⏎Cóż, przecieki w rurach ładowni załatam jutro.
+221|Krążownik Daisy
+222|6 Błysków, 13 niebieskich
+223|Witamy na pokładzie, proszę pana!⏎⏎Krążownik może i odpłynął od brzegu, ale potrzebujemy więcej mocy. Ze {color:4}100 Błyskami{color:0} komputery znów zadziałają. To powinno też uruchomić stary automat do gier. Ze {color:4}120{color:0} popłyniemy do dalekiej lodowej krainy czarów! {color:4}140{color:0} zabierze nas do miasta na wysokiej skalnej iglicy. Jeśli zdobędziesz {color:4}160{color:0}, otworzy się plaża, którą wynajmuje księżniczka! A ze {color:4}180{color:0} odwiedzisz tropikalny dom Yoshi z Delfino! Twój trud nie pójdzie na marne, proszę pana.⏎⏎Dzięki mocy Błysków popłyniemy dalej w morze! Pomóż nam sprawić, by ten rejs był niezapomniany!
+224|Przeklęty stary grat! Nie mogę zmusić tego urządzenia do działania...
+225|W takiej podróży trzeba uważać. Jeśli ktoś wypadnie za burtę, musimy go uratować!
+226|Tajemnica samolotu Peach
+227|W tym tempie nigdy nie wrócę do domu...⏎⏎Nie możesz nic zrobić? Proszę, pomóż nam!
+228|Och, proszę pana, już nas pan opuszcza?⏎⏎Zastanów się! Zostań z nami jeszcze trochę.
+229|Dziś przybyło tu bardzo niezwykłe jajo. Do kogo może należeć...? Ach! Czy to twoje, kolego?
+230|Baw się dobrze w kasynie. Boy cię wpuści.
+231|Ach! Tędy proszę!
+232|Dzięki naszemu koledze nasz hotel znów jest przytulny i szanowany!
+233|Och, proszę pana! Trochę za wcześnie na wyjście, prawda?
+234|Och, cześć! Czy nie przechodziłeś tu przed chwilą?
+235|Cóż, drogi panie! Wszystkiego dobrego!
+236|Psst! Kolego! Pomożesz mi sprzątać? Nie?
+237|No proszę! Przecież to ty! Ćwiczyłeś skok? Pamiętaj, że możesz skoczyć po uderzeniu w ziemię, by wzbić się wyżej!
+238|Słuchaj! Widziałeś statek wycieczkowy tuż przy brzegu? Jeśli szukasz księżniczki, już tam popłynęła. Może wszyscy powinniśmy się tam wybrać na przejażdżkę?
+239|Wow! Widziałeś ten wielki statek?
+240|Tak się cieszę, że Peach znów jest bezpieczna!
+241|Więc...⏎⏎⏎Świątyni Ognia już nie ma. Nie mogę już wypatrywać nowych Błysków. Doceniam całą twoją pracę przy odzyskaniu pozostałych... ...ale nie jestem pewien, czy w końcu to cokolwiek zmieni. Przy zniszczonej świątyni nowo narodzone Błyski mogą zniknąć. Za wcześnie, by powiedzieć.
+242|Kto by pomyślał, że to cały czas był Bowser?
+243|Naprawdę świetnie już się orientujesz na wyspie!
+244|Ciekawe, jakie jeszcze tajemnice są do odkrycia?
+245|No cóż... dobrze się bawiłeś?⏎⏎Ja jestem wykończona!⏎⏎Gdy będziesz gotowy, idź na lotnisko.⏎⏎Tam czeka nasz samolot. Czas wreszcie wracać do domu!
+246|Do domu! Do domu!
+247|To wszystko dzięki tobie! Przepraszam za wszystkie kłopoty, które ci sprawiliśmy.
+248|Nawet ja nabieram ochoty na zabawę, gdy Błyski wychodzą się bawić!
+249|Co za piękny blask!

@@ -1,0 +1,100 @@
+450|Ni hablar, los Stus tienen a este tipo en el bolsillo. ¡Subo a 300!
+451|¡Este tipo nos está barriendo!⏎⏎¿Y si lo dejamos en paz?
+452|...⏎⏎⏎¡Bah! ¡Aquí la última palabra la tengo yo!⏎⏎¡Prepárate para enfrentarte a nuestros mejores luchadores, el Sindicato Stu!
+453|¡Lo ha conseguido! ¡Todos nuestros Stus entrenados están fuera de combate!
+454|Yo no entro el siguiente. ¡Déjalo pasar, jefe!
+455|¡Me gusta tu estilo, pequeñajo! ¡Tienes agallas!
+456|...argh. Sé cuándo me han vencido.⏎⏎Como quieras. Me has sorprendido, pequeñajo.⏎⏎Te dejaremos explorar el hotel como quieras. Este Sol era para el campeón de la arena. Supongo que ahora eres tú.
+457|Toma esto... a partir de ahora te conocemos.
+458|...Reconozco que se puede aprender algo de ti.
+459|Así que te crees listo, ¿eh? ¿Te crees más duro que nosotros?
+460|Deberíamos partirle la cara. ¡Este hotel es nuestro!
+461|¿Qué dices, gran jefe? ¿Le enseñamos a este tipo cómo funcionan las cosas?
+462|El Hotel Lacrima nos pertenece a nosotros, la mafia.⏎⏎¡Más te vale recordarlo, chaval!⏎⏎Conozco a los de tu clase. Un codicioso cazador de Monedas Azules. Aquí controlamos la economía, ¿entendido? Si te crees tan duro, ¿por qué no pruebas esto? ¡Chicos, sacad al Escuadrón Stu!
+463|¡¡Ha derrotado a los Stus!!
+464|Puede que este tipo sea duro de verdad. ¡Hay que ponerse serios!
+465|Espera, quiero ver cómo acaba esto.
+466|¡Ja! ¿Crees que eso fue difícil? ¡No has visto nada todavía! ¡El Senado Stu te enseñará a no meterte con la mafia forestana!
+467|¿Quién era ese tipo de antes?
+468|¿El gran jefe ha invitado también a este tipo?
+469|¡Madre mía! ¡Creía que estaba muy bien escondido aquí abajo!
+470|12
+471|13
+472|Me estoy hartando de tantos reclutas nuevos...
+473|No pensarás chivarte de nosotros...
+474|¡Parece que nuestro campeón tiene competencia de verdad, je!
+475|¡Quizá debería apostar también por este combate, wa-jaja!
+476|¿Qué era ese pincel enorme que llevaba?⏎⏎¿Cuánto valdrá?
+477|Hay un {color:4}Sol{color:0} encerrado en mi habitación.⏎⏎¿Oyes cómo brilla?⏎⏎El personal sigue sin encontrar una llave de repuesto.⏎⏎Les he oído hablar de echar la puerta abajo.
+478|...Y luego iremos al salón recreativo...⏎⏎...y luego escucharemos al pianista...⏎⏎...¡y luego veremos unas pelis! Y luego...
+479|El jefe de cocina está tan gruñón como siempre. Pero al menos el otro tipo ha dejado de presionarnos tanto. ¡Así que creo que ya puedo acabar mi turno!⏎⏎Solo me pregunto por qué el Pequeñajo sigue gritando ahí. ¿Qué demonios intenta cocinar?
+480|¡¡Aaaaargh!! Este plato se está quemando... ¡No tengo el ingrediente adecuado para terminar la comida! Si tuviera algo {color:2}picante{color:0}...
+481|¡Bah! ¡Ahora tengo que empezar el siguiente! ¿¿Dónde está mi personal??
+482|¿Has visto alguna vez un sitio tan bonito?⏎⏎¡Ojalá pudiera traer a mi mujer y a mis hijos y vivir aquí para siempre!
+483|No preguntes.
+484|Hay un {color:4}Sol{color:0} encerrado en mi habitación.⏎⏎¿Oyes cómo brilla?⏎⏎Perdí la llave y el personal no encuentra ninguna de repuesto. ¿Quizá puedas entrar por la escalera de incendios de atrás?
+485|Por ese conducto sale una corriente de aire muy rara. Casi oigo música a través de él...!⏎⏎No, no es el piano de abajo. Suena como... {color:5}a cappella{color:0}.
+486|¿No tienes nada mejor que hacer?
+487|¡Mi mejor amiga y yo estamos recorriendo la isla juntas! Llegará pronto y vamos a estar de fiesta aquí toda la noche. ¡La vida loca! ¡Yuju!
+488|¡¡Wahoooo!! ¡Tantos juegos buenos, no me decido! Me encantaría probar el del rincón.⏎⏎Pero parece que ahora está averiado.
+489|¡Bienvenido al Hotel Lacrima! Esperamos que disfrute. ¡Solo le pedimos que se porte bien! Por favor. De verdad. Hay ojos vigilándole.⏎⏎¿Qué?⏎⏎⏎No haga caso del bloque de hielo con la {color:3}Moneda Azul{color:0}.⏎⏎Los envían a todas las recepciones de la isla. Seguro que vio uno en el aeropuerto. No me pregunte por qué.
+490|Todo es realmente divino. No puedo imaginar una velada más romántica.
+491|Suspiro...⏎⏎⏎Las notas relajantes de un piano potente siempre me transportan. Días de amor joven y corazones apasionados. Pude haber sido suya. A veces me pregunto por qué me fui...? Y aun así aquí estoy otra vez, tocando por lo que fue. Tanta añoranza... Siento que vuelvo a estar con él.
+492|¡Me alegro de que te guste todo hasta ahora! Ahorré mucho tiempo para este viaje.
+493|Si sabes lo que te conviene, te largas.
+494|Creo que mi comida está... un poco cruda, je, je. ¿Se lo puedes decir al cocinero?⏎⏎Parecía algo estresado, ahora que lo pienso.
+495|¡Menudo lío!⏎⏎⏎Nadie ha venido a trabajar porque todos están hartos del cocinero. El Pequeñajo de ahí no hace más que ladrar órdenes. ¿Quizá le presiona el nuevo? Quién sabe. ¡Pero todo es "date prisa" por aquí y "date prisa" por allá! Si no deja de agobiarnos... ¡Me "daré prisa" en echar a ese cocinero enano de su gran cocina!
+496|Escucha cómo toca...⏎⏎Solitario, ¿verdad?⏎⏎⏎Sé que podría ser un buen compañero para ella.⏎⏎Pero nunca parece tener tiempo.⏎⏎Solo quiero verla sonreír.
+497|Los hombres de negro intentan detenerme, ¡pero yo no temo a nadie! ...Aun así, más vale prevenir que curar.⏎⏎Tengo un reto para ti, pero tendrás que esperar. ¡Vuelve cuando esos matones se hayan calmado y jugaremos!
+498|Ninguno de los chicos está aquí ahora.⏎⏎Ni póquer, ni billar... ¡Qué desperdicio! Largo, no estoy de humor.
+499|¡Bah! ¡Ahora tengo que empezar el siguiente! ¿Y por qué mi personal sigue desaparecido? ¡¡Necesito ayuda!!
+500|¿Cuánto crees que vale esa lámpara de araña de cristal?
+501|No sabía que ella no ve pelis de miedo, ¿vale? Pensé que podía ayudarla a endurecerse un poco, ¿entiendes? Me pasé, y ahora lo estoy pagando.
+502|Hay un {color:4}Sol{color:0} encerrado en mi habitación.⏎⏎¿Oyes cómo brilla?⏎⏎El personal sigue sin encontrar una llave de repuesto.⏎⏎Les he oído hablar de echar la puerta abajo. Creo que esta noche acamparé fuera.
+503|¡Qué irresponsabilidad!⏎⏎¡Alguien debería arreglarlo antes de que se cuele algún torpe!⏎Oh, no me mires así.
+504|¡Madera de verdad! ¡No es aglomerado! ¿Cuánto darán por esto en internet?
+505|¡Ya he deshecho las maletas!⏎⏎⏎La espera me mata. ¿Cuándo llegará?
+506|¡Bienvenido al Hotel Lacrima! Esperamos que disfrute. Las recientes quejas por aura negativa ya se han atendido. ¡El ambiente es mucho más alegre y acogedor! ¿Qué?⏎⏎⏎No haga caso del bloque de hielo con la {color:3}Moneda Azul{color:0}.⏎⏎Los envían a todas las recepciones de la isla. Seguro que vio uno en el aeropuerto. No me pregunte por qué.
+507|Ojalá entendiera que solo quiero estar con él.
+508|El chico del sofá parece interesado en mí. ¿Me atrevo otra vez?⏎⏎No soportaría perder otro amor. ¿Vale la pena intentarlo? Suspiro...⏎⏎⏎Seguid sonando, ochenta y ocho teclas.
+509|¡Eh, señor! ¿Quieres probar mi reto de lanzar pelotas? Metí {color:4}4{color:0} en la canasta en un minuto.⏎⏎Si metes {color:4}5{color:0} o más, ¡te doy un trofeo! ¡Venga, lanza!
+510|¡Eh! ¡Has ganado! Muy bien, señor.
+511|Bah. ¡Más suerte la próxima vez, jaja!
+512|Supongo que tengo que practicar más.
+513|...Y luego iremos al salón recreativo...⏎⏎...y luego escucharemos al pianista...⏎⏎...¡y luego veremos unas pelis! Y luego...
+514|Bueno, supongo que puedes pasar.
+515|Mi pedido tarda mucho. ¿Ha pasado algo? Espero que no se haya incendiado nada...
+516|¿He visto pasar una {color:3}sombra{color:0} por aquí? ¡Ha desaparecido en el suelo! ¿Adónde ha ido?
+517|Me estaba mirando hace un minuto.⏎⏎Creo que le da miedo arriesgarse.⏎⏎¿Le habrán hecho daño antes? ¿Habrá hecho daño a alguien? No pensaba acabar en medio de un culebrón...
+518|...¿No sabrás jugar al blackjack, por casualidad?
+519|...Todo el mundo quiere pizza, ¿no?
+520|¿Huele a pizza?
+521|¡¡Wahoooo!! ¡Tantos juegos buenos, no me decido! El del rincón tiene buena pinta, si me preguntas. ¡Parece que podría {color:5}absorberte{color:0}!
+522|¡Eh, tú! Este cocinero lamentable no sirve. ¡Así que he decidido vender pizzas!⏎⏎Las vas a repartir todas, ¿entendido? Cuanto más rápido entregues cada pizza, mejor propina. ¡No te entretengas, amigo! ¡Estoy mirando el reloj!
+523|Tienes {color:2}2:30{color:0} para repartirlo todo. ¡Date prisa, date prisa!
+524|...¿Puedes dejar el piano en paz, por favor?
+525|¿Lo has repartido todo? ¡Enséñame la pasta!
+526|Sííí, así me gusta.⏎⏎¿Qué?⏎⏎⏎No, esto son las ganancias de la mafi- eh, digo, del hotel esta noche. ¿Cómo que "creías que las propinas eran tuyas"? Esto es lo que has ganado de verdad...
+527|¿Qué? ¡Desagradecido! ¿Querías más que eso? ...Vale, como quieras. Supongo que te puedo dar esta pequeña bonificación.
+528|Largo de aquí, no pagamos indemnizaciones a voluntarios.
+529|Oh, yo contaba con una pizza caliente también...
+530|¡Eeeh, la pizza está calentita! ¡Qué noche!
+531|Bueno, al menos el resto de la noche ha ido bien.
+532|Ha sido una cita perfecta.
+533|Oh, no... Primero mi pimiento no estaba hecho... ...y ahora mi pizza está fría. Creo que me voy.
+534|¡No hay nada como una pizza caliente cuando apetece, así es!
+535|Oh... Esperaba que una pizza recién hecha la animara. Ahora no sé qué hacer...
+536|¡Perfecto! ¡Le encanta la pizza caliente!⏎⏎Ahora verá que lo siento de verdad. ¡Gracias!
+537|¡Pero bueno! Es la última vez que pido pizza en este hotel. ¿Temperatura ambiente? No, gracias.
+538|Ahh... gracias. ¡Me moría de hambre!
+539|Quería sorprender a mi amigo con una buena pizza. Pero está fría... Tendremos que picar palomitas.
+540|¡Oh, bellissimo! ¡Mi amigo acaba de llegar y tenemos pizza! ¡Va a ser genial! Mil gracias.
+541|¡Eh! ¿Qué es esto? ¡Mi pizza está fría!
+542|¡Eh, hala, pizza! ¡Es la mejor noche de mi vida!
+543|38
+544|39
+545|No sabía que aquí vendíamos pizza...
+546|40
+547|41
+548|42
+549|43

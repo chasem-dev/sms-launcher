@@ -20,6 +20,7 @@ folder), so a changed translation is built again.
 """
 import hashlib
 import json
+import re
 import os
 import shutil
 import sys
@@ -401,7 +402,7 @@ def svtx_bti(old, data):
     return bytes(head) + data[9:]
 
 
-def build_disc_text(code, folder, disc, out):
+def build_disc_text(code, folder, disc, out, sunshine=None):
     """A translation of a disc the kit doesn't know (Super Mario Eclipse): text.po's
     places are the disc's own (data/scene/x.szs/map/message.bmg:3). The text goes in
     as files inside their archives (the port replaces them as it loads); an archive
@@ -410,11 +411,57 @@ def build_disc_text(code, folder, disc, out):
     import make_translation_pack as T
     from make_language_packs import Disc, Rarc, yaz0_decode, yaz0_store
     from make_translation_kit import messages, tag_text
+    import extra_letters
+    # lines and pictures Eclipse shares with Sunshine, taken from that language's Sunshine pack
+    # (sunshine.json: each line's place in the pack, the pictures to take; the pack's folder)
+    shared = {'lines': {}, 'pictures': []}
+    if sunshine and os.path.exists(os.path.join(folder, 'sunshine.json')):
+        with open(os.path.join(folder, 'sunshine.json'), encoding='utf-8') as f:
+            shared = json.load(f)
+    pack_cache = {}
+
+    def pack_file(rel):
+        """A file of the Sunshine pack: loose, or a member of an archive it has whole."""
+        p = os.path.join(sunshine, rel)
+        if os.path.isfile(p):
+            with open(p, 'rb') as f:
+                return f.read()
+        arc, sep, member = rel.partition('.szs/')
+        if not sep:
+            return None
+        arc = os.path.join(sunshine, arc + '.szs')
+        if not os.path.isfile(arc):
+            return None
+        if arc not in pack_cache:
+            with open(arc, 'rb') as f:
+                pack_cache[arc] = Rarc(yaz0_decode(f.read()))
+        a = pack_cache[arc]
+        return a.get('/' + member) if a.has('/' + member) else None
+    pack_texts = {}
+
+    def pack_line(where):
+        rel, _, i = where.rpartition(':')
+        if rel not in pack_texts:
+            data = pack_file(rel)
+            pack_texts[rel] = {k: tag_text(t) for k, t in messages(data)} if data else {}
+        t = pack_texts[rel].get(int(i))
+        if t and code.startswith('pl'):   # the pack's Polish letters sit in their font slots
+            back = {bytes([v]).decode('cp1252', 'replace'): k for k, v in extra_letters.POLISH.items()}
+            t = ''.join(back.get(ch, ch) for ch in t)
+        return t
     texts = {}
     for mid, ms, refs in T.parse_po(os.path.join(folder, 'text.po')):
+        if not ms and mid in shared['lines']:
+            ms = pack_line(shared['lines'][mid])
         if ms:
             for f, i in refs:
                 texts.setdefault(f, {})[i] = (mid, ms)
+    # letters the fonts lack (Polish), drawn into the disc's own fonts as the kit does
+    used = set(''.join(re.sub(r'\{[^}]*\}', '', ms) + ''.join(re.findall(r'\{choice\d:([^}]*)\}', ms))
+                       for f in texts.values() for _, ms in f.values()))
+    slots, builder = None, None
+    if any(ch != '\n' and not T._cp1252(ch) for ch in used):
+        slots, builder = extra_letters.LANGUAGES.get(code, (None, None))
     us = Disc(disc)
     archives, loose, lines, stale = {}, {}, 0, 0
     changed, whole = {}, set(BUFFER)
@@ -447,7 +494,7 @@ def build_disc_text(code, folder, disc, out):
             if english.get(i) != mid:
                 stale += 1
                 continue
-            new[i] = T.encode_text(ms, None)
+            new[i] = T.encode_text(ms, slots)
         if not new:
             continue
         bmg = T.rebuild_bmg(old, new)
@@ -457,7 +504,22 @@ def build_disc_text(code, folder, disc, out):
         else:
             loose['/' + f] = bmg
         lines += len(new)
+    if builder:
+        for arc, member, outlined in (('/data/nintendo.szs', '/font/standard_fontex.bfn', False),
+                                      ('/data/subtitle.szs', '/font/demo_font.bfn', True)):
+            if arc in us.files and archive(arc).has(member):
+                font = bytes(builder(T.Font(archive(arc).get(member)), outlined).d)
+                archive(arc).put(member, font)
+                changed.setdefault(arc, {})[member] = font
     pics = 0
+    for rel in shared['pictures']:
+        arc, _, member = rel.partition('.szs/')
+        arc, member = '/' + arc + '.szs', '/' + member
+        bti = pack_file(rel)
+        if bti and arc in us.files and archive(arc).has(member) and archive(arc).get(member)[0] == bti[0]:
+            archive(arc).put(member, bti)
+            whole.add(arc)
+            pics += 1
     root = os.path.join(folder, 'pictures')
     for base, _, names in os.walk(root):
         for n in sorted(names):
@@ -513,7 +575,38 @@ def disc_places(folder):
     return False
 
 
-def build(code, name, folder, md5, disc):
+def sunshine_pack(code, url, md5, tmp):
+    """The files of a language's Sunshine pack: the installed one if it is that release,
+    else downloaded into tmp."""
+    base = os.path.join('mods', 'languages', code)
+    try:
+        with open(os.path.join(base, '.release'), encoding='utf-8') as f:
+            if json.load(f).get('md5') == md5:
+                return os.path.join(base, 'files')
+    except (OSError, ValueError):
+        pass
+    print('Downloading the %s Super Mario Sunshine pack for the lines Eclipse shares with it' % code, flush=True)
+    archive = os.path.join(tmp, 'sunshine.zip')
+    req = urllib.request.Request(url, headers={'User-Agent': 'SMS Launcher language installer'})
+    h = hashlib.md5()
+    with urllib.request.urlopen(req) as r, open(archive, 'wb') as f:
+        while True:
+            chunk = r.read(1 << 16)
+            if not chunk:
+                break
+            h.update(chunk)
+            f.write(chunk)
+    if h.hexdigest() != md5:
+        sys.exit('error: the Sunshine pack does not match the expected release (MD5 %s, expected %s)' % (h.hexdigest(), md5))
+    with zipfile.ZipFile(archive) as z:
+        names = [n for n in z.namelist() if not n.endswith('/')]
+        if any(not n.startswith(code + '/files/') or '..' in n.split('/') for n in names):
+            sys.exit('error: the Sunshine pack is not laid out as expected (%s/files/...)' % code)
+        z.extractall(os.path.join(tmp, 'sunshine'))
+    return os.path.join(tmp, 'sunshine', code, 'files')
+
+
+def build(code, name, folder, md5, disc, sunshine_url=None, sunshine_md5=None):
     check_code(code)
     install = os.path.join('mods', 'languages', code)
     os.makedirs(os.path.dirname(install), exist_ok=True)
@@ -525,7 +618,11 @@ def build(code, name, folder, md5, disc):
     tmp = tempfile.mkdtemp(prefix='.language-', dir=os.path.dirname(install))
     try:
         if disc_places(folder):
-            build_disc_text(code, folder, disc, tmp)
+            shared = None
+            if sunshine_url and os.path.exists(os.path.join(folder, 'sunshine.json')):
+                shared = sunshine_pack(code[:-len('-eclipse')] if code.endswith('-eclipse') else code,
+                                       sunshine_url, sunshine_md5, tmp)
+            build_disc_text(code, folder, disc, tmp, shared)
         else:
             sys.argv = ['make_translation_pack.py', disc, os.path.join(folder, 'text.po'), code, tmp]
             make_translation_pack.main()
@@ -546,7 +643,7 @@ def build(code, name, folder, md5, disc):
 
 def main():
     if len(sys.argv) > 3 and sys.argv[3] == '--build':
-        return build(sys.argv[1], sys.argv[2], *sys.argv[4:7])
+        return build(sys.argv[1], sys.argv[2], *sys.argv[4:9])
     code, name, url, md5, size = sys.argv[1:6]
     check_code(code)
     install = os.path.join('mods', 'languages', code)

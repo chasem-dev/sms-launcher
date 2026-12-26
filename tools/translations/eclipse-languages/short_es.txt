@@ -1,0 +1,15 @@
+1|¡El Planeador tiene un impulso! ¡{A} justo tras {R} para subir más!
+3|Plataforma pequeña... ¡En picado con el Propulsor, {L} para el culetazo!
+6|¡Ya veo! ¡Lánzate contra él tras el culetazo para aturdirlo!
+13|¡Increíble! ¡Reclutados sin más! ¡Las minas son cosa suya!..
+18|¡Qué cabaña tan genial! ¡Da gusto ver las tiendas de aquí!
+22|¡Qué recreativos tan chulos! Booty Scooting pinta genial. ¿Jugamos?
+26|¡Las copas están justo encima! Lástima que la niebla tape la vista...
+27|Estos forestanos están algo... ¿inquietos? ¿Mejor no les hablamos?
+30|Este casco esconde secretos... ¿Adónde irán esas tuberías?
+32|¡Qué isla tan alegre! ¡Normal que los Yoshis sean majos!
+34|¡El generador funciona! Esta ciudad alta va con... ¡burbujas!
+43|¡Sí! ¡Lo logramos, Mario! ¡Dudo que Bowser vuelva tras esto!
+52|El Turborreactor es mucho más rápido... ¡Pulsa {R} y sal zumbando!
+57|Para ir más rápido, ¡lánzate tras el cohete pulsando {B}!
+58|Para ir aún más rápido, ¡salta y lánzate justo antes de despegar!

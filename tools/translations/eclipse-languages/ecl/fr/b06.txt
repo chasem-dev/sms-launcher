@@ -1,0 +1,100 @@
+550|44
+551|45
+552|46
+553|...Je crois que je préfère travailler pour ce nouveau que pour Petit Homme. J'ai enfin le droit de faire des plats rigolos, comme des pizzas !⏎⏎Je me demande ce qu'il fait d'autre à côté ?
+554|Hé, le patron adore la pizza. Je devrais lui en piquer une plus tard.
+555|Coucouuu, mon chou !⏎⏎⏎Tu connais peut-être mon mari, Big Daddy du surf sur calamar. Moi, c'est Big Momma de la Glissade sur les fesses, et ce toboggan est à moi ! Si tu survis jusqu'au bout, un prix t'attend ! Je te donnerai même un {color:4}prix secret{color:0} si tu bats le record du parcours. Bonne chance !
+556|On m'appelle {color:3}Billy le Ventre{color:0} ! Ça, c'est ma maman. Un conseil, monsieur : si tu dois prendre de la vitesse vite... Essaie un plongeon ou une glissade sur le ventre ! Parfois, les fesses ne suffisent pas.
+557|Coucouuu, mon chou !⏎⏎⏎Je vois que tu es revenu sur mon parcours de Glissade sur les fesses. Tu dois avoir bien de l'entraînement maintenant... Si tu finis le parcours avant que le chrono n'atteigne {color:4}1:40:00{color:0}... Tu gagneras un {color:4}prix secret{color:0} pour avoir battu le record de glissade sur les fesses ! Bonne chance !
+558|Le prix secret dont parle maman, c'est un {color:4}Soleil{color:0}. Elle veut que tu battes le record en glissant seulement sur les fesses... Mais je pense qu'une {color:2}glissade sur le ventre{color:0} rendrait tout bien plus facile ! Après tout, elle n'en saura rien tant que tu ne me dénonces pas !
+559|Qu'est-ce que tu fais, mon chou ? Le chrono tourne ! Tu ne veux pas gagner un {color:4}prix{color:0} ? Dépêche-toi !
+560|Hein ? Tu as peur ? Les glisseurs sur le ventre ne sont pas des poules mouillées ! Si tu veux être une poule mouillée...⏎⏎Ne va pas glisser sur le ventre et ruiner ma réputation ! Je te surveille.
+561|6 Soleils,  12 bleues
+562|Pics Lancia Fredda
+563|Secret de la Grotte de glace
+564|Ouf, je suis content que la tempête soit finie.⏎⏎Mais qu'est-ce qui l'a causée ?
+565|Finalement, l'arbre n'est pas tombé. Mais quand même... J'ai besoin de bois de chauffage. Je dis ça, je dis rien.
+566|Au moins, ces gars-là aiment la musique aussi !
+567|C'est sympa d'avoir des fans qui sont à ton niveau.
+568|Oh ouais !! Je me suis entraîné !
+569|Je bosse vraiment pour améliorer ma musique ! Dou-dou-dou !
+570|C'est peut-être l'heure de piquer une tête...!
+571|Tu vas dans le phare ?⏎⏎Fais attention ! On reconstruit encore après la tempête.
+572|Enfin, je peux boire un bon smoothie !
+573|J'aimerais bien qu'il y ait la télé ici, tu vois ?
+574|À vrai dire, j'aime bien le bruit de la pluie.
+575|Maintenant que la pluie est partie, je repars à la chasse aux bestioles de mer !
+576|Au moins, la pluie a ramolli la terre.
+577|Hein ? Il y a des plantes Piranha partout ici aussi ! La pluie les a fait pousser ?
+578|Jours heureux, ciel radieux, dou-dou-dou ! La passion grandit sous tes yeux, dou-dé-dou !
+579|Maintenant que la pluie est finie, je peux retourner à mon jardin. Tu veux bien m'aider à arracher les Pokeys et les plantes Piranha ?
+580|Hé ! Tu vois ces calamars là-bas ? Pourquoi tu ne les chevaucherais pas à travers les anneaux de corail autour de l'île !
+581|Vu comme le toit tremble et claque...⏎⏎Si le vent empire, j'ai peur que le toit s'envole !
+582|Tu crois que ces arbres pourraient tomber sur ma maison ?
+583|On peut aller se mettre à l'abri maintenant...?
+584|Ma peau se fripe...
+585|Salut l'ami ! Tu veux{choice1:Oui}{choice2:Non}⏎traverser le chenal⏎jusqu'au Parc Pinna ?
+586|Salut, mon pote ! Tu{choice1:Oui}{choice2:Non}⏎veux faire un tour⏎jusqu'à Port Ricco ?
+587|J'appelle ça ma « danse de la pluie » ! Haha !⏎⏎Dis, tu veux bien me rendre un service ? Je dois éteindre les lanternes. Mais je suis crevé à force de danser.⏎⏎Il y aura{color:3} quelque chose{color:0} pour toi si tu le fais.
+588|Tonnerre, pluie et éclairs... Quel triste spectacle !
+589|Les Piantas n'aiment peut-être pas la pluie... ...mais nous, les Nokis, adorons l'eau !
+590|Hé, toi ! J'ai besoin de ton aide...⏎⏎En tant que gardien de ce phare, c'est mon devoir de le protéger ! Mais pendant ma pause déjeuner au soleil... Quelque chose d'{color:2}étrange{color:0} s'est introduit dans le phare ! Et pour couronner le tout, ça a créé cet horrible temps ! S'il te plaît, pour le bien de mon déjeuner, {speed:30}je veux dire,{speed:0} du phare... Arrête l'intrus et ramène le {color:4}soleil{color:0} ! Merci mille fois !
+591|19
+592|J'espérais passer une journée relaxante à boire des smoothies aux fruits. Mais le bar est fermé à cause du mauvais temps.
+593|24
+594|25
+595|26
+596|Qu'est-ce qui se passe ?? D'où vient cette tempête si soudaine ?
+597|Au moins, c'est sec ici. Mais comment vont les autres ?
+598|Toutes les bestioles de la plage se cachent à cause de la tempête ! Qu'est-ce qui a bien pu provoquer ça ?
+599|Même par cette tempête, je dois nettoyer la jetée...
+600|Tu ne trouves pas ça bizarre que les Pokeys se fichent de la pluie ? Genre, ça ne leur rentre pas dans les yeux ?
+601|Pluie, pluie, va-t'en, reviens dans longtemps ! Dou di dou...
+602|C'est étonnamment sec ici.⏎⏎Tu crois que j'attire la foudre ?
+603|Quelle belle journée pour une course amicale !
+604|Alors genre... tu y gagnes quoi ? La satisfaction personnelle ?
+605|Tu n'as pas une course à faire ?
+606|Hé, allez ! Ton adversaire t'attend !
+607|Dou-dou-dou-dou-douuu- dé-dou-da-didli douuu !! Ne t'arrête pas !
+608|Ce serait peut-être plus rapide de couper par les broussailles ?
+609|Boire des smoothies en regardant une course ? Imbattable !
+610|Nous nous retrouvons, palme bondissante !⏎⏎Je suis Il Piantissimo, comme tu le sais, et nous allons faire la course jusqu'au drapeau !
+611|Tu peux me battre ? J'en doute ! À vos marques, prêts... PARTEZ !
+612|Comment est-ce possible ? Je ne peux pas être une crevette délavée... impossible ! Tu gagnes cette fois, mais je te dépasserai à nouveau !
+613|Haha ! Oui ! Hourra ! Tu ne fais pas le poids, minable grille-pain. Reviens quand tu pourras m'offrir un vrai défi. Va-t'en !
+614|Va-t'en ! Je dois reprendre l'entraînement !
+615|Les courses, ce n'est pas trop mon truc.
+616|Comment tu es devenu si sportif ?
+617|Aucune bestiole n'ose sortir avec tout ce piétinement.
+618|On pourrait croire que j'aurais congé pour un événement pareil...
+619|C'est vraiment le chemin le plus rapide jusqu'au drapeau ?
+620|Tu fonces dans le sable, la-di-da...⏎⏎La victoire dans tes mains, da-dou-da !
+621|Non ! Ne viens pas par ici ! L'arrivée est de l'autre côté de l'île !
+622|Tu as vu ce type bizarre qui court partout ?
+623|Tu as vu cet énorme pinceau ?
+624|Tout le monde court partout sur l'île...
+625|Il s'est passé quelque chose ? On rate toute l'action ?
+626|Totalement insouciant ! Dou-di-douuu !!
+627|Si tu vas arroser ce nouveau venu... ...tu veux bien partager un peu de cette eau avec moi ?
+628|Quelqu'un a fait tomber mon smoothie dans l'océan !
+629|Pourquoi tout le monde fait autant de bruit ? Il se passe quelque chose ?
+630|Allez !! Je croyais t'avoir perdu dans les ronces !
+631|C'est qui, ce type ? Quel malpoli !
+632|Ce voyou qui court partout a effrayé les bestioles !
+633|Entre toi et ce type qui te ressemble... Je n'arriverai jamais à nettoyer ces traces de pas sales et pleines de sable.
+634|Qui vient de passer en courant ?
+635|Ne t'en fais pas... sois heureux... Dum di-dum.
+636|Je me demande si ce type bizarre m'a déjà vu ici derrière.
+637|La Place Delfino a une station de télé.⏎⏎Pourquoi on n'a pas la télé ici ??
+638|Comment osez-vous ne pas m'apporter le durian offert aux touristes ! Apportez-moi un durian tout de suite, ou je me plains au capitaine !
+639|Durian... DÉVORÉ !
+640|J'économise pour ce voyage depuis une éternité.⏎⏎Enfin un peu de repos loin de l'agitation du stand de fruits.
+641|Maman ne veut pas qu'on mange de glace. C'est pas juste !
+642|Allons, les enfants, pas de glace avant d'aller dans la piscine.
+643|Je veux ma glace maintenant ! C'est pas juste.
+644|J'aimerais que les autres nageurs à bouée canard soient là avec moi. L'eau n'est pas pareille sans eux.
+645|Youpi ! Fini de vendre des lunettes et des t-shirts aux touristes ! Maintenant, je profite de la belle vie !
+646|Donne-moi tes {color:4}Soleils{color:0}, et je pourrai faire partir ce bateau vers de nouvelles îles. Il m'en faut 10 en tout.
+647|Tu veux partir⏎vers une nouvelle île ?{choice1:Ouais}{choice2:Bof}
+648|C'est parti !
+649|Bon. Je serai là quand tu auras besoin de moi.

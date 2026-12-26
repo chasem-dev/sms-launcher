@@ -623,7 +623,7 @@ test('a language pack is downloaded when that language is chosen and the catalog
   };
   assert.equal(port.languagePackWanted(root, french), true);
   assert.equal(port.languagePackWanted(root, english), false); // English is the disc's own
-  assert.equal(port.languagePackWanted(root, { ...french, eclipse: true }), false); // Eclipse plays in English
+  assert.equal(port.languagePackWanted(root, { ...french, eclipse: true }), true);  // Eclipse plays its own French pack (fr-eclipse)
   record(port.LANGUAGE_PACKS.fr.md5);
   assert.equal(port.languagePackInstalled(root, 'fr'), true);
   assert.equal(port.languagePackWanted(root, french), false);
@@ -649,13 +649,17 @@ test('a language pack is downloaded when that language is chosen and the catalog
   assert.ok(!port.buildEnvironment({ ...svSettings, textures: false }, '/d.iso', svRoot).SMS_TEXTURE_PACKS.includes('languages'));
   const svEclipse = port.languagePack('sv-eclipse');                           // Eclipse's own, from its disc
   assert.equal(svEclipse.forEclipse, true);
-  assert.equal(port.languagePack('fr-eclipse'), null);
+  const fr = port.LANGUAGE_PACKS.fr, frEclipse = port.languagePack('fr-eclipse');  // the Sunshine pack lends its shared lines
+  assert.equal(frEclipse.sunshineUrl, fr.url);
+  assert.deepEqual(port.commandFor(root, 'language', ['fr-eclipse', '/games/eclipse.iso'], 'linux').args.slice(2),
+    ['fr-eclipse', fr.name, '--build', path.join(scripts, fr.eclipse.build), fr.eclipse.md5, '/games/eclipse.iso', fr.url, fr.md5]);
+  assert.equal(port.languagePack('xx-eclipse'), null);
   assert.deepEqual(port.commandFor(root, 'language', ['sv-eclipse', '/games/eclipse.iso'], 'linux').args.slice(2),
     ['sv-eclipse', sv.name, '--build', path.join(scripts, sv.eclipse.build), sv.eclipse.md5, '/games/eclipse.iso']);
   const eclipseSv = port.normalizeSettings({ language: 'sv', eclipse: true });
   assert.equal(port.gameLanguage(eclipseSv), 'sv-eclipse');
   assert.equal(port.languagePackWanted(root, eclipseSv), true);
-  assert.equal(port.gameLanguage({ ...eclipseSv, language: 'fr' }), 'en');
+  assert.equal(port.gameLanguage({ ...eclipseSv, language: 'fr' }), 'fr-eclipse');
   for (const platform of ['linux', 'darwin'])
     assert.deepEqual(port.commandFor(root, 'python', ['/games/sms.iso'], platform).args,
       [path.join(scripts, 'texture-progress.py'), path.join(root, 'tools', 'mods', 'get.py'), 'eclipse', '--iso', '/games/sms.iso']);

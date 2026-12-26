@@ -1,0 +1,100 @@
+750|He, du da. Hilfst du einem Kerl mal aus?⏎⏎Weißt du, ich habe gerade die Reifen aufgepumpt und die Tanks gefüllt. Aber Mann, bin ich erledigt! Könntest du all diese Go-Karts waschen? Ich habe irgendwo auf einem der Sitze eine {color:3}Blaue Münze{color:0} liegen lassen... Das ist dann dein Lohn, okay?
+751|Was ist angenehmer als das Rauschen der Meereswellen? Nichts, genau! Wahaha!
+752|Manchmal lasse ich die Wellen gern über meine Füße schwappen. Das ist entspannend.
+753|Er redet immer noch! Jetzt habe ich wirklich alles gehört.
+754|Was soll das heißen, der Gutschein ist ungültig?! Ich verlange eine Entschädigung!!
+755|Gut gemacht! Ich hätte nicht gedacht, dass du es schaffst.
+756|40 Kisten reichen nicht? Wie wäre es mit 2 Runden am Strand? Und um es für dich spannender zu machen, Herr Draufgänger... Gibt es ein {color:2}Zeitlimit!!{color:0}
+757|Also, nimmst du die⏎Herausforderung an?{choice1:Ja}{choice2:Nein}
+758|Was? Nicht schnell genug? Hier, ich stelle die Uhr zurück.
+759|Ich kann nicht länger warten. Wann dürfen wir endlich fahren?
+760|...Ich mach's.⏎⏎⏎Ich lasse mich von einem der Kataquaxe hochschleudern.
+761|Na ja, sie haben ihre Lektion auf die harte Tour gelernt, schätze ich. So wollte ich meinen freien Tag eigentlich nicht verbringen. Aber für die, die man liebt, muss man eben Opfer bringen.
+762|Wäääh!! Es tut mir leid! Ich wollte dir nur einen Streich spielen. Ich dachte, du würdest lachen! Ich bin so eine schlechte Freundin...
+763|Hör zu, Kumpel, ich versuche, das so einfach wie möglich zu machen.
+764|Seufz... die Kinder schreien schon wieder.⏎⏎Hoffentlich kommen sie nicht hierher.⏎⏎Mein Mann sucht im Sand nach irgendwas. Also kümmere ich mich um meinen eigenen Kram. Langsam glaube ich, es war keine gute Idee, herzukommen.
+765|Wääääh!! Ich hab doch gesagt, ich will keinen Sand abkriegen! Und jetzt habe ich Angst vor der großen Rampe!
+766|HAHAHA! Oh, du hast es gerade verpasst. Die kleine Göre ist geflogen! Sie hatte Sand in den Augen und ist die Rampe hochgelaufen... ZZZHHHUUUUMM!!⏎⏎⏎Ich muss schon lachen, wenn ich nur daran denke. HA HA!
+767|He, Bruder! Mir gehört diese Strecke... {color:2}{speed:3}Peach-Strand!{speed:0}{color:0} Sag mal, du bist bestimmt schnell mit dieser {color:4}Turbo-Düse!{color:0} Du kannst mir helfen, eine gute Qualifikationszeit aufzustellen! Du musst beweisen, dass {color:5}40 Sekunden{color:0} eine realistische Rundenzeit sind. Wenn du das schaffst, gebe ich dir diese coole {color:4}Insignie der Sonne!{color:0} Überquere die Startlinie, um zu beginnen. Viel Spaß!
+768|{speed:2}DELFINIUS LEBT WEITER!!{speed:0}⏎⏎⏎Hast du dich je über die große Palma-Statue gewundert? Sie zeigt den alten Helden Delfinius! Der Legende nach wohnt sein Geist in der Statue. Seine Gegenwart zieht die Insignien in den Archipel! Delfinius wacht über uns alle!!
+769|Ich wollte diese schlechten Rohre aufs Festland zurückschicken. Aber der nächste Frachter kommt erst in einer Woche! Jetzt rosten die Rohre hier draußen im Wetter. Was soll ich jetzt machen...?
+770|Ah-HA! Auf frischer Tat ertappt!⏎⏎Er hätte wissen müssen, dass Straßenrennen hier verboten sind.
+771|Vielleicht sollte ich vor der Küste tauchen gehen...⏎⏎Dann kann ich Zeit mit all den köstlichen Meeresfrü... äh, Tierchen verbringen!
+772|Das ist lächerlich... Ich habe die direkte Erlaubnis des Bürgermeisters! Ich hole die Unterlagen und zeige dem Typen den Beweis. Hier ist alles völlig vorschriftsmäßig!
+773|Jemand hat mir mal erzählt, dass man in einer Muschel das Meer hören kann. Also suche ich jetzt eine Muschel als Andenken für zu Hause!
+774|Jep, ich könnte den ganzen Tag hier sitzen und das Wasser über meine Zehen laufen lassen.
+775|Sammle 10 Münzen in 2 Minuten! Viel Glück!
+776|0
+777|1
+778|10
+779|Schloss für die Öffentlichkeit geschlossen. Öffnet wieder, wenn Mario und die Prinzessin aus dem Urlaub zurück sind. -Toadsworth-
+780|Weise Worte:⏎⏎Power-Sterne zählen nicht zu deiner Gesamtzahl an Insignien.
+781|Schloss für die Öffentlichkeit geschlossen. Öffnet wieder, wenn Mario und die Prinzessin aus dem Urlaub zurück sind. -Toadsworth-
+782|15
+783|16
+784|17
+785|18
+786|2
+787|3
+788|4
+789|5
+790|6
+791|7
+792|8
+793|9
+794|Alles gepackt und bereit, Mario?⏎⏎Wir planen diesen Urlaub schon so lange. Wir freuen uns alle so, dass du mitkommen konntest! Luigi kommt später nach, also entscheiden wir, wohin es geht, und sagen ihm Bescheid. Hattest du ein Urlaubsziel im Kopf? Ich weiß, dass du lange auf diese Reise gewartet hast. Was auch passiert, ich hoffe einfach, dass du riesigen Spaß hast! Los geht's!
+795|Nun denn, Meister Mario! Bereit, in die Lüfte zu steigen? Vielen Dank, dass Ihr gewartet habt, bis wir mit den Vorbereitungen fertig waren. Eure Geduld war für uns alle unbezahlbar. Jawohl!
+796|Vielleicht treffen wir ja Yoshi und seine Freunde!
+797|Luigi stößt später zu uns! Ist das nicht toll?
+798|Was für Essen wir wohl probieren dürfen?
+799|Mario! Bereit zum Abflug?
+800|Bist du bereit loszufliegen?⏎⏎⏎Du kannst gern erst deine Moves üben, wenn du eine kleine Auffrischung brauchst.
+801|Papperlapapp, sage ich!⏎⏎⏎Diese neumodischen „Videospiele" sind blanker Unsinn...
+802|Puh...⏎⏎⏎Das war ein Wirbelwind von einem Abenteuer, findest du nicht? Aber ich bin froh, dass ich es mit dir erleben durfte.⏎⏎Neben den Urlaubsfotos, die ich mitgebracht habe... Habe ich einem zwielichtigen Händler einen Haufen {color:5}seltene Gemälde{color:0} abgekauft. Er wollte sie als seltene künstlerische Deutungen verkaufen... Aber ich glaube, sie sind in Wahrheit {color:4}verlorene Stücke der Geschichte{color:0}! Jetzt, wo sie an den Wänden hängen, haben sie die Sternenkraft des Schlosses. Ich glaube, du kannst jetzt in eine {color:4}andere Zeitlinie{color:0} blicken. Wie wäre unser Urlaub dort wohl gewesen?
+803|Siehst du das? Dieses {color:5}Gemälde{color:0} von diesem Ort Dolpic! Es sieht irgendwie anders aus als im Reiseprospekt. Was hat das zu bedeuten?
+804|Wir haben das persönliche Aquarium der Prinzessin kürzlich erweitert. Gefällt es dir?
+805|Ich glaube, dieses {color:5}Gemälde{color:0} ist eine künstlerische Nachbildung dieses Ortes Bianca. Warum es wohl so viel kleiner ist?
+806|Willkommen zu Hause! Ich hoffe, du hattest ein tolles Abenteuer. Die Prinzessin hat einem Kerl, den sie getroffen hat, einen Haufen {color:5}Gemälde{color:0} abgekauft. Angeblich haben sie {color:4}historischen{color:0} Wert... aber ich weiß nicht. Sie sehen alle wie aufgegebene {color:4}unfertige Werke{color:0} aus. Was meinst du, was sie bedeuten?
+807|Der alte Toadsworth ist nur sauer, weil ich ihn in Mario Party geschlagen habe.
+808|11
+809|Hoffentlich hast du auf deiner Reise viele tolle Leute getroffen! Hatten sie etwas Interessantes zu sagen?
+810|Tut mir leid, ich glaube, die klassischen Strecken sind gerade nicht da.
+811|Man kann die Reisefotos von den {color:5}seltenen Gemälden{color:0} unterscheiden. Siehst du, wie sie wabern? Das ist die Sternenkraft!
+812|Was ist dieser eklige, farbähnliche Schleim?⏎⏎Die Prinzessin hat einen... eigenwilligen Einrichtungsgeschmack.
+813|Wozu ist diese Ecke im Keller wohl da? Sie führt nirgendwohin.
+814|test 5⏎NCPMonte A
+815|Sag mal, siehst du die Weinranken, die im Dorf hängen? Sie werden von einem Netz gehalten, auf dem man stehen kann. Also kommst du auch ohne Wasser auf die Dächer.
+816|Beta Bianco⏎Ca. Feb. 2002⏎2022⏎Rhythm, Inkstar, Sunn⏎JustGio, Epicwade⏎UncleNate
+817|Diese Piranha-Kugeln sind heute plötzlich aufgetaucht. Sie scheinen von der Windmühle da vorne zu kommen. Wir kommen nirgendwohin, wenn sie so den Hang herunterrollen...
+818|Sieh dir dieses Chaos an!⏎⏎⏎Irgendeine dumme Pflanze hat heute Morgen meinen ganzen Garten vollgekotzt! Die Kinder stellen das Haus auf den Kopf, mein Mann ist heute weg... Und jetzt trampelst du auch noch alles überall hin! Jetzt muss ich wieder von vorne anfangen!⏎⏎Runter von meinem Rasen!!
+819|Sag mal, Herr...⏎⏎⏎Willst du dem Chaos hier unten aus dem Weg gehen? Kann ich verstehen... Du könntest die Seile als Abkürzung nach oben nehmen. Pass nur auf die Pokeys auf, die auf unseren Dächern Wurzeln geschlagen haben.
+820|Versuch nicht, die Glimm-Stus zu streicheln. Das war eine schlechte Idee.
+821|Verlassene Strecke
+822|Behalt es für dich, capisce 
+823|Täglich kommen Touristen an.⏎⏎Ihre Anwesenheit stört mich nicht, aber ich mache mir Sorgen um den Bürgermeister. Er ist besessen von Fünf-Sterne-Bewertungen. Hoffentlich opfert er nicht die historische Unversehrtheit der Insel.
+824|Die gute alte Mühle hier dreht sich seit Ewigkeiten im Wind. Aber die alten Holzteile geben endlich nach. Es tut mir leid, sie gehen zu sehen, aber unsere Gemeinde braucht Windkraft. Wir brauchen die neue Windmühle so schnell wie möglich, he.
+825|Diese sanften Hügel bleiben meist ziemlich verschlafen. Ich habe gehört, die Stadt nebenan hat Umbaupläne. Irgendwann breiten wir uns wohl über den Hang aus. Schade, ehrlich gesagt. Ich genieße die Ruhe.
+826|Willst du zurück nach Dolpic Town? Geh einfach hier durch. Gute Reise!
+827|Hmpf!⏎⏎⏎Meine liebe Nico wollte in dieser dreckigen Stadt bleiben! Ich habe ihren Vater geschickt, um sie zu holen, aber er hat sich verlaufen. Was für ein Tag!
+828|Hörst du das laute Stampfen oben am Hügel? Diese schrecklichen Kreaturen sind aus dem Nichts aufgetaucht! Hilfst du uns, sie loszuwerden?
+829|Geheimnis der Super-Galaxie
+830|Ah, guten Tag, werter Herr!⏎⏎⏎Wie ich sehe, finden immer mehr Reisende diese bescheidene Insel. Die Brise ist hier so herrlich... Wie wir sie wohl nennen sollten?
+831|Jeden Tag kommen so viele neue Besucher! Ich eröffne einen Laden in der Hoffnung, die Stadt zu vergrößern. Brauchst du etwas, solange du hier bist?⏎⏎Rote Münzen, hm?⏎⏎⏎Tut mir leid, Herr. Wir nehmen das Geld ein, wir geben es nicht her, haha!
+832|Ich glaube nicht, dass wir für so etwas Verwendung haben.⏎⏎Aber vielleicht können wir es anders nutzen?⏎⏎Glaubst du, Kokosnüsse wären eine bessere Alternative?
+833|Ich habe meine Kumpels auf diese abgelegene Insel eingeladen. Wir erkunden das Labyrinth unter der Erde und suchen nach einem Schatz!
+834|Ich habe gehört, im Labyrinth hinter dem unterirdischen Gefängnis gibt es einen Schatz. Bestimmt wartet etwas Tolles auf den, der das Ende erreicht. Aber ob sich im Labyrinth selbst etwas versteckt? Halt die Augen offen, Herr, und pass auf, wo du hintrittst!
+835|Iiih, das wird so ein Spaß! Wir werden so vielen Leuten helfen!
+836|Sag mir nur, wo ich diese Taugenichtse finde! Ich hau sie einen nach dem anderen um!
+837|Dut di du!⏎⏎⏎Ich liebe es, Musik zu spielen, wenn eine freundliche Brise weht. Ich wünschte, ich hätte einen Partner, mit dem ich den Wind wecken könnte.
+838|Juhu! Es macht so viel Spaß, sich in den Blumen zu verstecken! Ob meine Freunde nach mir suchen?
+839|do you want coin?⏎{choice1:yes}⏎{choice2:no}
+840|said yes
+841|Said No
+842|Ich bin hier sozusagen der Hilfssheriff.⏎⏎Hä? Warum ich im Gefängnis sitze? Abgesehen vom Geist, meinst du? Na ja, ich bin nur ein Kind... Ich konnte nicht anders, echt! Ich habe einen Schokoriegel geklaut.⏎⏎Also habe ich das Richtige getan und mich gestellt. Hahaha!
+843|Also gut, Mädels, genug herumgestanden.⏎⏎Zeit, unsere vier Schwerter zu ergreifen und unser neues Zuhause zu beschützen!
+844|Nun mal nicht so voreilig. Wir wollen den Leuten helfen, nicht ihnen schaden.
+845|Ja, so ist's recht!
+846|Hallo, Fremder! Wenn du mir{color:5} 30 Rubine{color:0} bringst, verkaufe ich dir einen dieser schicken {color:2}roten{color:0} mit großem Rabatt, mein Freund. Bis bald!
+847|Ich glaube, der Aussichtsturm hier würde eine schöne Windmühle abgeben.
+848|Sieht aus, als hätte hier früher ein alter Bombenladen gestanden.
+849|Man hat mir gesagt, dass es hier eine geheime Strecke für Experten gibt. Ich finde sie nur nicht.

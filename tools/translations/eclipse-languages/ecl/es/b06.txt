@@ -1,0 +1,100 @@
+550|44
+551|45
+552|46
+553|...Creo que prefiero trabajar para el nuevo que para el Pequeñajo. ¡Por fin puedo hacer comida divertida, como pizza!⏎⏎¿Qué más hará a escondidas?
+554|Je, al jefe le encanta la pizza. Debería guardarle una luego.
+555|¡Holaaaa, cielo!⏎⏎⏎Quizá conozcas a mi marido, Big Daddy del surf en calamar. Yo soy Big Momma del Culetazo Deslizante, ¡y este tobogán es mío! Si sobrevives y llegas al final, ¡te espera un premio! Te daré incluso un {color:4}premio secreto{color:0} si superas el récord del circuito. ¡Suerte!
+556|¡Me llaman {color:3}Billy el Panzas{color:0}! Esa es mi mamá. Un consejo, señor: si necesitas ganar velocidad rápido... ¡Prueba a lanzarte en plancha o a deslizarte sobre la panza! A veces el trasero no basta.
+557|¡Holaaaa, cielo!⏎⏎⏎Veo que has vuelto a mi circuito de Culetazo Deslizante. Ya deberías tener mucha práctica deslizándote sobre el trasero... Si acabas el circuito antes de que el reloj marque {color:4}1:40:00{color:0}... ¡Ganarás un {color:4}premio secreto{color:0} por batir el récord de deslizamiento sobre el trasero! ¡Suerte!
+558|El premio secreto del que habla mamá es un {color:4}Sol{color:0}. Quiere que batas el récord deslizándote solo sobre el trasero... ¡Pero creo que {color:2}deslizarse sobre la panza{color:0} lo haría todo mucho más fácil! Al fin y al cabo, ¡no se enterará mientras no te chives!
+559|¿Qué haces, cielo? ¡El reloj sigue corriendo! ¿No quieres ganar un {color:4}premio{color:0}? ¡Date prisa!
+560|¿Eh? ¿Tienes miedo? ¡Los que se deslizan sobre la panza no son gallinas! Si vas a ser un gallina...⏎⏎¡No te deslices sobre la panza para arruinar mi reputación! Te estoy vigilando.
+561|6 Soles,  12 azules
+562|Picos Lancia Fredda
+563|El secreto de la Cueva de Hielo
+564|Uf, me alegro de que la tormenta haya pasado.⏎⏎¿Qué la habrá provocado?
+565|Así que el árbol no se cayó al final. Aun así... Necesito leña. Solo lo digo.
+566|¡Al menos a estos también les gusta la música!
+567|Da gusto tener fans que están a tu nivel.
+568|¡¡Oh, sí!! ¡He estado practicando!
+569|¡Me estoy esforzando por mejorar mi música! ¡Dut-du-dut!
+570|Quizá sea hora de darse un baño...!
+571|¿Vas al faro?⏎⏎¡Ten cuidado! Aún estamos reconstruyendo tras la tormenta.
+572|¡Por fin puedo tomarme un buen batido!
+573|Ojalá hubiera tele aquí, ¿sabes?
+574|A decir verdad, me gusta el sonido de la lluvia.
+575|¡Ahora que la lluvia se ha ido, vuelvo a buscar bichitos marinos!
+576|Al menos la lluvia ha ablandado la tierra.
+577|¿Eh? ¡Ahora también hay plantas Piraña por todas partes! ¿Las habrá hecho crecer la lluvia?
+578|¡Días felices, cielo azul, du-du-du! ¡La pasión crece ante ti, du-de-du!
+579|Ahora que ya no llueve, puedo volver a cuidar mi jardín. ¿Me ayudas a quitar los Pokeys y las plantas Piraña?
+580|¡Eh! ¿Ves esos calamares de ahí? ¡Súbete y pásalos por los anillos de coral alrededor de la isla!
+581|Cómo tiembla y traquetea el tejado...⏎⏎¡Si el viento empeora, temo que el tejado salga volando!
+582|¿Crees que esos árboles podrían caer sobre mi casa?
+583|¿Podemos buscar refugio ya, por favor...?
+584|Se me está arrugando la piel...
+585|¡Hola, amigo! ¿Quieres{choice1:Sí}{choice2:No}⏎cruzar el canal⏎al Parque Pinna?
+586|¡Qué tal, colega!{choice1:Sí}{choice2:No}⏎¿Te llevo a⏎Puerto Espresso?
+587|¡Lo llamo mi "danza de la lluvia"! ¡Jaja!⏎⏎Oye, ¿me haces un favor? Tengo que apagar los farolillos. Pero estoy agotado de tanto bailar.⏎⏎Habrá{color:3} algo{color:0} para ti si lo haces.
+588|Truenos, lluvia y relámpagos... ¡Qué panorama tan feo!
+589|Puede que a los forestanos no les guste la lluvia... ...¡pero los calisoles adoramos el agua!
+590|¡Eh, tú! Necesito tu ayuda...⏎⏎¡Como guardián de este faro, mi deber es mantenerlo a salvo! Pero cuando salí a mi pausa de comida al sol... ¡Algo {color:2}extraño{color:0} se coló en el faro! ¡Y por si fuera poco, ha creado este tiempo horrible! Por favor, por el bien de mi comida, {speed:30}digo,{speed:0} del faro... ¡Detén al intruso y devuelve el {color:4}sol{color:0}! ¡Mil gracias!
+591|19
+592|Esperaba pasar un día relajante tomando batidos de fruta. Pero el bar está cerrado por el mal tiempo.
+593|24
+594|25
+595|26
+596|¿¿Qué está pasando?? ¿De dónde ha salido esta tormenta tan de repente?
+597|Al menos aquí abajo está seco. ¿Pero qué pasa con los demás?
+598|¡Todos los bichitos de la playa se esconden por la tormenta! ¿Qué habrá provocado algo así?
+599|Incluso con esta tormenta, tengo que limpiar el muelle...
+600|¿No te parece raro que a los Pokeys no les importe la lluvia? O sea, ¿no se les mete en los ojos y eso?
+601|¡Lluvia, lluvia, vete ya, vuelve otro día! Du di du...
+602|Aquí abajo está sorprendentemente seco.⏎⏎¿Crees que atraigo los rayos?
+603|¡Qué día tan bueno para una carrera amistosa!
+604|O sea... ¿qué ganas con esto? ¿Satisfacción personal?
+605|¿No tienes una carrera que correr?
+606|¡Eh, venga! ¡Tu rival te espera!
+607|¡¡Du-du-du-du-duuu- de-du-da-didli duuu!! ¡No pares ahora!
+608|¿Sería más rápido atajar por la maleza?
+609|¿Tomar batidos y ver una carrera? ¡Insuperable!
+610|¡Nos volvemos a ver, aleta saltarina!⏎⏎Soy Forestón, como bien sabes, ¡y vamos a echar una carrera hasta la bandera!
+611|¿Puedes ganarme? ¡Lo dudo! Preparados, listos... ¡YA!
+612|¿Cómo es posible? No puedo ser una gamba desteñida... ¡imposible! Has ganado esta vez, ¡pero volveré a superarte!
+613|¡Jaja! ¡Sí! ¡Hurra! No eres rival para mí, tostadora de pacotilla. Vuelve cuando puedas ofrecerme un reto digno. ¡Fuera!
+614|¡Fuera de aquí! ¡Tengo que seguir entrenando!
+615|Las carreras no son lo mío.
+616|¿Cómo te has vuelto tan atlético?
+617|Ningún bichito sale con tanto pisotón.
+618|Cualquiera diría que me darían el día libre para algo así...
+619|¿De verdad es este el camino más rápido a la bandera?
+620|Corriendo por la arena, la-ri-ra...⏎⏎¡La victoria en tus manos, da-du-da!
+621|¡No! ¡No vengas por aquí! ¡La meta está al otro lado de la isla!
+622|¿Has visto a ese tipo raro corriendo por ahí?
+623|¿Has visto ese pincel enorme?
+624|Todo el mundo corre por la isla...
+625|¿Ha pasado algo? ¿Nos estamos perdiendo la emoción?
+626|¡Sin ninguna preocupación! ¡¡Dut-di-duuu!!
+627|Si vas a darle un manguerazo al nuevo... ...¿me compartes un poco de esa agua?
+628|¡Alguien ha tirado mi batido al mar!
+629|¿Por qué arma tanto jaleo todo el mundo? ¿Pasa algo?
+630|¡¡Venga!! ¡Creía que te había perdido entre las zarzas!
+631|¿Quién es ese tipo? ¡Qué maleducado!
+632|¡Ese gamberro que corre por todas partes ha asustado a los bichitos!
+633|Entre tú y ese tipo que se te parece... Nunca voy a limpiar estas huellas sucias llenas de arena.
+634|¿Quién acaba de pasar corriendo?
+635|No te preocupes... sé feliz... Dum di-dum.
+636|¿Me habrá visto ya ese tipo raro aquí detrás?
+637|Ciudad Delfino tiene una cadena de televisión.⏎⏎¿¿Por qué aquí no tenemos tele??
+638|¡Cómo se atreve a no traerme el durián gratuito para turistas! ¡Tráigame un durián ahora mismo o hablaré con el capitán!
+639|Durián... ¡DEVORADO!
+640|Llevo una eternidad ahorrando para este viaje.⏎⏎Por fin un descanso del ajetreo del puesto de fruta.
+641|Mamá no nos deja tomar helado. ¡No es justo!
+642|Venga, niños, nada de helado antes de meterse en la piscina.
+643|¡Quiero mi helado ya! No es justo.
+644|Ojalá los otros nadadores con flotador de pato estuvieran aquí conmigo. El agua no es lo mismo sin ellos.
+645|¡Yuju! ¡Se acabó vender gafas y camisetas a los turistas! ¡Ahora me doy la gran vida!
+646|Dame tus {color:4}Soles{color:0} y podré llevar este barco a nuevas islas. Solo necesito 10 en total.
+647|¿Quieres ir a⏎una isla nueva?{choice1:Vale}{choice2:Paso}
+648|¡Allá vamos!
+649|Bueno. Aquí estaré cuando me necesites.

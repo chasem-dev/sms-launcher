@@ -1,0 +1,100 @@
+650|Tak się cieszę, że podwędziłem ten durian tej opryskliwej pani. Jest taki duży, że do końca podróży nie muszę płacić za jedzenie.
+651|To nawet w przybliżeniu nie jest dość energii Błysków. Kiedy zbierzesz 10 {color:4}Błysków{color:0}, przyjdź i daj mi znać.
+652|Czyż to nie urocze?⏎⏎⏎Nasza przyjaciółka Daisy założyła własną firmę rejsową! Powinniśmy koniecznie wysłać jej prezent z podziękowaniem.
+653|No, te wakacje są naprawdę „na fali", tak, tak! Nie ma to jak poznawanie nowych kultur i poszerzanie horyzontów!
+654|Ech, musiałeś zabrać mój durian?⏎⏎Jestem tylko małym gościem, czemu mi to robisz...?
+655|Hej, wrócił! Chyba naprawdę mnie kocha czy coś.
+656|Kiedy on wróci z przerwy obiadowej? Jest robota do zrobienia, a ja sam jej nie zrobię!
+657|Nie mów kapitanowi, ale zacząłem przyklejać stoły do podłogi. Przy tym bujaniu ledwo utrzymywaliśmy jedzenie na talerzach.
+658|Ten posiłek był w sam raz, idę po dokładkę! Oj, hmm...⏎⏎⏎Cóż, dziury w rurach w ładowni załatam jutro.
+659|No dobrze, Mario, dokąd teraz płyniemy?
+660|Co za piękny widok na otwarte morze. Może zatrzymasz się na chwilę i się nim nacieszysz?
+661|{close}{right}Jestem rzucaczem!{left}speed:20{right} {left}spe
+662|{close}{right}Może i jestem mały, ale⏎nigdy się nie poddaję!{left}speed:30{right} {left}spe
+663|{close}{right}Nie oszczędzaj się!⏎Grrrarrgaah!{left}speed:30{right} {left}spe
+664|{close}{right}Wyżej! Wyżej!{left}speed:20{right} {left}spe
+665|{close}{right}Teraz jestem tylko⏎zwykłym przechodniem.{left}speed:30{right} {left}spe
+666|{close}{right}Hejka!⏎Jestem rzucaczem!⏎⏎Lepiej uważaj,⏎gdy rozmawiasz⏎z silnymi⏎Piantami. Jedni ciskają⏎tobą prosto w górę,⏎ale większość rzuca⏎tobą do tyłu. Jeśli chodzi⏎o rzucanie ludźmi, ja...⏎Cóż, jestem rzucaczem!{left}speed:50{right} {left}spe
+667|Hej, widzisz tę wielką sokowirówkę na dachu chaty? Tak robimy nasze specjalne koktajle sokowe. A przy okazji, czy był ktoś w Sand Cabana? Och, do licha! Właścicielka musi spacerować z synem.
+668|Ach, witaj! Nowy bohater Wyspy Delfino, jak sądzę? Wiele o tobie słyszeliśmy! Tak, i same dobre rzeczy! Ja jestem tylko starym człowiekiem, który nie kocha niczego poza łowieniem ryb. Ale ostatnio mam straszny problem... Spójrz tam w górę, proszę.
+669|Och, to ty jesteś bohaterem? Ten gość na dole to mój nauczyciel... Znaczy, mój dziadek! He-he! Ten korek jest dalej z przodu... Ale uważaj! Na samej górze siedzi dziwny gość. Zacznie rzucać w ciebie materiałami wybuchowymi, jeśli podejdziesz za blisko! Pomyślałem, że może potrzebujesz pomocy, więc mam dla ciebie trampolinę. Jak ją polejesz wodą, zmniejszy się i łatwo ją przeniesiesz. Użyj jej!
+670|Świetnie! Brawo, bohaterze!⏎⏎Przywróciłeś nasz wodospad do normy! Brawo!⏎⏎Co to? Ocean wciąż jest brudny? Dziwne... Wygląda na to, że moja teoria była całkowicie błędna! Hyo ho ho KHE KHE! Nic nie szkodzi. Chyba mam trop prawdziwej przyczyny... To może nie wyglądać na wielką nagrodę, ale... Zdradzę ci jeden z najgłębszych sekretów Zatoki Noki!
+671|Skoro nasz wodospad znów działa jak trzeba, mogę wrócić do interesów! Dzięki, panie bohaterze! W zamian używaj moich łodzi, kiedy tylko chcesz! ...Za darmo, oczywiście! Tylko że nie mam wioseł... Wygląda na to, że do poruszania się użyjesz pompy, co?
+672|O, nasz bohater! W końcu ruszasz na dno oceanu! Dziadek czeka na ciebie na górze. O, nie zapomnij tego założyć...
+673|Drogi bohaterze, obawiam się, że twój los związał się z naszym. Nad naszą piękną krainą otworzyła się ścieżka do innego świata. Na pewno tam pójdziesz? Oczywiście! Musisz tam iść! Przepraszam, że wciągam cię w to wszystko! Powodzenia! Będziemy ci stąd kibicować! Żegnaj!
+674|Bohater Noki! Nasz lud w końcu wrócił! W podziękowaniu przygotowaliśmy dla ciebie wspaniały skarb. Leży na dnie oceanu, więc ruszaj tam i go odbierz. Tylko pilnuj paska życia!
+675|Czekaliśmy na ciebie!⏎⏎Dziadek jest na górze, jak zwykle. Załóż to jeszcze raz, dobrze?
+676|Jestem ci winien, drogi bohaterze! Mój interes znów działa! Używaj moich łodzi za darmo, kiedy tylko zechcesz, dobrze? Nie mam jednak wioseł, więc będziesz musiał użyć FLUDD!
+677|Miło cię poznać, panie!⏎⏎Bardzo dziękujemy za przywrócenie czystości naszej pięknej zatoce!
+678|A więc przybyłeś.⏎⏎⏎Wygląda na to, że dawne lęki wkradły się... do twojego snu jako balony.⏎⏎{speed:10}Dziwne.{speed:0}⏎⏎⏎Przebij {color:4}20/30{color:0}, zanim się obudzisz, bo to może zmienić się w {color:2}koszmar!{color:0} Będę tutaj, jeśli potrzebujesz pomocy.
+679|Jeśli masz problem z celowaniem, wciśnij lekko {R}... przed strzałem, żeby celniej wystrzeliwać rakiety!
+680|Wspaniale, Mario! Teraz możesz spokojnie spać dalej. Może kiedy się obudzisz, opowiesz mi o swojej przygodzie...
+681|Sen Mario
+682|5 Błysków, 12 niebieskich
+683|Ty! Tak, ty! Czy to nie przyjaciel burmistrza? Hę?! Ale to przecież ty, prawda? Całkiem się pogubiłem...
+684|Ta huśtawka się nie ruszy, nawet jeśli ją pchniesz. Jest po prostu za duża. Hej! Masz przy sobie niezłe urządzenie!
+685|??????⏎⏎⏎Hęę?? Cotojest? W-wyglądasz jak to stworzenie, które w-widziałem... Ukradłeś mój u-ulubiony słoik!⏎⏎Wracaj tuuuuu!!!
+686|Hihihi!!!⏎⏎⏎Te specjalne świecące grzyby są taaakie pyszne!! I są moje, TYLKO MOJE! Ahehehehehaaaa!! C-chciałbym tylko, żeby te śliczne tęczowe zwierzątka p-poszły gdzie indziej...
+687|Nie lubię tego gościa.⏎⏎⏎Stoi tam całymi dniami, tańczy i krzyczy na ogień. Nie wydaje się do nas wrogo nastawiony...⏎⏎Więc chyba powinniśmy się cieszyć. Ciekawe tylko, co by się stało, gdyby wszystkie ognie zgasły...
+688|Wygodnie, że wodospad z wioski na górze płynie tuż obok. Mogę się łatwo umyć i opłukać ręce zaraz przed domem. ...⏎⏎⏎Chyba nie myślisz, że zanieczyszczam naszą wodę, co?
+689|Wszyscy robimy, co możemy, żeby przetrwać, aż ktoś nas uratuje. Większość z nas radzi sobie całkiem nieźle... Pewnie to naturalny instynkt Piant po przodkach. Ale kilku uchodźców, eee... no... Nie sądzę, żeby prędko wrócili do Wioski Pianta.
+690|JeStEm RzUcAcZeM!!!{close}
+691|Odkąd utknęliśmy w tej dziurze...⏎⏎Zrobiłem sobie hobby z pilnowania ryb w tym stawie! Ale ostatnio zalęgły się w nim {color:2}Cheep Cheepy{color:0}! Zagrażają tutejszym rybom i próbują je zjeść! Jeśli usuniesz {color:2}Cheep Cheepy{color:0} ze stawu... Dam ci {color:4}Błysk{color:0} za fatygę! Głodny {color:5}dinozaur{color:0} na pewno zjadłby {color:2}Cheep Cheepy{color:0}... Powodzenia!
+692|Udało ci się! Teraz tutejsze ryby będą bezpieczne w swoim stawie. Wielkie dzięki!
+693|CHWAŁA WIELKIEMU BŁYSKOWI!! Hakuna-ma-ka-haa... WIELKI BŁYSK DAJE NAM CIEPŁO I ŚWIATŁO! GŁUPI ŚMIERTELNIKU, NIE POKONASZ POTĘŻNEGO BŁYSKU.
+694|Odkąd utknąłem tu na dole, mam kryzys... Nie mogę oglądać nowych odcinków mojego ulubionego serialu! Mieli właśnie puścić finał sezonu, a ja go przegapiłem! Hmpf! Któregoś dnia wydostanę się z tej dziury... ...i w końcu spełnię marzenie, żeby zostać wielką gwiazdą telewizji! Wtedy każdy będzie miał telewizor, żeby oglądać mój program. Nawet tu na dole! Nie wiem, jak to zrobię... ale jeszcze zobaczysz, haha!
+695|Mój brat tuż obok chce występować w telewizji.⏎⏎Ciągle się przechwala, że podbije cały kraj. Raz powiedział, że zaproponowano mu rolę w naszej reklamie turystycznej. Wiesz, tej... „Soczyste owoce morza"?⏎⏎W każdym razie, może to tylko ja, ale utknięcie tu na dole... Wygląda jak sitcom reality. No proszę.
+696|Badam tę ścianę od... kilku tygodni, chyba? Wszyscy straciliśmy tu poczucie czasu, ale co zrobić? Te napisy na pewno zapewniają mi zajęcie... Ale znaczenie niektórych mnie zdumiewa. Nie wiem, czy to naprawdę starożytne pisma... ...czy tylko bezmyślne bazgroły uchodźców. Na razie będę tu dalej grzebać, ale to może trochę potrwać...
+697|Tuż za obozem czai się ogromny potwór. Jego kroki są tak potężne, że trzęsie się cała dżungla! Większość z nas siedzi tu w koronach drzew, gdzie nas nie dosięgnie... Właściwie większość uchodźców nawet nie wychodzi z namiotów. Ale jeden gość odważnie zbiera dla nas wszystkich zapasy. Dawno już jednak nie wrócił i nie mogę przestać się martwić... Słuchaj, panie... mógłbyś sprawdzić, co z nim?⏎⏎Jeśli znajdziesz też potwora, wszystko, co zrobisz, ogromnie nam pomoże.
+698|O, cześć!⏎⏎⏎Mam nadzieję, że za bardzo cię nie przestraszyłem. Czy ktoś się o mnie martwi? Szukałem tylko grzybów do jedzenia. Tylko niektóre są bezpieczne... Hę?⏎⏎⏎Nie, świecących NIE wolno jeść. Zaufaj mi...
+699|Hm...⏎⏎⏎Założę się, że gdybyśmy my, Pianty, skakali wyżej...⏎⏎Moglibyśmy wyjść po tych grzybach. Ty skaczesz wysoko, więc... Dla ciebie to nie powinien być problem, panie Skoczku!
+700|Nie pamiętam, kiedy ostatnio widziałem mamę.⏎⏎Mam nadzieję, że wciąż ma się dobrze tam w wiosce.⏎⏎Ja i moja żona spadliśmy z krawędzi wioski kilka miesięcy temu, chyba... Ale ten gość jest tu na dole chyba duuużo dłużej. Dopóki nie skończymy jak on, wiem, że jeszcze zobaczę mamę.
+701|No i tyle. Ten gość całkiem postradał zmysły.
+702|Nie wierzę w taką obsługę klienta, wszystko jest za drogie! No to pójdę na zakupy gdzie indziej!
+703|Dobra robota. Nie sądziłem, że ci się uda.
+704|Wierzysz w tego gościa? Nie wie, że to mit? Założę się, że wierzy też we wróżkę zębuszkę.
+705|Hi kyler. the npc's⏎dont work until you⏎talk to me first.⏎Sunscript issue.⏎⏎⏎This npc doesnt exist⏎in mission 3/4 so⏎dont bother changing⏎this one.
+706|Podejmiesz⏎wyzwanie?{choice1:Tak}{choice2:Nie}
+707|Świetnie, powodzenia!
+708|Co? Za wolno? Czekaj, zresetuję zegar.
+709|Pff, ale zawody. Wciąż się nie zaczęły! Może umyję gokarty dla właściciela i się stąd zmyję. Ciekawe, czy wciąż oferuje tę {color:3}niebieską monetę{color:0} za robotę? To byłby mój własny zwrot za zmarnowany czas.
+710|W końcu jeden z tych Cataquacków porządnie mnie podrzucił. Wylądowałem twarzą w piasku. Co za wstyd. Pokażesz mi, jak ty to robisz?
+711|Uff, wszystko dobre, co się dobrze kończy.⏎⏎Cieszę się, że dzieciaki się pogodziły, ale teraz denerwuje mnie ta rampa! Nie mogę ich powstrzymać przed skakaniem. Zero bezpieczeństwa! Gdzie jest ten policjant, który tu był wcześniej?⏎⏎Powinienem mu kazać sprawdzić, czy to zagrożenie na drodze jest legalne!
+712|Moja przyjaciółka zrozumiała, jak fajna jest rampa, i mi wybaczyła. Nie będę jej już dokuczać, słowo!
+713|Szczerze, panie, myślę, że tak będzie lepiej dla nas obu.
+714|Ech... Mój mąż cały dzień martwił się, że musi znaleźć muszlę. Chciałam po prostu spędzić z nim czas, ale nic z tego. Chwila... myślisz, że chce znaleźć jedną, żeby mi ją dać? Ooo, jakie to słodkie!
+715|Próbowałeś już⏎wystrzelić z rampy, panie? MUSISZ spróbować! To czysta frajda!⏎⏎Zrób jeden z tych skoków z obrotem i zaszalej!
+716|Teraz trochę mi głupio, że śmiałem się z tego dziecka. Przynajmniej opanowało rampę do superskoku. Słuchaj, może ty też dostaniesz takiego kopa?
+717|Hej, kolego! Pamiętam cię, pomogłeś mi zmierzyć czas na torze! Od tamtej pory zdobyłem nowy tor w chmurach! Nie jest jeszcze gotowy i znów potrzebuję twojej pomocy... Upewnij się, że masz {color:4}Dyszę turbo{color:0}, i naciśnij ten przycisk, żeby zacząć. Zegar ruszy, gdy tylko go naciśniesz, więc pędź! Daję ci dokładnie {color:5}25 sekund{color:0} na dotarcie do końca mojego toru. Powodzenia, kolego!
+718|Co ty robisz? Zepsujesz test! Pospiesz się, człowieku!
+719|Świetna robota na torze, bracie! Wyglądało to zbyt łatwo. Dla ligi Mario Kart zrobię go trudniejszym! Moje tory będą najtrudniejsze w Grand Prix!!!
+720|MANUSKRYPTY! PRAWDA KRYJE SIĘ W MANUSKRYPTACH!! Wszystkie sekrety Delfiniusa leżą bezpiecznie w jego osobistej księdze! Mówi się, że aby jego legenda przetrwała... ...włożył księgę do butelki i wrzucił ją do oceanu! MUSIMY ZNALEŹĆ LEGENDARNĄ KSIĘGĘ W BUTELCE!
+721|32
+722|33
+723|34
+724|Nie jestem nawet pewien, czy mogę jeszcze odesłać te rury. No cóż... chcesz je ze mną poturlać po plaży?
+725|A-ale... ja mam pilnować spokoju! Nie zakłócać go! Co ze mnie za zastępca szeryfa?
+726|Słuchaj, obiecuję zostawić morskie stworzenia w spokoju! Spędzę dzień na badaniu roślin! Podziwiając ich bogate faktury, próbując ich licznych zapachów... Czy to robi ze mnie wegetarianina?
+727|Niespodzianka, niespodzianka. Miałem każdy potrzebny dokument. Ten kawałek plaży jest otwarty dla zatwierdzonych wyścigów ulicznych. Pozwala na to paragraf 5 regulaminu miasta Plaży Peach.
+728|Jestem tu cały dzień i nie znalazłem ani jednej muszli. Wiesz, gdzie one wszystkie są?⏎⏎W sklepie z pamiątkami!
+729|...Chyba skóra mi się marszczy.
+730|Wierzysz w tego gościa? Nie wie, że to stary mit? Założę się, że wciąż wierzy we wróżkę zębuszkę.
+731|O rany, ceny owoców są tu szalone! Ten tropikalny kurort to praktycznie ojczyzna ananasa! Jak można brać 30 monet akurat tutaj?! Zgadzasz się ze mną, prawda, panie? To skandal.
+732|Dobra robota! Nie sądziłem, że ci się uda. Następnym razem dam ci chyba jeszcze trudniejsze wyzwanie.
+733|Czemu ze mną rozmawiasz? Idź rozwalać!!
+734|Hej, ty! Poznajesz tę twarz? Tak jest! Jestem {color:5}gościem od skrzynek{color:0}! Może nie wiesz, ale jestem szefem wysyłki skrzynek! {speed:10}Och,{speed:0} zastanawiasz się, czemu za nami jest pełno skrzynek? No cóż, jedno pociągnęło drugie i narobiłem wielkiego bałaganu! Mam do ciebie wielką prośbę...⏎⏎Pomożesz mi posprzątać tę straszną skrzynkową katastrofę? Mój klient jest właścicielem tego toru i wścieknie się, jeśli zobaczy bałagan! Jedyny, kto zdąży to posprzątać, to ty! Ładunek już wyjęliśmy ze skrzynek... Więc musisz tylko szybko {color:4}rozwalić je wszystkie{color:0}! Mój klient wróci za {color:2}4 minuty{color:0}...⏎⏎Przyjdź do mnie, kiedy skończysz!
+735|To nie czas na pogawędki!... Kończy ci się czas!
+736|Łał! Jesteś prawdziwym zawodowcem w rozwalaniu skrzynek! Wielkie dzięki!
+737|Gdyby wszyscy moi ludzie wysyłali tak dobrze, jak ty rozwalasz... Byłbym najbogatszą Piantą, jaką widział świat! Idź odebrać nagrodę za dobrze wykonaną robotę, dzięki!
+738|Nie mogę się doczekać, aż wskoczę do gokarta i zrobię rundkę. Mówili coś o jakichś „środkach bezpieczeństwa"... ...ale kogo to obchodzi?⏎⏎Gość, który je ustawia, mówił, że najpierw trzeba je wszystkie umyć. Ciągle gadał o bezpieczeństwie, {speed:8}NUDY!{speed:0} No bo kto chciałby robić tyle roboty dla jednej{color:3} niebieskiej monety{color:0}? Totalnie się nie opłaca.
+739|Bardzo chcę dla zabawy dać się podrzucić Cataquackowi. Ale te czerwone bolą!⏎⏎Mój wujek został raz wyrzucony tak wysoko, że przy lądowaniu złamał nogę! Chyba lepiej na razie zostać na tym końcu brzegu.
+740|Skoro już muszę pilnować dzieciaków, to przynajmniej na relaksującej plaży.⏎⏎Gdybym był w domu, w Rogueport, nie spuściłbym ich z oka. Ale tutaj mogę się odprężyć i trochę odpocząć.
+741|Nasypię piasku w liście mojej przyjaciółki.⏎⏎Tak robią bliscy przyjaciele, prawda?⏎⏎Dokuczają sobie nawzajem?
+742|Nie sądzę, żeby ta rozmowa szybko dokądś zmierzała. Mój szef nie pozwala nam stracić ani grosza, sknera... Jeśli dam temu gościowi zniżkę, nie wiem, co szef ze mną zrobi. Posieka mnie jak melona i nakarmi mną Cheep Cheepy!
+743|Z tej strony brzegu widok nie jest najlepszy. Ale mi to nie przeszkadza. Wolę być tutaj, gdzie nie ma hałasu. I cieszyć się relaksującą atmosferą bez wrzasków małych dzieci.
+744|Aaaach!! Nie chcę piasku w liściach!
+745|Ta rampa to wypadek, który tylko czeka, żeby się zdarzyć.⏎⏎⏎...⏎⏎⏎Wezmę przekąskę i popatrzę.
+746|{speed:2}WSZYSCY POZNAJĄ PRAWDĘ O DELFINIUSIE!{speed:0} Przez lata wielu pytało...⏎⏎„Czy legendy są prawdziwe?"⏎⏎„Czy Delfinius naprawdę istniał?"⏎⏎⏎Cóż, mam dla was odpowiedź.⏎⏎Jeśli Delfinius nie był prawdziwy, to czemu wszystkie te wyspy są morskimi zwierzętami? POMYŚLCIE O TYM!⏎⏎⏎Tylko ktoś, kto podobno miał siłę 10 000 Cataquacków... ...mógł wyrzeźbić te wyspy w kształty morskich stworzeń.
+747|No cóż, te rury są w świetnym stanie. Stal ocynkowana z{code:1a05000000}... Hę? Co to jest...?⏎⏎{speed:2}{color:2}FARBA OŁOWIOWA!{color:0} O nie, nie możemy przyjąć tej dostawy!{speed:4} Nie ma mowy, żeby zainstalować te rury przejścia. Urząd transportu zauważyłby to w mgnieniu oka.
+748|Te wyścigi gokartów mnie brzydzą.⏎⏎Przekraczanie prędkości, wszędzie skórki od bananów... I to ma być zabawa?⏎⏎⏎Może i jestem policjantem na służbie, ale każdy widzi, że to problem. Te bzdury sprawiają, że miasto jest niebezpieczne dla pieszych! Zrobię z tym porządek, zapamiętajcie moje słowa.
+749|Życie morskie archipelagu jest takie cudowne! Wpatrywać się w morze... badać ich bogate kolory. Delektować się ich pulchnym rozmiarem. Podziwiać ich soczyste cechy! Hej, nagle zgłodniałem.

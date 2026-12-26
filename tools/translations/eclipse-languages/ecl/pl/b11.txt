@@ -1,0 +1,146 @@
+1050|Czy na Wyspie Delfino w ogóle byłby rynek na warzywa?
+1051|Och, witaj, Mistrzu Mario! Przyszedł pan trenować, jak mniemam? Ach tak, te drzwi kryją ścieżkę do prawdziwego oświecenia! Na końcu każdej ścieżki leży element, który otwiera bramę świątyni. Pokonując te wyzwania, udoskonali pan swoje umiejętności... i pomoże nam uciec ze świątyni, żebym mógł wrócić do łowienia ryb. Powodzenia!
+1052|Na co pan czeka, Mistrzu Mario?⏎⏎Niech pan będzie bohaterem i ukończy wyzwania, żebym mógł iść na ryby!
+1053|Ach tak, wygląda na to, że ukończył pan trening{speed:40}...{speed:7}wreszcie.{speed:0} Proszę wracać, jeśli zechce pan szlifować umiejętności. Wystarczy rozbić blok {color:3}"?"{color:0} na górze... gdzie to było? Chyba zapomniałem!⏎⏎Proszę też pamiętać, żeby zajrzeć do {color:5}menu ustawień{color:0} gry, dobrze? Znajdzie pan tam wiele przydatnych rzeczy, tego jestem pewien!
+1054|Czemu pan się waha? Proszę cieszyć się podróżą, która pana czeka!{code:1a05000000}....{speed:0} Nie miałby pan przypadkiem ochoty pójść na ryby?
+1055|Ach, wygląda na to, że musi pan wspiąć się po tych chmurach. Chciałbym pójść z panem, tu chyba nie ma ryb...
+1056|Niedawno ten stary człowiek był bardzo bogaty, tak! Choć w ruletce nigdy nie byłem zbyt dobry...
+1057|Ach, wygląda na to, że pana mechaniczny towarzysz się zgubił! Bez obaw, świerszczu! Wydaje się pan dość zwinny... Proszę spróbować skoków w dal nad przepaściami z {color:3}{Z}{color:0} i {color:5}{A}{color:0}!
+1058|Za 7,99 możesz zatańczyć griddy!⏎⏎Zrobione z troską⏎- UncleMeat
+1059|Czy wiesz, że... Dysza turbo przyspiesza tym bardziej, im mocniej wciśniesz przycisk R.
+1060|Digitale Isle
+1061|5 Błysków,  8 niebieskich
+1062|Arrr... Myślałeś kiedyś o grach wideo jak o pirackim łupie?
+1063|AHA!! Znalazłem! Tu jest prawdziwy skarb! Teraz tylko muszę go wykopać...
+1064|Torpedo Ted? Teraz to już tylko łączysz słowa, haha.
+1065|Chyba zaczynam się w tym wszystkim gubić.
+1066|...Uff, moje dni wolne tutaj są dość nudne...
+1067|Może powinienem po prostu zostawić kałamarnice w spokoju?
+1068|Dobrze się bawisz?
+1069|O-o. Szef pewnie zaraz przyjdzie mnie szukać. Muszę skończyć obiad, zanim mnie znajdzie!
+1070|Chyba po prostu tu poczekam.
+1071|Ciekawe, czy te statki jeszcze mogą pływać...⏎⏎Żagle wyglądają na nienaruszone. Czemu nie odpływają z prądem?
+1072|Ach, szanowny panie! Może pan mi pomoże...⏎⏎Widzi pan, w końcu oczyściliśmy lagunę. Co oznacza, że możemy wznowić misję ratowania łodzi podwodnej! Zdryfowała gdzieś daleko od brzegu.⏎⏎Jeśli ją pan znajdzie, mógłby pan wskoczyć do środka i powiedzieć mi, czy wciąż działa?
+1073|Naprawdę doceniam, że nam pomagasz.⏎⏎...Hę? Pobór? Jaki pobór?
+1074|Szybko do domu nie wrócę, co?⏎⏎Słuchaj... napełnisz wiadro na mopa? Chyba zostawiłem {color:3}niebieską monetę{color:0} w jednym z nich. Znajdź ją, a będzie twoja.
+1075|Myślisz, że mógłbym bardziej pomóc?
+1076|Jo ho hooo, majtku! Stoisz na pokładzie mojego statku! „Co to za śmieszny głos?", słyszę, jak mówisz! Nie ma nic złego w mówieniu jak na siedmiu morzach przez jeden dzień!
+1077|Znalazłem cały ten skarb! Ja!!⏎⏎Ale możesz go wziąć... Poluję na większą zdobycz.
+1078|Widziałeś coś ciekawego podczas wodnych przygód?
+1079|Używamy tych serwerów do przechowywania bazy danych całego życia morskiego Delfino. Staramy się zapisać wszystko, co znajdziemy! Dlatego w końcu zbudowaliśmy łódź podwodną. Chcemy badać dno morskie razem z Noki!
+1080|Właściwie mieszkam tu, w bazie.⏎⏎To ciężkie życie, ale i tak mi się podoba.
+1081|Te wszystkie wredne kałamarnice ciągle uciekają ze zbiorników! Może powinniśmy badać mniej krnąbrne stworzenia morskie?
+1082|Całkiem zabawnie patrzy się, jak ci goście partaczą robotę.
+1083|Hej, ty! Baczność, marynarzu! Albo... eee... jak to tam idzie. Mamy problem, rozumiesz?⏎⏎Podczas testów naszej nowej łodzi podwodnej, eee, nacisnęliśmy zły przycisk... I teraz cała laguna roi się od śmiercionośnych min! Użyj rakiet, które bardzo strategicznie porozrzucaliśmy dookoła. Nie, to nie narusza historii! Wracaj do szeregu, marynarzu!! Hę? Nie chcesz?⏎⏎Błahahaha!!!⏎⏎⏎Trudno, marynarzu! Zostałeś oficjalnie powołany!
+1084|Ciii... Nie mów nikomu, że tu jestem.⏎⏎Mam przerwę obiadową i nie chcę, żeby mi przeszkadzano.
+1085|Czekam, aż mąż skończy pracę. Mamy zaplanowaną kolację, ale oni zamęczają go robotą!
+1086|Jak myślisz, od jak dawna stoją tu te stare statki?
+1087|Trzeba coś zrobić z tymi minami. Zrównamy z ziemią cały brzeg, jeśli nie uda się ich rozbroić!
+1088|Mój mąż jest kapitanem tej bazy.⏎⏎Traktuje swoją pracę tak poważnie, że aż nie sypia! A teraz, przy tej katastrofie, martwię się o niego...
+1089|Dopóki ten kryzys się nie skończy, nie mogę się odbić i wyjść. Żona czeka na mnie na górze, a nie chcę, żeby czekała.⏎⏎Słuchaj... napełnisz wiadro na mopa? Chyba zostawiłem {color:3}niebieską monetę{color:0} w jednym z nich. Znajdź ją, a będzie twoja.
+1090|Może tak nie wygląda, ale też robię swoje, żeby pomóc! Jeśli nie będziemy dbać o bazę, jej zły stan naprawdę nam zaszkodzi!
+1091|Ahoj, majtku! Kim jest ten zawadiacki zuch?
+1092|O co wszyscy tak krzyczą na dole? Czy idą po mój skarb??
+1093|Mam odczyt! Coś nowego właśnie pojawiło się na brzegu. Wygląda jak... ty?? Jak to możliwe?
+1094|Coś tu na dole zakłóca sygnały.
+1095|Jestem zbyt zmęczony, żeby przejmować się tym zamieszaniem.
+1096|Masz taką dziwną minę.⏎⏎Coś się stało?
+1097|Łoo! Uważaj!
+1098|Skoro całe to zamieszanie zajmuje wszystkich... ...mogę spokojnie przedłużyć przerwę obiadową! Juhuu!
+1099|Nie! Prawie mi się udało uciec!
+1100|Kto tam jest na dole?
+1101|Czy ten gość próbuje oblepić mazią zabytkowe statki? Musisz go powstrzymać!
+1102|Na górze jest intruz? Kto mu dał pozwolenie??
+1103|Co się dzieje?
+1104|Nawet TO nie wystarczy, żebym mógł iść do domu?⏎⏎Słuchaj... napełnisz wiadro na mopa? Chyba zostawiłem {color:3}niebieską monetę{color:0} w jednym z nich. Znajdź ją, a będzie twoja.
+1105|Mam wrażenie, że coś ważnego dzieje się beze mnie.
+1106|Arrrgh, ty łajdaku! Zabieraj swoje brudne buciory z mojego pokładu!
+1107|To gdzieś tutaj, wiem to!...
+1108|Mówisz, Dorrie?
+1109|Jak myślisz, jakie tajemnice kryje dno oceanu?
+1110|Chyba powinienem kupić jakieś dobre książki do czytania.
+1111|Próba złapania tych śliskich kałamarnic to syzyfowa praca.
+1112|14
+1113|Hej, w końcu ktoś mnie znalazł!⏎⏎Oglądam tę starą mapę skarbów, która tu zaginęła. Myślę, że gdzieś tam jest zaginiony obraz-skarb! Wiem tylko tyle, że ukryto go w piasku... Jeśli wyruszysz na poszukiwania, życzę ci powodzenia!
+1114|Hej, ty! Mam dla ciebie kolejne ważne zadanie! Hę? No pewnie, że twój pobór jeszcze nie wygasł! Zwariowałeś? W każdym razie, kiedy próbowaliśmy bezpiecznie rozbroić miny... Wystrzeliliśmy do morza mnóstwo kul armatnich! Trafiliśmy nawet własną bazę tymi draniami{speed:10}...{speed:0} niewiarygodne. Zadanie jest proste. Przynieś kule armatnie do tej skrzyni! Naliczyliśmy w sumie {color:5}5{color:0} kul armatnich... co za marnotrawstwo! Spocznij i powodzenia, marynarzu! Hura!
+1115|Na co czekasz? Ruszaj się, marynarzu!
+1116|Dzięki, że zrobiłeś moją robo... eee, to znaczy, swoją robotę, marynarzu! Weź ten medal honoru za swoją służbę!
+1117|(Frajer...)
+1118|Kim w ogóle jest ten kurdupel?
+1119|20
+1120|21
+1121|22
+1122|23
+1123|Hej, ty! Baczność, marynarzu! Albo... eee... jak to tam idzie. Mamy problem, rozumiesz?⏎⏎Podczas testów naszej nowej łodzi podwodnej, eee, nacisnęliśmy zły przycisk... I teraz cała laguna roi się od śmiercionośnych min! Użyj rakiet, które bardzo strategicznie umieściliśmy na zabytkowych statkach. Nie, to nie narusza historii! Wracaj do szeregu, marynarzu!! Hę? Nie chcesz?⏎⏎Błahahaha!!!⏎⏎⏎Trudno, marynarzu! Zostałeś oficjalnie powołany!
+1124|No to co, zrobisz tę robotę? Mam cały dzień, he.
+1125|Dobra robota, marynarzu! Pięć minut przerwy, a potem dwadzieścia okrążeń!
+1126|27
+1127|28
+1128|29
+1129|Mmm... kanapka z tuńczykiem, moja ulubiona!
+1130|30
+1131|Ech... znowu się spóźni, prawda?⏎⏎To nie jego wina, szkoda tylko, że tak go cisną...
+1132|Jakie wielkie bitwy toczono na tych statkach tak dawno temu? Jakie przygody przeżyli nasi przodkowie, gdy po raz pierwszy tu przybili? To naprawdę przerasta wyobraźnię!
+1133|Teraz musimy tylko zebrać te luźne kule armatnie. Potem będziemy mogli odzyskać łódź podwodną!
+1134|Przynajmniej robimy postępy.
+1135|Ech... z powrotem do pracy.⏎⏎Słuchaj... napełnisz wiadro na mopa? Chyba zostawiłem {color:3}niebieską monetę{color:0} w jednym z nich. Znajdź ją, a będzie twoja.
+1136|Tak! Moja rola tutaj w bazie jest naprawdę kluczowa!
+1137|Do kroćset! Ahoj, moi dzielni! Abordażuj mi... eee... Deska mój spacer?
+1138|Powinienem był wziąć łopatę.
+1139|Ogromny węgorz w zatopionym wraku? Czy to była murena?
+1140|Ciekawe, ile danych te urządzenia w ogóle mogą zmieścić?
+1141|Chcę się zdrzemnąć, ale jest za głośno!
+1142|No pięknie, teraz są jeszcze Stu?
+1143|Nie każdy ma do opowiedzenia głęboką historię wyspy, wiesz. Niektórzy z nas po prostu zajmują się swoimi sprawami.
+1144|Baczność, marynarzu! Potrzebujemy cię do kolejnego zadania! Ten zbiornik był kiedyś pełen płazich odmian Stu. Ale udało im się uciec i są na wolności!
+1145|Zaczęły mutować przez wpływ środowiska. Porządnie je przydepnij, żeby je obezwładnić, a znów je zamkniemy. Hura!
+1146|No i? Te Stu same się nie znokautują. Cóż... hm... Może jednak by się znokautowały...
+1147|To wystarczy! Dzięki za twoją powtarzaną służbę! (Nie żebyś miał wybór...)
+1148|Czy kapitan w ogóle przyjdzie? Czy jestem tu bezpieczny?
+1149|No i jak ci minął dzień?
+1150|Nie są nawet zakotwiczone na dnie oceanu!
+1151|Znalazłeś coś w łodzi podwodnej?⏎⏎...⏎⏎⏎...Słucham?
+1152|Chyba potrzebujemy przerwy.
+1153|Ciało mam jak z ołowiu. Tak strasznie chcę wrócić do domu.⏎⏎Słuchaj... napełnisz wiadro na mopa? Chyba zostawiłem {color:3}niebieską monetę{color:0} w jednym z nich. Znajdź ją, a będzie twoja.
+1154|Chwila... czyli jednak jestem bezużyteczny??
+1155|...Słuchaj, nie dam rady tak długo ciągnąć.
+1156|Haha! Mówiłem, że go wykopię!⏎⏎...⏎⏎⏎...No i jak go teraz otworzyć...?
+1157|Kiedyś połknął cię wieloryb? No to już wszystko słyszałem...
+1158|Właśnie wysłałem nowy alarm, ale chyba kapitan już wychodzi. Wykryliśmy ukryty obiekt w jednym z kadłubów statków! Może być dość rzadki, więc może pójdziesz poszukać i go znajdziesz?
+1159|Muszę uporządkować swój rytm snu.
+1160|Nieważne, niech robią swoje.
+1161|Och, widzę, że udało ci się go otworzyć! Według kodeksu piratów... To znaczy, że skarb jest teraz twój! No trudno!
+1162|Mimo pierwszego wrażenia cieszę się, że tu jesteś.
+1163|...Zapomnieli o mnie?
+1164|Mąż właśnie dzwonił. W końcu kończy zmianę. Powinniśmy jeszcze zdążyć na randkę!
+1165|Właściwie straciłem zainteresowanie.
+1166|No cóż, chyba to wszystko na dziś. Czas wracać do domu i odpocząć.
+1167|Uff... Cieszę się, że nie zauważył kolejnego alarmu.
+1168|W końcu mogę iść, w końcu mogę iść! Juhuuuuu!!
+1169|Chyba powinienem iść pozmywać naczynia...
+1170|Sprytneee! Kombinujesz z kolizjami Sunshine? Tak, gra ma swoje niedoróbki. Błędy tu, błędy tam... Tyle tego, że trudno to ogarnąć, nie? :)
+1171|Jestem głodny. Masz pizzę?⏎⏎Jak to „Yoshi jedzą owoce"?⏎⏎Jem, co chcę!
+1172|Mówię ci, to warzywa, a nie owoce!⏎⏎Rosną w ziemi jak marchewki i ziemniaki!
+1173|Ta niecka wokół Super Szczęśliwego Drzewa jest pełna jego magii. Dopóki drzewo rośnie, woda płynie w dół... ...a rośliny w wiosce nigdy nie przestają owocować! Nieograniczone owoce dla wszystkich, prawdziwy raj Yoshi.
+1174|Słuchaj, to owoce!⏎⏎⏎Mają nasiona, prawda? Tylko owoce je mają!
+1175|Możemy pluć różnymi rodzajami soku zależnie od tego, co zjemy. A potem robić z soku bloki, które robią różne rzeczy! Właśnie dlatego zawsze mam pod ręką te rzadkie papryczki.
+1176|Hura! Dzięki tobie Super Szczęśliwe Drzewo odrosło! Ale teraz mamy plagę wspinaczy!⏎⏎Pomożesz nam jeszcze raz?
+1177|Chciałem wstawić nowe drzwi wejściowe.⏎⏎Chyba ta pomarańczowa maź nie była najlepszym pomysłem.
+1178|Te wredne pająki! Poczekam tu, aż sobie pójdą.⏎⏎Słuchaj, właśnie dostałem tamtą nową zabawkę.⏎⏎Możesz ją pożyczyć, jeśli chcesz. Niezbyt mi się przydaje.
+1179|Soczyste owoce morza, mówisz?
+1180|Coś w tym ogniu mnie niepokoi.⏎⏎Chyba tak to jest, gdy widziało się, jak płonie twoja wioska.
+1181|Nie wiem, czy lubię te kolczaste owoce.⏎⏎Nie są na tyle dobre, żebym zapomniał o ich okropnym zapachu. Chcesz?
+1182|Czy przepływające chmury nie są śliczne?⏎⏎Ich cienie ciągle sprawiają, że plaża robi się jasna i ciemna!
+1183|Co znaczy piroman?
+1184|Mój przyjaciel wciąż jest gdzieś tam. Musisz go uratować!
+1185|Mimo okoliczności muszę przyznać... Zapach płonącego drewna jest przyjemny.
+1186|Cieszę się, że jesteśmy bezpieczni na tej wyspie i w ogóle...⏎⏎Ale nasza wioska leży w gruzach. Co my teraz zrobimy...?
+1187|Wszystko w porządku.
+1188|Och, dzięki Bogu! Ktoś przybył z pomocą! Przybyliśmy na tę wyspę dawno temu, gdy nasz dawny dom został opanowany. Ale teraz ten wredny kwiat zaczął wszystko palić! Proszę, pomóż nam!
+1189|Słyszałem opowieści o legendarnym bohaterze Yoshi. Potrafił latać po niebie i ziać ogniem jak ten złośliwiec! Znasz go?
+1190|Myślisz, że będziemy musieli znaleźć inną wyspę, na którą uciekniemy?
+1191|Dzięki za uratowanie mnie! Teraz idź dopaść tego paskudnego kwiatka.
+1192|Nie mów nikomu, ale naprawdę podoba nam się to widowisko.
+1193|Yoshi świetnie plują sokiem.⏎⏎Ugasiliśmy ogień na tej wyspie samym pluciem sokiem!
+1194|Ciekawe, jak smakują nasze zwęglone owoce?
+1195|Brak danych

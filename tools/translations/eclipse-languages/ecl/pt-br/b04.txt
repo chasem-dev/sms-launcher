@@ -1,0 +1,100 @@
+350|Sinceramente, não me surpreende que ela tenha feito você pegar! Você é muito atlético!
+351|Achei que era ela que pegava! Muito bem mesmo assim!
+352|Não é justo! Era ela que devia pegar! Você é bom demais!
+353|Espera, qual é a graça de ir com calma se é você que pega?... Bom, pelo menos ela pôde ganhar!
+354|Ah! Você me pegou!
+355|O quê?? Não é justo!
+356|Droga, você me pegou fácil demais!
+357|O quê? Por que você me pegou? Ah, é você que está com ele? Hm...
+358|Você acha que se eu puser fogo na minha mochila... Ela vai ter medo de me pegar? Haha!
+359|Snif... oi, moço. Brincar de pega-pega agora não tem graça. Sabe, me obrigaram a {color:2}ser o pegador{color:0}, mas eu sou só uma criança! Eles nem vão com calma comigo...⏎⏎...⏎⏎⏎{color:2}PEGUEI! AGORA É VOCÊ!{color:0} Eu parei de brincar, mas tente pegar os outros!
+360|Como eu disse, não estou brincando. Vá pegar os outros, bobão!
+361|Uau, você pegou mesmo todo mundo! Você é incrível!
+362|35
+363|36
+364|37
+365|Esta placa me esconde perfeitamente!
+366|Ninguém conhece este penhasco melhor do que eu!
+367|Quem diria que eu ia me esconder aqui? Antes eu tinha medo de altura, agora eu adoro!
+368|Este canto é o esconderijo perfeito. Ela nunca vai me achar!
+369|Ela não vai conseguir me pegar, ela escorrega nesta água!
+370|Eu queria correr mais longe...⏎⏎Mas todos os outros levam a brincadeira a sério demais para ela.
+371|Esta é a torre de rádio onde todos nós estamos.⏎⏎Quando ela para de funcionar, não conseguimos falar com os evacuados. Nem sei se minha esposa e meus filhos estão seguros agora.
+372|E-ei! Você! O que está fazendo aqui em cima??⏎⏎Não vê que está acontecendo uma catástrofe, soldado?? Não, não estou me escondendo! Isto é, hã, um posto de vigia estratégico! Volte para a formação, marinheiro! Senão vou te denunciar por, hã... (O capitão vai me esfolar...)⏎⏎Aaaaah!! Não conte para ninguém que eu estava aqui! Por favor!
+373|Por favor, Mario... Você não entende o quanto isso é grave. A praça está destruída, e as outras cidades podem ser as próximas. Tudo está desequilibrado, e o Santuário do Fogo se foi. Se não nos livrarmos do Bowser agora...⏎⏎Talvez novos Shines {color:2}nunca mais nasçam.{color:0}
+374|Por favor... nosso futuro está nas suas mãos...
+375|HAHA!! Toma essa, Bowser! Viu como os fogos de artifício estalaram?!
+376|V-você conseguiu!⏎⏎⏎Você conseguiu mesmo!!⏎⏎⏎Agora que o Bowser foi embora, os Shines estão aqui! Com o poder de todos os {color:4}239{color:0} podemos chamar o recém-nascido. Com a força unida de {color:4}240{color:0} Shines... Eles podem fazer um milagre e restaurar a ilha inteira! Ali, Mario! O topo da montanha... Olhe!!
+377|Haha! Ele foi embora de vez! Muito bem!⏎⏎Preciso correr para a Ilha do Navio de Guerra e achar minha família.
+378|Sou uma vergonha para a Ilha Delfino... Não nasci para isso. Quando eu descer daqui, vou falar com o capitão. A vida é curta demais para tentar ser quem não somos. Ei, marinheiro... obrigado por me ajudar tanto. Você é o verdadeiro herói da ilha.
+379|Ufa...⏎⏎⏎Sobrevivemos...
+380|Talvez eu deva garantir que o canhão consegue mesmo atirar! Hm... mas o que os turistas vão achar?⏎⏎Decisões, decisões...
+381|Cuidado, desastrado! Esses Bullet Bills são muito chatos! Conseguimos evacuar todo mundo, mas e nós? Não dá para rebater essas coisas!⏎⏎Alguma ideia brilhante?
+382|Quer usar o canhão para acertar o Bowser? Eu também, amigo. Mas esta coisa velha não funciona assim.
+383|Mario! Aí está você. Enquanto você estava fora, o Bowser voltou! Ele resolveu atacar a cidade. Tentamos revidar, mas não temos chance contra ele! Agora que você está aqui, temos uma surpresa para você.
+384|Colocamos estrategicamente caixas de ferro pela praça. Dentro tem foguetes para você derrotar o Bowser! O único problema é, hã... que não conseguimos abrir. Trava de segurança para crianças é difícil, tá?! Nossa... Enfim, você vai ter que explodi-las de algum jeito. Talvez o Bowser possa ajudar sem saber...?
+385|Está tudo arrasado. O que vamos fazer?
+386|Bwahaha!! Achou que tinha me derrotado, né? Você estragou as férias do meu filho, Mario!⏎⏎Íamos ter uma reunião de família, mas você estragou tudo!
+387|Então agora é a minha vez. Se meu filho não tiver férias... NINGUÉM VAI TER!!
+388|{speed:15}Então, {speed:0}{speed:8}você quis⏎mesmo fazer uma visita⏎aos{speed:0} {speed:15}{color:2}condenados{color:0}?{speed:0}⏎{speed:8}Bendito seja...{speed:0}⏎{speed:5}{color:4}O Criador{color:0}{speed:0}{speed:8} tem uma⏎mensagem para você.{speed:0}⏎{speed:20}. . .{speed:0}⏎⏎⏎{color:4}"É uma verdadeira honra⏎ver almas como você⏎chegarem tão longe..."{color:0}⏎{color:4}"Que jornada divina⏎isto se tornou..."{color:0}⏎⏎{color:4}"Meus olhos pousaram⏎na experiência⏎única de todos..."{color:0}⏎{color:4}"E eu sorri..."{color:0}⏎⏎⏎{color:4}"Eu ri..."{color:0}⏎⏎⏎{color:4}"Eu chorei..."{color:0}⏎⏎⏎{color:4}"Fiquei com raiva..."{color:0}⏎⏎⏎{color:4}"Fiquei alegre..."{color:0}⏎⏎⏎{color:4}"Há uma beleza⏎nisso, sabe..."{color:0}⏎⏎{color:4}"Ver o mesmo nas⏎almas daqueles que⏎dividiram a jornada..."{color:0}⏎{color:4}"Então obrigado..."{color:0}⏎⏎⏎{color:4}"Por dar nova vida⏎aos cansados..."{color:0}⏎⏎{color:4}"E por dividir⏎esta jornada conosco..."{color:0}⏎⏎{color:4}"Bênção."{color:0}⏎⏎⏎{speed:20}. . .{speed:0}⏎⏎⏎{speed:8}Espero que tenha⏎encontrado o que⏎procurava, viajante...{speed:0}⏎{speed:8}Agora vá, e deixe-nos⏎descansar como⏎era o nosso destino.{speed:0}
+389|(...Um som vem⏎de dentro desta {color:2}velha⏎pedra{color:0}...)⏎{color:3}Você parece cansado,⏎viajante.{color:0}⏎⏎{color:3}Você veio de longe,⏎mas o caminho à frente⏎pesa muito sobre você.{color:0}⏎{color:3}Você deve estar⏎tão cansado. Quando⏎vai descansar?{color:0}⏎{color:3}Eu também fiz uma⏎longa jornada, uma⏎migração só minha.{color:0}⏎{color:3}E agora vim⏎descansar aqui...⏎velando por esta ilha.{color:0}⏎{color:3}Olhando o pôr do sol⏎toda tarde, sinto⏎uma pontada agridoce.{color:0}⏎{color:3}A ilha com certeza⏎esqueceu meu legado.{color:0}⏎⏎{color:3}Sou só um⏎artefato, uma lembrança⏎distante da história.{color:0}⏎{color:3}O povo segue em⏎frente, e me pergunto⏎o que fui para eles...{color:0}⏎{color:3}Foi tudo em vão?⏎Não sou mais que uma⏎lembrança esquecida?{color:0}⏎{color:3}...Mas você, viajante...{color:0}⏎⏎⏎{color:3}Sinto seu carinho⏎e sua gratidão.{color:0}⏎⏎{color:3}Como eu, você se⏎doa para apoiar⏎sua comunidade.{color:0}⏎{color:3}Você sabe como pode⏎ser dura uma vida⏎a serviço dos outros.{color:0}⏎{color:3}Mas ao ver a alegria⏎e o orgulho da⏎cultura que você vive...{color:0}⏎{color:3}Essas dúvidas com⏎certeza somem.{color:0}⏎⏎{color:3}Este é o fim da minha⏎jornada, mas a sua⏎está longe de acabar.{color:0}⏎{color:3}Leve adiante meu⏎legado, viajante.⏎Ajude sua gente a crescer.{color:0}⏎{color:3}Quando chegar a sua⏎hora de passar⏎a tocha adiante...{color:0}⏎{color:3}Saiba que aqueles⏎que seguirem⏎seus passos...{color:0}⏎{color:3}...nunca vão esquecer⏎o bem que você⏎deixou para eles.{color:0}⏎{color:3}Coragem, viajante⏎cansado...{color:0}⏎⏎{color:3}Você mereceu seu⏎descanso...{color:0}
+390|{speed:5}(A {color:2}velha estátua⏎de pedra{color:0} não⏎tem mais nada a dizer{speed:20}...){speed:0}{speed:0}
+391|{close}Ei, você é o cara do cartaz de procurado!⏎⏎Some daqui, moleque! Woooooooooo!!{speed:50} {speed:0}
+392|O papai disse que ia voltar para casa esta semana.⏎⏎Ele está sempre tão ocupado... Ele trabalha na Ilha do Navio de Guerra. O papai disse para eu não contar para ninguém, mas tem uma base secreta lá. Se você o encontrar... diga talvez que eu disse que o amo.
+393|Acabamos de receber uma nova entrega de durians da Vila Yoshi. Temos que colocar tudo nos tanques grandes lá embaixo. Parece perda de tempo de qualquer jeito.⏎⏎Os tanques entopem o tempo todo, então para quê? Minhas costas não vão sobreviver a este turno.
+394|Oi! Você já andou neste trem?⏎⏎Eu viajo muito nele com a minha família.⏎⏎A gente vê um monte de lugares legais.⏎⏎Eu gosto de provar comida de todo lugar.⏎⏎Este trem tem uma vista bonita.⏎⏎Aí eu vejo coisas legais.⏎⏎Não faz muito tempo, ficamos num hotel tropical com praia. Juro que vi um fantasma!⏎⏎⏎Alguém deve ter feito uma pegadinha comigo.⏎⏎Eu adoro piadas e pegadinhas.⏎⏎Quer ouvir uma piada??⏎⏎⏎O que diz um Noki que não consegue decidir?... Noki-sim, Noki-não!⏎⏎⏎Tenho outra!⏎⏎⏎Qual é a regra de ouro dos Piantas?⏎⏎Quem planta, colhe!⏎⏎A mamãe disse que eu estava "de castigo".⏎⏎Para quem está de castigo, eu vou bem longe neste trem.
+395|Eles deviam mesmo ter construído um ralo para a água do mar aqui embaixo.
+396|No fim eu estava esperando o trem errado. Haha!
+397|Talvez a gente descubra uma ilha nova!
+398|Acho que sou indeciso.
+399|Não tem gasolina, querido...
+400|E aí? Quando a gente pode dirigir?
+401|Ufa ufa...⏎⏎⏎N-não! Ainda não estou cansado!
+402|Preciso parar antes de ficar com bolhas.
+403|Olá, amigo! Quer pilotar?⏎⏎Não ligue para o cara no canto... ele não vai te incomodar.
+404|...Acho que você pode ir e vir como quiser.
+405|O chefão diz que agora você tem acesso livre ao hotel todo. Uma baita honra.
+406|O chefão disse que você venceu no ringue. Me ensina uns golpes um dia?
+407|Desculpe, todos os barcos estão fora agora.
+408|Essa coisa turbo te deixa mais rápido que os barcos, né? Ótimo para fugir das pessoas, imagino...
+409|Hm.⏎⏎⏎De repente os caras de terno não patrulham mais tanto. O que você fez com eles?
+410|Que outros lugares malucos será que nos esperam lá fora?
+411|Se a maré subir mais, vou ser levado embora. Quem projetou este hotel... realmente preferiu estilo e luxo a uma construção sólida.
+412|Minha namorada devia estar neste trem...⏎⏎Mas eu cheguei atrasado.⏎⏎Será que a perdi?
+413|Mal posso esperar para explorar o mundo com você, velho amigo!
+414|Será melhor pegar uma salada de frutas aqui fora... ...ou esperar o jantar ser servido lá dentro?
+415|Que barquinho fofo! Será que ele é rápido?
+416|Ah, que divertido! Vamos fazer um passeio romântico de barco ao entardecer!
+417|Iupi! Adoro correr pela praia!⏎⏎Sentir a areia molhada entre os dedos a cada passada. Me sinto tão livre!
+418|Minha amiga me convenceu a vir treinar com ela. Que bom que vim, eu precisava mesmo de um dia de folga.
+419|...Todo mundo que sobe ou desce deste trem tem que passar por mim.
+420|EI! Quer entrar? Deixa eu dar uma olhada em você primeiro.⏎........⏎⏎⏎Tá bom, pode entrar. Mas fique longe da cozinha.
+421|Me deixe em paz, estou ocupado...
+422|Quer alugar um barco? Não? Então suma da minha frente.
+423|Esse pessoal dos barcos devia se comportar...
+424|Está vendo os caras de terno ali perto da praia? Acho que estão tramando alguma coisa, mas não consigo descobrir o quê. Parecem suspeitamente sincronizados.
+425|Diga, amigo, um belo dia vamos cruzar aquele velho horizonte.
+426|Olá, senhor.⏎⏎⏎O chefão mandou você nos ajudar com estes blocos. Somos muito cuidadosos com o formato das nossas melancias. Está vendo o formato que eu tenho aqui?⏎⏎Faça aquela pilha ficar igual à minha. E não faça besteira!
+427|Ei!! Eu disse para não fazer isso!⏎⏎Entre um pouco para eu colocar mais.
+428|Sinceramente, é tão difícil seguir ordens?
+429|Ei, nada mal! O chefão vai ficar contente. Pegue este pagamento.
+430|Deixe as melancias em paz, o chefe quer vê-las.
+431|Sério, cara???
+432|O chefe diz que agora você é dos nossos.
+433|Não ligue para o que tem nas caixas. O chefão nem quer que a gente saiba.
+434|É feio admitir que você me assusta?
+435|Espero que nossos outros Stus se recuperem.⏎⏎Eles não eram só lutadores, sabe.⏎⏎Também são nossos bichinhos e amigos.
+436|O grandão lá embaixo é uma espécie rara de Stu. Eles só existem lá no fundo do fosso da Vila das Plantas. Se um dia você descer lá, espero que ache a saída! Ha-ha!
+437|Rá! Graças a você ganhei a aposta!
+438|O chefão tem mesmo um fraco por Stus.⏎⏎No submundo dizem que ele está criando um campeão. Mas sei lá... Acho que ele só quer um grandão para abraçar.
+439|Eu tinha esposa e filhos, sabe.⏎⏎Será que eles ainda estão bem...
+440|Ouvi dizer que você derrotou todos os nossos Stus! É verdade?
+441|Ei! Como você subiu tão rápido??⏎⏎Me ensina a pular assim, wa-ha!
+442|É um trabalho duro... mas compensa.
+443|Às vezes me pergunto se nasci mesmo para tudo isso. Mas agora não dá para simplesmente ir embora. Estou metido até o pescoço.
+444|Tem algum motivo para você ficar descendo aqui, seu xereta?
+445|Da última vez você acabou com nossos Stus. Então agora estamos treinando novos recrutas! He-he!
+446|Sinceramente, me surpreende que ninguém lá em cima tenha notado que estamos aqui. ...Ou notaram e estão com medo de falar, rá! A polícia de Delfino nem encosta na gente.⏎⏎Na verdade, e não posso confirmar o boato...⏎⏎Mas ouvi cochichos de que o chefão suborna eles.
+447|Ei! Um xereta invadiu aqui! Peguem ele!!
+448|Ei pessoal, olhem só este cara que chegou todo folgado.
+449|200 que o novato ganha!

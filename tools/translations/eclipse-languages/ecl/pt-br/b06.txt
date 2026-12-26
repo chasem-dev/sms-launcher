@@ -1,0 +1,100 @@
+550|44
+551|45
+552|46
+553|...Acho que prefiro trabalhar para o novato do que para o Baixinho. Finalmente posso fazer comida divertida, tipo pizza!⏎⏎O que será que ele faz por fora?
+554|Hehe, o chefe adora pizza. Devia guardar uma pra ele depois.
+555|Olááá, docinho!⏎⏎⏎Talvez você conheça meu marido, Big Daddy do Surfe de Blooper. Eu sou a Big Momma do Escorrega de Bumbum, e este escorregador é meu! Se você sobreviver e chegar ao fim, tem um prêmio esperando! Te dou até um {color:4}prêmio secreto{color:0} se bater o recorde do percurso. Boa sorte!
+556|Me chamam de {color:3}Billy Barriga{color:0}! Aquela é minha mãe. Uma dica, moço: se precisar ganhar velocidade rápido... Tente um mergulho ou deslizar de barriga! Às vezes o bumbum não dá conta.
+557|Olááá, docinho!⏎⏎⏎Vejo que voltou ao meu percurso de Escorrega de Bumbum. Você já deve ter bastante prática deslizando de bumbum... Se terminar o percurso antes do cronômetro passar de {color:4}1:40:00{color:0}... Vai ganhar um {color:4}prêmio secreto{color:0} por bater o recorde de escorregar de bumbum! Boa sorte!
+558|O prêmio secreto que a mamãe falou é um {color:4}Shine{color:0}. Ela quer que você bata o recorde só deslizando de bumbum... Mas eu acho que {color:2}deslizar de barriga{color:0} deixaria tudo bem mais fácil! Afinal, ela não vai saber, contanto que você não me dedure!
+559|O que está fazendo, docinho? O tempo está correndo! Não quer ganhar um {color:4}prêmio{color:0}? Depressa!
+560|Hã? Está com medo? Quem desliza de barriga não é medroso! Se você vai ser medroso...⏎⏎Não vá deslizar de barriga e estragar minha reputação! Estou de olho em você.
+561|6 Shines,  12 azuis
+562|Picos Lancia Fredda
+563|O segredo da Caverna de Gelo
+564|Ufa, que bom que a tempestade passou.⏎⏎O que será que causou ela?
+565|Então a árvore não caiu no fim das contas. Mesmo assim... Preciso de lenha. Só estou dizendo.
+566|Pelo menos esses caras também curtem música!
+567|É bom ter fãs que estão no seu nível.
+568|Ah, é!! Eu andei treinando!
+569|Estou me esforçando pra melhorar minha música! Dut-du-dut!
+570|Talvez seja hora de dar um mergulho...!
+571|Vai entrar no farol?⏎⏎Cuidado! Ainda estamos reconstruindo depois da tempestade.
+572|Finalmente posso tomar uma boa vitamina!
+573|Queria que tivesse TV aqui, sabe?
+574|Pra falar a verdade, eu meio que gosto do som da chuva.
+575|Agora que a chuva foi embora, vou caçar bichinhos do mar de novo!
+576|Pelo menos a chuva amoleceu a terra.
+577|Hã? Agora tem Plantas Piranha por todo canto aqui também! A chuva ajudou elas a crescer?
+578|Dias felizes, céu azul, du-du-du! A paixão cresce sem parar, du-de-du!
+579|Agora que a chuva passou, posso voltar a cuidar do meu jardim. Me ajuda a arrancar os Pokeys e as Plantas Piranha?
+580|Ei! Tá vendo aqueles Bloopers ali? Por que não monta neles e passa pelos anéis de coral em volta da ilha!
+581|Do jeito que o telhado chacoalha e treme...⏎⏎Se o vento piorar, tenho medo que o telhado saia voando!
+582|Você acha que aquelas árvores podem cair na minha casa?
+583|Podemos procurar abrigo agora, por favor...?
+584|Minha pele está enrugando...
+585|Ei, amigo! Quer{choice1:Sim}{choice2:Não}⏎atravessar o canal⏎até o Parque Pinna?
+586|E aí, parceiro!{choice1:Sim}{choice2:Não}⏎Vamos dar um pulo⏎em Porto Ricco?
+587|Eu chamo isso de minha "dança da chuva"! Haha!⏎⏎Ei, pode me fazer um favor? Eu tenho que apagar as lanternas. Mas estou exausto de tanto dançar.⏎⏎Vai ter{color:3} algo{color:0} pra você se fizer.
+588|Trovão, chuva e relâmpago... Que visão horrível!
+589|Os Piantas podem não gostar do tempo chuvoso... ...mas nós, Nokis, adoramos a água!
+590|Ei, você! Preciso da sua ajuda...⏎⏎Como guardião deste farol, é meu dever mantê-lo seguro! Mas quando saí para meu almoço ensolarado... Algo {color:2}estranho{color:0} invadiu o farol! E pra piorar, criou todo esse tempo horrível! Por favor, pelo bem do meu almoço, {speed:30}quer dizer,{speed:0} do farol... Detenha o intruso e traga o {color:4}sol{color:0} de volta! Muito obrigado!
+591|19
+592|Eu esperava um dia relaxante tomando vitaminas de fruta. Mas o bar está fechado por causa do mau tempo.
+593|24
+594|25
+595|26
+596|O que está acontecendo?? De onde veio essa tempestade de repente?
+597|Pelo menos aqui embaixo está seco. Mas e os outros?
+598|Todos os bichinhos da praia estão se escondendo da tempestade! O que pode ter causado isso?
+599|Mesmo com essa tempestade, ainda tenho que limpar o píer...
+600|Você não acha estranho que os Pokeys não ligam pra chuva? Tipo, não entra nos olhos deles e tal?
+601|Chuva, chuva, vai embora, volta outro dia, agora não! Du di du...
+602|Aqui embaixo está surpreendentemente seco.⏎⏎Você acha que eu atraio raios?
+603|Que dia ótimo para uma corrida amistosa!
+604|Tipo... o que você ganha com isso? Satisfação pessoal?
+605|Você não tem uma corrida pra correr?
+606|Ei, vamos lá! Seu desafiante está esperando!
+607|Du-du-du-du-duuu- de-du-da-didli duuu!! Não pare agora!
+608|Será que cortar pelo mato seria mais rápido?
+609|Tomar vitamina e assistir a uma corrida? Imbatível!
+610|Nos encontramos de novo, nadadeira saltitante!⏎⏎Eu sou o Forestón, como você sabe, e vamos apostar corrida até a bandeira!
+611|Consegue me vencer? Acho que não! Preparar, apontar... JÁ!
+612|Como pode ser? Não posso ser um camarão desbotado... impossível! Você venceu desta vez, mas vou te superar de novo!
+613|Haha! Sim! Viva! Você não é páreo pra mim, torradeira vagabunda. Volte quando puder oferecer um desafio à altura. Fora!
+614|Some daqui! Preciso voltar a treinar!
+615|Corridas não são muito a minha praia.
+616|Como você ficou tão atlético?
+617|Nenhum bichinho sai com todo esse pisoteio.
+618|Era de se pensar que eu ganharia folga num evento desses...
+619|Esse é mesmo o caminho mais rápido até a bandeira?
+620|Correndo pela areia, la-ri-rá...⏎⏎A vitória em suas mãos, da-du-dá!
+621|Não! Não venha por aqui! A chegada é do outro lado da ilha!
+622|Viu aquele cara esquisito correndo por aí?
+623|Viu aquele pincel enorme?
+624|Todo mundo está correndo pela ilha...
+625|Aconteceu alguma coisa? Estamos perdendo a emoção?
+626|Totalmente despreocupado! Dut-di-duuu!!
+627|Se você vai dar uma mangueirada no novato... ...pode dividir um pouco dessa água comigo?
+628|Alguém derrubou minha vitamina no oceano!
+629|Por que todo mundo está fazendo tanto barulho? Está acontecendo alguma coisa?
+630|Vamos!! Achei que tinha te perdido no espinheiro!
+631|Quem é aquele cara? Que grosseiro!
+632|Aquele baderneiro correndo por todo lado assustou os bichinhos!
+633|Entre você e aquele cara parecido com você... Nunca vou conseguir limpar essas pegadas sujas de areia.
+634|Quem foi que passou correndo agora há pouco?
+635|Não se preocupe... seja feliz... Dum di-dum.
+636|Será que aquele cara esquisito já me viu aqui atrás?
+637|A Cidade Delfino tem uma emissora de TV.⏎⏎Por que a gente não tem TV aqui??
+638|Como ousa não me trazer o durião de cortesia dos turistas! Traga um durião agora mesmo, ou vou falar com o capitão!
+639|Durião... DEVORADO!
+640|Estou economizando para esta viagem há séculos.⏎⏎Finalmente um tempo longe da correria da barraca de frutas.
+641|A mamãe não deixa a gente tomar sorvete. Não é justo!
+642|Vamos lá, crianças, nada de sorvete antes de entrar na piscina.
+643|Quero meu sorvete agora! Não é justo.
+644|Queria que os outros nadadores de boia de pato estivessem aqui comigo. A água não é a mesma sem eles.
+645|Uhu! Chega de vender óculos e camisetas pra turistas! Agora estou curtindo a boa vida!
+646|Me dê seus {color:4}Shines{color:0}, e posso levar este barco a novas ilhas. Só preciso de 10 no total.
+647|Quer partir para⏎uma nova ilha?{choice1:Bora}{choice2:Não}
+648|Lá vamos nós!
+649|Tudo bem. Estarei aqui quando precisar de mim.

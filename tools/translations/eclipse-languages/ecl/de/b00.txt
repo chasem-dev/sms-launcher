@@ -1,0 +1,50 @@
+0|Fantastisch! Jetzt kennst du die Grundlagen der Raketen-Düse!
+1|Die Schwebe-Düse kann jetzt schießen! Drücke {A} direkt nach {R}, um höher zu kommen!
+2|Gut gemacht! Jetzt weißt du, wie man die verbesserte Schwebe-Düse benutzt!
+3|Die Plattform ist klein... Drücke beim Raketen-Sturzflug {L} für eine Stampfattacke!
+4|He! Diese Insignie der Sonne sieht krank aus... Vorsicht!
+5|Nach der Stampfattacke scheint sie kurz festzustecken. Analysiere...
+6|Ich verstehe! Spring sie nach der Stampfattacke an, um sie zu betäuben!
+7|Schnell! Verletze die verdorbene Insignie mit der Stampfattacke!
+8|Ausgezeichnet! Greif weiter an, dann ist der Kampf bald vorbei!
+9|Sieh nur! Die Insignie will sich losreißen! Noch ein Treffer sollte reichen!
+10|Jetzt kann diese Insignie der Sonne wieder Isla Delfino erhellen...
+11|Ich wette, der Delfino Express wird beim Reisen über die Insel sehr nützlich!
+12|Wow! Was für eine Aussicht! Isla Delfino ist wirklich so schön, wie alle sagen...
+13|Unglaublich! Einfach so herbestellt! Minen entschärfen sollte ihr Job sein!..
+14|Dieser Matrose ist sehr faul... Vielleicht sollte er die Insel selbst sauber machen?
+15|Die Basis muss streng geheime Technik haben, um das Meer zurückzuhalten!
+16|Die Matrosen haben... eine interessante Vorstellung davon, was ein Kriegsschiff ist.
+17|Ob es irgendwo im Laderaum des Schiffs einen Schlüssel für die Truhe gibt?
+18|Die Hütte ist toll! Es ist immer schön, die Läden vor Ort zu erleben!
+19|Irgendetwas stimmt hier nicht... Es fühlt sich... unheilvoll an?
+20|Sieht aus, als müssten wir gegen die Mafia kämpfen!
+21|Mit dieser Sonnenbrille in die Mafia aufgenommen zu werden, ist eigentlich ziemlich cool!
+22|Was für eine coole Spielhalle! Booty Scooting sieht super aus. Spielen wir's?
+23|Ich habe Mario Morgana ins Hotel gehen sehen! Will er zur Mafia?
+24|Pizzazeit! Wir müssen sie schnell zu den Kunden bringen!
+25|Da ist er! Was will er mit der Mafia erreichen?..
+26|Die Baumkronen sind direkt über uns! Schade, dass der dichte Nebel die Aussicht verdirbt...
+27|Diese Palma wirken etwas... unruhig? Sollen wir lieber nicht mit ihnen reden?
+28|Ein Sprung in den Pool ist eine Erfrischung auf dieser Kreuzfahrt!
+29|He! Eines der Kabinenfenster ist offen... Wie wär's, wenn wir reingehen?
+30|Dieser Rumpf scheint Geheimnisse zu haben... Wohin führen die Rohre wohl?
+31|Mutant-Tyranha ist zurück! Kann sie jetzt etwa Feuer und Lava spucken?
+32|Diese Insel ist so fröhlich! Kein Wunder, dass die Yoshis so lieb sind!
+33|Die Leute von Red Lily scheinen die Tanukis sehr zu mögen!
+34|Der Generator läuft wieder! Diese hohe Stadt scheint mit... Blasen betrieben zu werden!
+35|Wooo! Ein Riesenkasino! Ich wollte schon immer mal spielen!
+36|Was ist das für ein Raum? So friedlich... und doch... so gespenstisch..?
+37|Ist Bowser schon wieder da? Ich weiß, wir können Isla Delfino retten, Mario!
+38|Wir müssen Bowser irgendwie betäuben, um zurückzuschlagen!
+39|Gut gemacht! Das hat Bowser wehgetan, weiter so!
+40|Schon zwei Treffer! Er hält nicht ewig durch!
+41|Sein Clown-Copter sprüht Funken... Wie wär's mit einer Ladung Wasser?
+42|Noch ein Treffer, dann ist Bowser erledigt! Schnell, Mario!
+43|Ja! Wir haben's geschafft, Mario! Nach dieser Niederlage kommt Bowser bestimmt nicht wieder!
+44|Gehen wir zum Priester, er erzählt uns von der Geburt der neuen Insignie der Sonne!
+45|Jetzt ist er betäubt: wirf die Bomben auf ihn, das tut richtig weh!
+46|Sieht aus, als würden sie dir jetzt ausweichen!
+47|He, hast du's schon mit einem Wasserfass versucht?
+48|N-nur noch z-zweimal, schnell!
+49|Nur noch zwei Runden! Gib dein Bestes!

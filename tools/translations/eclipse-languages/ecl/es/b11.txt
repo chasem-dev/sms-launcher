@@ -1,0 +1,146 @@
+1050|¿Habría siquiera mercado para las verduras en Isla Delfino?
+1051|¡Oh, bienvenido, señorito Mario! Ha venido a entrenar, supongo. ¡Ah, sí, estas puertas guardan el camino a la verdadera iluminación! Al final de cada camino hay una pieza para abrir la puerta del templo. Superando estos desafíos, perfeccionará sus habilidades... y nos ayudará a escapar del templo para que yo pueda volver a pescar. ¡Suerte!
+1052|¿A qué espera, señorito Mario?⏎⏎¡Vaya a ser un héroe y termine los desafíos para que yo pueda ir a pescar!
+1053|Ah, sí, parece que ha terminado su entrenamiento{speed:40}...{speed:7}por fin.{speed:0} Vuelva cuando quiera si desea pulir sus habilidades. Puede hacerlo rompiendo el bloque {color:3}"?"{color:0} de arriba... ¿dónde era? ¡Parece que lo he olvidado!⏎⏎Además, recuerde visitar el {color:5}menú de ajustes{color:0} del juego, ¿sí? ¡Allí encontrará muchas cosas útiles, de eso estoy seguro!
+1054|¿Por qué duda? ¡Disfrute del viaje que le espera!{code:1a05000000}....{speed:0} ¿No le apetecería ir a pescar, por casualidad?
+1055|Ah, parece que tiene que subir por estas nubes. Ojalá pudiera ir con usted, aquí no parece haber peces...
+1056|No hace mucho, este anciano era muy rico, ¡sí! Aunque nunca se me dio muy bien la ruleta...
+1057|¡Ah, parece que su compañero mecánico se ha perdido! ¡No se preocupe, pequeño saltamontes! Parece usted bastante ágil... ¡Pruebe a hacer saltos largos sobre los huecos con {color:3}{Z}{color:0} y {color:5}{A}{color:0}!
+1058|¡Por 7,99 puedes bailar el griddy!⏎⏎Hecho con cariño⏎- UncleMeat
+1059|¿Sabías que... el Turborreactor va más rápido cuanto más hondo pulses el botón R?
+1060|Digitale Isle
+1061|5 Soles,  8 azules
+1062|Arrr... ¿Alguna vez has pensado en los videojuegos como un botín pirata?
+1063|¡¡AJÁ!! ¡Lo he encontrado! ¡Aquí hay un tesoro de verdad! Ahora solo tengo que desenterrarlo...
+1064|¿Torpedo Ted? Ahora solo estás juntando palabras, jaja.
+1065|Creo que empiezo a perder el hilo de todo.
+1066|...Uf, mis días libres por aquí son bastante aburridos...
+1067|¿Quizá debería dejar en paz a los calamares?
+1068|¿Te lo estás pasando bien?
+1069|Oh, oh. Seguro que mi jefe viene a buscarme. ¡Tengo que terminar de comer antes de que me encuentre!
+1070|Creo que me quedaré esperando aquí.
+1071|Me pregunto si esos barcos todavía pueden navegar...⏎⏎Las velas parecen intactas. ¿Por qué no se irán a la deriva?
+1072|¡Ah, buen señor! Quizá pueda ayudarme...⏎⏎Por fin hemos despejado la laguna, ¿sabe? ¡Lo que significa que podemos retomar nuestra misión de rescate del submarino! Se fue a la deriva en algún lugar mar adentro.⏎⏎Si lo encuentra, ¿podría meterse dentro y decirme si todavía funciona?
+1073|Te agradezco mucho que nos ayudes.⏎⏎...¿Eh? ¿Reclutamiento? ¿Qué reclutamiento?
+1074|No voy a volver a casa pronto, ¿verdad?⏎⏎Oye... ¿me llenas el cubo de la fregona? Creo que me dejé una {color:3}Moneda Azul{color:0} en uno de esos. Encuéntrala y es tuya.
+1075|¿Crees que podría ayudar más?
+1076|¡Yo jo jooo, grumete! ¡Estás en la cubierta de mi barco! "¿Qué pasa con esa voz tan rara?", te oigo decir. ¡No tiene nada de malo hablar como en los siete mares por un día!
+1077|¡He encontrado todo este tesoro! ¡¡Yo!!⏎⏎Aunque puedes quedártelo... Voy tras un botín mayor.
+1078|¿Has visto algo interesante en tus aventuras acuáticas?
+1079|Usamos estos servidores para guardar una base de datos de toda la vida marina de Delfino. ¡Intentamos registrar todo lo que encontramos! Para eso construimos el submarino, al fin y al cabo. ¡Queremos explorar el fondo marino con los calisoles!
+1080|En realidad vivo aquí, en la base.⏎⏎Es una vida dura, pero me gusta igualmente.
+1081|¡Todos estos calamares pesados no paran de escaparse de los tanques! ¿Quizá deberíamos estudiar criaturas marinas menos ariscas?
+1082|Es bastante entretenido ver a estos tipos meter la pata en su trabajo.
+1083|¡Eh, tú! ¡Firmes, marinero! O... eh... como se diga. Tenemos un problema, ¿sabes?⏎⏎Durante las pruebas de nuestro nuevo submarino, eh, pulsamos el botón equivocado... ¡Y ahora toda la laguna está plagada de minas mortales! Usa los cohetes que hemos repartido muy estratégicamente por ahí. ¡No, no es una falta de respeto a la historia! ¡¡A la fila, marinero!! ¿Eh? ¿No quieres?⏎⏎¡¡¡Bwajajaja!!!⏎⏎⏎¡Mala suerte, marinero! ¡Has sido reclutado oficialmente!
+1084|Chisss... No le digas a nadie que estoy aquí.⏎⏎Estoy en mi pausa para comer y no quiero que me molesten.
+1085|Estoy esperando a que mi marido salga del trabajo. Tenemos planeada una cena, ¡pero lo explotan muchísimo!
+1086|¿Cuánto tiempo crees que llevan ahí esos barcos viejos?
+1087|Hay que hacer algo con esas minas. ¡Vamos a arrasar toda la orilla si no conseguimos desactivarlas!
+1088|Mi marido, aquí presente, es el capitán de la base.⏎⏎¡Se toma su trabajo tan en serio que pierde el sueño! Y ahora, con esta catástrofe, me preocupo por él...
+1089|Hasta que se resuelva esta crisis, no me dejan fichar la salida. Mi mujer me espera arriba y no quiero hacerla esperar.⏎⏎Oye... ¿me llenas el cubo de la fregona? Creo que me dejé una {color:3}Moneda Azul{color:0} en uno de esos. Encuéntrala y es tuya.
+1090|Puede que no lo parezca, ¡pero yo también pongo mi granito de arena! ¡Si no mantenemos la base, el deterioro nos va a fastidiar de verdad!
+1091|¡Al abordaje, grumete! ¿Quién es ese intrépido bucanero?
+1092|¿Por qué grita todo el mundo ahí abajo? ¿¿Vienen a por mi tesoro??
+1093|¡Tengo una lectura! Algo nuevo acaba de aparecer en la orilla. Parece... ¿¿tú?? ¿Cómo es posible?
+1094|Algo está interfiriendo con las señales aquí abajo.
+1095|Estoy demasiado cansado para que me importe el alboroto.
+1096|Tienes una cara un poco rara.⏎⏎¿Ha pasado algo?
+1097|¡Uy! ¡Cuidado!
+1098|Con todo este jaleo manteniendo ocupado a todo el mundo... ...¡puedo alargar mi pausa para comer todo lo que quiera! ¡Yuju!
+1099|¡No! ¡Casi me escapo!
+1100|¿Quién es ese de ahí abajo?
+1101|¿Ese tipo intenta llenar de barro los barcos antiguos? ¡Tienes que detenerlo!
+1102|¿Hay un intruso arriba? ¿¿Quién le ha dado autorización??
+1103|¿Qué pasa?
+1104|¿Ni siquiera ESTO basta para dejarme volver a casa?⏎⏎Oye... ¿me llenas el cubo de la fregona? Creo que me dejé una {color:3}Moneda Azul{color:0} en uno de esos. Encuéntrala y es tuya.
+1105|Tengo la sensación de que me dejan fuera de algo importante.
+1106|¡Arrrgh, bribón! ¡Quita tus botas mugrientas de mi cubierta!
+1107|Está por aquí, ¡lo sé!...
+1108|¿Dorrie, dices?
+1109|¿Qué secretos crees que guarda el fondo del mar?
+1110|Creo que debería comprarme algunos buenos libros para leer.
+1111|Es una pérdida de tiempo intentar atrapar estos calamares escurridizos.
+1112|14
+1113|¡Eh, por fin alguien me ha encontrado!⏎⏎Estoy mirando este viejo mapa del tesoro que estaba perdido aquí. ¡Creo que hay un cuadro del tesoro perdido por ahí! Lo único que saco en claro es que lo escondieron en la arena... Si vas a buscarlo, ¡te deseo suerte!
+1114|¡Eh, tú! ¡Tengo otro trabajo importante para ti! ¿Eh? ¡Pues claro que tu reclutamiento no ha caducado todavía! ¿Estás loco? En fin, al intentar desactivar las minas de forma segura... ¡Disparamos un montón de balas de cañón al mar! Hasta le dimos a nuestra propia base con esos trastos{speed:10}...{speed:0} increíble. El trabajo es sencillo. ¡Trae las balas de cañón a esta caja! Contamos {color:5}5{color:0} balas de cañón en total... ¡qué desperdicio! ¡Descanse, y suerte, marinero! ¡Hurra!
+1115|¿A qué esperas? ¡Muévete, marinero!
+1116|¡Gracias por hacer mi trab... eh, digo, tu trabajo, marinero! ¡Toma esta medalla de honor por tus servicios!
+1117|(Pringado...)
+1118|¿Quién es ese renacuajo, por cierto?
+1119|20
+1120|21
+1121|22
+1122|23
+1123|¡Eh, tú! ¡Firmes, marinero! O... eh... como se diga. Tenemos un problema, ¿sabes?⏎⏎Durante las pruebas de nuestro nuevo submarino, eh, pulsamos el botón equivocado... ¡Y ahora toda la laguna está plagada de minas mortales! Usa los cohetes que hemos colocado muy estratégicamente en los barcos antiguos. ¡No, no es una falta de respeto a la historia! ¡¡A la fila, marinero!! ¿Eh? ¿No quieres?⏎⏎¡¡¡Bwajajaja!!!⏎⏎⏎¡Mala suerte, marinero! ¡Has sido reclutado oficialmente!
+1124|Bueno, ¿vas a hacer el trabajo? Tengo todo el día, je.
+1125|¡Bien hecho, marinero! ¡Descansa cinco minutos y luego veinte vueltas!
+1126|27
+1127|28
+1128|29
+1129|Mmm... sándwich de atún, ¡mi favorito!
+1130|30
+1131|Suspiro... va a llegar tarde otra vez, ¿verdad?⏎⏎No es culpa suya, solo me gustaría que no le exigieran tanto...
+1132|¿Qué batallas grandiosas se libraron en estos barcos hace tanto tiempo? ¿Qué aventuras vivieron nuestros antepasados al desembarcar aquí? ¡Es algo que de verdad desborda la imaginación!
+1133|Ahora solo tenemos que reunir esas balas de cañón sueltas. ¡Luego podremos recuperar el submarino!
+1134|Al menos estamos avanzando.
+1135|Suspiro... vuelta al trabajo.⏎⏎Oye... ¿me llenas el cubo de la fregona? Creo que me dejé una {color:3}Moneda Azul{color:0} en uno de esos. Encuéntrala y es tuya.
+1136|¡Sí! ¡Mi papel aquí en la base es crucial, desde luego!
+1137|¡Rayos y truenos! ¡Al abordaje, mis valientes! Abordajéame el... eh... ¿Tablón mi paseo?
+1138|Debería haber traído una pala.
+1139|¿Una anguila gigante en un barco hundido? ¿Era una morena?
+1140|¿Cuántos datos podrán guardar estos aparatos?
+1141|Quiero echarme una siesta, ¡pero hay demasiado ruido!
+1142|Genial, ¿ahora también hay Stus?
+1143|No todo el mundo tiene una profunda historia isleña que contar, ¿sabes? Algunos solo nos ocupamos de nuestros asuntos.
+1144|¡Firmes, marinero! ¡Te necesitamos para otra misión! Este tanque estaba lleno de especies anfibias de Stu. ¡Pero consiguieron escapar y andan sueltas!
+1145|Han empezado a mutar por la exposición al entorno. Dales un buen pisotón para reducirlas y que podamos encerrarlas otra vez. ¡Hurra!
+1146|¿Y bien? Esos Stus no se van a noquear solos. Bueno... hm... Quizá sí lo harían...
+1147|¡Con eso basta! ¡Gracias por tus repetidos servicios! (Como si hubieras tenido elección...)
+1148|¿El capitán va a venir siquiera? ¿Estoy a salvo aquí?
+1149|¿Y qué tal tu día?
+1150|¡Ni siquiera están anclados al fondo del mar!
+1151|¿Encontraste algo dentro del submarino?⏎⏎...⏎⏎⏎...¿Cómo dices?
+1152|Creo que necesitamos un descanso.
+1153|Siento el cuerpo como si fuera de plomo. Tengo tantísimas ganas de irme a casa.⏎⏎Oye... ¿me llenas el cubo de la fregona? Creo que me dejé una {color:3}Moneda Azul{color:0} en uno de esos. Encuéntrala y es tuya.
+1154|Espera un momento... ¿¿al final soy un inútil??
+1155|...Mira, no puedo seguir así mucho tiempo.
+1156|¡Jaja! ¡Te dije que lo desenterraría!⏎⏎...⏎⏎⏎...¿Y ahora cómo lo abro...?
+1157|¿Una vez te tragó una ballena? Ya lo he oído todo...
+1158|Acabo de lanzar una nueva alerta, pero creo que el capitán se va. ¡Hemos detectado un objeto oculto en uno de los cascos de los barcos! Podría ser bastante raro, así que ¿por qué no vas a explorar y lo encuentras?
+1159|Tengo que arreglar mi horario de sueño.
+1160|Olvídalo, voy a dejar que hagan lo suyo.
+1161|¡Oh, veo que lo has abierto! Según el código pirata... ¡Eso significa que ahora el tesoro es tuyo! ¡Qué le vamos a hacer!
+1162|A pesar de las primeras impresiones, me alegro de que estés aquí.
+1163|...¿Se han olvidado de mí?
+1164|Mi marido acaba de llamar. Por fin está terminando su turno. ¡Todavía deberíamos llegar a nuestra cita!
+1165|En realidad, he perdido el interés.
+1166|Bueno, supongo que esto es todo por hoy. Hora de ir a casa a descansar.
+1167|Uf... Me alegro de que no se diera cuenta de la siguiente alerta.
+1168|¡Por fin me puedo ir, por fin me puedo ir! ¡¡Yujuuuuu!!
+1169|Creo que quizá debería ir a fregar los platos...
+1170|¡Listiiillo! ¿Trasteando con las colisiones de Sunshine? Sí, el juego tiene sus chapuzas. Fallos aquí, fallos allá... Es mucho que controlar, ¿verdad? :)
+1171|Tengo hambre. ¿Tienes pizza?⏎⏎¿Cómo que "los Yoshis comen fruta"?⏎⏎¡Yo como lo que me da la gana!
+1172|¡Te digo que son verduras, no frutas!⏎⏎¡Crecen bajo tierra como las zanahorias y las patatas!
+1173|Esta cuenca alrededor del Superárbol Feliz está llena de su magia. Mientras el árbol crezca, el agua fluye río abajo... ...¡y las plantas de la aldea nunca dejan de dar fruta! Fruta ilimitada para todos, un auténtico paraíso Yoshi.
+1174|¡Escucha, son frutas!⏎⏎⏎Tienen semillas, ¿no? ¡Solo las frutas las tienen!
+1175|Podemos escupir distintos tipos de zumo según lo que comamos. ¡Y luego podemos hacer bloques de zumo que hacen cosas distintas! Siempre llevo encima estos pimientos raros justo por eso.
+1176|¡Hurra! ¡Gracias a ti, el Superárbol Feliz ha vuelto a crecer! ¡Pero ahora hay una plaga de trepadores!⏎⏎¿Puedes ayudarnos otra vez?
+1177|Quería poner una puerta de entrada nueva.⏎⏎No creo que ese barro naranja fuera la mejor idea.
+1178|¡Estas arañas pesadas! Esperaré aquí dentro a que se vayan.⏎⏎Oye, acabo de conseguir ese juguete nuevo de ahí.⏎⏎Puedes tomarlo prestado si quieres. No le doy mucho uso.
+1179|¿Marisco suculento, dices?
+1180|Algo de ese fuego me inquieta.⏎⏎Supongo que ver arder tu aldea tiene ese efecto.
+1181|No sé si me gustan estas frutas con pinchos.⏎⏎No saben lo bastante bien como para superar ese olor horrible. ¿La quieres?
+1182|¿A que las nubes que pasan son preciosas?⏎⏎¡Sus sombras no paran de poner la playa clara y oscura!
+1183|¿Qué significa pirómano?
+1184|Mi amigo sigue por ahí en alguna parte. ¡Tienes que salvarlo!
+1185|A pesar de las circunstancias, tengo que admitir... Que el olor de la madera quemándose es agradable.
+1186|Me alegro de que estemos a salvo en esta isla y todo eso...⏎⏎Pero nuestra aldea está hecha un desastre total. ¿Qué vamos a hacer...?
+1187|Todo va bien.
+1188|¡Oh, menos mal! ¡Ha venido alguien a ayudar! Llegamos a esta isla hace mucho, después de que invadieran nuestro antiguo hogar. ¡Pero ahora esa flor malvada ha empezado a quemarlo todo! ¡Ayúdanos, por favor!
+1189|He oído historias sobre un legendario héroe Yoshi. ¡Podía volar por el cielo y escupir fuego como ese malvado! ¿Lo conoces?
+1190|¿Crees que tendremos que buscar otra isla a la que huir?
+1191|¡Gracias por salvarme! Ahora ve a por esa flor asquerosa.
+1192|No se lo digas a nadie, pero estamos disfrutando mucho del espectáculo.
+1193|Los Yoshis somos excelentes escupidores de zumo.⏎⏎¡Apagamos el fuego de esta isla solo escupiéndole zumo!
+1194|¿A qué sabrán nuestras frutas carbonizadas?
+1195|Sin datos

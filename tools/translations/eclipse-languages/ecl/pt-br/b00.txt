@@ -1,0 +1,50 @@
+0|Fantástico! Agora você conhece o básico do Propulsor!
+1|O Planador tem um novo disparo! Aperte {A} logo depois de {R} para subir mais!
+2|Muito bem! Agora você sabe usar o Planador melhorado!
+3|Essa plataforma é pequena... Durante o mergulho do Propulsor, aperte {L} para um golpe no chão!
+4|Ei! Este Shine parece doente... cuidado!
+5|Ele parece ficar preso um tempo depois do golpe no chão. Analisando...
+6|Entendi! Mergulhe nele depois do golpe no chão para atordoá-lo!
+7|Rápido! Use o golpe no chão para ferir o Shine corrompido!
+8|Excelente! Continue atacando e a luta logo acaba!
+9|Olha! O Shine está tentando se soltar! Mais um golpe deve bastar!
+10|Agora este Shine pode iluminar a Ilha Delfino de novo...
+11|Aposto que o Delfino Express vai ser muito útil para viajar pela ilha!
+12|Uau! Que vista! A Ilha Delfino é mesmo tão linda quanto todos dizem...
+13|Inacreditável! Nos chamaram assim do nada! Desarmar minas devia ser trabalho deles!..
+14|Este marinheiro é muito preguiçoso... Ele não devia limpar a ilha sozinho?
+15|A base deve ter uma tecnologia supersecreta para segurar o mar!
+16|Os marinheiros têm... uma ideia curiosa do que é um navio de guerra.
+17|Será que tem uma chave do baú em algum lugar no porão do navio?
+18|Esta cabana é demais! É sempre bom conhecer as lojas locais!
+19|Tem algo estranho neste lugar... Parece... sinistro?
+20|Parece que vamos ter que enfrentar a máfia!
+21|Entrar para a máfia com esses óculos escuros é bem legal!
+22|Que fliperama legal! Booty Scooting parece muito divertido. Vamos jogar?
+23|Eu vi o Mario Sombrio entrar no hotel! Será que ele vai falar com a máfia?
+24|Hora da pizza! Temos que entregar rápido para os clientes!
+25|Lá está ele! O que ele quer com a máfia?..
+26|As copas das árvores estão logo acima! Pena que a neblina estraga a vista...
+27|Estes Piantas parecem meio... agitados? Melhor não falar com eles?
+28|Um mergulho na piscina é um refresco neste cruzeiro!
+29|Ei! Uma das janelas das cabines está aberta... E se a gente entrasse?
+30|Este casco parece esconder segredos... Para onde vão esses canos?
+31|A Flor Piranha voltou! Será que aprendeu a cuspir fogo e lava?
+32|Esta ilha é tão alegre! Não é à toa que os Yoshis são tão gentis!
+33|Os moradores de Red Lily parecem adorar os tanukis!
+34|O gerador voltou a funcionar! Esta cidade alta parece funcionar com... bolhas!
+35|Uhuu! Um cassino gigante! Sempre quis tentar a sorte!
+36|Que sala é esta? Tão tranquila... e mesmo assim... tão assombrada..?
+37|O Bowser voltou de novo? Eu sei que podemos salvar a Ilha Delfino, Mario!
+38|Temos que achar um jeito de atordoar o Bowser para contra-atacar!
+39|Muito bem! Isso doeu no Bowser, continue!
+40|Já são dois golpes! Ele não vai aguentar para sempre!
+41|O carrinho dele está soltando faíscas... E se a gente jogasse água nele?
+42|Mais um golpe e o Bowser está acabado! Rápido, Mario!
+43|Isso! Conseguimos, Mario! Duvido que o Bowser volte depois desta derrota!
+44|Vamos falar com o sacerdote, ele vai contar sobre o nascimento do novo Shine!
+45|Agora que ele está atordoado, jogue as bombas nele para causar muito dano!
+46|Parece que agora eles estão te evitando!
+47|Ei, já tentou usar um barril cheio de água?
+48|S-só mais d-duas vezes, rápido!
+49|Só faltam duas voltas! Dê o seu melhor!

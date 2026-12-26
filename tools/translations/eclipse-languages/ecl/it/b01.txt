@@ -1,0 +1,100 @@
+50|È scappato nel graffito! Presto! Spruzzaci sopra l'acqua!
+51|Ehi! Forse qui dovresti provare lo Spruzzoplano!
+52|Lo Spruzzoturbo è molto più veloce di prima... Premi {R} per sfrecciare!
+53|Questo sentiero è stretto... premi {R} delicatamente per andare più piano.
+54|È una buca enorme... usa tutta la mia potenza per saltarla!
+55|Ben fatto! Ora conosci le basi dello Spruzzoturbo!
+56|Lo Spruzzorazzo è ottimo per salire... Premi {R} per schizzare in aria!
+57|Per andare più veloce in avanti, tuffati dopo il razzo premendo {B}!
+58|Per andare ancora più veloce, salta e tuffati appena prima del decollo per cambiare direzione!
+59|...ALLERTA D.E.B.S....Delfinia è stata evacuata in sicurezza dopo l'attacco a sorpresa di Bowser. Gli abitanti dell'Isola Delfina vengono scortati in luoghi al largo e alla base militare dell'Isola della Corazzata. Riuscirà Mario a fermare Bowser e a restituirci il paradiso di un tempo?...
+60|...ALLERTA D.E.B.S....Con il fiato sospeso, gli abitanti dell'Isola Delfina attendono l'esito dello scontro tra Mario e Bowser. Pare che Bowser cerchi di impedire la nascita del nostro 240° Sole Custode...
+61|...ALLERTA D.E.B.S....Dopo l'ultima offensiva di Bowser, gli abitanti dell'Isola Delfina sono riusciti a usare il potere dei Soli Custodi per riportare Delfinia al suo antico splendore...
+62|...ALLERTA D.E.B.S....Pare che Mario e i suoi amici si preparino a tornare al Regno dei Funghi. Auguriamo loro buon viaggio e li riaccoglieremo a braccia aperte!...
+63|...ALLERTA D.E.B.S....A tutti coloro che hanno sostenuto Super Mario Eclipse nel bene e nel male: grazie per sempre! Continueremo a offrire grandi esperienze a persone come voi per tanti anni!...
+64|Oh!! Mamma-fia!
+65|Sabotaggio nella suite
+66|Safari Booty Scooting
+67|Lancio di palle stravagante
+68|Il segreto della bocchetta d'aria
+69|Gli scultori di angurie
+70|Mario Ombra scatenato!
+71|È l'ora della pizza!
+72|Il mostro misterioso della fossa
+73|Lancia, lancia, vola!
+74|L'invasione dei Cheep-Cheep
+75|Spegnere i falò
+76|Demolizione ai funghi
+77|{left2}{left2}INDETERMINATO{right2}{right2}
+78|Parkour sugli ombrelli
+79|Calcia e corri!
+80|Aerei e treni
+81|Scoppia-palloncini banzai!
+82|Anelli arcobaleno rotolanti
+83|La fuga dell'ascensore etereo
+84|Mario, maestro della Luna
+85|Battere i soffiatori
+86|La lunga salita gelida
+87|Monete rosse sui ghiacciai
+88|Il segreto della grotta di ghiaccio
+89|Assurdità di spruzzi
+90|L'enigma delle piattaforme bizzarre
+91|Giungla geometrica
+92|Memphismania
+93|Lotta ardente contro Pipino di Fuoco!
+94|Un mucchio di vongole!
+95|Le monete rosse degli Yoshi
+96|Il segreto del camino intasato
+97|Le acrobazie di La Nokissia nei vicoli
+98|Monete rosse tra i gigli rossi
+99|Via col vento
+100|Il segreto dell'ascensore
+101|Pulizia della stiva
+102|Prove di velocità
+103|La gara turbo
+104|Il segreto della cassa da carico
+105|Castello di carte
+106|Scacco matto!
+107|Festa del Jenga
+108|Il segreto della torre stregata
+109|Giardini del castello
+110|Giardini del castello (notte)
+111|Castello, primo piano
+112|Castello, secondo piano
+113|Sotterraneo del castello
+114|Click Clock Wood
+115|Colli Ariosi beta
+116|Acquario segreto
+117|Forte di battaglia
+118|Isole Sunshine
+119|Porto Giocondo beta
+120|Colli Ariosi E3
+121|Dolpic Town E3
+122|Dolpic Town Spaceworld
+123|Super Monkey Ball
+124|Il segreto della conchiglia beta
+125|Isola dell'uovo di Pasqua
+126|Colli Ariosi Spaceworld
+127|Super Galaxy
+128|Windfall Island
+129|Vecchia Isola del Faro
+130|Bollente Crypt
+131|Arido Trail
+132|Arcobaleno Cove
+133|Sonnolento Grove
+134|Rugivosa Marsh
+135|Giovane Creek
+136|Marea Reef
+137|Stazione di Porto Giocondo
+138|Delfino Express
+139|Le prove del tempio
+140|La cabina del capitano
+141|Picchi Lancia Fredda v1
+142|Villaggio Yoshi beta
+143|Delfinia beta
+144|False Block Nexus
+145|La flottiglia di isole galleggianti
+146|Isola Medusa
+147|Parco acquatico
+148|Percorso di ninfee
+149|N. Sanity Jungle

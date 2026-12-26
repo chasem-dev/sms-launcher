@@ -1,0 +1,100 @@
+250|Na placu nigdy nie było tak jasno!
+251|Dzięki za dreszczyk emocji mojego życia, wahaha!
+252|Więc TO jest ta cała zabawa w miastach! Teraz rozumiem!
+253|To jest to!!⏎⏎⏎To lśniące oko Delfino! Wreszcie!
+254|Nawet nie pamiętam, czemu byłem zły, haha!
+255|Naprawdę uratowałeś nas wszystkich. Wielkie dzięki!
+256|Wszystkie zmartwienia po prostu odpływają, prawda?
+257|Nie mogę się doczekać, aż znów zobaczę wszystkich przyjaciół!
+258|Miałeś rację od początku! Błyski naprawdę wróciły!
+259|Nie, to ty miałeś rację od początku! Błyski by nas nie opuściły!
+260|Zobacz, jak świeci! Błyszczy! Wręcz skrzy się!
+261|Naprawdę pomogłeś nam wszystko naprawić! Wszystko zawdzięczamy tobie!
+262|Zawieźć cię na{choice1:Tak}{choice2:Nie}⏎lotnisko?⏎Za darmo!
+263|Życzę wam wszystkim dobrej podróży do Grzybowego Królestwa!
+264|Cóż, może następnym razem! Pamiętaj, moją ceną zawsze jest uśmiech!
+265|Czuję, że teraz mogę wszystko!⏎⏎Zapiszę się na lekcje pływania. Obiecuję!
+266|Zawieźć cię na{choice1:Tak}{choice2:Nie}⏎krążownik?⏎Za darmo!
+267|Naprawdę poruszyłeś nasze serca. Jesteśmy twoimi dłużnikami! Widziałeś {color:4}Bramę Błysku{color:0}?⏎⏎Ten legendarny blask widziano tylko raz w historii! Tak Błyski dziękują ci za harmonię na wyspie. A my śpiewamy razem z nimi! Jesteś w naszych życzeniach.
+268|Gotowy wracać do domu? Tęsknię za zamkiem!
+269|Cóż...⏎⏎⏎Wakacje wreszcie się skończyły. I co to była za przygoda! Nie mogłabym sobie wymarzyć bardziej magicznego czasu. Nasz samolot jest gotowy do lotu do domu.⏎⏎Idź tam, gdy będziesz gotowy. Pójdziemy za tobą. Nie mogę się doczekać, aż opowiem Daisy o całej zabawie! Dziękuję za tyle pięknych wspomnień. Zachowam je na zawsze.
+270|Już czas! Już czas! Nie zapomnij pożegnać się ze wszystkimi przyjaciółmi!
+271|Znalazłeś wszystkie tajemnice wyspy? Na pewno?
+272|Dziękujemy za wszystko, co dla nas zrobiłeś!
+273|Naprawdę nam pomogłeś! Przepraszam za cały kłopot.
+274|Wreszcie! Wszystkie Błyski do nas wróciły!
+275|Zawsze jesteś mile widziany na Wyspie Delfino!
+276|Witaj z powrotem! Tak się cieszę, że nic ci nie jest! Te wakacje to istny wir dziwnych wydarzeń, prawda? A teraz nawet łódź do hotelu nie pływa! Toadsworth i reszta już poszli przodem. Pozwiedzam trochę miasto i poczekam. Może obejrzysz atrakcje wyspy?
+277|Och, znów mam to przeczucie. To nic dobrego. Czy znów stało się coś strasznego? Tak to wygląda! Proszę, sprawdź to dla mnie...
+278|Brama Błysku jest na północy, a latarnia na wschodzie. Przystań jest na zachodzie, a my jesteśmy na południu.
+279|Przyzwyczaiłeś się już do tego FLUDD-a? Przyciskiem X możesz też przełączyć na Dyszę unoszącą!
+280|Nie mogę sobie wyobrazić, co przeżywa biedna księżniczka... Proszę, uratuj ją!
+281|Księżniczka popłynęła na tamtą wyspę!⏎⏎Chyba nazywa się Ananas czy jakoś tak... Jak zamierzasz się tam dostać?
+282|Czy z księżniczką wszystko w porządku?
+283|O rety! Widziałeś to? Fontanna! Spadła jak fala powodziowa! ...I wygląda na gorącą!
+284|Ś-ś-świątynia!!⏎⏎⏎Świątynia jest całkowicie zniszczona!⏎⏎Co stanie się z Błyskami??
+285|Hej! Chcesz{choice1:Tak}{choice2:Nie}⏎wrócić na⏎Plac Delfino?
+286|Ależ dzień dobry, proszę pana!⏎⏎⏎Pociąg jest gotowy do odjazdu. Proszę wsiadać, wejście jest z tyłu.
+287|Jednej chwili pali mi się plecak...⏎⏎A w następnej to ja płonę w tej szalonej lawie! Powodzenia w ratowaniu reszty! Pośpiesz się!
+288|Dzięki za uratowanie!⏎⏎⏎Wiesz, mam skłonność do wpadania w maź... Ale nie spodziewałem się wpaść w lawową maź!
+289|Cieszę się, że wszyscy są już bezpieczni...⏎⏎{color:2}Nie mogę się doczekać, aż znów podpalę plecak!{color:0} Haha!
+290|Mam nadzieję, że już nie wpadnę w maź!...
+291|Jeśli kiedyś zgubię się gdzieś wysoko i strasznie... Mam nadzieję, że uratuje mnie taki fajny gość jak ty!
+292|Opowiem o tym wszystkim mamie, jak wrócę do domu!
+293|To każe mi się zastanowić, czemu mieszkamy na czynnym wulkanie?
+294|Może nie było tak źle. Przynajmniej wszyscy są bezpieczni!
+295|Szczerze mówiąc, teraz, gdy wszyscy są bezpieczni...⏎⏎To wszystko jest całkiem zabawne!
+296|Po prostu założę sztuczne wąsy! Załatwione!
+297|Hej, skoro konflikt jest rozwiązany...⏎⏎Spróbuj papryczek! Są naprawdę ostre!
+298|Pomyśleć, że tym razem zgubiłem się w lawie! Przynajmniej nie było to wysokie i straszne miejsce!...
+299|Cóż, czas na mnie!
+300|10 pt2
+301|C- co- co mam robić? Och! Wyglądasz na kogoś zdolnego! Przechodziłem obok i zobaczyłem straszną tragedię! Mieszkańcy byli pokryci lawą z Góry Corona! Co za widok, naprawdę szokujący! Próbowałem sprzątać... Ale szybko zrozumiałem, że to dla mnie za dużo. Widzę, że masz to {color:4}coś jak pompa wodna{color:0}! Możesz tym uratować ludzi, zanim będzie za późno? Szybko! Długo nie wytrzymają!
+302|Czemu się wahasz? Zrobiłem coś źle, prawda?
+303|Udało się? Dzięki Bogu, myślałem, że już po nich! Weź tę {color:4}nagrodę{color:0} w dowód wdzięczności!
+304|Cała ta sprawa mnie straumatyzuje!...
+305|Chciałem tylko odwiedzić brata bliźniaka! Wiedziałem, że przyjazd tutaj to zły pomysł. Przynajmniej jestem bezpieczny!
+306|Myślałem, że już po mnie, proszę pana!
+307|Chciałem tylko przynieść więcej jedzenia z mojej szopy! Teraz wszystko spłonęło i muszę kupić nowy towar...
+308|Gdy zobaczyłem, jak mała erupcja tryska z bocznych otworów... Myślałem, że wysoko będę bezpieczny!... Kto by pomyślał, że lawa dojdzie aż tutaj?
+309|Moje piękne wąsy! Moje wspaniałe okulary! Cóż, przynajmniej mnie uratowałeś.
+310|Szczerze mówiąc, papryczki, które sprzedaję, są ostrzejsze od tej lawy.
+311|No, ta lawa to było coś! Dzięki za pomoc!
+312|Grrraaah!! Zapłacisz mi za to!
+313|Ależ dzień dobry, proszę pana!⏎⏎⏎Proszę wsiadać do Delfino Express na szybką podróż dokądkolwiek! Wejście jest z tyłu.
+314|Te banany są co prawda dobre...⏎⏎Ale tak naprawdę mam teraz ochotę na ogniste papryczki! Wiem, że tu na górze i tak jest gorąco...⏎⏎Słuchaj, pomożesz mi?⏎⏎Znajdź papryczkę i przynieś mi ją. Obiecuję, że BARDZO się opłaci.
+315|Co? Myślałem, że niebieska moneta to niezła nagroda! Błyski nie rosną na drzewach, wiesz...
+316|Cześć! Mam do ciebie ważną prośbę. Ja i mój syn chcemy posłuchać czadowej muzyki! Ale na targu nie znalazłem dobrych głośników! Jeśli dam ci {color:4}5 monet{color:0}, dowiesz się, jak zdobyć głośniki? Tak? Super!⏎⏎⏎Jest taka pani, która sprzedaje rzeczy tanio...
+317|Powinna mieć coś na wymianę za 5 monet. Udanej podróży!
+318|Nie mogę się doczekać czadowej muzyki z synem! Och, nie znalazłeś pani z targu? Siedzi po drugiej stronie mostu przy sklepach...
+319|Wow! Co za wielki głośnik! Ma nawet subwoofery! Jestem twoim dłużnikiem, oto {color:4}Błysk{color:0} za fatygę!
+320|Czas wracać do domu... jeszcze raz dzięki!
+321|Te przeklęte dzieciaki z ich strumieniami wody robią błoto. Chciałem tylko przejść przez ulicę i poślizgnąłem się w wielkiej kałuży!
+322|Och, widzę, że masz 5 monet, hm? Zobaczmy... Mam ten fantastyczny blender, idealny do {color:4}tropikalnych{color:0} {color:3}smoothie{color:0}! Mówisz, że chcesz go z kimś wymienić? Na klifie mieszka gość, który uwielbia smoothie!
+323|Przykro mi, nie mam już nic do sprzedania!⏎⏎Och, zapomniałeś, gdzie zanieść blender? Nie ma sprawy! On jest na górze, na klifie...
+324|Ach, gdybym tylko miał {color:3}blender{color:0} do robienia smoothie!
+325|Wow, dzięki za blender! Masz, weź tę skrzynię! Jest pełna rzeczy, które każdy by chciał! W pobliżu jest nawet gość, który by ją pokochał!
+326|Nie mogę się doczekać, aż wypełnię mój słoneczny tropikalny raj... Nie soczystymi owocami morza, ale pysznymi owocami! C- mówisz, że się zgubiłeś? Ten gość jest na najwyższym klifie!
+327|Ziom, czego bym nie dał za skrzynię ciężarków i drutu! Co? Nie pytaj, czemu chcę takie konkretne rzeczy!
+328|Czad! Teraz zbuduję super bezpieczną maszynę do ćwiczeń!... Nie wątp w moje umiejętności! Wiem, że mogę ją zrobić bezpieczną! W każdym razie, oto wielki głośnik na wymianę. Mnie się nie przyda, ale komuś innemu na pewno!
+329|Z moją maszyną ludzie w mig będą super umięśnieni!
+330|On na pewno chętnie wymieni blender na coś innego! Udanej podróży!
+331|On na pewno chętnie wymieni skrzynię na coś innego! Powodzenia!
+332|Bez żartów-⏎⏎⏎Żar słońca tu na górze właśnie podpalił moje grzyby. Idę do domu.
+333|31
+334|...⏎⏎⏎Nic tu nie ma, przysięgam.
+335|Pchli targ to zawsze świetne miejsce na okazje. Przychodzę co miesiąc i zawsze wracam z czymś do domu. Na pewno znajdziesz mnóstwo fajnych rzeczy, jeśli się rozejrzysz.
+336|Uff...⏎⏎⏎Utknąłem tu na górze już od godziny.⏎⏎Przestraszyłem się po zjeździe pierwszą kolejką linową... A teraz jestem zbyt tchórzliwy, żeby zjechać resztę drogi! Lepiej szybko pokonam strach, bo nie mam tu wody.
+337|Mama zawsze szuka okazji. Gdy przychodzimy tu się wymieniać, mogę bawić się w zraszaczach. A do domu jedziemy dużym pociągiem, ciuch-ciuch! Cieszę się, że mama dostaje fajne rzeczy, ale tak naprawdę lubię tylko przejażdżkę.
+338|Ten klif jest taki suchy. Zraszacze są idealne! Mogę biegać z innymi dziećmi i nie jest mi za gorąco. Pamiętaj, żeby się chłodzić i pić wodę, zabawny panie!
+339|Jeśli szukasz kogoś w mieście, to masz pecha. O tej porze wszyscy są zwykle na targu. Ja? Eee, nigdy nie umiałem się targować. Może wezmę przekąskę albo dwie, ale wystarczy mi spokojny spacer. Poranki tu na górze naprawdę odmładzają!
+340|Nie mogę się doczekać czadowej muzyki z synem!
+341|Ależ dzień dobry, proszę pana!⏎⏎⏎Proszę, nie zdradź mnie, wiem, że ta dziewczyna mnie tu nie znajdzie!
+342|Po zjedzeniu tych ognistych papryczek...⏎⏎Jestem po prostu za szybki, żeby mnie złapać!
+343|Czekaj, to ty gonisz? Kurczę, byłem pewien, że to zadziała!
+344|Eee, nawet po zjedzeniu ostrych papryczek... Nie zniosłem gorąca. Co za ironia!
+345|Wow, to ty gonisz?⏎⏎Myślałem, że to ta dziewczyna! Hmpf!
+346|Eee, powinienem był się podpalić! Wtedy nie dałbyś rady mnie złapać! tak!
+347|Myślałem, żeby schować się w mazi, w którą ciągle wpadam... Ale ta szczelina wystarczy!
+348|Co? Myślałem, że to dziewczyna goni?... No cóż.
+349|Jak mogłeś mnie złapać? Znam ten klif za dobrze!

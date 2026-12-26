@@ -1,0 +1,100 @@
+250|¡La plaza nunca había estado tan iluminada!
+251|¡Gracias por la emoción de mi vida, wajaja!
+252|¡Así que ESTO es lo que tiene de especial la ciudad! ¡Ahora lo entiendo!
+253|¡¡Es esto!!⏎⏎⏎¡Es el ojo brillante de Delfino! ¡Por fin!
+254|¡Ya ni me acuerdo de por qué estaba enfadado, jaja!
+255|De verdad nos has salvado a todos. ¡Mil gracias!
+256|Todas las preocupaciones desaparecen, ¿verdad?
+257|¡Qué ganas tengo de volver a ver a todos mis amigos!
+258|¡Tenías razón desde el principio! ¡Los Soles han vuelto de verdad!
+259|¡No, eras tú quien tenía razón desde el principio! ¡Los Soles no nos abandonarían!
+260|¡Mira cómo brilla! ¡Destella! ¡Hasta centellea!
+261|¡Nos has ayudado a arreglarlo todo! ¡Te lo debemos todo!
+262|¿Te llevo al{choice1:Sí}{choice2:No}⏎aeropuerto?⏎¡Es gratis!
+263|¡Os deseo a todos un buen viaje de vuelta al Reino Champiñón!
+264|¡Bueno, quizá la próxima vez! ¡Recuerda que mi precio siempre es una sonrisa!
+265|¡Siento que ahora puedo hacer cualquier cosa!⏎⏎Voy a apuntarme a clases de natación. ¡Lo prometo!
+266|¿Te llevo al{choice1:Sí}{choice2:No}⏎crucero?⏎¡Es gratis!
+267|Nos has llegado al corazón. ¡Estamos en deuda contigo! ¿Has visto la {color:4}Puerta Solar{color:0}?⏎⏎¡Ese brillo legendario solo se ha visto una vez en la historia! Es la forma en que los Soles te agradecen la armonía de la isla. ¡Y nosotros cantamos con ellos! Estás en nuestros deseos.
+268|¿Listo para volver a casa? ¡Echo de menos el castillo!
+269|Bueno...⏎⏎⏎Por fin se acabaron las vacaciones. ¡Y qué aventura! No podría haber deseado un tiempo más mágico. Nuestro avión está listo para volver a casa.⏎⏎Ve cuando estés listo. Te seguiremos. ¡Qué ganas tengo de contarle a Daisy todo lo que nos hemos divertido! Gracias por darme tantos buenos recuerdos. Los guardaré siempre.
+270|¡Es la hora! ¡Es la hora! ¡No olvides despedirte de todos tus amigos!
+271|¿Has encontrado todos los secretos de la isla? ¿Seguro?
+272|¡Gracias por todo lo que has hecho por nosotros!
+273|¡Nos has ayudado mucho! Perdona por todas las molestias.
+274|¡Por fin! ¡Todos los Soles han vuelto con nosotros!
+275|¡Siempre serás bienvenido en Isla Delfino!
+276|¡Bienvenido! ¡Me alegro tanto de que estés bien! Estas vacaciones han sido un torbellino de cosas raras, ¿verdad? ¡Y ahora ni siquiera sale el barco al hotel! El Maestro Kinopio y los demás ya se han adelantado. Voy a explorar un poco la ciudad mientras espero. ¿Por qué no visitas los lugares de la isla?
+277|Oh, vuelvo a tener ese presentimiento. Esto no es bueno. ¿Ha vuelto a pasar algo terrible? ¡Eso parece! Por favor, averigua qué pasa...
+278|La Puerta Solar está al norte y el faro al este. El cobertizo del embarcadero está al oeste, y nosotros estamos al sur.
+279|¿Ya te has acostumbrado al ACUAC? ¡Con el botón X también puedes cambiar al Planeador!
+280|No quiero ni imaginar lo que estará pasando la pobre princesa... ¡Por favor, sálvala!
+281|¡La princesa se fue a esa isla!⏎⏎Creo que se llama Piña o algo así... ¿Cómo piensas llegar hasta allí?
+282|¿Está bien la princesa?
+283|¡Madre mía! ¿Lo has visto? ¡Un chorro! ¡Ha caído como un maremoto! ...¡Y parece que quema!
+284|¡¡El s-s-santuario!!⏎⏎⏎¡El santuario está totalmente destruido!⏎⏎¿¿Qué será de los Soles??
+285|¡Hola! ¿Quieres{choice1:Sí}{choice2:No}⏎volver a⏎Ciudad Delfino?
+286|¡Vaya, buenos días, señor!⏎⏎⏎El tren está listo para salir. Suba, la entrada está detrás.
+287|Un momento me arde la mochila...⏎⏎¡Y al siguiente soy yo el que arde en esta lava loca! ¡Suerte rescatando a los demás! ¡Date prisa!
+288|¡Gracias por salvarme!⏎⏎⏎Sabes, siempre acabo cayendo en el lodo... ¡Pero no esperaba caer en lodo de lava!
+289|Me alegro de que todos estén a salvo...⏎⏎{color:2}¡Qué ganas de volver a prenderle fuego a mi mochila!{color:0} ¡Jaja!
+290|¡Espero no volver a caer en el lodo!...
+291|Si alguna vez me pierdo en un sitio alto y aterrador... ¡Espero que un tipo genial como tú venga a rescatarme!
+292|¡Se lo contaré todo a mamá cuando llegue a casa!
+293|Esto me hace preguntarme por qué vivimos en un volcán activo.
+294|Quizá no fue para tanto. ¡Al menos todos están a salvo!
+295|La verdad, ahora que todos están a salvo...⏎⏎¡Todo esto es bastante gracioso!
+296|¡Me pondré un bigote postizo! ¡Arreglado!
+297|Oye, ahora que se ha resuelto el conflicto...⏎⏎¡Deberías probar los pimientos! ¡Pican de verdad!
+298|¡Esta vez me perdí en la lava! ¡Al menos no era un sitio alto y aterrador!...
+299|¡Bueno, es hora de irme!
+300|10 pt2
+301|¿Q- qu- qué hago? ¡Oh! ¡Pareces capaz! ¡Pasaba por aquí cuando vi una tragedia terrible! ¡La gente del pueblo estaba cubierta de lava de la Montaña del Fuoco! ¡Qué espectáculo tan horrible! Intenté limpiar... Pero enseguida vi que era demasiado para mí. ¡Veo que tienes ese chisme {color:4}como de bomba de agua{color:0}! ¿Puedes usarlo para salvar a la gente antes de que sea tarde? ¡Rápido! ¡No aguantarán mucho!
+302|¿Por qué dudas? He hecho algo mal, ¿verdad?
+303|¿Lo has conseguido? ¡Menos mal, creía que estaban perdidos! ¡Toma esta {color:4}recompensa{color:0} como muestra de mi gratitud!
+304|¡Todo esto me va a dejar traumatizado!...
+305|¡Solo venía a visitar a mi hermano gemelo! Sabía que venir aquí era mala idea. ¡Al menos estoy a salvo!
+306|¡Creía que era mi fin, señor!
+307|¡Solo quería sacar más comida de mi almacén! Ahora se ha quemado todo y tengo que comprar más género...
+308|Cuando vi la pequeña erupción saliendo por los laterales... ¡Pensé que estaría a salvo aquí arriba!... ¿Quién iba a pensar que la lava llegaría hasta aquí?
+309|¡Mi precioso bigote! ¡Mis maravillosas gafas! Bueno, al menos me has salvado.
+310|La verdad, los pimientos que vendo pican más que esta lava.
+311|¡Vaya, esa lava ha sido de traca! ¡Gracias por la ayuda!
+312|¡¡Grrraaah!! ¡Me las pagarás!
+313|¡Vaya, buenos días, señor!⏎⏎⏎¡Suba al Delfino Express para viajar rápido a donde quiera! La entrada está detrás.
+314|Estos plátanos están buenos, sí...⏎⏎¡Pero lo que de verdad me apetece ahora son unos pimientos picantes! Ya sé que aquí arriba hace mucho calor...⏎⏎Oye, ¿me ayudas?⏎⏎Encuentra un pimiento y tráemelo. Te prometo que valdrá MUCHO la pena.
+315|¿Qué? ¡Creía que una Moneda Azul era una buena recompensa! Los Soles no crecen en los árboles, ¿sabes?...
+316|¡Hola! Tengo que pedirte un favor importante. ¡Mi hijo y yo queremos escuchar música cañera! ¡Pero no encontré buenos altavoces en el mercado! Si te doy {color:4}5 monedas{color:0}, ¿puedes averiguar cómo conseguir altavoces? ¿Sí? ¡Genial!⏎⏎⏎Hay una señora que vende cosas baratas...
+317|Debería tener algo que cambiar por 5 monedas. ¡Buen viaje!
+318|¡Qué ganas de escuchar música cañera con mi hijo! Oh, ¿no encontraste a la señora del mercado? Está al otro lado del puente, junto a las tiendas...
+319|¡Hala! ¡Qué altavoz tan enorme! ¡Hasta tiene subwoofers! Estoy en deuda contigo, ¡toma un {color:4}Sol{color:0} por las molestias!
+320|Es hora de volver a casa... ¡gracias otra vez!
+321|Esos malditos críos con sus chorros de agua lo dejan todo embarrado. ¡Solo quería cruzar la calle y me resbalé en un charco enorme!
+322|Oh, veo que tienes 5 monedas, ¿eh? A ver... Tengo esta batidora fantástica, ¡perfecta para delicias {color:4}tropicales{color:0}: {color:3}batidos{color:0}! ¿Dices que quieres cambiarla con alguien? ¡Hay un tipo en un acantilado al que le encantan los batidos!
+323|¡Lo siento, ya no me queda nada que vender!⏎⏎Oh, ¿olvidaste adónde llevar la batidora? ¡No pasa nada! Está arriba en el acantilado...
+324|¡Ojalá tuviera una {color:3}batidora{color:0} para hacer batidos!
+325|¡Hala, gracias por la batidora! ¡Toma, quédate esta caja! ¡Está llena de cosas que cualquiera querría! ¡Hay un tipo cerca que la adoraría!
+326|Qué ganas de llenar mi paraíso tropical soleado... ¡No de marisco jugoso, sino de fruta deliciosa! ¿Q- dices que te has perdido? ¡El tipo está en lo alto del acantilado más alto!
+327|¡Tío, lo que daría por una caja de pesas y alambre! ¿Qué? ¡No preguntes por qué quiero cosas tan concretas!
+328|¡Genial! ¡Ahora puedo construir una máquina de entrenamiento supersegura!... ¡No dudes de mi talento! ¡Sé que puedo hacerla segura! En fin, aquí tienes un altavoz enorme para cambiar. Yo no lo necesito, ¡pero seguro que alguien sí!
+329|¡Con mi máquina la gente estará cachas en un periquete!
+330|¡Seguro que quiere cambiar la batidora por otra cosa! ¡Buen viaje!
+331|¡Seguro que quiere cambiar la caja por otra cosa! ¡Suerte!
+332|No es broma-⏎⏎⏎El calor del sol aquí arriba acaba de prender fuego a mis setas. Me voy a casa.
+333|31
+334|...⏎⏎⏎Aquí no hay nada, lo juro.
+335|El rastro siempre es un buen sitio para encontrar gangas. Vengo cada mes y siempre me llevo algo. Seguro que encuentras muchas cosas bonitas si echas un vistazo.
+336|Uf...⏎⏎⏎Llevo una hora atrapado aquí arriba.⏎⏎Me asusté tras bajar por el primer teleférico... ¡Y ahora soy demasiado gallina para hacer el resto! Más me vale superar el miedo pronto, porque aquí no tengo agua.
+337|Mamá siempre busca una ganga. Cuando venimos a hacer trueques, puedo jugar en los aspersores. ¡Y para volver cogemos el tren grande, chu-chu! Me alegro de que mamá consiga cosas bonitas, pero en realidad lo que me gusta es el viaje.
+338|Este acantilado es tan seco. ¡Los aspersores son perfectos! Puedo correr con los demás niños sin pasar calor. ¡No te acalores y bebe agua, señor gracioso!
+339|Si buscas a alguien en el pueblo, no tienes suerte. A estas horas todos están en el mercado. ¿Yo? Bah, nunca he sido de regatear mucho. Quizá coja un tentempié o dos, pero me basta con un paseo tranquilo. ¡Las mañanas aquí arriba me hacen sentir muy joven!
+340|¡Qué ganas de escuchar música cañera con mi hijo!
+341|¡Vaya, buenos días, señor!⏎⏎⏎Por favor, no me delates, ¡sé que esa niña no me encontrará aquí!
+342|Después de comer esos pimientos tan picantes...⏎⏎¡Soy demasiado rápido para que me pillen!
+343|Espera, ¿la llevas tú? ¡Vaya, estaba tan seguro de que funcionaría!
+344|Bah, ni comiendo los pimientos picantes... Aguanté el calor. ¡Qué ironía!
+345|Hala, ¿la llevas tú?⏎⏎¡Creía que era esa niña! ¡Hmpf!
+346|¡Bah, debería haberme prendido fuego! ¡Así no me habrías pillado! ¡sí!
+347|Pensé en esconderme en el lodo en el que siempre caigo... ¡Pero esta grieta servirá!
+348|¿Qué? ¿No era la niña la que la llevaba?... Vaya.
+349|¿Cómo has podido pillarme? ¡Conozco este acantilado demasiado bien!

@@ -1,0 +1,100 @@
+250|La place n'a jamais été aussi lumineuse !
+251|Merci pour le frisson de ma vie, wahaha !
+252|Alors c'est ÇA, tout ce tapage autour des villes ! Maintenant je comprends !
+253|C'est ça !!⏎⏎⏎C'est l'œil brillant de Delfino ! Enfin !
+254|Je ne me souviens même plus pourquoi j'étais en colère, haha !
+255|Tu nous as vraiment tous sauvés. Merci mille fois !
+256|Tous les soucis s'envolent, pas vrai ?
+257|J'ai hâte de revoir tous mes amis !
+258|Tu avais raison depuis le début ! Les Soleils sont bien revenus !
+259|Non, c'est toi qui avais raison depuis le début ! Les Soleils ne nous auraient pas abandonnés !
+260|Regarde comme il brille ! Il scintille ! Il étincelle même !
+261|Tu nous as vraiment aidés à tout arranger ! On te doit tout !
+262|Je t'emmène{choice1:Oui}{choice2:Non}⏎à l'aéroport ?⏎C'est gratuit !
+263|Je vous souhaite à tous un bon retour au Royaume Champignon !
+264|Bon, une autre fois peut-être ! N'oublie pas, mon prix, c'est toujours un sourire !
+265|J'ai l'impression de pouvoir tout faire maintenant !⏎⏎Je vais prendre des cours de natation. Promis !
+266|Je t'emmène{choice1:Oui}{choice2:Non}⏎au croiseur ?⏎C'est gratuit !
+267|Tu as vraiment touché nos cœurs. Nous te devons tant ! As-tu vu la {color:4}Porte du Soleil{color:0} ?⏎⏎Cet éclat légendaire n'a été vu qu'une seule fois dans l'histoire ! C'est la façon dont les Soleils te remercient pour l'harmonie de l'île. Et nous chantons avec eux ! Tu es dans nos vœux.
+268|Prêt à rentrer ? Le château me manque !
+269|Eh bien...⏎⏎⏎Les vacances sont enfin finies. Et quelle aventure ! Je n'aurais pas pu rêver d'un moment plus magique. Notre avion est prêt à nous ramener.⏎⏎Vas-y quand tu seras prêt. Nous te suivrons. J'ai hâte de raconter à Daisy tout ce qu'on a vécu ! Merci de m'avoir donné tant de beaux souvenirs. Je les chérirai toujours.
+270|C'est l'heure ! C'est l'heure ! N'oublie pas de dire au revoir à tous tes amis !
+271|As-tu trouvé tous les secrets de l'île ? Tu en es bien sûr ?
+272|Merci pour tout ce que tu as fait pour nous !
+273|Tu nous as vraiment aidés ! Pardon pour tous les ennuis.
+274|Enfin ! Tous les Soleils nous sont revenus !
+275|Tu seras toujours le bienvenu sur l'Île Delfino !
+276|Te revoilà ! Je suis si contente que tu sois sain et sauf ! Ces vacances ont été un tourbillon d'événements bizarres, non ? Et maintenant, le bateau pour l'hôtel ne part même plus ! Papy Champi et les autres sont déjà partis devant. Je vais explorer la ville en attendant. Pourquoi ne pas visiter un peu l'île ?
+277|Oh, j'ai encore ce pressentiment. Ce n'est pas bon signe. Quelque chose de terrible est encore arrivé ? On dirait bien ! Va voir ce qui se passe, s'il te plaît...
+278|La Porte du Soleil est au nord et le phare à l'est. La Hutte du Ponton est à l'ouest, et nous sommes au sud.
+279|Tu t'es habitué à ce J.E.T. maintenant ? Tu peux aussi passer en mode Aérobuse avec le bouton X !
+280|Je n'ose imaginer ce que vit la pauvre princesse... Sauve-la, je t'en prie !
+281|La princesse est partie vers cette île !⏎⏎Je crois qu'elle s'appelle Ananas ou quelque chose comme ça... Comment comptes-tu y aller ?
+282|La princesse va bien ?
+283|Oh, mon Dieu ! Tu as vu ça ? Une fontaine ! Elle est retombée comme un raz-de-marée ! ...Et elle a l'air chaude !
+284|Le s-s-sanctuaire !!⏎⏎⏎Le sanctuaire est complètement détruit !⏎⏎Que va-t-il arriver aux Soleils ??
+285|Salut ! Tu veux{choice1:Oui}{choice2:Non}⏎retourner à la⏎Place Delfino ?
+286|Eh bien, bonjour, monsieur !⏎⏎⏎Le train est prêt à quitter la gare. Montez donc, l'entrée est à l'arrière.
+287|Un instant, mon sac à dos brûle...⏎⏎L'instant d'après, c'est moi qui brûle dans cette lave de fou ! Bonne chance pour sauver les autres ! Vite !
+288|Merci de m'avoir sauvé !⏎⏎⏎Tu sais, j'ai tendance à tomber dans la boue... Mais je ne m'attendais pas à tomber dans de la boue de lave !
+289|Je suis content que tout le monde soit sain et sauf...⏎⏎{color:2}J'ai hâte de remettre le feu à mon sac à dos !{color:0} Haha !
+290|J'espère que je ne tomberai plus dans la boue !...
+291|Si un jour je me perds dans un endroit haut et effrayant... J'espère vraiment qu'un type cool comme toi viendra me sauver !
+292|Je vais tout raconter à maman en rentrant !
+293|Ça me fait me demander pourquoi on vit sur un volcan actif ?
+294|Ce n'était peut-être pas si grave. En tout cas, tout le monde est sain et sauf !
+295|Franchement, maintenant que tout le monde est sain et sauf...⏎⏎C'est plutôt drôle, tout ça !
+296|Je vais juste mettre une fausse moustache ! Et voilà !
+297|Hé, maintenant que le conflit est réglé...⏎⏎Tu devrais goûter les piments ! Ils sont vraiment forts !
+298|Dire que cette fois, je me suis perdu dans la lave ! Au moins, ce n'était pas un endroit haut et effrayant !...
+299|Bon, il est temps pour moi de partir !
+300|10 pt2
+301|Qu- quo- que dois-je faire ? Oh ! Tu as l'air compétent ! Je passais par là quand j'ai vu une terrible tragédie ! Les gens de la ville étaient couverts de lave du Mont Corona ! Quel spectacle, vraiment choquant ! J'ai essayé de nettoyer... Mais j'ai vite compris que c'était trop pour moi. Je vois que tu as ce truc {color:4}en forme de pompe à eau{color:0} ! Tu peux t'en servir pour sauver les gens avant qu'il ne soit trop tard ? Vite ! Ils ne tiendront pas longtemps !
+302|Pourquoi tu hésites ? J'ai fait une bêtise, c'est ça ?
+303|Tu as réussi ? Dieu merci, je les croyais perdus ! Prends cette {color:4}récompense{color:0} en signe de ma gratitude !
+304|Toute cette histoire va me traumatiser !...
+305|Je venais juste rendre visite à mon frère jumeau ! Je savais que c'était une mauvaise idée de venir ici. Au moins, je suis sain et sauf !
+306|J'ai cru que c'était la fin, monsieur !
+307|Je voulais juste chercher de la nourriture dans ma réserve ! Maintenant tout a brûlé et je dois racheter du stock...
+308|Quand j'ai vu la petite éruption jaillir des flancs... J'ai cru que je serais en sécurité tout en haut !... Qui aurait cru que la lave monterait jusqu'ici ?
+309|Ma belle moustache ! Mes superbes lunettes ! Bon, au moins tu m'as sauvé.
+310|Franchement, les piments que je vends piquent plus que cette lave.
+311|Eh bien, cette lave, c'était quelque chose ! Merci pour ton aide !
+312|Grrraaah !! Tu vas me le payer !
+313|Eh bien, bonjour, monsieur !⏎⏎⏎Montez à bord du Delfino Express pour aller vite n'importe où ! L'entrée est à l'arrière.
+314|Ces bananes sont bonnes, c'est vrai...⏎⏎Mais ce dont j'ai vraiment envie, c'est de piments brûlants ! Je sais qu'il fait déjà très chaud ici...⏎⏎Dis, tu peux m'aider ?⏎⏎Trouve un piment et apporte-le-moi. Je te promets que ça vaudra VRAIMENT le coup.
+315|Quoi ? Je croyais qu'une pièce bleue était une belle récompense ! Les Soleils ne poussent pas sur les arbres, tu sais...
+316|Salut ! J'ai un grand service à te demander. Mon fils et moi voulons écouter de la musique qui déchire ! Mais je n'ai pas trouvé de bonnes enceintes au marché ! Si je te donne {color:4}5 pièces{color:0}, tu peux trouver comment avoir des enceintes ? Oui ? Génial !⏎⏎⏎Il y a une dame qui vend des choses pas cher...
+317|Elle devrait avoir quelque chose à échanger contre 5 pièces. Bon voyage !
+318|J'ai hâte d'écouter de la musique qui déchire avec mon fils ! Oh, tu n'as pas trouvé la dame du marché ? Elle est de l'autre côté du pont, près des boutiques...
+319|Waouh ! Quelle enceinte géante ! Elle a même des caissons de basse ! Je te dois bien ça, voici un {color:4}Soleil{color:0} pour ta peine !
+320|Il est temps de rentrer... merci encore !
+321|Ces fichus gamins et leurs jets d'eau rendent le sol boueux. Je voulais juste traverser la rue et j'ai glissé dans une énorme flaque !
+322|Oh, je vois que tu as 5 pièces, hm ? Voyons... J'ai ce mixeur fantastique, parfait pour des délices {color:4}tropicaux{color:0} : des {color:3}smoothies{color:0} ! Tu dis que tu veux l'échanger avec quelqu'un ? Il y a un type sur une falaise qui adore les smoothies !
+323|Désolée, je n'ai plus rien à vendre !⏎⏎Oh, tu as oublié où apporter le mixeur ? Pas de problème ! Il est en haut de la falaise...
+324|Ah, si seulement j'avais un {color:3}mixeur{color:0} pour faire des smoothies !
+325|Waouh, merci pour le mixeur ! Tiens, prends cette caisse ! Elle est pleine de choses que tout le monde voudrait ! Il y a même un type pas loin qui l'adorerait !
+326|J'ai hâte de remplir mon paradis tropical ensoleillé... Pas de fruits de mer juteux, mais de délicieux fruits ! Qu- tu dis que tu es perdu ? Le type est en haut de la plus haute falaise !
+327|Frérot, ce que je ne donnerais pas pour une caisse de poids et de fil ! Quoi ? Ne demande pas pourquoi je veux des trucs si précis !
+328|Génial ! Maintenant je peux construire une machine de musculation super sûre !... Ne doute pas de mes talents ! Je sais que je peux la rendre sûre ! Bref, voici une enceinte géante à échanger. Je n'en ai pas besoin, mais quelqu'un d'autre sûrement !
+329|Avec ma machine, les gens seront super musclés en un rien de temps !
+330|Il voudra sûrement échanger le mixeur contre autre chose ! Bon voyage !
+331|Il voudra sûrement échanger la caisse contre autre chose ! Bonne chance !
+332|Je rigole pas-⏎⏎⏎La chaleur du soleil ici vient de mettre le feu à mes champignons. Je rentre.
+333|31
+334|...⏎⏎⏎Il n'y a rien ici, je le jure.
+335|Le marché aux puces est toujours un super endroit pour faire des affaires. Je viens chaque mois et je repars toujours avec quelque chose. Tu trouveras sûrement plein de belles choses en regardant autour de toi.
+336|Pfiou...⏎⏎⏎Ça fait une heure que je suis coincé ici.⏎⏎J'ai eu peur après le premier téléphérique... Et maintenant je suis trop froussard pour faire le reste ! Je ferais mieux de surmonter ma peur vite, je n'ai pas d'eau ici.
+337|Maman cherche toujours une bonne affaire. Quand on vient faire du troc, j'ai le droit de jouer dans les jets d'eau. Et pour rentrer, on prend le grand train, tchou-tchou ! Je suis content que maman trouve de belles choses, mais en vrai, j'aime juste le trajet.
+338|Cette falaise est si sèche. Les jets d'eau sont parfaits ! Je peux courir avec les autres enfants sans avoir trop chaud. Reste au frais et bois de l'eau, drôle de monsieur !
+339|Si tu cherches quelqu'un en ville, pas de chance. Tout le monde est au marché à cette heure-ci. Moi ? Bah, je n'ai jamais été du genre à marchander. Je prendrai peut-être un ou deux en-cas, mais une petite promenade me suffit. Les matins ici me font vraiment me sentir jeune !
+340|J'ai hâte d'écouter de la musique qui déchire avec mon fils !
+341|Eh bien, bonjour, monsieur !⏎⏎⏎Ne me dénonce pas, je sais que cette fille ne me trouvera pas ici !
+342|Après avoir mangé ces piments brûlants...⏎⏎Je suis tout simplement trop rapide pour être attrapé !
+343|Attends, c'est toi le chat ? Zut, j'étais sûr que ça marcherait !
+344|Bah, même après avoir mangé les piments... Je n'ai pas supporté la chaleur. Quelle ironie !
+345|Waouh, c'est toi le chat ?⏎⏎Je croyais que c'était cette fille ! Hmpf !
+346|Bah, j'aurais dû me mettre le feu ! Comme ça, tu n'aurais pas pu m'attraper ! ouais !
+347|J'ai pensé me cacher dans la boue où je tombe tout le temps... Mais cette fente fera l'affaire !
+348|Quoi ? Je croyais que c'était la fille, le chat ?... Bon.
+349|Comment tu as pu m'attraper ? Je connais trop bien cette falaise pour ça !

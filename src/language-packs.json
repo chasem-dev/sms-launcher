@@ -9,7 +9,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-fr-1.3.0.zip",
       "file": "sms-language-fr-1.3.0.zip",
       "md5": "0d245b00074d7778150e5537623327d4",
-      "size": 958617
+      "size": 958617,
+      "eclipse": {
+        "build": "translations/fr-eclipse",
+        "md5": "3bbe0b4fcced3a761491d294f16b86c6"
+      }
     },
     "de": {
       "name": "Deutsch",
@@ -17,7 +21,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-de-1.3.0.zip",
       "file": "sms-language-de-1.3.0.zip",
       "md5": "2340cce8a05bf69157fa64a9e55ef905",
-      "size": 953597
+      "size": 953597,
+      "eclipse": {
+        "build": "translations/de-eclipse",
+        "md5": "e5087bbdd2d2012a31fe8e14cc1c1911"
+      }
     },
     "es": {
       "name": "Español",
@@ -25,7 +33,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-es-1.3.0.zip",
       "file": "sms-language-es-1.3.0.zip",
       "md5": "30beaa95f380f27a372e328d76c7d9fe",
-      "size": 977287
+      "size": 977287,
+      "eclipse": {
+        "build": "translations/es-eclipse",
+        "md5": "b316dff317442f1679ebd0e44d721f0d"
+      }
     },
     "it": {
       "name": "Italiano",
@@ -33,7 +45,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-it-1.3.0.zip",
       "file": "sms-language-it-1.3.0.zip",
       "md5": "0de4e06ef0732fa6e5b0b6edab2e6c3c",
-      "size": 962769
+      "size": 962769,
+      "eclipse": {
+        "build": "translations/it-eclipse",
+        "md5": "48c4df38d9c14803c96ab6f7edee9d81"
+      }
     },
     "pl": {
       "name": "Polski",
@@ -42,7 +58,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-pl-1.3.0.zip",
       "file": "sms-language-pl-1.3.0.zip",
       "md5": "b4c5c12f9c7cb537994239023b300935",
-      "size": 160499
+      "size": 160499,
+      "eclipse": {
+        "build": "translations/pl-eclipse",
+        "md5": "cb587039c1f70c35a40bb49a9b9af532"
+      }
     },
     "pt-br": {
       "name": "Português (Brasil)",
@@ -52,7 +72,11 @@
       "url": "https://github.com/chasem-dev/sms-hd-texture-extras/releases/download/languages-v1.3.0/sms-language-pt-br-1.3.0.zip",
       "file": "sms-language-pt-br-1.3.0.zip",
       "md5": "2b7d423664c11363e0577119f0d3bb67",
-      "size": 968520
+      "size": 968520,
+      "eclipse": {
+        "build": "translations/pt-br-eclipse",
+        "md5": "3687eda780269177fa69ffe2cc3e93a3"
+      }
     },
     "sv": {
       "name": "Svenska",

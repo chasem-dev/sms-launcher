@@ -1,0 +1,100 @@
+150|Vaporwave beta
+151|Nueva plaza
+152|Memphis beta
+153|Tribulaciones de trueque
+154|Escalando el pico Erto
+155|Monedas Rojas en el centro
+156|Entre la espada y la pared
+157|El secreto del cobertizo
+158|La erupción de Erto
+159|La excursión pringosa de Mario Oscuro
+160|Pillapilla en los picos
+161|Una tormenta desatada
+162|Brillando en lo alto del faro
+163|Monedas Rojas brillando al sol
+164|El secreto del sótano
+165|Minigolf en el faro
+166|La carrera desierta de Forestón
+167|Mario Oscuro en el faro
+168|Circuito costero de calamares
+169|Caos en el campo de minas
+170|Entrega de balas de cañón
+171|En lo alto del buque
+172|Las Monedas Rojas de las islas torre
+173|El secreto de la biología (sub)marina
+174|Asalto anfibio al acuario
+175|Mario Oscuro en los muelles
+176|Encerrado entre llaves
+177|ROCA ERTO
+178|ISLA DEL FARO
+179|ISLA DEL BUQUE
+180|HOTEL LACRIMA
+181|FOSA FORESTANA
+182|CRUCERO DAISY
+183|EL SUEÑO DE MARIO
+184|PICOS LANCIA FREDDA
+185|VAPORWAVE
+186|ALDEA YOSHI
+187|SIN USAR
+188|CIUDAD LIRIO ROJO
+189|PLAYA PEACH
+190|CASINO SPETTRO
+191|CASTILLO DE PEACH
+192|ISLA DELFINO
+193|PRÁCTICA
+194|¡Bienvenido a Isla Delfino!⏎⏎¡Ven aquí y llévate consejos de viaje gratis! Si saltas justo después de aterrizar de un culetazo... ...¡llegarás altísimo! ¡Buen viaje, amigo!
+195|¿Qué está pasando?⏎⏎⏎¿No venías corriendo por aquí con un pincel enorme? Y ahora llevas ese aparato tan pesado... Qué raro...{color:2}{color:0}{color:0}{color:2}{color:0}
+196|¿Necesitas algo, bromista?
+197|Hola, abuelo. ¿Quién eres?⏎⏎¿Qué es esa pistola de agua tan rara? ¡Ji, ji!
+198|{close}¡Tú! ¡Tú has pringado toda la ciudad! Puede que hayas engañado a los demás, ¡pero a mí no! ¡Fuera de aquí y limpia ese desastre, gamberro!{speed:50} {speed:0}
+199|Oye, bromista...⏎⏎⏎¿Me prestas tu chisme lanzachorros?
+200|¡Hola, saltarín! ¡Qué gracioso eres! ...Aunque también molas un poco.
+201|¿Eres el nuevo del que me han hablado?
+202|No creo que este viejo santuario aguante mucho más. Cada año la lava se come un poco más el camino de grava. Una sola fuerza de la naturaleza podría borrarlo todo. No crees que vaya a pasar pronto, ¿verdad?
+203|¿Vuelves a Ciudad Delfino?
+204|¡Los Soles han fortificado de verdad su antiguo templo! Este sitio aguantaría cualquier ataque, je, je.
+205|Nos has llegado al corazón. ¡Estamos en deuda contigo! ¿Has visto la {color:4}Puerta Solar{color:0}?⏎⏎¡Ese brillo legendario solo se ha visto una vez en la historia! Es la forma en que los Soles te agradecen la armonía de la isla. ¡Y nosotros cantamos con ellos! Estás en nuestros deseos.
+206|Me gustan los Stus paseantes tanto como a cualquier forestano... ...pero todos los Soles han vuelto. ¿No pueden irse a casa los Stus?
+207|¡Y los barcos de barro siguen funcionando! ¡¡Wajaja!!
+208|¡Ahora que todos los Soles han vuelto, toca fiesta! Vamos a celebrar un festival enorme para darles la bienvenida.
+209|¡Buenas, viajero! Este es el {color:4}Santuario del Fuego{color:0}.⏎⏎Los Soles nacen en el estanque de lava, aquí bajo la cima del volcán. Cuando el sol brilla por el agujero del altar... ...y la isla está en equilibrio y en paz... ...¡un Sol recién nacido surge del calor burbujeante! Hasta ahora hemos contado {color:5}239{color:0} Soles.⏎⏎El siguiente debería llegar cualquier día.⏎⏎¿Pero con la isla así y los Soles desaparecidos? Esto podría ser el fin del Santuario del Fuego...
+210|¿¿Por qué siempre son Stus paseantes??⏎⏎Primero invadieron las ciudades, ¿y ahora el templo? ¿¿De dónde salen todos??
+211|Aunque no lo creas, ¡estos barcos de barro aguantan hasta la lava! Eso sí, no soportan tocar ni una pared...⏎⏎¡Pero oye! ¡A prueba de lava! Eso cuenta, ¿no?
+212|Cuando acabamos el trabajo, rendimos homenaje en el altar. ¡Es costumbre demostrar a los Soles cuánto los queremos! Pero creo que últimamente no se han sentido muy apreciados...
+213|Oh. ¡Mamá querida! ¡Solo una bola más!
+214|Basta ya, niños, hoy ya habéis comido suficiente helado.
+215|¿Mamá querida? Hace tanto calor... ¡Si todavía no sé nadar!
+216|¡Hurra! ¡Se acabó vender gafas de sol y jerséis a los turistas! ¡Ahora sí que vivo bien!
+217|¡Uf! Hace más luz y más calor, ¿verdad?
+218|¡Hay dos niños que vienen aquí todo el rato!
+219|¿Qué tal una bola? ¡Parece que tú también necesitas un descanso!
+220|¡Qué bien me ha sentado la comida! ¡Voy a por otra ración! Oh, mmm...⏎⏎⏎Bueno, mañana arreglaré las fugas de las tuberías de la bodega.
+221|Crucero Daisy
+222|6 Soles, 13 azules
+223|¡Bienvenido a bordo, señor!⏎⏎Puede que el crucero haya salido de la costa, pero necesitamos más energía. Con {color:4}100 Soles{color:0} los ordenadores volverán a funcionar. Eso también debería reactivar la vieja máquina recreativa. ¡Con {color:4}120{color:0} podremos ir a un lejano paraíso helado! {color:4}140{color:0} nos llevarán a una ciudad sobre un pico rocoso altísimo. ¡Si consigues {color:4}160{color:0}, se abrirá una playa que alquila la princesa! ¡Y con {color:4}180{color:0} podrás visitar el hogar tropical de los Yoshis de Delfino! Tu esfuerzo no será en vano, señor.⏎⏎¡Con el poder de los Soles podremos navegar más lejos! ¡Ayúdanos a que este crucero sea inolvidable!
+224|¡Maldito trasto viejo! No consigo que este aparato funcione bien...
+225|En un viaje así hay que estar muy atento. ¡Si alguien cae por la borda, tenemos que poder rescatarlo!
+226|El secreto del avión de Peach
+227|A este paso no volveré nunca a casa...⏎⏎¿No puedes hacer nada? ¡Ayúdanos, por favor!
+228|Oh, señor, ¿ya nos deja?⏎⏎¡Piénsatelo bien! Quédate con nosotros un poco más.
+229|Hoy ha llegado un huevo muy poco común. ¿De quién será...? ¡Ah! ¿Será tuyo, amigo?
+230|Que disfrutes del casino. El botones te dejará pasar.
+231|¡Ah! ¡Por aquí, por favor!
+232|¡Gracias a nuestro amigo, el hotel vuelve a ser acogedor y respetable!
+233|¡Oh, señor! Es un poco pronto para irse, ¿no?
+234|¡Oh, hola! ¿No pasaste por aquí hace un rato?
+235|¡Bueno, buen señor! ¡Que le vaya bien!
+236|¡Psst! ¡Amigo! ¿Me ayudas a limpiar? ¿No?
+237|¡Vaya! ¡Pero si eres tú! ¿Has practicado el salto? ¡Recuerda que puedes saltar tras un culetazo para subir más alto!
+238|¡Oye! ¿Has visto el crucero junto a la costa? Si buscas a la princesa, ya se ha adelantado. ¿Y si vamos todos a dar una vuelta?
+239|¡Hala! ¿Has visto el barco tan grande?
+240|¡Me alegro tanto de que Peach vuelva a estar a salvo!
+241|Así que...⏎⏎⏎El Santuario del Fuego ha desaparecido. Ya no puedo vigilar si llegan nuevos Soles. Agradezco todo el trabajo que has hecho para recuperar a los demás... ...pero no sé si al final servirá de algo. Con el templo destruido, los Soles recién nacidos podrían desaparecer. Aún es pronto para saberlo.
+242|¿Quién iba a pensar que era Bowser desde el principio?
+243|¡Ya te orientas muy bien por la isla!
+244|¿Qué otros secretos quedarán por descubrir?
+245|Bueno... ¿te has divertido?⏎⏎¡Yo estoy agotada!⏎⏎Cuando estés listo, ve al aeropuerto.⏎⏎Nuestro avión nos espera allí. ¡Por fin es hora de volver a casa!
+246|¡A casa! ¡A casa!
+247|¡Todo gracias a ti! Perdona por todos los problemas que te causamos.
+248|¡Hasta yo me pongo de fiesta cuando los Soles salen a jugar!
+249|¡Qué brillo tan bonito!

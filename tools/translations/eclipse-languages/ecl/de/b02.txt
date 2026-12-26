@@ -1,0 +1,100 @@
+150|Beta Vaporwave
+151|Neue Piazza
+152|Beta Memphis
+153|Tausch-Trubel
+154|Der Aufstieg zum Erto-Gipfel
+155|Rote Münzen in der Innenstadt
+156|Zwischen Stein und harten Bandagen
+157|Das Geheimnis des Schuppens
+158|Der Erto-Ausbruch
+159|Mario Morganas schleimige Wanderung
+160|Fangen auf den Gipfeln
+161|Ein stürmisches Toben
+162|Glänzen auf dem Leuchtturm
+163|Rote Münzen in der Sonne
+164|Das Geheimnis des Kellers
+165|Leuchtturm-Minigolf
+166|Palmathons einsamer Sprint
+167|Mario Morgana am Leuchtturm
+168|Blooper-Küstenrundkurs
+169|Chaos im Minenfeld
+170|Kanonenkugel-Lieferung
+171|Auf dem Kriegsschiff
+172|Die roten Münzen der Turminseln
+173|Das Geheimnis der (U-Boot-)Meeresbiologie
+174|Amphibischer Aquarium-Angriff
+175|Mario Morgana auf den Docks
+176|Eingesperrt bei den Schlüsseln
+177|ERTO-FELSEN
+178|LEUCHTTURMINSEL
+179|KRIEGSSCHIFFINSEL
+180|HOTEL LACRIMA
+181|PALMA-GRUBE
+182|DAISY-KREUZER
+183|MARIOS TRAUM
+184|LANCIA-FREDDA-GIPFEL
+185|VAPORWAVE
+186|YOSHI-DORF
+187|UNBENUTZT
+188|ROTE-LILIEN-STADT
+189|PEACH-STRAND
+190|SPETTRO-KASINO
+191|PEACHS SCHLOSS
+192|ISLA DELFINO
+193|TRAINING
+194|Willkommen auf Isla Delfino!⏎⏎Komm her und hol dir kostenlose Reisetipps! Wenn du gleich nach der Landung einer Stampfattacke springst... ...kommst du besonders hoch! Gute Reise, Kumpel!
+195|Was ist denn hier los?⏎⏎⏎Bist du nicht eben mit einem großen Pinsel hier rumgerannt? Und jetzt hast du dieses schwere Gerät dabei... Seltsam...{color:2}{color:0}{color:0}{color:2}{color:0}
+196|Brauchst du was, du Spaßvogel?
+197|Hallo, Alter. Wer bist du?⏎⏎Was ist das für eine komische Wasserpistole? Hihi!
+198|{close}Du! Du hast die ganze Stadt verschmiert! Die anderen hast du vielleicht reingelegt, aber ich durchschaue dich! Raus mit dir und mach den Dreck weg, du Rüpel!{speed:50} {speed:0}
+199|He, Spaßvogel...⏎⏎⏎Darf ich mir deine verrückte Spritze mal ausleihen?
+200|He, Hüpfer! Du siehst lustig aus! ...Aber auch ein bisschen cool.
+201|Bist du der Neue, von dem ich gehört habe?
+202|Ich glaube nicht, dass dieser alte Schrein noch lange hält. Jedes Jahr frisst die Lava den Kiesweg ein Stück weiter weg. Eine einzige Naturgewalt könnte alles auslöschen. Du glaubst doch nicht, dass das bald passiert?
+203|Willst du zurück zur Piazza Delfino?
+204|Die Insignien der Sonne haben ihren alten Tempel richtig befestigt! Der hält jetzt jedem Angriff stand, hehe.
+205|Du hast unsere Herzen berührt. Wir stehen tief in deiner Schuld! Hast du die {color:4}Porta Sole{color:0} gesehen?⏎⏎Dieser legendäre Glanz wurde erst ein einziges Mal gesehen! So danken dir die Insignien der Sonne für die Harmonie auf der Insel. Und wir singen mit ihnen! Du bist in unseren Wünschen.
+206|Ich mag Schlender-Stus so sehr wie jeder Palma... ...aber alle Insignien sind zurück. Können die Stus nicht einfach nach Hause gehen?
+207|Und die Schlammboote fahren immer noch! Wahaha!!
+208|Jetzt, wo alle Insignien zurück sind, wird gefeiert! Wir veranstalten ein riesiges Fest, um sie willkommen zu heißen.
+209|Guten Tag, Reisender! Dies ist der {color:4}Feuerschrein{color:0}.⏎⏎Die Insignien der Sonne werden im Lavabecken hier unter dem Vulkangipfel geboren. Wenn die Sonne durch das Loch im Altar scheint... ...und die Insel im Gleichgewicht und in Frieden ist... ...steigt eine neugeborene Insignie aus der brodelnden Hitze auf! Wir haben bisher {color:5}239{color:0} Insignien gezählt.⏎⏎Die nächste sollte bald kommen.⏎⏎Aber mit der Insel in diesem Zustand und den Insignien verschwunden? Das könnte das Ende des Feuerschreins sein...
+210|Warum sind es immer Schlender-Stus??⏎⏎Erst haben sie die Städte überfallen und jetzt den Tempel? Wo kommen die alle her??
+211|Ob du's glaubst oder nicht, diese Schlammboote halten sogar Lava aus! Nur eine Wand berühren dürfen sie nicht...⏎⏎Aber hey! Lavafest! Das ist doch was, oder?
+212|Wenn alle Arbeit getan ist, erweisen wir am Altar unsere Ehre. Es ist Brauch, den Insignien zu zeigen, wie viel sie uns bedeuten! Aber ich glaube, sie haben sich in letzter Zeit nicht sehr geschätzt gefühlt...
+213|Oh. Liebe Mama! Nur noch eine Kugel!
+214|Jetzt reicht's, Kinder, ihr hattet heute genug Eis.
+215|Liebe Mama? Es ist so heiß... Ich kann noch nicht mal schwimmen!
+216|Hurra! Keine Sonnenbrillen und Pullis mehr für Touristen! Jetzt lebe ich das gute Leben!
+217|Puh! Es ist wirklich heller und wärmer geworden, oder?
+218|Zwei Kinder kommen ständig hierher!
+219|Wie wär's mit einer Kugel? Du siehst aus, als bräuchtest du auch eine Pause!
+220|Das Essen hat gutgetan! Ich hole mir noch eine Portion! Oh, hmm...⏎⏎⏎Na ja, die Lecks in den Rohren im Laderaum flicke ich morgen.
+221|Daisy-Kreuzer
+222|6 Insignien, 13 blaue
+223|Willkommen an Bord, mein Herr!⏎⏎Der Kreuzer ist zwar aus der Küste raus, aber wir brauchen mehr Energie. Mit {color:4}100 Insignien{color:0} laufen die Computer wieder. Das sollte auch den alten Spielautomaten wieder anwerfen. Mit {color:4}120{color:0} können wir in ein fernes eisiges Wunderland reisen! {color:4}140{color:0} bringen uns zu einer Stadt auf einer himmelhohen Felsspitze. Mit {color:4}160{color:0} öffnet ein Strand, den die Prinzessin mietet! Und mit {color:4}180{color:0} kannst du die tropische Heimat der Yoshis von Delfino besuchen! Deine Mühe soll nicht umsonst sein, mein Herr.⏎⏎Mit der Kraft der Insignien können wir weiter aufs Meer hinaus! Hilf uns, diese Kreuzfahrt unvergesslich zu machen!
+224|Verflixtes altes Ding! Ich krieg dieses Gerät nicht richtig zum Laufen...
+225|Auf so einer Reise muss man gut aufpassen. Wenn jemand über Bord fällt, müssen wir ihn retten können!
+226|Das Geheimnis von Peachs Flugzeug
+227|In diesem Tempo komme ich nie nach Hause...⏎⏎Kannst du nicht was tun? Bitte hilf uns!
+228|Oh, mein Herr, Ihr verlasst uns schon?⏎⏎Überleg's dir noch mal! Bleib doch noch ein bisschen.
+229|Heute ist ein sehr ungewöhnliches Ei angekommen. Wem gehört es wohl...? Ah! Ist es vielleicht deins, Kumpel?
+230|Viel Spaß im Kasino. Der Page lässt dich rein.
+231|Ah! Hier entlang, bitte!
+232|Dank unserem Kumpel ist unser Hotel wieder gemütlich und anständig!
+233|Oh, mein Herr! Es ist doch etwas früh zum Gehen, oder?
+234|Oh, hallo! Warst du nicht vorhin schon mal hier?
+235|Nun, werter Herr! Lebt wohl!
+236|Psst! Kumpel! Willst du mir beim Putzen helfen? Nein?
+237|Sieh an! Bist du's nicht! Hast du den Sprung geübt? Denk dran, nach einer Stampfattacke kannst du besonders hoch springen!
+238|Hör mal! Hast du das Kreuzfahrtschiff vor der Küste gesehen? Wenn du die Prinzessin suchst, die ist schon vorausgefahren. Vielleicht sollten wir alle hingehen und eine Runde mitfahren?
+239|Wow! Hast du das große Schiff gesehen?
+240|Ich bin so froh, dass Peach wieder in Sicherheit ist!
+241|Tja...⏎⏎⏎Der Feuerschrein ist fort. Ich kann nicht mehr nach neuen Insignien Ausschau halten. Ich schätze all die Arbeit, mit der du die anderen zurückgeholt hast... ...aber ich bin nicht sicher, ob das am Ende etwas ändert. Mit dem zerstörten Tempel könnten neugeborene Insignien verschwinden. Noch kann man es nicht sagen.
+242|Wer hätte gedacht, dass es die ganze Zeit Bowser war?
+243|Du kennst dich jetzt wirklich gut auf der Insel aus!
+244|Welche Geheimnisse gibt es wohl noch zu entdecken?
+245|Na... hattest du Spaß?⏎⏎Ich bin jedenfalls fix und fertig!⏎⏎Wenn du bereit bist, geh zur Pista Delfino.⏎⏎Dort wartet unser Flugzeug. Zeit, endlich nach Hause zu fliegen!
+246|Nach Hause! Nach Hause!
+247|Das verdanken wir alles dir! Entschuldige den ganzen Ärger, den wir dir gemacht haben.
+248|Sogar ich komme in Feierlaune, wenn die Insignien zum Spielen rauskommen!
+249|Was für ein schöner Glanz!

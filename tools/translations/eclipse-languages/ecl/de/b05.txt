@@ -1,0 +1,100 @@
+450|Keine Chance, die Stus haben den Typen in der Tasche. Ich erhöhe auf 300!
+451|Der Typ wischt mit uns den Boden auf!⏎⏎Vielleicht sollten wir ihn in Ruhe lassen?
+452|...⏎⏎⏎Bah! Hier habe ich das letzte Wort!⏎⏎Mach dich bereit für unsere besten Kämpfer, das Stu-Syndikat!!
+453|Er hat's geschafft! Alle unsere trainierten Stus sind erledigt!
+454|Ich gehe da nicht als Nächster rein. Lass ihn durch, Boss!
+455|Ich mag deinen Stil, Kleiner! Du hast Mumm!
+456|...argh. Ich weiß, wann ich geschlagen bin.⏎⏎Wie du willst. Du hast mich überrascht, Kleiner.⏎⏎Wir lassen dich das Hotel erkunden, wie du willst. Diese Insignie war für den Arenachampion gedacht. Das bist jetzt wohl du.
+457|Nimm die hier... ab jetzt kennen wir dich.
+458|...Ich gebe zu, von dir kann man was lernen.
+459|Du hältst dich wohl für schlau, was? Glaubst du, du bist härter als wir?
+460|Wir sollten ihm eins überziehen. Dieses Hotel gehört uns!
+461|Was meinst du, großer Boss? Zeigen wir dem Typen, wie's läuft?
+462|Das Hotel Lacrima gehört uns, der Mafia.⏎⏎Das merkst du dir besser, Kleiner!⏎⏎Ich kenne deine Sorte. Ein gieriger kleiner Blaumünzen-Jäger. Wir kontrollieren hier die Wirtschaft, verstanden? Wenn du dich für so hart hältst, warum versuchst du's nicht damit? Jungs, schickt die Stu-Schwadron!!
+463|Er hat die Stus besiegt!!
+464|Der Typ ist vielleicht wirklich hart. Wir müssen ranklotzen!
+465|Warte, ich will sehen, wie das ausgeht.
+466|Ha! Du hältst das für schwer? Du hast noch gar nichts gesehen! Der Stu-Senat bringt dir bei, dich nicht mit der Palma-Mafia anzulegen!!
+467|Wer war der Typ eben?
+468|Hat der große Boss den Typen auch eingeladen?
+469|Ach du meine Güte! Ich dachte, ich wäre hier unten richtig gut versteckt!
+470|12
+471|13
+472|Ich habe langsam genug von all den neuen Rekruten...
+473|Du willst uns doch nicht verpfeifen...?
+474|Sieht aus, als hätte unser Champion echte Konkurrenz bekommen, he!
+475|Vielleicht sollte ich auch auf den Kampf wetten, wa-haha!
+476|Was war das für ein großer Pinsel, den er hielt?⏎⏎Was der wohl wert ist?
+477|In meinem Zimmer ist eine {color:4}Insignie der Sonne{color:0} eingeschlossen.⏎⏎Hörst du, wie sie funkelt?⏎⏎Das Personal findet immer noch keinen Ersatzschlüssel.⏎⏎Ich habe sie davon reden hören, die Tür aufzubrechen.
+478|...Und dann gehen wir in die Spielhalle...⏎⏎...und dann hören wir dem Pianisten zu...⏎⏎...und dann sehen wir uns Filme an! Und dann...
+479|Der Küchenchef ist so mürrisch wie immer. Aber wenigstens hat der andere Typ aufgehört, uns so anzutreiben. Also bin ich wohl bereit, meine Schicht zu beenden!⏎⏎Ich frage mich nur, warum der Kleine da drüben immer noch rumschreit. Was um alles in der Welt versucht er da zu kochen?
+480|Aaaaargh!! Dieses Gericht brennt gleich an... Mir fehlt die richtige Zutat, um das Essen fertig zu machen! Wenn ich nur etwas {color:2}Scharfes{color:0} hätte...
+481|Bah! Jetzt muss ich mit dem nächsten anfangen! Wo ist mein Personal??
+482|Hast du je einen so schönen Ort gesehen?⏎⏎Ich wünschte, ich könnte Frau und Kinder herbringen und für immer hier wohnen!
+483|Frag nicht.
+484|In meinem Zimmer ist eine {color:4}Insignie der Sonne{color:0} eingeschlossen.⏎⏎Hörst du, wie sie funkelt?⏎⏎Ich habe meinen Schlüssel verloren, und das Personal findet keine Ersatzschlüssel. Vielleicht kommst du über die Feuertreppe hinten rein?
+485|Durch diesen Lüftungsschacht kommt ein unheimlicher Luftzug. Ich höre fast Musik hindurch...!⏎⏎Nein, nicht das Klavier unten. Es klingt wie... {color:5}a cappella{color:0}.
+486|Hast du nichts Besseres zu tun?
+487|Meine beste Freundin und ich touren zusammen über die Insel! Sie kommt bald, und wir feiern hier die ganze Nacht. Partyleben für uns! Juhu!
+488|Wahoooo!! So viele tolle Spiele, ich kann mich nicht entscheiden! Ich würde so gern das in der Ecke ausprobieren.⏎⏎Aber es scheint gerade außer Betrieb zu sein.
+489|Willkommen im Hotel Lacrima! Wir hoffen, es gefällt Ihnen. Wir bitten nur darum, dass Sie sich hier benehmen! Bitte. Wirklich. Augen beobachten Sie.⏎⏎Was?⏎⏎⏎Beachten Sie den Eisblock mit der {color:3}Blauen Münze{color:0} nicht.⏎⏎Die werden an alle Rezeptionen der Insel geschickt. Sie haben sicher einen am Flughafen gesehen. Fragen Sie mich nicht, warum.
+490|Alles ist wirklich himmlisch. Einen romantischeren Abend kann ich mir nicht vorstellen.
+491|Seufz...⏎⏎⏎Die beruhigenden Töne eines kraftvollen Klaviers tragen mich immer zurück. Vergangene Tage junger Liebe und leidenschaftlichen Herzklopfens. Ich hätte die Seine sein können. Manchmal frage ich mich, warum ich ging...? Und doch sitze ich wieder hier und spiele für das, was war. So lange Sehnsucht... Ich fühle mich, als wäre ich wieder bei ihm.
+492|Ich freue mich, dass dir bisher alles gefällt! Ich habe lange für diese Reise gespart.
+493|Wenn du weißt, was gut für dich ist, verschwindest du.
+494|Ich glaube, mein Essen ist... nicht ganz durch, hehe. Kannst du es dem Koch sagen?⏎⏎Er wirkte etwas gestresst, wenn ich so darüber nachdenke.
+495|Was für ein Chaos!⏎⏎⏎Niemand ist zur Arbeit gekommen, weil alle den Koch satthaben. Der Kleine da drüben bellt nur Befehle herum. Vielleicht treibt ihn der Neue an? Wer weiß. Aber es heißt nur „mach schneller" hier und „mach schneller" da! Wenn er mit der übertriebenen Hetze nicht aufhört... Dann „mache ich schneller" und jage den kleinen Koch aus seiner großen Küche!
+496|Hör, wie sie spielt...⏎⏎Einsam, nicht?⏎⏎⏎Ich weiß, dass ich ein guter Partner für sie sein könnte.⏎⏎Aber sie scheint nie Zeit zu haben.⏎⏎Ich will sie nur lächeln sehen.
+497|Die Männer in Schwarz wollen mich aufhalten, aber ich fürchte niemanden! ...Trotzdem ist Vorsicht besser als Nachsicht.⏎⏎Ich habe eine Herausforderung für dich, aber du musst warten. Komm wieder, wenn diese Rüpel zahm geworden sind, dann spielen wir!
+498|Keiner der Jungs ist gerade da.⏎⏎Kein Poker, kein Billard... Was für eine Verschwendung! Hau ab, ich bin nicht in Stimmung.
+499|Bah! Jetzt muss ich mit dem nächsten anfangen! Und warum ist mein Personal immer noch weg? Ich brauche Hilfe!!
+500|Was ist der Kristallleuchter wohl wert?
+501|Ich wusste nicht, dass sie keine Horrorfilme schaut, okay? Ich dachte, ich helfe ihr, etwas härter zu werden, verstehst du? Ich bin zu weit gegangen, und jetzt zahle ich dafür.
+502|In meinem Zimmer ist eine {color:4}Insignie der Sonne{color:0} eingeschlossen.⏎⏎Hörst du, wie sie funkelt?⏎⏎Das Personal findet immer noch keinen Ersatzschlüssel.⏎⏎Ich habe sie davon reden hören, die Tür aufzubrechen. Ich glaube, ich zelte heute Nacht draußen.
+503|Völlig verantwortungslos!⏎⏎Jemand sollte das reparieren, bevor irgendein Tollpatsch hineinklettert!⏎Oh, sieh mich nicht so an.
+504|Echtes Holz! Doch keine Spanplatte! Was das wohl online bringen würde?
+505|Fertig mit dem Auspacken!⏎⏎⏎Das Warten bringt mich um. Wann kommt sie?
+506|Willkommen im Hotel Lacrima! Wir hoffen, es gefällt Ihnen. Die jüngsten Beschwerden über eine negative Aura wurden bearbeitet. Die Stimmung ist jetzt viel fröhlicher und einladender! Was?⏎⏎⏎Beachten Sie den Eisblock mit der {color:3}Blauen Münze{color:0} nicht.⏎⏎Die werden an alle Rezeptionen der Insel geschickt. Sie haben sicher einen am Flughafen gesehen. Fragen Sie mich nicht, warum.
+507|Ich wünschte, er würde verstehen, dass ich einfach mit ihm zusammen sein will.
+508|Der Typ auf dem Sofa scheint sich für mich zu interessieren. Soll ich es noch einmal wagen?⏎⏎Ich könnte es nicht ertragen, noch einen Geliebten zu verlieren. Lohnt es sich überhaupt? Seufz...⏎⏎⏎Spielt weiter, achtundachtzig Tasten.
+509|Hallo, mein Herr! Willst du meine Ballwurf-Herausforderung versuchen? Ich habe {color:4}4{color:0} Bälle in einer Minute in den Korb geworfen.⏎⏎Schaffst du {color:4}5{color:0} oder mehr, bekommst du einen Pokal! Also los, wirf!
+510|He! Du hast gewonnen! Super, mein Herr.
+511|Ach. Mehr Glück beim nächsten Mal, haha!
+512|Ich muss wohl mehr üben.
+513|...Und dann gehen wir in die Spielhalle...⏎⏎...und dann hören wir dem Pianisten zu...⏎⏎...und dann sehen wir uns Filme an! Und dann...
+514|Na gut, du darfst wohl durch.
+515|Meine Bestellung dauert lange. Ist etwas schiefgegangen? Ich hoffe, es hat nichts Feuer gefangen...
+516|Habe ich gerade einen {color:3}Schatten{color:0} vorbeifliegen sehen? Er ist im Boden verschwunden! Wo ist er hin?
+517|Sie hat mich vor einer Minute angesehen.⏎⏎Ich glaube, sie hat Angst, es zu wagen.⏎⏎Wurde sie schon mal verletzt? Hat sie jemanden verletzt? Ich hätte nicht gedacht, mitten in einer Seifenoper zu landen...
+518|...Du kannst nicht zufällig Blackjack spielen?
+519|...Alle wollen stattdessen nur Pizza, was?
+520|Riecht es hier nach Pizza?
+521|Wahoooo!! So viele tolle Spiele, ich kann mich nicht entscheiden! Das in der Ecke sieht ziemlich gut aus, wenn du mich fragst. Es sieht aus, als könnte es dich {color:5}einsaugen{color:0}!
+522|He, du! Dieser jämmerliche Koch taugt nichts. Also habe ich beschlossen, stattdessen Pizza zu verkaufen!⏎⏎Du lieferst sie alle aus, verstanden? Je schneller du jede Pizza lieferst, desto mehr Trinkgeld gibt's. Trödel nicht, Kumpel! Ich behalte die Uhr im Auge!
+523|Du hast {color:2}2:30{color:0}, um alles auszuliefern. Mach schneller, mach schneller!
+524|...Würdest du bitte das Klavier in Ruhe lassen?
+525|Alles ausgeliefert? Zeig mir die Kohle!
+526|Jaaa, so muss das sein.⏎⏎Was?⏎⏎⏎Nein, das ist der Mafi- äh, ich meine, der Abendgewinn des Hotels! Was heißt hier „du dachtest, das Trinkgeld gehört dir"? Das ist, was du wirklich verdient hast...
+527|Was? Du undankbarer Snob! Du wolltest mehr als das? ...Na schön, meinetwegen. Diesen kleinen Bonus kann ich dir wohl geben.
+528|Hau ab, wir zahlen Freiwilligen keine Unfallentschädigung.
+529|Oh, ich hatte wirklich auch mit einer heißen Pizza gerechnet...
+530|Heee, die Pizza ist auch noch heiß! Was für ein Abend!
+531|Na ja, wenigstens war der Rest des Abends okay.
+532|Das war wirklich ein perfektes Date.
+533|Oh nein... Erst war meine Paprika nicht durch... ...und jetzt ist meine Pizza kalt. Ich glaube, ich gehe.
+534|Nichts geht über eine heiße Pizza, wenn der Hunger kommt, genau so!
+535|Oh... Ich hatte gehofft, eine frische Pizza würde sie aufmuntern. Jetzt weiß ich nicht, was ich tun soll...
+536|Das ist perfekt! Sie liebt heiße Pizza!⏎⏎Jetzt sieht sie, dass es mir wirklich leidtut. Danke!
+537|Also bitte! Das ist das letzte Mal, dass ich in diesem Hotel Pizza bestelle. Zimmertemperatur? Nein danke.
+538|Ahh... danke. Ich war echt am Verhungern!
+539|Ich wollte meinen Freund mit guter Pizza überraschen. Aber jetzt ist sie kalt... Dann knabbern wir eben Popcorn.
+540|Oh, bellissimo! Mein Freund ist gerade gekommen, und jetzt haben wir Pizza! Das wird super! Tausend Dank.
+541|He, was ist das? Meine Pizza ist kalt!
+542|He, wow, Pizza! Das ist der beste Abend aller Zeiten!
+543|38
+544|39
+545|Ich wusste nicht, dass wir hier Pizza verkaufen...
+546|40
+547|41
+548|42
+549|43

@@ -1,0 +1,100 @@
+750|Ei, você aí. Pode dar uma mão a um cara?⏎⏎Sabe, acabei de calibrar os pneus e encher os tanques. Mas, rapaz, estou exausto! Você podia lavar todos esses karts? Deixei uma {color:3}Moeda Azul{color:0} em algum dos bancos... Considere isso o seu pagamento, tá?
+751|O que é mais agradável do que o som das ondas do mar quebrando? Nada, é isso! Uahaha!
+752|Às vezes gosto de deixar as ondas baterem nos meus pés. É relaxante.
+753|Ele continua falando! Agora já ouvi de tudo.
+754|Como assim o cupom não vale?! Exijo uma compensação!!
+755|Bom trabalho! Não achei que você ia conseguir.
+756|40 caixas não bastam? Que tal 2 voltas pela praia? E pra deixar o desafio mais difícil, Sr. Destemido... Vou impor um {color:2}limite de tempo!!{color:0}
+757|Então, topa o⏎desafio?{choice1:Sim}{choice2:Não}
+758|O quê? Não foi rápido o bastante? Peraí, vou zerar o relógio.
+759|Não aguento mais esperar. Quando vamos poder correr?
+760|...Eu vou fazer.⏎⏎⏎Vou deixar um dos Cataquacks me arremessar.
+761|Bem, eles aprenderam a lição do jeito difícil, acho. Não era bem assim que eu queria passar meu dia de folga. Mas a gente tem que fazer sacrifícios por quem ama.
+762|Buáááá!! Desculpa! Eu só queria fazer uma brincadeira com você. Achei que você ia rir! Sou uma péssima amiga...
+763|Olha, amigo, estou tentando deixar isso o mais fácil possível.
+764|Suspiro... aquelas crianças estão gritando de novo.⏎⏎Espero que não venham pra cá.⏎⏎Meu marido está procurando alguma coisa na areia. Então fico aqui cuidando da minha vida. Estou começando a achar que vir aqui foi má ideia.
+765|Buááááá!! Eu disse que não queria areia em mim! E agora estou com medo daquela rampa enorme!
+766|HAHAHA! Ah, você acabou de perder. A pestinha saiu voando! Ela estava com areia nos olhos e subiu a rampa... ZZZHHHUUUUM!!⏎⏎⏎Só de pensar já dou risada. HA HA!
+767|E aí, mano! Sou o dono desta pista... {color:2}{speed:3}Praia Peach!{speed:0}{color:0} Diga, você parece bem rápido com esse {color:4}Turbo!{color:0} Pode me ajudar a registrar um bom tempo de classificação! Você precisa provar que {color:5}40 segundos{color:0} é um tempo de volta realista. Se conseguir, te dou este {color:4}Shine{color:0} maneiro! Cruze a linha de largada pra começar. Divirta-se!
+768|{speed:2}DELFINIUS VIVE!!{speed:0}⏎⏎⏎Você já se perguntou sobre a grande estátua do Pianta? Ela representa o antigo herói, Delfinius! Diz a lenda que o espírito dele mora na estátua. É a presença dele que atrai os Shines para o arquipélago! Delfinius cuida de todos nós!!
+769|Eu estava tentando devolver esses canos defeituosos para o continente. Mas o próximo cargueiro só chega daqui a uma semana! Então os canos vão enferrujar aqui fora, no tempo. O que eu faço agora...?
+770|A-HÁ! Pego no flagra!⏎⏎Ele devia saber que corrida de rua é proibida por aqui.
+771|Talvez eu devesse mergulhar em alto-mar...⏎⏎Aí posso passar um tempo com todos aqueles suculentos frutos do ma... quer dizer, bichinhos!
+772|Isso é ridículo... Tenho permissão direta do prefeito! Vou buscar os documentos e mostrar a prova pra esse cara. Está tudo aqui dentro das normas!
+773|Alguém me disse uma vez que dá pra ouvir o mar dentro de uma concha. Então estou procurando uma concha pra levar de lembrança!
+774|É, eu podia ficar sentado aqui o dia todo deixando a água correr pelos meus dedos dos pés.
+775|Pegue 10 moedas em 2 minutos! Boa sorte!
+776|0
+777|1
+778|10
+779|Castelo fechado ao público. Reabrirá quando Mario e a princesa terminarem as férias. -Toad Ancião-
+780|Palavras de sabedoria:⏎⏎As Estrelas não contam para o seu total final de Shines.
+781|Castelo fechado ao público. Reabrirá quando Mario e a princesa terminarem as férias. -Toad Ancião-
+782|15
+783|16
+784|17
+785|18
+786|2
+787|3
+788|4
+789|5
+790|6
+791|7
+792|8
+793|9
+794|Malas prontas, Mario?⏎⏎Estamos planejando estas férias há muito tempo. Estamos todos tão felizes que você pôde vir com a gente! O Luigi vai nos encontrar depois, então vamos decidir para onde ir e avisar ele. Você tinha algum destino em mente? Sei que você esperou muito por esta viagem. Aconteça o que acontecer, só espero que você se divirta muito! Vamos lá!
+795|Pois bem, Mestre Mario! Pronto para alçar voo? Muito obrigado por esperar que terminássemos os preparativos. Sua paciência foi valiosíssima para todos nós. Sim, de fato!
+796|Talvez a gente encontre o Yoshi e os amigos dele!
+797|O Luigi vai encontrar a gente depois! Não é legal?
+798|Que comidas será que vamos provar?
+799|Mario! Pronto pra voar?
+800|Está pronto para partir?⏎⏎⏎Pode praticar seus movimentos primeiro, se precisar relembrar.
+801|Bobagem, digo eu!⏎⏎⏎Esses "videogames" modernos são pura besteira...
+802|Ufa...⏎⏎⏎Que aventura turbulenta, não acha? Mas fico feliz de ter vivido isso com você.⏎⏎Junto com as fotos das férias que trouxe... Comprei um monte de {color:5}quadros raros{color:0} de um comerciante suspeito. Ele tentou vendê-los como raras interpretações artísticas... Mas acho que na verdade são {color:4}pedaços perdidos da história{color:0}! Agora que estão nas paredes, eles têm o poder das estrelas do castelo. Acho que agora você pode espiar uma {color:4}linha do tempo diferente{color:0}. Como você acha que teriam sido nossas férias lá dentro?
+803|Está vendo? Aquele {color:5}quadro{color:0} do tal lugar Dolpic! Parece meio diferente do folheto de viagem. O que será isso?
+804|Ampliamos o aquário particular da princesa recentemente. Gostou?
+805|Acho que este {color:5}quadro{color:0} é uma recriação artística daquele lugar, Bianca. Por que será que é tão menor?
+806|Bem-vindo de volta! Espero que tenha tido uma ótima aventura. A princesa comprou um monte de {color:5}quadros{color:0} de um cara que ela viu. Parece que eles têm valor {color:4}histórico{color:0}... mas sei lá. Todos parecem {color:4}obras inacabadas{color:0} abandonadas. O que você acha que eles significam?
+807|O velho Toad Ancião só está bravo porque ganhei dele no Mario Party.
+808|11
+809|Espero que tenha conhecido muita gente legal na viagem! Eles tinham algo interessante pra dizer?
+810|Desculpe, acho que as pistas clássicas não estão por aqui agora.
+811|Dá pra distinguir as fotos de viagem dos {color:5}quadros raros{color:0}. Vê como eles ondulam? É o poder das estrelas!
+812|Que gosma nojenta é essa que parece tinta?⏎⏎A princesa tem um gosto... peculiar para decoração.
+813|Por que será que esse canto do porão existe? Não leva a lugar nenhum.
+814|test 5⏎NCPMonte A
+815|Diga, está vendo as videiras penduradas pela vila? Elas são presas por uma rede onde dá pra ficar em pé. Então, mesmo sem água, você consegue subir nos telhados.
+816|Beta Bianco⏎Aprox. fev. 2002⏎2022⏎Rhythm, Inkstar, Sunn⏎JustGio, Epicwade⏎UncleNate
+817|Essas bolas Piranha apareceram de repente hoje. Parece que vêm do moinho mais adiante. Não dá pra ir a lugar nenhum se elas continuarem rolando morro abaixo assim...
+818|Olha essa bagunça!⏎⏎⏎Uma planta idiota vomitou no meu quintal inteiro hoje de manhã! As crianças estão destruindo a casa, meu marido saiu hoje... E aí vem você, espalhando tudo por todo lado! Agora tenho que começar tudo de novo!⏎⏎Saia do meu gramado!!
+819|Diga, moço...⏎⏎⏎Quer evitar a bagunça aqui embaixo? Não te culpo... Você pode usar as cordas como atalho até o topo. Só cuidado com os Pokeys que criaram raízes nos nossos telhados.
+820|Não tente fazer carinho nos Stus fumegantes. Foi uma péssima ideia.
+821|Fase abandonada
+822|Guarde segredo, capisce 
+823|Chegam turistas todos os dias.⏎⏎A presença deles não me incomoda, mas me preocupo com o prefeito. Ele ficou obcecado por avaliações cinco estrelas. Espero que ele não sacrifique a integridade histórica da ilha.
+824|Este velho companheiro gira com a brisa há séculos. Mas as velhas peças de madeira finalmente estão se desfazendo. Me dói vê-lo partir, mas nossa comunidade depende da energia do vento. Precisamos daquele moinho novo o quanto antes, hehe.
+825|Estas colinas costumam ser bem sossegadas. Ouvi dizer que a cidade vizinha tem planos de reforma. Acho que acabaremos nos espalhando pela encosta. Uma pena, sinceramente. Gosto da paz.
+826|Quer voltar para Dolpic Town? É só passar por aqui. Boa viagem!
+827|Hunf!⏎⏎⏎Minha querida Nico quis ficar naquela cidade imunda! Mandei o pai dela buscá-la, mas ele se perdeu por aí. Que dia!
+828|Está ouvindo esses passos pesados lá em cima do morro? Essas criaturas horríveis apareceram do nada! Você podia dar uma força pra gente se livrar delas?
+829|O segredo da Super Galáxia
+830|Ah, olá, bom senhor!⏎⏎⏎Vejo que cada vez mais viajantes estão descobrindo esta humilde ilha. A brisa aqui é tão agradável... Como será que devemos chamá-la?
+831|Chegam tantos visitantes novos todos os dias! Estou abrindo um armazém na esperança de expandir a cidade. Precisa de algo enquanto está aqui?⏎⏎Moedas vermelhas, é?⏎⏎⏎Desculpe, senhor. Nós recebemos o dinheiro, não damos, haha!
+832|Acho que não temos uso pra uma coisa dessas.⏎⏎Mas talvez dê pra reaproveitar?⏎⏎Você acha que cocos seriam uma alternativa melhor?
+833|Convidei meus amigos para visitar esta ilha remota. Vamos explorar o labirinto subterrâneo e procurar um tesouro!
+834|Ouvi dizer que tem um tesouro no labirinto atrás da prisão subterrânea. Com certeza algo bacana espera quem chegar ao fim. Mas será que tem algo escondido no próprio labirinto? Fique de olho, moço, e cuidado onde pisa!
+835|Iii, vai ser tão divertido! Vamos ajudar tanta gente!
+836|É só me dizer onde estão esses vagabundos! Vou derrubá-los um por um!
+837|Dut di du!⏎⏎⏎Adoro tocar música quando sopra uma brisa amigável. Queria ter um parceiro para despertar o vento comigo.
+838|Iupi! É tão divertido se esconder nas flores! Será que meus amigos vão vir me procurar?
+839|do you want coin?⏎{choice1:yes}⏎{choice2:no}
+840|said yes
+841|Said No
+842|Sou meio que o xerife adjunto por aqui.⏎⏎Hã? Por que estou na cadeia? Além do fantasma, você quer dizer? Bem, sou só uma criança... Não consegui evitar, sério! Roubei uma barra de chocolate.⏎⏎Então fiz a coisa certa e me entreguei. Hahaha!
+843|Muito bem, meninas, chega de ficar paradas.⏎⏎Hora de empunhar nossas quatro espadas e proteger nosso novo lar!
+844|Calma, não vamos nos precipitar. Queremos ajudar as pessoas, não machucá-las.
+845|Isso, esse é o espírito!
+846|Olá, forasteiro! Se me trouxer{color:5} 30 rupias{color:0}, te vendo uma daquelas {color:2}vermelhas{color:0} chiques com um descontão, meu amigo. Até a próxima!
+847|Acho que a torre de vigia daqui daria um belo moinho.
+848|Parece que aqui ficava uma velha loja de bombas.
+849|Me disseram que aqui tem uma pista secreta feita para especialistas. Só não consigo encontrá-la.

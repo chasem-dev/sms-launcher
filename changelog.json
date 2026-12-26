@@ -3,7 +3,8 @@
   "beta": {
     "launcher": [
       "Language: Svenska, a Swedish translation of Super Mario Sunshine and Super Mario Eclipse, menus and pictures included, built from your own disc the first time you play it. With Eclipse on, only the languages Eclipse plays can be chosen.",
-      "Language: Dansk and Norsk (bokmål), Danish and Norwegian translations of Super Mario Sunshine and Super Mario Eclipse, menus and pictures included, built from your own disc the first time you play them."
+      "Language: Dansk and Norsk (bokmål), Danish and Norwegian translations of Super Mario Sunshine and Super Mario Eclipse, menus and pictures included, built from your own disc the first time you play them.",
+      "Language: Super Mario Eclipse can now be played in Français, Deutsch, Español, Italiano, Polski and Português (Brasil), built from your own Eclipse disc the first time you play it, with the lines it shares with Sunshine taken from that language's Sunshine pack."
     ],
     "game": []
   },

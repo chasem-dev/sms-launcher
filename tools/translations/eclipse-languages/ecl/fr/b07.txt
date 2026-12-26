@@ -1,0 +1,100 @@
+650|Je suis ravi d'avoir piqué ce durian à cette dame revêche. Il est si gros que je n'aurai pas à payer mes repas du reste du voyage.
+651|Ça ne fait pas du tout assez d'énergie solaire. Quand tu auras réuni 10 {color:4}Soleils{color:0}, viens me prévenir.
+652|C'est charmant, non ?⏎⏎⏎Notre amie Daisy a lancé sa propre compagnie de croisières ! Nous devrions lui envoyer un cadeau de remerciement.
+653|Eh bien, ces vacances sont vraiment « au poil », oui oui ! Rien de tel que de découvrir de nouvelles cultures et d'élargir ses horizons !
+654|Oh non, tu devais vraiment prendre mon durian ?⏎⏎Je ne suis qu'un petit bonhomme, pourquoi tu fais ça...?
+655|Hé, il est revenu ! Il doit vraiment m'aimer, ou un truc du genre.
+656|Quand est-ce qu'il revient de sa pause déjeuner ? Il y a du travail, et je ne vais pas le faire tout seul !
+657|Ne le dis pas au capitaine, mais j'ai commencé à coller les tables au sol. On arrivait à peine à garder la nourriture dans les assiettes avec le tangage.
+658|Ce repas m'a fait du bien, je vais en reprendre ! Oh, hmm...⏎⏎⏎Bon, je réparerai les trous des tuyaux de la cale demain.
+659|Bien, Mario, où partons-nous maintenant ?
+660|Quelle belle vue sur le large. Pourquoi ne pas prendre une seconde pour en profiter ?
+661|{close}{right}Je suis un lanceur !{left}speed:20{right} {left}spe
+662|{close}{right}Je suis peut-être petit,⏎mais je n'abandonne jamais !{left}speed:30{right} {left}spe
+663|{close}{right}Ne te retiens pas !⏎Gggrarghh !{left}speed:30{right} {left}spe
+664|{close}{right}Plus haut, plus haut !{left}speed:20{right} {left}spe
+665|{close}{right}Je ne suis qu'un⏎passant ordinaire.{left}speed:30{right} {left}spe
+666|{close}{right}Yo !⏎Je suis un lanceur !⏎⏎Tu ferais bien⏎de faire attention⏎quand tu parles⏎aux Piantas costauds.⏎Certains te lancent⏎en l'air, mais la⏎plupart te lancent⏎en arrière. Pour ce qui est⏎de balancer les gens, je...⏎Eh bien, je suis un lanceur !{left}speed:50{right} {left}spe
+667|Tu as vu le presse-agrumes géant au sommet de cette paillote ? C'est avec ça que nous faisons nos smoothies spéciaux. Au fait, il y avait quelqu'un au cabanon de surf ? Oh, flûte ! La propriétaire doit être partie se promener avec son fils.
+668|Ah, bienvenue ! Le nouveau héros de l'Île Delfino, je présume ? Nous avons beaucoup entendu parler de toi ! Oui, et que du bien ! Quant à moi, je ne suis qu'un vieil homme qui n'aime rien d'autre que la pêche. Mais dernièrement, j'ai un terrible problème... Regarde là-haut, s'il te plaît.
+669|Oh, c'est toi le héros ? Le type en bas, c'est mon maître... Je veux dire, mon grand-père ! Hé hé ! Le bouchon est plus loin devant... Mais fais attention ! Il y a un type bizarre perché dessus. Il va te lancer des explosifs si tu t'approches trop ! Je me suis dit que tu aurais besoin d'aide, alors je t'ai apporté ce tremplin. Si tu l'arroses, il rétrécira et sera facile à porter. Sers-t'en !
+670|Excellent ! Bravo, héros !⏎⏎Tu as rendu notre cascade normale ! Bravo !⏎⏎Comment ? L'océan est toujours sale ? Étrange... On dirait que ma théorie était complètement fausse ! Hyo ho ho KOF KOF ! Ce n'est pas grave. Je crois avoir une piste sur la vraie cause... Ce n'est peut-être pas une grande récompense, mais... Je vais te révéler l'un des secrets les mieux gardés de la Baie Noki !
+671|Maintenant que notre cascade est redevenue normale, je peux reprendre mes affaires ! Merci, monsieur le héros ! En échange, utilise mes barques quand tu veux ! ...Gratuitement, bien sûr ! Mais je n'ai pas de rames... Tu vas devoir te servir de ta pompe pour avancer, hein ?
+672|Oh, notre héros ! Tu pars enfin pour le fond de l'océan ! Grand-père t'attend là-haut. Oh, n'oublie pas de mettre ceci...
+673|Cher héros, ton destin est lié au nôtre, j'en ai bien peur. Un passage vers un autre monde s'est ouvert au-dessus de notre belle contrée. Tu vas sûrement y aller ? Bien sûr ! Tu dois y aller ! Désolé de t'impliquer dans tout ça ! Bonne chance ! Nous t'encouragerons d'ici ! Adieu !
+674|Le héros des Nokis ! Notre peuple est enfin revenu ! Pour te remercier, nous t'avons préparé un beau trésor. Il repose au fond de l'océan, alors va le chercher. N'oublie pas de surveiller ta jauge d'énergie !
+675|Nous t'attendions !⏎⏎Grand-père est en haut, comme d'habitude. Remets ceci, d'accord ?
+676|Je te suis redevable, cher héros ! Mon affaire remarche enfin ! Utilise mes barques gratuitement quand tu veux, d'accord ? Mais je n'ai pas de rames, tu vas devoir utiliser ton J.E.T. !
+677|Enchanté, monsieur !⏎⏎Merci mille fois d'avoir rendu sa pureté à notre belle baie !
+678|Te voilà donc.⏎⏎⏎On dirait que des peurs persistantes se sont glissées... dans ton rêve sous forme de ballons.⏎⏎{speed:10}Étrange.{speed:0}⏎⏎⏎Éclate-en {color:4}20/30{color:0} avant de te réveiller, ou ça pourrait tourner au {color:2}cauchemar !{color:0} Je serai là si tu as besoin d'aide.
+679|Si tu as du mal à viser, appuie légèrement sur {R}... avant de tirer pour lancer tes fusées plus précisément !
+680|Merveilleux, Mario ! Tu peux continuer ta sieste en paix. Peut-être qu'à ton réveil, tu me raconteras ton aventure...
+681|Le rêve de Mario
+682|5 Soleils, 12 bleues
+683|Toi ! Oui, toi ! Ce n'est pas l'ami du maire ? Hein ?! Mais c'est toi, non ? Je suis tout embrouillé...
+684|Cette balançoire ne bougera pas, même si tu la pousses. Elle est trop grande. Hé ! C'est un sacré appareil que tu as là !
+685|??????⏎⏎⏎Hein ?? Quoi ? T-tu ressembles à cette créature que j'ai v-vue... Tu as volé mon b-bocal préféré !⏎⏎Reviens iciiiii !!!
+686|Hihihi !!!⏎⏎⏎Ces champignons lumineux spéciaux sont teeellement bons !! Et ils sont à moi, à moi TOUT SEUL ! Ahéhéhéhéhaaaa !! J-j'aimerais juste que les jolies bêtes arc-en-ciel a-aillent ailleurs...
+687|Je n'aime pas ce type.⏎⏎⏎Il reste là à danser toute la journée en criant sur le feu. Il n'a pas l'air hostile envers nous...⏎⏎Alors on devrait s'estimer heureux. Je me demande ce qui arriverait si tous les feux s'éteignaient...
+688|C'est pratique que la cascade du village passe juste ici. C'est super facile de se laver et de se laver les mains juste dehors. ...⏎⏎⏎Tu ne crois pas que je pollue notre eau, hein ?
+689|On fait tous de notre mieux pour survivre jusqu'à ce que quelqu'un nous sauve. La plupart d'entre nous s'en sortent plutôt bien... Sans doute l'instinct naturel des Piantas, hérité de nos ancêtres. Mais quelques réfugiés ont, euh... enfin... Je ne pense pas qu'ils retourneront au Village Pianta de sitôt.
+690|JE sUiS uN lAnCeUr !!!{close}
+691|Depuis qu'on est coincés dans ce trou...⏎⏎J'ai pris l'habitude de veiller sur les poissons de cette mare ! Mais récemment, des {color:2}Cheep-Cheep{color:0} l'ont envahie ! Ils menacent les poissons d'ici et essaient de les manger ! Si tu arrives à chasser les {color:2}Cheep-Cheep{color:0} de la mare... Je te donnerai un {color:4}Soleil{color:0} pour ta peine ! Un {color:5}dinosaure{color:0} affamé mangerait sûrement les {color:2}Cheep-Cheep{color:0}... Bonne chance !
+692|Tu as réussi ! Les poissons d'ici seront en sécurité dans leur mare. Merci mille fois !
+693|GLOIRE AU GRAND SOLEIL !! Hakuna-ma-ka-haa... LE GRAND SOLEIL NOUS DONNE CHALEUR ET LUMIÈRE ! MORTEL INSENSÉ, TU NE PEUX PAS SOUMETTRE LE PUISSANT SOLEIL.
+694|Eh bien, depuis que je suis coincé ici, j'ai un gros problème... Je ne peux pas regarder les nouveaux épisodes de ma série préférée ! Ils allaient diffuser le final de la saison et je l'ai raté ! Hmpf ! Un de ces jours, je sortirai de ce trou... ...et je réaliserai enfin mon rêve de devenir une grande star de la télé ! Alors tout le monde aura une télé pour regarder mon émission. Même ici en bas ! Je ne sais pas comment je vais faire... mais tu vas voir, haha !
+695|Mon frère, juste dehors, veut passer à la télé.⏎⏎Il se vante toujours de faire carrière d'un bout à l'autre du pays. Une fois, il a dit qu'on lui avait proposé un rôle dans notre pub touristique. Tu sais, celle-là... « Fruits de mer succulents » ?⏎⏎Bref, c'est peut-être moi, mais être coincé ici... On dirait une sitcom de téléréalité. Allez savoir.
+696|J'étudie ce mur depuis... quelques semaines, je crois ? On a tous perdu la notion du temps ici, mais que veux-tu ? Ces inscriptions m'occupent, c'est sûr... Mais le sens de certaines me laisse perplexe. Je n'arrive pas à savoir si ce sont de vrais écrits anciens... ...ou juste des gribouillis idiots des réfugiés. Je vais continuer à fouiller ici pour l'instant, mais ça risque de prendre du temps...
+697|Un énorme monstre rôde juste à l'extérieur du camp. Ses pas sont si lourds qu'ils font trembler tout le sol de la jungle ! La plupart d'entre nous restent ici, dans les arbres, où il ne peut pas nous atteindre... En fait, la plupart des réfugiés ne quittent même plus leurs tentes. Mais un gars rassemble courageusement des ressources pour nous tous. Ça fait un moment qu'il n'est pas revenu, et je ne peux pas m'empêcher de m'inquiéter... Dis, monsieur... tu pourrais aller voir comment il va ?⏎⏎Si tu trouves le monstre aussi, tout ce que tu pourras faire nous aidera énormément.
+698|Oh, salut !⏎⏎⏎J'espère que je ne t'ai pas trop fait peur. Quelqu'un s'inquiète pour moi ? Je cherchais juste des champignons à manger. Seuls certains sont sans danger... Hein ?⏎⏎⏎Non, les lumineux ne se mangent PAS. Fais-moi confiance...
+699|Hmm...⏎⏎⏎Je parie que si nous, les Piantas, pouvions sauter plus haut...⏎⏎On pourrait utiliser ces champignons pour sortir. Toi, tu sautes haut, alors... Ça ne devrait pas te poser de problème, M. Sauteur !
+700|Je ne me souviens plus de la dernière fois que j'ai vu ma mère.⏎⏎J'espère qu'elle va bien là-haut au village.⏎⏎Ma femme et moi sommes tombés du bord du village il y a quelques mois, je crois... Mais on dirait que ce gars est ici depuis beaucoup plus longtemps. Tant qu'on ne finit pas comme lui, je sais que je reverrai ma mère.
+701|C'est bon. Ce type a complètement perdu la boule.
+702|Je n'en reviens pas de ce service client, tout est bien trop cher ! Bon, j'irai dépenser mon argent ailleurs !
+703|Bien joué. Je ne pensais pas que tu y arriverais.
+704|Tu te rends compte, ce type ? Il ne sait pas que c'est un mythe ? Je parie qu'il croit aussi à la petite souris.
+705|Hi kyler. the npc's⏎dont work until you⏎talk to me first.⏎Sunscript issue.⏎⏎⏎This npc doesnt exist⏎in mission 3/4 so⏎dont bother changing⏎this one.
+706|Alors, tu relèves⏎le défi ?{choice1:Oui}{choice2:Non}
+707|Super, bonne chance !
+708|Quoi ? Pas assez rapide ? Attends, je remets le chrono à zéro.
+709|Pff, quelle course. Ils n'ont toujours pas commencé ! Je vais peut-être laver les karts pour le propriétaire et filer d'ici. Je me demande s'il offre toujours cette {color:3}pièce bleue{color:0} pour le boulot ? Ce serait mon remboursement personnel pour le temps perdu.
+710|J'ai enfin réussi à me faire bien projeter par un Catacouac. J'ai atterri la tête la première dans le sable. Quelle honte. Tu peux me montrer comment tu fais ?
+711|Ouf, tout est bien qui finit bien.⏎⏎Je suis content que les petits se soient réconciliés, mais maintenant c'est ce tremplin qui m'énerve ! Impossible de les empêcher de sauter. Aucune sécurité ! Où est passé l'agent qui était là tout à l'heure ?⏎⏎Je devrais lui demander de vérifier si ce danger public est légal !
+712|Mon amie a compris à quel point le tremplin est amusant et m'a pardonné. Je ne la taquinerai plus, promis !
+713|Franchement, monsieur, je crois que c'est mieux pour nous deux.
+714|Soupir... Mon mari a passé toute la journée à s'inquiéter pour trouver une conque. Je voulais juste passer du temps avec lui, mais c'est raté. Attends... tu crois qu'il essaie d'en trouver une pour me l'offrir ? Ooh, comme c'est mignon !
+715|Tu as déjà essayé⏎de t'envoler du tremplin, monsieur ? Il FAUT que tu essaies ! C'est génial !⏎⏎Fais un de ces sauts en vrille et lâche-toi !
+716|Je me sens un peu mal d'avoir ri de cet enfant maintenant. Au moins, il maîtrise ce super tremplin. Dis, tu ne pourrais pas avoir un coup de pouce toi aussi ?
+717|Salut l'ami ! Je me souviens de toi, tu m'as aidé à chronométrer le circuit ! Depuis ta dernière aide, j'ai réussi à avoir un nouveau circuit aérien ! Il n'est pas encore fini, et j'ai encore besoin de toi... Assure-toi d'avoir la {color:4}Turbobuse{color:0}, et appuie sur ce bouton pour commencer. Le chrono démarre dès qu'il est pressé, alors fonce ! Je te donne exactement {color:5}25 secondes{color:0} pour atteindre le bout de mon circuit. Bonne chance, mon pote !
+718|Qu'est-ce que tu fais ? Tu vas gâcher le test ! Dépêche-toi !
+719|Bravo pour avoir bouclé le circuit, frérot ! Tu l'as fait paraître trop facile. Je vais le rendre plus dur pour la ligue Mario Kart ! Mes circuits seront les plus difficiles du Grand Prix !!!
+720|LES MANUSCRITS ! LA VÉRITÉ SE TROUVE DANS LES MANUSCRITS !! Tous les secrets de Delfinius reposent en sûreté dans son livre personnel ! On dit que pour que sa légende perdure... ...il a mis le livre dans une bouteille et l'a jetée à la mer ! NOUS DEVONS TROUVER LE LÉGENDAIRE LIVRE EN BOUTEILLE !
+721|32
+722|33
+723|34
+724|Je ne suis même pas sûr de pouvoir encore renvoyer les tuyaux. Bon... tu veux les faire rouler sur la plage avec moi ?
+725|M-mais... je suis censé maintenir la paix ! Pas la troubler ! Quel genre d'adjoint suis-je ?
+726|Écoute, je promets de laisser les créatures marines tranquilles ! Je passerai plutôt la journée à étudier les plantes ! À admirer leurs riches textures, à goûter leurs nombreux parfums... Ça fait de moi un végétarien ?
+727|Surprise, surprise. J'avais absolument tous les documents nécessaires. Cette portion de plage est ouverte aux courses de rue autorisées. L'article 5 du code municipal de la Plage Peach l'autorise.
+728|Je suis là depuis ce matin, et je n'ai pas trouvé un seul coquillage. Tu sais où ils sont tous ?⏎⏎À la boutique de souvenirs !
+729|...Je crois que ma peau se fripe.
+730|Tu te rends compte, ce type ? Il ne sait pas que c'est un vieux mythe ? Je parie qu'il croit encore à la petite souris.
+731|Sapristi, le prix des fruits ici est délirant ! Ce lieu tropical est pratiquement le berceau de l'ananas ! Comment peut-on demander 30 pièces ici, justement ?! Tu es d'accord avec moi, hein, monsieur ? C'est scandaleux.
+732|Bien joué ! Je ne pensais pas que tu y arriverais. Je ferais mieux de te donner un défi encore plus dur la prochaine fois.
+733|Pourquoi tu me parles ? Va tout casser !!
+734|Hé, toi ! Tu reconnais cette tête ? Eh oui ! Je suis le {color:5}gars des caisses{color:0} ! Tu ne le sais peut-être pas, mais je suis chef des expéditions de caisses ! {speed:10}Oh,{speed:0} tu te demandes pourquoi il y a plein de caisses derrière nous ? Eh bien, de fil en aiguille, j'en ai fait un sacré bazar ! J'ai un grand service à te demander...⏎⏎Tu pourrais m'aider à nettoyer cette horrible catastrophe de caisses ? Mon client possède ce circuit et sera furieux s'il voit ce bazar ! Le seul qui peut tout nettoyer à temps, c'est toi ! On a déjà sorti la marchandise des caisses... Alors tu n'as plus qu'à {color:4}toutes les casser{color:0} vite ! Mon client revient dans {color:2}4 minutes{color:0}...⏎⏎Viens me parler quand tu as fini !
+735|Ce n'est pas le moment de faire la causette !... Le temps presse !
+736|Waouh ! Tu es vraiment un pro du cassage de caisses ! Merci mille fois !
+737|Si tous mes gars expédiaient aussi bien que tu casses... Je serais le Pianta le plus riche que le monde ait jamais vu ! Va chercher ta récompense pour ce travail bien fait, merci !
+738|J'ai hâte de sauter dans un kart et de faire un tour. Ils parlaient de quelques « mesures de sécurité »... ...mais on s'en fiche, non ?⏎⏎Le gars qui les installe a dit qu'ils devaient tous être lavés d'abord. Il n'arrêtait pas de parler de sécurité, {speed:8}BARBANT !{speed:0} Genre, qui voudrait faire tout ce travail pour une{color:3} pièce bleue{color:0} ? Ça ne vaut vraiment pas le coup.
+739|J'ai trop envie de me faire projeter par un Catacouac pour rigoler. Mais les rouges font mal !⏎⏎Mon oncle a été lancé si haut une fois qu'il s'est cassé la jambe en atterrissant ! Mieux vaut rester de ce côté de la plage pour l'instant.
+740|Quitte à garder les petits, autant que ce soit sur une plage relaxante.⏎⏎Si j'étais chez moi à Port-Lacanaille, je ne les quitterais jamais des yeux. Mais ici, je peux me détendre et souffler un peu.
+741|Je vais verser du sable dans les feuilles de mon amie.⏎⏎C'est ce que font les meilleurs amis, non ?⏎⏎Ils se taquinent, pas vrai ?
+742|Je crois que cette discussion n'est pas près d'aboutir. Mon patron ne nous laisse pas perdre un centime, ce radin... Si je fais une ristourne à ce type, je ne sais pas ce que mon patron va me faire. Il va me découper comme un melon et me donner aux Cheep-Cheep !
+743|De ce côté de la plage, la vue n'est pas terrible. Ça ne me dérange pas, cela dit. Je préfère être ici, où il n'y a pas de bruit. À profiter de l'ambiance relaxante sans les cris des petits.
+744|Aaaahh !! Je ne veux pas de sable dans mes feuilles !
+745|Ce tremplin, c'est un accident qui attend son heure.⏎⏎⏎...⏎⏎⏎Je vais prendre un en-cas et regarder.
+746|{speed:2}TOUS CONNAÎTRONT LA VÉRITÉ SUR DELFINIUS !{speed:0} Au fil des ans, beaucoup ont demandé...⏎⏎« Les légendes sont-elles vraies ? »⏎⏎« Delfinius a-t-il vraiment existé ? »⏎⏎⏎Eh bien, j'ai la réponse.⏎⏎Si Delfinius n'existait pas, pourquoi toutes ces îles ont-elles la forme d'animaux marins ? RÉFLÉCHISSEZ-Y !⏎⏎⏎Seul quelqu'un qui aurait la force de 10 000 Catacouacs... ...aurait pu sculpter ces îles en forme de créatures marines.
+747|Bon, ces tuyaux semblent en parfait état. De l'acier galvanisé avec{code:1a05000000}... Hein ? Qu'est-ce que c'est...?⏎⏎{speed:2}{color:2}PEINTURE AU PLOMB !{color:0} Oh non, on ne peut pas accepter cette livraison !{speed:4} Impossible d'installer ces tuyaux de téléportation. L'agence des transports s'en apercevrait aussitôt.
+748|Ces courses de kart me dégoûtent.⏎⏎Excès de vitesse, peaux de banane partout... Et ils appellent ça s'amuser ?⏎⏎⏎Je suis peut-être l'agent de service, mais tout le monde voit bien que c'est un problème. Ces bêtises rendent la ville dangereuse pour les piétons ! Je vais sévir, croyez-moi.
+749|La vie marine de l'archipel est si merveilleuse ! Contempler la mer... étudier leurs riches couleurs. Savourer leur taille dodue. Admirer leurs traits succulents ! Tiens, d'un coup, j'ai faim.

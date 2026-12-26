@@ -1,0 +1,100 @@
+850|Tu te rends compte, ce type ? Il ne sait pas que c'est un mythe. Je parie qu'il croit aussi à la petite souris.
+851|Sapristi, le prix des fruits ici est délirant !⏎⏎C'est un lieu tropical, pratiquement le berceau de l'ananas. Comment peut-on demander 30 pièces ici, justement ? Tu es d'accord avec moi, hein ? C'est scandaleux.
+852|Bien joué. Je ne pensais pas que tu y arriverais.
+853|Pourquoi tu me parles ? Va faire la course !!!
+854|40 caisses, ça ne suffisait pas ? Alors que dirais-tu de 2 tours de la plage ? Et pour corser le défi, M. Casse-cou, j'impose une limite de temps.
+855|Alors, tu relèves⏎le défi ?{choice1:Oui}{choice2:Non}
+856|Quoi ? Pas assez rapide ? Tiens, je remets le chrono à zéro.
+857|Je n'en peux plus d'attendre, quand est-ce qu'on fait la course ?
+858|J'ai trop envie de me faire projeter par un Catacouac pour rigoler, mais les rouges font mal. Mon oncle s'est fait mordre si fort qu'il est resté alité un mois. Mieux vaut rester de ce côté de la plage pour l'instant.
+859|Bon, ils ont retenu la leçon à la dure. Ce n'est pas vraiment ce que je voulais faire pendant mon jour de congé. Mais parfois, il faut faire des sacrifices pour ceux qu'on aime.
+860|Je suis une si mauvaise amie. J'espère qu'elle me pardonnera.
+861|Je crois que cette discussion n'est pas près d'aboutir. Mon patron ne nous laisse pas perdre un centime.⏎⏎Si je lui fais une ristourne, je ne sais pas ce que mon patron va me faire. Il va me découper comme un ananas et me donner aux Cheep-Cheep.
+862|De ce côté de la plage, la vue n'est peut-être pas terrible. Ça ne me dérange pas, cela dit. Je préfère être ici, où il n'y a pas de bruit. À profiter de l'ambiance.
+863|{speed:100}AÏÏÏÏÏÏE !{close}
+864|HA HA HA ! Oh, tu viens de le rater. La petite peste s'est envolée. Elle avait du sable dans les yeux et a monté le tremplin sans s'en rendre compte. Rien que d'y penser, je rigole. HA HA !
+865|Si tu es assez rapide, je te donnerai une étoile.
+866|Qu'est-ce que tu fais ? Ce n'est pas le moment de bavarder ! Dépêche-toi !
+867|Désolé, frérot, mais ça ne suffit pas.⏎⏎J'ai besoin de quelqu'un de vraiment rapide pour prouver que mon temps est possible ! N'hésite pas à revenir réessayer !
+868|Waouh ! Bravo, tu as battu le temps de qualification !⏎⏎Maintenant je sais que ça marchera pour la vraie course. Merci mille fois !
+869|{speed:2}TOUS CONNAÎTRONT LA VÉRITÉ SUR DELFINIUS !{speed:0} Au fil des ans, beaucoup ont demandé...⏎⏎« Les légendes sont-elles vraies ? »⏎⏎« Delfinius a-t-il vraiment existé ? »⏎⏎⏎Eh bien, j'ai la réponse.⏎⏎Si Delfinius n'existait pas, comment ces îles peuvent-elles être des animaux marins ? RÉFLÉCHISSEZ-Y !⏎⏎⏎Seul quelqu'un qui aurait la force légendaire de 10 000 Catacouacs... serait assez fort pour sculpter ces îles en bestioles marines.
+870|Bon, ces tuyaux semblent en parfait état. De l'acier galvanisé avec{code:1a05000000}... {speed:2}{color:2}PEINTURE AU PLOMB !{color:0} Oh non, on ne peut pas accepter cette livraison, elle ne vaut rien.{speed:4} Impossible d'installer ces tuyaux de téléportation. L'agence des transports tropicaux s'en apercevrait aussitôt.
+871|Je l'ai pris en flagrant délit.⏎⏎Il aurait dû savoir que les courses de rue sont interdites dans le coin.
+872|La faune de l'archipel marin est si merveilleuse. D'habitude, quand je vois un calamar, c'est dans une assiette.
+873|Bon, on dirait qu'ils m'ont eu.⏎⏎Vite, prends ma {color:3}pièce bleue{color:0}, je ne veux pas que ce type touche un centime. Donne juste un bon coup de jet à ce kart.
+874|Quoi de plus agréable que le bruit des vagues qui se brisent sur le rivage ? Je pourrais rester ici des heures.
+875|Parfois, j'aime laisser les vagues me passer sur les pieds. C'est relaxant.
+876|⏎Les blocs alignés avec la plateforme de départ sont sûrs.
+877|Oh là là, un nouveau visiteur ! Bienvenue sur l'Île Meduse, qui abrite le plus grand port à cette latitude précise ! Je suis le maire de cette humble petite ville, ravi de te rencontrer ! Nous sommes si heureux d'accueillir des visiteurs chez nous. Ça faisait longtemps. Très, très longtemps... Oh, excuse-moi. Je t'en prie, explore !
+878|Ça fait quinze ans que je travaille ici. C'est dur, mais un travail bien fait, ça paie vraiment. Ce que je fais, tu demandes ? Enfin, ça ne se voit pas ? Comment crois-tu que la plage est si lisse ? Je la balaie, bien sûr ! Du lever au coucher du soleil, pas de repos pour un humble balayeur de plage. Sauf pendant ma pause. Comme maintenant.
+879|Où est passé mon adorable petit garçon ? Je ne l'ai pas vu de la journée. Il est assez grand pour se débrouiller seul, mais je m'inquiète tellement. Excusez-moi, monsieur, pourriez-vous le trouver et me le ramener ? Je sais que ça paraît un peu étrange, mais vous seriez récompensé.
+880|Tu dis que ma mère veut⏎que je rentre ?⏎Eh bien, je ne rentre pas !⏎Je m'amuse trop ici.⏎Tu vas faire quoi, me porter⏎jusqu'à la maison ? {choice1:Oui}{choice2:Non}
+881|Maman veut que je rentre ?⏎Ha ! Comme si j'allais⏎où que ce soit avec toi,⏎minable. Tu vas faire⏎quoi ? Tu crois qu'un⏎gros mou comme toi⏎peut me porter ? {choice1:Oui}{choice2:Non}
+882|Attends, quoi
+883|Ha, je le savais !
+884|Ce n'est pas mon enfant ! Ça ne va pas, la tête ?! Enlever un enfant !?! Vous devriez avoir honte !
+885|Merci infiniment ! Tenez, prenez ceci ! C'est bien le moins que je puisse faire.
+886|C'est toi ! Je n'arrive pas à croire que ce soit vraiment... Oh. Tu n'es pas Wario. Va-t'en, les imitations de Wario ne m'intéressent pas.
+887|Où es-tu, mon prince jaune ? Je veux te couvrir d'amour ! Je n'aurais jamais de mauvaise journée tant que tu serais là.
+888|Tu es encore là ? Va-t'en.⏎⏎Tu souilles la simple pensée de mon chevalier à l'armure dorée.
+889|Tu sais, parfois je me demande à quoi ressemblent ces autres îles là-bas. Bah, je parie que ce serait ennuyeux. Qu'est-ce qu'elles pourraient bien avoir ? Ce n'est pas comme s'il y avait une grande aventure là-bas.
+890|Mec, ça roule ? Bienvenue dans ma petite cabane de surf. On a les meilleures planches du coin pour dompter les vagues ! Ça vaut largement les pièces, mon pote. Tu devrais essayer un de ces jours !
+891|Dis, ma belle, t'as entendu parler de Pluton ? C'est n'importe quoi, hein ?
+892|Ce type reste planté là à répéter cette phrase chaque fois que je regarde dans sa direction. Je fais semblant de ne pas le remarquer, alors il détourne vite le regard et fait comme s'il n'avait rien dit, jusqu'à ce que je jette de nouveau un œil vers lui. C'est peut-être le pire jour de ma vie.
+893|Ne t'en fais pas pour moi, ça va. Un ami lointain m'a dit que courir comme si on était en feu aide à assouplir les ischio-jambiers ! En tout cas, je sens bien que ça chauffe, houhouhou !
+894|Tu as entendu cet idiot ? Il raconte n'importe quoi, je te le dis ! Quel culot, ce type !
+895|Écoute, je dis juste que je n'ai jamais vu Batman et Bruce Wayne dans la même pièce
+896|Quel beau banc !
+897|Les gens du coin se moquent de moi parce que je mets des poissons dans cette mare. Ils ne riront plus quand mon armée de poissons se rangera à mes côtés ! ...Il me faudrait peut-être un nouveau passe-temps.
+898|Il faut vraiment que je passe ces dames pour rentrer chez moi... Je ne veux pas déranger. Bon, ça ne fait que deux heures...
+899|On attend depuis si longtemps que ce bel homme vienne nous parler. Il n'est pas intéressé ? On devrait bouger ? Les hommes sont si compliqués.
+900|Je ne sais pas pourquoi, mais je n'ai jamais été aussi détendu que quand je me tiens à cet endroit précis. Les briques chaudes, la douce fontaine, les plantes éclatantes. C'est... parfait.
+901|Casse toutes les caisses avant la fin du temps imparti.⏎⏎⏎Bonne chance !!!
+902|Grands dieux... tous ces voyages dans des tableaux, c'est de la folie ! Je suis trop vieux pour ces sottises frivoles...
+903|Quand est-ce qu'on pourra enfin rentrer ?
+904|Tu sais, il y a quelque chose dans tes yeux que je ne supporte pas. La façon dont tu me fixes pendant que j'essaie de discuter... Ça me donne la chair de poule.
+905|Ne fais pas ça...⏎⏎⏎N'y pense même pas !
+906|...Écoute, je n'ai plus rien d'intéressant à dire, d'accord ? C'est très gentil de passer autant d'heures avec nous... Mais il est peut-être temps d'aller jouer à un autre jeu ?
+907|Un jour de plus, une vente de plus.⏎⏎Il me faut un passe-temps.
+908|J'aime l'animation et l'excitation autant que n'importe qui... Mais ces travaux sans fin, c'est trop pour moi. Combien de temps vont-ils mettre à finir ? On dirait qu'ils travaillent sur ces rénovations depuis des années ! Ils devraient aller construire une autoroute ou un truc du genre.
+909|Wa-hou ! Balade en bateau, balade en bateau ! Tout le monde adore les balades en bateau ! ...Alors, on va où ?
+910|Tu as déjà eu l'impression qu'il n'y a rien au-delà de l'horizon ? Genre, parfois je regarde l'océan et je... Je ne sais pas. J'ai l'impression de prendre un bateau vers nulle part. Comme s'il n'y avait aucun moyen pour moi de partir d'ici.⏎⏎......⏎⏎⏎J'arrête.
+911|...Je croyais qu'on s'était débarrassés de tout crime sur l'Île Delfino ?! Pourquoi cette affiche est revenue ? Quelqu'un me fait une blague...?
+912|Eh bien !⏎⏎⏎Eh bien, eh bien, eh bien...⏎⏎⏎Eh bien voilà !⏎⏎⏎« Eh bien quoi ? »⏎⏎⏎Bien à toi ! Wahaha !!
+913|Quand la lune brille dans tes yeux, comme une...⏎⏎Oh, tu connais celle-là aussi ?
+914|À la maison ! À la maison ! Je veux rentrer !
+915|On est peut-être coincés au purgatoire, ouais...⏎⏎Mais ça va, parce qu'on est toujours ensemble !
+916|L'éternité en prison cosmique, ce n'est pas si mal, finalement ! Pas quand on a son meilleur ami pour tenir le coup !
+917|Ça fait une paye, mon vieux loup de mer ! Tes voiles sont bien gonflées aujourd'hui, l'ami ! Au menu de ce déjeuner maritime : poisson et navires. Je voulais te raconter une blague sur les vagues, mais elle serait tombée à l'eau. Chacun mène sa barque, j'imagine. Garde le cap, mon pote !
+918|Bon, fais-moi confiance sur ce coup, j'ai une vision...! ...Bleu.⏎⏎⏎Un canon {color:3}bleu{color:0}. Hein ? Hein ?? Je savais que tu comprendrais.
+919|...Attends. Pourquoi apprendre à nager quand je pourrais juste m'acheter un hors-bord ?
+920|C'est trop de sauts de portail en une journée pour moi. Dépêche-toi de trouver cette étoile, qu'on puisse partir ! Toutes ces copies de nos photos de voyage me rendent fou...
+921|Je veux rentrer... Ma chambre me manque !
+922|Je veux retourner au château maintenant...
+923|Hé...⏎⏎⏎Ça te dérangerait d'aller sous cet auvent là-bas et... euh... je ne sais pas, de taper dans ces durians ou un truc du genre ? Il faut vite trouver quelque chose à faire, sinon le maire va nous tomber dessus.
+924|Je ne m'inquiète pas du tout pour le maire. Il doit être en train de déjeuner en privé dans sa propriété.
+925|Tu sens le soleil ?⏎⏎Est-ce qu'il illumine ta journée ?⏎⏎...Quoi ?
+926|...T'as des deux ?⏎⏎⏎Moi non plus.
+927|Battle Fort⏎21 novembre 2004⏎27 février 2020⏎⏎Rhythm, SuperXnot,⏎Henk_wasmachine
+928|Sunshine Isles⏎21 novembre 2004⏎19 février 2020⏎Rhythm, GoogleCheese,⏎SuperXnot, Yoshi2 et⏎Henk_Wasmachine
+929|Cette partie du mod te plaît ? Découvre Solarshine, un mod créé par un autre membre de notre équipe.
+930|Starshine Beach
+931|7 Soleils, 2 bleues
+932|Comment ce truc est arrivé là-haut ?!⏎⏎Quelqu'un ferait bien de le faire tomber, sinon on ne pourra pas finir l'héliport !
+933|Quelle vision horrible...⏎⏎⏎Il se débat dans tous les sens en giclant de l'encre visqueuse partout... Beurk... Je vais rendre mon déjeuner...
+934|Quand j'ai commandé cette livraison de « fruits de mer fraîchement pêchés »... Ce n'est pas ce que j'avais en tête.
+935|Je viens d'arriver de la place au pied de la montagne. J'espérais m'installer dans une vie de campagne relaxante... Mais ces horribles têtes rebondissantes sont apparues aujourd'hui ! C'est comme ça que ça va se passer ici ? J'espère bien que non.
+936|C'est quoi... ces... {color:2}trucs ???{color:0}⏎⏎Des vieux gobelins hideux, si j'en ai jamais vu...⏎⏎Leur façon de sautiller en souriant à tout le monde... beuuurk... Je crois que je vais rester ici jusqu'à ce qu'ils partent.
+937|Tu vois le {color:4}Grand Moulin{color:0} là-bas ?⏎⏎À l'origine, il était beaucoup plus près du village voisin. Mais après qu'un glissement de terrain a créé le lac...⏎⏎...il a été déplacé sur un sol solide, sur cette colline. Tu aurais dû voir l'ancien village, il était vraiment mignon, hé ! En fait, toute cette vallée s'est beaucoup développée ces dernières années.
+938|Ils vont bientôt démolir ces vieux nichoirs. Ils veulent construire des moulins en bois plus solides, je crois. Ces vieux trucs vont me manquer, c'est sûr, mais...⏎⏎Je suppose qu'il ne sert à rien de s'opposer au progrès. Je vais peut-être aller au Village Pianta observer les oiseaux ! Il paraît que de jolis oiseaux aiment traîner au-dessus du gouffre...
+939|Tu trouves ça bizarre que les boules Piranha sortent de l'autre grotte... ...mais pas de celle-ci ? Pourquoi, hein ?⏎⏎Bah, tant mieux pour moi !⏎⏎Je vais aller explorer cette grotte. Qu'est-ce qu'il y a dedans ?
+940|Les fondateurs du village disent que ces têtes ressemblent à une qu'ils ont vue autrefois. Sauf qu'elle était sur une créature bien plus grande qui crachait de la boue ! Je n'aimerais pas voir un truc pareil, pas toi ?⏎⏎Tu ne crois pas qu'elle pourrait... revenir ?
+941|Je travaille sur mes recettes à base de raisin ces temps-ci. Tu vois qu'il en pousse plein autour du lac. Malheureusement, le raisin commence à passer de mode. La plupart des gens ne veulent plus que des bananes ou des papayes... Si mes affaires ne reprennent pas, je devrai peut-être fermer boutique. Et alors toutes les vignes près du lac disparaîtront...
+942|Hé, toi !⏎⏎⏎C'était quoi, ce truc tournoyant que tu viens de faire ?⏎⏎Sur la corde, à tourner en arrosant puis à sauter ? C'est super cool. Tu lui as déjà trouvé un nom ? Tu peux m'apprendre ? Ha ha !
+943|Ha ! Ma voisine trouve que ses enfants sont formidables et tout. Depuis qu'on a reconstruit le village, ils s'enfuient deux fois plus loin ! Je crois que je suis prête à avoir mes propres enfants. Je vais montrer quelle mère formidable je peux être !⏎⏎Tu vas voir !!{speed:50} {speed:0}
+944|On vient d'installer de belles éoliennes neuves sur nos huttes. Maintenant, l'électricité sera produite directement dans nos maisons ! Waha !
+945|C'est quoi, le problème avec ces boules Piranha ?⏎⏎Il paraît qu'elles ont infesté ce village il y a quelques années... Mais maintenant, elles se sont mises à sauter de cette grotte là-bas ! Je parie que si on arrivait à les arrêter...⏎⏎...la Grotte de la colline ferait un super repaire.
+946|Je crois que je veux refaire la déco de ma hutte.⏎⏎Tu crois que des touches de bois de châtaignier seraient jolies ?
+947|{close}Grrr... Je ne peux même pas faire ma promenade du matin avec tout ce qui se passe ! Ces boules Piranha écrasent tout sur leur passage ! Moi compris !!!{speed:50} {speed:0}
+948|Mario ! Le professeur K. Tastroff nous renvoie dans le passé !
+949|Ah, Maître Mario ! C'est palpitant, n'est-ce pas ?⏎⏎Une leçon d'histoire qu'on peut vraiment visiter ! Formidable, dis-je. Au fait, le professeur K. Tastroff m'a informé... La faille spatio-temporelle n'existe qu'autour de la Place Delfino... Vous ne pouvez donc pas visiter les autres endroits habituels. Mais il a tenu à ce que je vous dise... Il pourrait y avoir de nouvelles zones cachées dans l'enceinte de la place. Jetez un œil, Maître Mario !...⏎⏎Je suis sûr que K. Tastroff a laissé entrer des Soleils ici par accident.

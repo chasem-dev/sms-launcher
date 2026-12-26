@@ -1,0 +1,100 @@
+650|Qué bien que le quité este durián a esa señora tan borde. Es tan grande que no tendré que pagar comidas en todo el resto del viaje.
+651|Esto no es ni de lejos suficiente energía solar. Cuando reúnas 10 {color:4}Soles{color:0}, ven a decírmelo.
+652|¿No es precioso?⏎⏎⏎¡Nuestra amiga Daisy ha montado su propia naviera de cruceros! Deberíamos enviarle un regalo de agradecimiento.
+653|¡Vaya, estas vacaciones van viento en popa, sí, sí! ¡No hay nada como descubrir nuevas culturas y ampliar horizontes!
+654|Jo, ¿tenías que quitarme mi durián?⏎⏎Solo soy un tipo pequeñito, ¿por qué me haces esto...?
+655|¡Eh, ha vuelto! Debe de quererme mucho o algo.
+656|¿Cuándo volverá de su pausa para comer? ¡Hay trabajo que hacer y yo no lo voy a hacer solo!
+657|No se lo digas al capitán, pero he empezado a pegar las mesas al suelo. Con el vaivén del barco apenas podíamos mantener la comida en los platos.
+658|Esa comida me ha sentado de maravilla, ¡voy a repetir! Oh, hmm...⏎⏎⏎Bueno, ya arreglaré mañana los agujeros de las tuberías de la bodega.
+659|Bien, Mario, ¿adónde vamos ahora?
+660|Qué vista tan bonita del mar abierto. ¿Por qué no te tomas un momento para disfrutarla?
+661|{close}{right}¡Soy el lanzapeleles!{left}speed:20{right} {left}spe
+662|{close}{right}Seré pequeño, pero⏎¡nunca me rindo!{left}speed:30{right} {left}spe
+663|{close}{right}¡No te cortes!⏎¡Grrrarrgaah!{left}speed:30{right} {left}spe
+664|{close}{right}¡Más arriba! ¡Más arriba!{left}speed:20{right} {left}spe
+665|{close}{right}Ahora solo soy uno⏎que pasaba por aquí.{left}speed:30{right} {left}spe
+666|{close}{right}¡Buenaaas!⏎¡Soy el lanzapeleles!⏎⏎Más te vale⏎tener cuidado⏎cuando hables con⏎forestanos forzudos.⏎Algunos te lanzan⏎hacia arriba, pero⏎la mayoría te lanza⏎hacia atrás. Y si hay que⏎lanzar a alguien, yo...⏎¡Yo soy el lanzapeleles!{left}speed:50{right} {left}spe
+667|Oye, ¿ves el mega exprimidor que hay sobre esta cabaña? Con él hacemos nuestros batidos especiales. Por cierto, ¿había alguien en el Mare Cabana? ¡Qué mala pata! La dueña debe de haber salido a pasear con su hijo.
+668|¡Ah, bienvenido! ¿El nuevo héroe de Isla Delfino, supongo? ¡Hemos oído hablar mucho de ti! ¡Y todo bueno! Yo solo soy un anciano al que no le gusta nada más que pescar. Pero últimamente tengo un problema terrible... Mira allí arriba, por favor.
+669|Oh, ¿tú eres el héroe? Ese de ahí abajo es mi maestro... ¡Digo, mi abuelo! ¡Je, je! El corcho está más adelante... ¡Pero ten cuidado! Hay un tipo raro subido encima. ¡Te lanzará explosivos si te acercas demasiado! Pensé que necesitarías ayuda, así que te he traído esta cama elástica. Si la mojas, encogerá y será fácil de llevar. ¡Úsala!
+670|¡Excelente! ¡Bien hecho, héroe!⏎⏎¡Has devuelto nuestra cascada a la normalidad! ¡Bravo!⏎⏎¿Cómo? ¿El mar sigue sucio? Qué raro... ¡Parece que mi teoría estaba muy equivocada! ¡Jo jo jo COF COF! No pasa nada. Creo que tengo una pista sobre la verdadera causa... Puede que no parezca gran recompensa, pero... ¡Te voy a revelar uno de los secretos más profundos de Cala del Sole!
+671|¡Ahora que nuestra cascada vuelve a ser normal, puedo volver a lo mío! ¡Gracias, señor héroe! A cambio, ¡usa mis barcas cuando quieras! ...¡Gratis, claro! Aunque no tengo remos... Parece que tendrás que usar tu bomba de agua para moverte, ¿eh?
+672|¡Oh, nuestro héroe! ¡Por fin te vas al fondo del mar! El abuelo te espera arriba. Oh, no te olvides de ponerte esto...
+673|Querido héroe, me temo que tu destino está ligado al nuestro. Sobre nuestra bella tierra se ha abierto una vía a otro mundo. ¿Seguro que irás? ¡Claro que sí! ¡Tienes que ir! ¡Lamento involucrarte en todo esto! ¡Buena suerte! ¡Te daremos ánimos desde aquí! ¡Adiós!
+674|¡El héroe de los calisoles! ¡Nuestro pueblo ha vuelto por fin! Como agradecimiento, te hemos preparado un buen tesoro. Está en el fondo del mar, así que ve a buscarlo. ¡Y recuerda vigilar tu indicador de vida!
+675|¡Te estábamos esperando!⏎⏎El abuelo está arriba, como siempre. Ponte esto otra vez, ¿vale?
+676|¡Te debo una, querido héroe! ¡Mi negocio vuelve a funcionar! Usa mis barcas gratis cuando quieras, ¿vale? Pero no tengo remos, ¡así que tendrás que usar el ACUAC!
+677|¡Encantado de conocerte, señor!⏎⏎¡Muchísimas gracias por devolver la pureza a nuestra hermosa cala!
+678|Así que has llegado.⏎⏎⏎Parece que algunos miedos persistentes se han colado... en tu sueño en forma de globos.⏎⏎{speed:10}Qué raro.{speed:0}⏎⏎⏎Revienta {color:4}20/30{color:0} antes de despertar, o esto podría convertirse en una {color:2}¡pesadilla!{color:0} Estaré aquí si necesitas ayuda.
+679|Si te cuesta apuntar, pulsa suavemente {R}... antes de disparar para lanzar los cohetes con más precisión.
+680|¡Maravilloso, Mario! Ya puedes seguir durmiendo la siesta tranquilo. Quizá cuando despiertes me cuentes toda tu aventura...
+681|El sueño de Mario
+682|5 Soles, 12 azules
+683|¡Tú! ¡Sí, tú! ¿No eres el amigo del alcalde? ¡¿Eh?! Pero si eres tú, ¿no? Estoy hecho un lío...
+684|Ese columpio no se moverá aunque lo empujes. Es demasiado grande. ¡Eh! ¡Vaya aparato llevas contigo!
+685|??????⏎⏎⏎¿¿Eeeh?? ¿Quéeso? T-te pareces a esa criatura que v-vi... ¡Me robaste mi t-tarro favorito!⏎⏎¡Vuelve aquíííí!
+686|¡¡¡Jijiji!!!⏎⏎⏎¡¡Estas setas brillantes especiales están riquíiisimas!! ¡Y son mías, TOOODAS MÍAS! ¡¡Ajejejejejaaaa!! Ojalá los bonitos animales arcoíris se f-fueran a otra parte...
+687|No me gusta ese tipo.⏎⏎⏎Se pasa el día ahí bailando y gritándole al fuego. No parece hostil con nosotros...⏎⏎Así que supongo que debemos dar gracias. Aunque me pregunto qué pasaría si se apagaran todos los fuegos...
+688|Qué práctico que la cascada de la aldea de arriba pase justo por aquí. Es facilísimo bañarse y lavarse las manos aquí fuera. ...⏎⏎⏎¿No crees que estoy contaminando nuestra agua, verdad?
+689|Todos hacemos lo que podemos para sobrevivir hasta que alguien nos rescate. La mayoría nos las hemos apañado bastante bien... Supongo que es el instinto natural forestano de nuestros antepasados. Pero algunos refugiados, eh... bueno... No creo que vuelvan a Aldea Foresta pronto.
+690|¡¡¡sOy El LaNzApElElEs!!!{close}
+691|Desde que nos quedamos atrapados en este foso...⏎⏎¡Me he aficionado a vigilar los peces de este estanque! ¡Pero hace poco lo han invadido unos {color:2}Cheep-Cheep{color:0}! ¡Amenazan a los peces de aquí e intentan comérselos! Si consigues sacar a los {color:2}Cheep-Cheep{color:0} del estanque... ¡Te daré un {color:4}Sol{color:0} por las molestias! Un {color:5}dinosaurio{color:0} hambriento seguro que se comería a los {color:2}Cheep-Cheep{color:0}... ¡Suerte!
+692|¡Lo has conseguido! Ahora los peces de aquí estarán a salvo en su estanque. ¡Mil gracias!
+693|¡¡ALABADO SEA EL GRAN SOL!! Hakuna-ma-ka-haa... ¡EL GRAN SOL NOS DA CALOR Y LUZ! MORTAL INSENSATO, NO PUEDES DOMINAR AL PODEROSO SOL.
+694|Bueno, desde que me quedé atrapado aquí abajo, tengo una crisis... ¡No puedo ver los nuevos episodios de mi serie favorita! ¡Iban a emitir el final de temporada y me lo he perdido! ¡Hum! Algún día saldré de este foso... ...¡y por fin cumpliré mi sueño de ser una gran estrella de la tele! Entonces todo el mundo tendrá una tele para ver mi programa. ¡Incluso aquí abajo! No sé cómo lo haré... pero ya verás, ¡jaja!
+695|Mi hermano, que está ahí fuera, quiere salir en la tele.⏎⏎Siempre fanfarronea con triunfar de costa a costa. Una vez dijo que le ofrecieron un papel en nuestro anuncio turístico. Ya sabes, ese de... "Marisco suculento", ¿sí?⏎⏎En fin, quizá sean cosas mías, pero estar atrapado aquí abajo... Parece una telecomedia de telerrealidad. Quién lo diría.
+696|Llevo estudiando esta pared... ¿unas semanas, creo? Aquí abajo todos hemos perdido la noción del tiempo, pero ¿qué le vamos a hacer? Estas inscripciones me tienen entretenido, eso seguro... Pero el significado de algunas me tiene desconcertado. No sé si son escritos realmente antiguos... ...o simples garabatos sin sentido de los refugiados. Seguiré rebuscando aquí de momento, pero puede que tarde...
+697|Hay un monstruo enorme que merodea justo fuera del campamento. ¡Sus pisadas son tan fuertes que hacen temblar todo el suelo de la jungla! Casi todos nos quedamos aquí en las copas de los árboles, donde no puede llegar... De hecho, casi ningún refugiado sale ya de su tienda. Pero un tipo ha estado reuniendo provisiones para todos con mucho valor. Hace tiempo que no vuelve, y no puedo evitar preocuparme... Oiga, señor... ¿podría ir a ver cómo está?⏎⏎Si encuentra también al monstruo, cualquier cosa que pueda hacer será de gran ayuda.
+698|¡Oh, hola!⏎⏎⏎Espero no haberte asustado mucho. ¿Hay alguien preocupado por mí? Solo estaba buscando setas para comer. Solo algunas son seguras... ¿Eh?⏎⏎⏎No, las que brillan NO se pueden comer. Hazme caso...
+699|Hum...⏎⏎⏎Seguro que si los forestanos pudiéramos saltar más alto...⏎⏎Podríamos usar esas setas para salir. Tú saltas muy alto, así que... ¡Eso no debería ser un problema para ti, señor Saltarín!
+700|No recuerdo cuándo vi a mi madre por última vez.⏎⏎Espero que siga bien allí arriba en la aldea.⏎⏎Mi mujer y yo nos caímos por el borde de la aldea hace unos meses, creo... Pero parece que este tipo lleva aquí abajo muchííísimo más tiempo. Mientras no acabemos como él, sé que volveré a ver a mi madre.
+701|Ya está. Este tipo ha perdido la chaveta del todo.
+702|¡No me puedo creer esta atención al cliente, todo es carísimo! ¡Pues me iré a comprar a otra parte!
+703|Buen trabajo. No creía que fueras capaz.
+704|¿Te puedes creer a este tipo? ¿No sabe que eso es un mito? Seguro que también cree en el Ratoncito Pérez.
+705|Hi kyler. the npc's⏎dont work until you⏎talk to me first.⏎Sunscript issue.⏎⏎⏎This npc doesnt exist⏎in mission 3/4 so⏎dont bother changing⏎this one.
+706|¿Aceptas el⏎desafío?{choice1:Sí}{choice2:No}
+707|¡Genial, suerte!
+708|¿Qué? ¿No has sido lo bastante rápido? Espera, que reinicio el reloj.
+709|Hum, menuda carrera. ¡Todavía no han empezado! Quizá limpie los karts para el dueño y me largue. ¿Seguirá ofreciendo esa {color:3}Moneda Azul{color:0} por el trabajo? Sería mi reembolso personal por hacerme perder el tiempo.
+710|Por fin conseguí que un Picocuac me lanzara bien por los aires. Aterricé de cara en la arena. Qué vergüenza. ¿Me enseñas cómo lo haces?
+711|Uf, bien está lo que bien acaba.⏎⏎Me alegro de que los peques hicieran las paces, ¡pero ahora me molesta que esta rampa esté aquí! No consigo que dejen de saltar. ¡No hay ninguna seguridad! ¿Dónde está el agente que había antes?⏎⏎¡Debería decirle que investigue si este peligro vial es legal!
+712|Mi amiga se dio cuenta de lo divertida que es la rampa y me perdonó. ¡No voy a chincharla más, de verdad!
+713|Sinceramente, señor, creo que es lo mejor para los dos.
+714|Suspiro... Mi marido se ha pasado todo el día preocupado por encontrar una caracola. Yo solo quería pasar tiempo con él, pero se fue al traste. Espera... ¿crees que intenta encontrar una para regalármela? ¡Oooh, qué detalle!
+715|¿Ya has probado⏎a salir disparado de la rampa, señor? ¡TIENES que probarlo! ¡Es una pasada!⏎⏎¡Haz uno de esos saltos con giro y desmelénate!
+716|Ahora me sabe un poco mal haberme reído de ese niño. Al menos le ha pillado el truco a la rampa de supersalto. Oye, ¿no podrías darte tú también un impulso?
+717|¡Eh, colega! ¡Me acuerdo de ti, me ayudaste a cronometrar el circuito! ¡Desde la última vez, he conseguido un nuevo circuito aéreo! Aún no está terminado y necesito tu ayuda otra vez... Asegúrate de tener el {color:4}Turborreactor{color:0} y pulsa este botón para empezar. El reloj arranca en cuanto lo pulses, ¡así que ve rápido! Te doy exactamente {color:5}25 segundos{color:0} para llegar al final de mi circuito. ¡Suerte, amigo!
+718|¿Qué haces? ¡Vas a arruinar la prueba! ¡Date prisa, hombre!
+719|¡Buen trabajo con el circuito, tío! Has hecho que parezca demasiado fácil. ¡Lo haré más difícil para la liga de Mario Kart! ¡¡¡Mis circuitos serán los más difíciles del Grand Prix!!!
+720|¡LOS MANUSCRITOS! ¡¡LA VERDAD ESTÁ EN LOS MANUSCRITOS!! ¡Todos los secretos de Delfinius están a salvo en su libro personal! Se dice que, para mantener viva su leyenda... ...¡metió el libro en una botella y la arrojó al mar! ¡DEBEMOS ENCONTRAR EL LEGENDARIO LIBRO EN UNA BOTELLA!
+721|32
+722|33
+723|34
+724|Ni siquiera sé si a estas alturas puedo devolver las tuberías. Bueno... ¿quieres rodarlas playa abajo conmigo?
+725|P-pero... ¡se supone que debo mantener la paz! ¡No perturbarla! ¿Qué clase de ayudante soy?
+726|¡Mira, prometo dejar en paz a las criaturas marinas! ¡Pasaré el día estudiando las plantas! Admirando sus ricas texturas, probando sus muchos aromas... ¿Eso me convierte en vegetariano?
+727|Sorpresa, sorpresa. Tenía todos y cada uno de los documentos necesarios. Este tramo de playa está abierto a carreras urbanas autorizadas. La ordenanza 5 del código municipal de Playa Peach lo permite.
+728|Llevo aquí todo el día y no he encontrado ni una concha. ¿Sabes dónde están todas?⏎⏎¡En la tienda de regalos!
+729|...Creo que se me está arrugando la piel.
+730|¿Te puedes creer a este tipo? ¿No sabe que eso es un mito antiguo? Seguro que todavía cree en el Ratoncito Pérez.
+731|¡Recórcholis, el precio de la fruta aquí es una locura! ¡Este resort tropical es prácticamente la cuna de la piña! ¡¿Cómo pueden cobrar 30 monedas precisamente aquí?! Estás de acuerdo conmigo, ¿verdad, señor? Es un escándalo.
+732|¡Buen trabajo! No creía que fueras capaz. Será mejor que la próxima vez te ponga un reto aún más difícil.
+733|¿Por qué me hablas? ¡¡Ve a romperlo todo!!
+734|¡Eh, tú! ¿Reconoces esta cara? ¡Exacto! ¡Soy el {color:5}tipo de las cajas{color:0}! Quizá no lo sepas, ¡pero soy jefe de envíos de cajas! {speed:10}Oh,{speed:0} ¿te preguntas por qué hay un montón de cajas detrás de nosotros? Bueno, una cosa llevó a la otra, ¡y las he liado parda! Tengo un gran favor que pedirte...⏎⏎¿Me ayudas a limpiar esta horrible catástrofe de cajas? ¡Mi cliente es el dueño de este circuito y se enfadará si ve el desastre! ¡El único que puede limpiarlo a tiempo eres tú! Ya hemos sacado la carga de las cajas... ¡Así que solo tienes que {color:4}romperlas todas{color:0} rápido! Mi cliente volverá en {color:2}4 minutos{color:0}...⏎⏎¡Ven a hablar conmigo cuando termines!
+735|¡No es momento de ponerse a charlar!... ¡Se te acaba el tiempo!
+736|¡Hala! ¡Eres un auténtico profesional rompiendo cajas! ¡Mil gracias!
+737|Si todos mis hombres enviaran tan bien como tú rompes... ¡Sería el forestano más rico que el mundo haya visto! Ve a recoger tu recompensa por el trabajo bien hecho, ¡gracias!
+738|Estoy deseando subirme a un kart y darme una vuelta. Hablaban de unas "medidas de seguridad"... ...pero ¿a quién le importa eso?⏎⏎El tipo que los prepara dijo que primero hay que lavarlos todos. No paraba de hablar de seguridad, {speed:8}¡QUÉ ROLLO!{speed:0} O sea, ¿quién querría hacer todo ese trabajo por una{color:3} Moneda Azul{color:0}? No vale la pena para nada.
+739|Me muero de ganas de que un Picocuac me lance por diversión. ¡Pero los rojos hacen daño!⏎⏎¡Una vez lanzaron a mi tío tan alto que se rompió la pierna al aterrizar! Mejor me quedo en este lado de la orilla un rato.
+740|Si me toca cuidar de los peques, al menos que sea en una playa relajante.⏎⏎Si estuviera en casa, en Villa Viciosa, no les quitaría el ojo de encima. Pero aquí puedo relajarme y tomármelo con calma un rato.
+741|Voy a echarle arena en las hojas a mi amiga.⏎⏎Eso es lo que hacen los buenos amigos, ¿no?⏎⏎¿Chincharse los unos a los otros?
+742|No creo que esta conversación vaya a llegar a ninguna parte pronto. Mi jefe no nos deja perder ni un céntimo, el muy tacaño... Si le hago un descuento a este tipo, no sé qué me hará mi jefe. ¡Me cortará en trocitos como un melón y me echará a los Cheep-Cheep!
+743|Desde este lado de la orilla la vista no es la mejor. Pero no me importa. Prefiero estar aquí, donde no hay ruido. Disfrutando del ambiente relajante sin los gritos de los niños pequeños.
+744|¡¡Aaaahh!! ¡No quiero arena en mis hojas!
+745|Esta rampa es un accidente esperando a ocurrir.⏎⏎⏎...⏎⏎⏎Voy a por algo de picar y a mirar.
+746|{speed:2}¡TODOS CONOCERÁN LA VERDAD DE DELFINIUS!{speed:0} Con los años, muchos han preguntado...⏎⏎"¿Son ciertas las leyendas?"⏎⏎"¿Existió de verdad Delfinius?"⏎⏎⏎Pues yo tengo la respuesta.⏎⏎Si Delfinius no fue real, ¿por qué todas estas islas son animales marinos? ¡PENSADLO!⏎⏎⏎Solo alguien con la fuerza de 10.000 Picocuacs... ...podría haber tallado estas islas con forma de criaturas marinas.
+747|Bueno, estas tuberías parecen estar en perfecto estado. Acero galvanizado con{code:1a05000000}... ¿Eh? ¿Qué es esto...?⏎⏎{speed:2}{color:2}¡PINTURA CON PLOMO!{color:0} ¡Oh, no, no podemos aceptar este envío!{speed:4} Es imposible instalar estas tuberías de teletransporte. La agencia de transportes se daría cuenta al instante.
+748|Estas carreras de karts me dan asco.⏎⏎Exceso de velocidad, cáscaras de plátano por todas partes... ¿Y a esto lo llaman diversión?⏎⏎⏎Puede que sea el agente de servicio, pero cualquiera ve que esto es un problema. ¡Estas tonterías hacen la ciudad peligrosa para los peatones! Voy a tomar medidas, os lo aseguro.
+749|¡La vida marina del archipiélago es maravillosa! Contemplar el mar... estudiar sus ricos colores. Saborear su tamaño rollizo. ¡Admirar sus rasgos suculentos! Oye, de repente me ha entrado hambre.

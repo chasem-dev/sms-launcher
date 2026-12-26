@@ -461,7 +461,7 @@ def build_disc_text(code, folder, disc, out, sunshine=None):
                        for f in texts.values() for _, ms in f.values()))
     slots, builder = None, None
     if any(ch != '\n' and not T._cp1252(ch) for ch in used):
-        slots, builder = extra_letters.LANGUAGES.get(code, (None, None))
+        slots, builder = extra_letters.LANGUAGES.get(code.split('-')[0], (None, None))  # pl-eclipse as pl
     us = Disc(disc)
     archives, loose, lines, stale = {}, {}, 0, 0
     changed, whole = {}, set(BUFFER)

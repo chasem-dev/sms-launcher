@@ -1,5 +1,7 @@
 'use strict';
 
+// The launcher's own languages (src/ui-lang/<code>.js), English its own words.
+const LAUNCHER_LANGUAGES = ['en', 'sv'];
 const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeChannel } = require('./update-channel');
@@ -214,6 +216,8 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
     autoBackups: input.autoBackups !== false,
     // The launcher's own look: dark dialogs instead of light ones, off unless chosen.
     darkMode: Boolean(input.darkMode),
+    // The launcher's own words (ui-lang/<code>.js): English unless another is chosen.
+    launcherLanguage: LAUNCHER_LANGUAGES.includes(input.launcherLanguage) ? input.launcherLanguage : 'en',
     // Keys the player changed in Settings → Controls; the rest stay the game's defaults.
     keyBindings: bindings.normalize(input.keyBindings),
     // Controller buttons the player changed in Settings → Controls.

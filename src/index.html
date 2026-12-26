@@ -10,7 +10,7 @@
 <body>
   <div id="shell" class="shell">
     <header class="topbar">
-      <div class="brand"><img class="brand-mark" src="assets/brand-mark.png" alt=""><div class="brand-copy"><span>SMS <strong>Launcher</strong></span><span id="version-summary" class="version-summary" aria-label="Versions">Checking versions…</span></div></div>
+      <div class="brand"><img class="brand-mark" src="assets/brand-mark.png" alt=""><div class="brand-copy"><span data-no-translate>SMS <strong>Launcher</strong></span><span id="version-summary" class="version-summary" aria-label="Versions">Checking versions…</span></div></div>
       <button id="open-changelog" class="topbar-chip" title="Launcher and game updates"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8h7.2L15.5 6v11.2H5z"/><path d="M12 2.8V6h3.5M7.6 9.2h5.3M7.6 11.9h5.3M7.6 14.6h3.4"/></svg><span>What's new</span><i id="changelog-new" class="topbar-dot" role="img" aria-label="New" hidden></i></button>
       <span class="online-pill" id="online-count" hidden><i aria-hidden="true"></i><span id="online-number"></span></span>
       <span class="platform-pill" id="platform">Loading…</span>
@@ -622,6 +622,8 @@
           <section id="pane-launcher" class="settings-pane" role="tabpanel" aria-labelledby="tab-launcher" hidden>
             <h2 class="group-title">Appearance</h2>
             <div class="settings-group">
+              <label class="field"><span>Launcher language</span><select id="launcherLanguage"><option value="en">English</option><option value="sv">Svenska</option></select></label>
+              <p class="row-note">The launcher's own words: menus, settings and messages. Some messages from setup and the game stay in English.</p>
               <label class="switch"><span><strong>Dark mode</strong><small>Dark Settings, changelog and other windows in the launcher.</small></span><input id="darkMode" type="checkbox"><i></i></label>
             </div>
             <h2 class="group-title">Updates</h2>
@@ -718,6 +720,8 @@
   <script src="world-build.js"></script>
   <script src="gamepad-nav.js"></script>
   <script src="rumble.js"></script>
+  <script src="ui-lang/sv.js"></script>
+  <script src="ui-language.js"></script>
   <script src="renderer.js"></script>
   <script src="achievements-page.js"></script>
   <script src="mario-colors.js"></script>

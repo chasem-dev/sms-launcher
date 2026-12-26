@@ -1,7 +1,7 @@
 'use strict';
 
 // The launcher's own languages (src/ui-lang/<code>.js), English its own words.
-const LAUNCHER_LANGUAGES = ['en', 'sv'];
+const LAUNCHER_LANGUAGES = ['en', 'da', 'de', 'es', 'fr', 'it', 'nb', 'pl', 'pt-br', 'sv'];
 const fs = require('node:fs');
 const path = require('node:path');
 const { normalizeChannel } = require('./update-channel');

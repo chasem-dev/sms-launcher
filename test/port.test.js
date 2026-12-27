@@ -576,14 +576,10 @@ test('the catalog lists every language with a release to install', () => {
     assert.match(code, /^[a-z]{2,3}(-[a-z]{2,4})?$/);
     assert.ok(pack.name && pack.english, code);
     assert.match(pack.md5, /^[0-9a-f]{32}$/);
-    for (const built of [pack, pack.eclipse].filter(p => p?.build)) {          // carried by the launcher, built from the disc
-      const folder = path.resolve(__dirname, '..', 'scripts', built.build);
-      const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name))
-        : [path.relative(folder, path.join(d, e.name)).split(path.sep).join('/')]);
-      const hash = crypto.createHash('md5');
-      for (const file of walk(folder).sort()) { hash.update(file + '\0'); hash.update(fs.readFileSync(path.join(folder, file))); }
-      assert.ok(fs.existsSync(path.join(folder, 'text.po')), `${code}: ${built.build}/text.po`);
-      assert.equal(hash.digest('hex'), built.md5, `${code}: md5 of ${built.build}`);
+    for (const built of [pack, pack.eclipse].filter(p => p?.build)) {          // a translation's zip, built from the disc
+      assert.equal(built.build, pack.eclipse === built ? `${code}-eclipse` : code);
+      assert.match(built.buildUrl, new RegExp(`^https://github\\.com/Allebale/sms-languages/releases/download/v[0-9.]+/sms-language-build-${built.build}-[0-9.]+\\.zip$`));
+      assert.match(built.md5, /^[0-9a-f]{32}$/);
     }
     if (pack.build) continue;
     assert.match(pack.url, /^https:\/\/github\.com\/chasem-dev\/sms-hd-texture-extras\/releases\/download\//);
@@ -638,7 +634,7 @@ test('a language pack is downloaded when that language is chosen and the catalog
   assert.throws(() => port.commandFor(root, 'language', ['xx'], 'linux'), /no language pack "xx"/);
   const sv = port.LANGUAGE_PACKS.sv;                                            // carried, built from the disc
   assert.deepEqual(port.commandFor(root, 'language', ['sv', '/games/sms.iso'], 'linux').args,
-    [path.join(scripts, 'texture-progress.py'), path.join(scripts, 'install-language.py'), 'sv', sv.name, '--build', path.join(scripts, sv.build), sv.md5, '/games/sms.iso']);
+    [path.join(scripts, 'texture-progress.py'), path.join(scripts, 'install-language.py'), 'sv', sv.name, '--build', sv.buildUrl, sv.md5, '/games/sms.iso']);
   assert.throws(() => port.commandFor(root, 'language', ['sv'], 'linux'), /built from your disc/);
   // a built pack's HD pictures are a texture pack while it plays, with HD textures on
   const svRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sms-sv-'));
@@ -652,10 +648,10 @@ test('a language pack is downloaded when that language is chosen and the catalog
   const fr = port.LANGUAGE_PACKS.fr, frEclipse = port.languagePack('fr-eclipse');  // the Sunshine pack lends its shared lines
   assert.equal(frEclipse.sunshineUrl, fr.url);
   assert.deepEqual(port.commandFor(root, 'language', ['fr-eclipse', '/games/eclipse.iso'], 'linux').args.slice(2),
-    ['fr-eclipse', fr.name, '--build', path.join(scripts, fr.eclipse.build), fr.eclipse.md5, '/games/eclipse.iso', fr.url, fr.md5]);
+    ['fr-eclipse', fr.name, '--build', fr.eclipse.buildUrl, fr.eclipse.md5, '/games/eclipse.iso', fr.url, fr.md5]);
   assert.equal(port.languagePack('xx-eclipse'), null);
   assert.deepEqual(port.commandFor(root, 'language', ['sv-eclipse', '/games/eclipse.iso'], 'linux').args.slice(2),
-    ['sv-eclipse', sv.name, '--build', path.join(scripts, sv.eclipse.build), sv.eclipse.md5, '/games/eclipse.iso']);
+    ['sv-eclipse', sv.name, '--build', sv.eclipse.buildUrl, sv.eclipse.md5, '/games/eclipse.iso']);
   const eclipseSv = port.normalizeSettings({ language: 'sv', eclipse: true });
   assert.equal(port.gameLanguage(eclipseSv), 'sv-eclipse');
   assert.equal(port.languagePackWanted(root, eclipseSv), true);

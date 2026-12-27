@@ -636,6 +636,31 @@ def sunshine_pack(code, url, md5, tmp):
     return os.path.join(tmp, 'sunshine', code, 'files')
 
 
+def translation_zip(url, md5, tmp):
+    """A translation's folder from its release zip (one folder, its files in it), checked against its MD5."""
+    print('Downloading the translation', flush=True)
+    archive = os.path.join(tmp, 'translation.zip')
+    req = urllib.request.Request(url, headers={'User-Agent': 'SMS Launcher language installer'})
+    h = hashlib.md5()
+    with urllib.request.urlopen(req) as r, open(archive, 'wb') as f:
+        while True:
+            chunk = r.read(1 << 16)
+            if not chunk:
+                break
+            h.update(chunk)
+            f.write(chunk)
+    if h.hexdigest() != md5:
+        sys.exit('error: the translation does not match the expected release (MD5 %s, expected %s)' % (h.hexdigest(), md5))
+    with zipfile.ZipFile(archive) as z:
+        names = [n for n in z.namelist() if not n.endswith('/')]
+        tops = {n.split('/')[0] for n in names}
+        if len(tops) != 1 or any('..' in n.split('/') or n.startswith('/') for n in names):
+            sys.exit('error: the translation is not laid out as expected (one folder)')
+        z.extractall(os.path.join(tmp, 'translation'))
+    os.remove(archive)
+    return os.path.join(tmp, 'translation', tops.pop())
+
+
 def build(code, name, folder, md5, disc, sunshine_url=None, sunshine_md5=None):
     check_code(code)
     install = os.path.join('mods', 'languages', code)
@@ -647,6 +672,8 @@ def build(code, name, folder, md5, disc, sunshine_url=None, sunshine_md5=None):
     import make_translation_pack
     tmp = tempfile.mkdtemp(prefix='.language-', dir=os.path.dirname(install))
     try:
+        if re.match(r'https://', folder):  # the translation's zip (Allebale/sms-languages): <folder>/ in it
+            folder = translation_zip(folder, md5, tmp)
         if disc_places(folder):
             shared = None
             if sunshine_url and os.path.exists(os.path.join(folder, 'sunshine.json')):

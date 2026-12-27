@@ -65,6 +65,8 @@ def word(text, size, cap_top, cap_bot, stops, outline=(0, 0, 0), r=2.0, shadow=(
             glyphs.append(None); continue
         # the game's words have a big first letter and the rest smaller (small_caps)
         Fc = Fbig if idx == 0 or text[idx - 1] == ' ' else Fsmall
+        if ord(ch) > 0xFF and '-latin-' in font:  # Ł, Ż, Ę...: the font's latin-ext part
+            Fc = ImageFont.truetype(font.replace('-latin-', '-latin-ext-'), Fc.size)
         bb = Fc.getbbox(ch)
         g = Image.new('L', (bb[2] - bb[0] + 8 * S, fs * 2), 0)
         ImageDraw.Draw(g).text((4 * S - bb[0], base), ch, font=Fc, fill=255, anchor='ls')

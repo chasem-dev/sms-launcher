@@ -61,6 +61,20 @@ class Font:
                 else:
                     a = round((A or I).getpixel((x, y)) / 17)
                     self.d[o] = (a << 4) | i
+    def copy_glyph(self, src, code):
+        """glyph `code` and its width taken as they are from `src`, a font of the same shape (no Pillow)"""
+        if (src.cw, src.ch, src.fmt, src.cols, src.rows, src.sw) != (self.cw, self.ch, self.fmt, self.cols, self.rows, self.sw):
+            raise ValueError('the fonts are not laid out alike')
+        g, h = self.index(code), src.index(code)
+        for y in range(self.ch):
+            for x in range(self.cw):
+                o, half = self._px(g, x, y); so, _ = src._px(h, x, y); b = src.d[so]
+                if self.fmt == 0:
+                    v = (b >> 4) if half == 0 else b & 15
+                    self.d[o] = (self.d[o] & 0x0F) | (v << 4) if half == 0 else (self.d[o] & 0xF0) | v
+                else:
+                    self.d[o] = b
+        self.set_width(code, *src.width(code))
     def width(self, code):
         g = self.index(code) - self.wfirst; o = self.wid + 12 + 2 * g
         return self.d[o], self.d[o + 1]  # kerning (left), width

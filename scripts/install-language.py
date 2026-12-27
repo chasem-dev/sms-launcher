@@ -52,6 +52,15 @@ def without_pillow():
     sys.modules['PIL'] = pil
 
 
+def pillow_draws():
+    """Whether the real Pillow is there (without_pillow puts empty stand-ins in its place)."""
+    try:
+        import PIL.Image
+        return hasattr(PIL.Image, 'new')
+    except ImportError:
+        return False
+
+
 def yaz0_compress(src, depth=32):
     """Yaz0, as small as the game's own: matches of 3 to 273 bytes within 4 KiB
     (hash chains of 3 bytes), one step of lazy matching."""
@@ -508,7 +517,20 @@ def build_disc_text(code, folder, disc, out, sunshine=None):
         for arc, member, outlined in (('/data/nintendo.szs', '/font/standard_fontex.bfn', False),
                                       ('/data/subtitle.szs', '/font/demo_font.bfn', True)):
             if arc in us.files and archive(arc).has(member):
-                font = bytes(builder(T.Font(archive(arc).get(member)), outlined).d)
+                f = T.Font(archive(arc).get(member))
+                if pillow_draws():
+                    builder(f, outlined)
+                else:  # no Pillow (the game's Python on Windows): the letters as the Sunshine pack's font has them
+                    packed = pack_file(arc[1:] + member) if sunshine else None
+                    if not packed:
+                        sys.exit('error: drawing the extra letters into %s needs Pillow' % member)
+                    src = T.Font(packed)
+                    try:
+                        for slot in sorted(set(slots.values())):
+                            f.copy_glyph(src, slot)
+                    except ValueError as e:
+                        sys.exit('error: the extra letters for %s could not be taken from the Sunshine pack (%s)' % (member, e))
+                font = bytes(f.d)
                 archive(arc).put(member, font)
                 changed.setdefault(arc, {})[member] = font
     pics = 0

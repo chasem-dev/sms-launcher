@@ -35,8 +35,7 @@
           "build-eclipse.sh",
           "texture-progress.py",
           "install-language.py",
-          "resume_downloads.py",
-          "translation-kit/*.py"
+          "resume_downloads.py"
         ]
       }
     ],

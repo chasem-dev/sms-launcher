@@ -68,6 +68,25 @@ WORDS = {
                  lily='RØDE LILJEBY', mario_d='MARIOS DRØM', monte_pit='PIANTAGROPA', peach_b='PEACHSTRANDEN',
                  spettro='SPETTRO KASINO', starglow='STJERNEGLANSVEIEN', warship='KRIGSSKIPSØYA', waterpark='VANNPARKEN',
                  yoshi_v='YOSHILANDSBYEN')),
+    'pl': dict(
+        menu=dict(start='START', copy='KOPIUJ', erase='USUŃ', score='WYNIK', new='NOWY', options='OPCJE', yes='TAK',
+                  no='NIE', quit='WYJDŹ', rumble='WIBRACJE', sound='DŹWIĘK', subtitles='NAPISY', on='WŁ.', off='WYŁ.',
+                  total='RAZEM'),
+        airport='LOTNISKO DELFINO', press='', water='WODA', juice='OWOC', life='ŻYCIE', time='CZAS',
+        resume='KONTYNUUJ', save='ZAPISZ', exit='WYJDŹ Z POZIOMU', yes='TAK', no='NIE', end='KONIEC',
+        holiday='Udanych, spokojnych wakacji!',
+        guide1=['Witaj na Wyspie Delfino, lśniącym', 'klejnocie południowych mórz. Tu zawsze', 'świeci słońce, więc wpadnij w odwiedziny!'],
+        guide2=['Malownicze zatoki, łagodne wzgórza, urocze', 'wioski i wiele więcej czeka na ciebie... Napisz', 'do Delfino Tours i zaplanuj swoje wakacje!'],
+        click='KLIK!', total='RAZEM', score='WYNIK', episode='EPIZOD',
+        stages=dict(bianco='WZGÓRZA BIANCO', dolpictown='PLAC DELFINO', mamma='PLAŻA GELATO', mare='ZATOKA NOKI',
+                    monte='WIOSKA PIANTA', pinna='PARK PINNA', ricco='PORT RICCO', sirena='PLAŻA SIRENA', corona='GÓRA CORONA'),
+        places=['Lotnisko Delfino', 'Plac Delfino', 'Wzgórza Bianco', 'Port Ricco', 'Plaża Gelato', 'Park Pinna',
+                'Plaża Sirena', 'Wioska Pianta', 'Zatoka Noki', 'Góra\nCorona'],
+        restart='OD NOWA', players='Wybierz gracza', press_start='NACIŚNIJ START',
+        ecl=dict(erto='SKAŁA ERTO', lacrima='HOTEL LACRIMA', lancia='SZCZYTY LANCIA FREDDA', lighthouse='WYSPA LATARNI',
+                 lily='MIASTO CZERWONYCH LILII', mario_d='SEN MARIO', monte_pit='JAMA PIANT', peach_b='PLAŻA PEACH',
+                 spettro='KASYNO SPETTRO', starglow='GWIEZDNA DROGA', warship='WYSPA OKRĘTU', waterpark='PARK WODNY',
+                 yoshi_v='WIOSKA YOSHI')),
 }
 W = WORDS[LANG]
 # kit name, archive, file in it, format, words, kind, same size
@@ -118,6 +137,8 @@ BANNERS = [(n, ST[n]) for n in ('bianco', 'corona', 'mamma', 'mare', 'monte', 'p
 JOBS += [('select/sc_map_%s' % n, '/data/select.szs', '/timg/sc_map_%s.bti' % n, 5, sv, 'banner', True) for n, sv in BANNERS]
 
 FREDOKA = '/tmp/fonts/fredoka/files/fredoka-latin-%d-normal.woff'
+if LANG == 'pl':  # Fredoka has no ą ę ś ż...: Nunito, with the Latin Extended letters (render.py)
+    FREDOKA = '/tmp/fonts/full/nunito-latin-%d-normal.ttf'
 
 
 def colour_field(o, k):

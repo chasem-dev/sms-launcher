@@ -17,6 +17,10 @@ KIT = '/tmp/lang/kit/sms-translation-kit/images/'
 LUCKY = '/tmp/fonts/luckiest-guy/files/luckiest-guy-latin-400-normal.woff'
 CHEWY = '/tmp/fonts/chewy/files/chewy-latin-400-normal.woff'
 NUNITO = '/tmp/fonts/nunito/files/nunito-latin-%d-normal.woff'
+# Polish needs the fonts' Latin Extended letters too: latin and latin-ext merged (fontTools) into /tmp/fonts/full
+if __import__('os').environ.get('PACK_LANG') == 'pl':
+    LUCKY = '/tmp/fonts/full/luckiest-guy-latin-400-normal.ttf'
+    NUNITO = '/tmp/fonts/full/nunito-latin-%d-normal.ttf'
 K = 1  # the picture's scale: 1 the game's size, 4 an HD texture pack's
 S = 4  # drawn 4x (of K), then scaled down
 
@@ -65,7 +69,7 @@ def word(text, size, cap_top, cap_bot, stops, outline=(0, 0, 0), r=2.0, shadow=(
             glyphs.append(None); continue
         # the game's words have a big first letter and the rest smaller (small_caps)
         Fc = Fbig if idx == 0 or text[idx - 1] == ' ' else Fsmall
-        if ord(ch) > 0xFF and '-latin-' in font:  # Ł, Ż, Ę...: the font's latin-ext part
+        if ord(ch) > 0xFF and '-latin-' in font and font.endswith('.woff'):  # Ł, Ż, Ę...: the font's latin-ext part
             Fc = ImageFont.truetype(font.replace('-latin-', '-latin-ext-'), Fc.size)
         bb = Fc.getbbox(ch)
         g = Image.new('L', (bb[2] - bb[0] + 8 * S, fs * 2), 0)

@@ -533,6 +533,14 @@ def build_disc_text(code, folder, disc, out, sunshine=None):
                 font = bytes(f.d)
                 archive(arc).put(member, font)
                 changed.setdefault(arc, {})[member] = font
+    # HD pictures made for the translation (the fonts with its letters: textures/, named for the textures
+    # the build makes), into the pack's textures/ for the HD texture pack to find
+    hd_dir = os.path.join(folder, 'textures')
+    if os.path.isdir(hd_dir):
+        for n in sorted(os.listdir(hd_dir)):
+            if n.endswith('.png'):
+                os.makedirs(os.path.join(out, code, 'textures'), exist_ok=True)
+                shutil.copyfile(os.path.join(hd_dir, n), os.path.join(out, code, 'textures', n))
     pics = 0
     for rel in shared['pictures']:
         arc, _, member = rel.partition('.szs/')

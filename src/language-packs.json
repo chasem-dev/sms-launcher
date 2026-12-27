@@ -1,5 +1,5 @@
 {
-  "_about": "The language packs the Language setting offers (chasem-dev/sms-hd-texture-extras releases). The launcher downloads them itself, so a new language needs only a new release and this file. \"community\": not from the official game; \"note\": what the Language setting says about it (else that some menus and pictures stay in English); \"build\": a translation the launcher carries (scripts/<build>: text.po for the translation kit and pictures/), built from the player's own disc (its build.txt raised when the way it is built changes, so installed ones are built again), with \"md5\" that folder's (each file's path from it, a 0 byte and its contents, in path order; the catalog test checks it). \"eclipse\": that language's own pack for Super Mario Eclipse, as \"build\" (built from the Eclipse disc; the game plays it as <code>-eclipse).",
+  "_about": "The language packs the Language setting offers (chasem-dev/sms-hd-texture-extras releases). The launcher downloads them itself, so a new language needs only a new release and this file. \"community\": not from the official game; \"note\": what the Language setting says about it (else that some menus and pictures stay in English); \"build\": a translation built from the player's own disc (text.po for the translation kit and pictures/): the folder <build>/ in the zip at \"buildUrl\" (Allebale/sms-languages releases, which list each zip's MD5 in catalog.json), with \"md5\" the zip's; a pack whose MD5 changes is built again. \"eclipse\": that language's own pack for Super Mario Eclipse, as \"build\" (built from the Eclipse disc; the game plays it as <code>-eclipse).",
   "name": "Super Mario Sunshine language packs v1.3.0",
   "page": "https://github.com/chasem-dev/sms-hd-texture-extras#language-packs",
   "languages": {
@@ -11,8 +11,9 @@
       "md5": "0d245b00074d7778150e5537623327d4",
       "size": 958617,
       "eclipse": {
-        "build": "translations/fr-eclipse",
-        "md5": "3bbe0b4fcced3a761491d294f16b86c6"
+        "build": "fr-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-fr-eclipse-1.0.0.zip",
+        "md5": "2e810f6e985a460319a7345b5fbce939"
       }
     },
     "de": {
@@ -23,8 +24,9 @@
       "md5": "2340cce8a05bf69157fa64a9e55ef905",
       "size": 953597,
       "eclipse": {
-        "build": "translations/de-eclipse",
-        "md5": "e5087bbdd2d2012a31fe8e14cc1c1911"
+        "build": "de-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-de-eclipse-1.0.0.zip",
+        "md5": "85deb32d5bdb566d7742412c9cb34eae"
       }
     },
     "es": {
@@ -35,8 +37,9 @@
       "md5": "30beaa95f380f27a372e328d76c7d9fe",
       "size": 977287,
       "eclipse": {
-        "build": "translations/es-eclipse",
-        "md5": "b316dff317442f1679ebd0e44d721f0d"
+        "build": "es-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-es-eclipse-1.0.0.zip",
+        "md5": "79bb4c3a973275f810ea05de19555940"
       }
     },
     "it": {
@@ -47,8 +50,9 @@
       "md5": "0de4e06ef0732fa6e5b0b6edab2e6c3c",
       "size": 962769,
       "eclipse": {
-        "build": "translations/it-eclipse",
-        "md5": "48c4df38d9c14803c96ab6f7edee9d81"
+        "build": "it-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-it-eclipse-1.0.0.zip",
+        "md5": "713ea114ac4e2d9aecc5de49160b4760"
       }
     },
     "pl": {
@@ -60,8 +64,9 @@
       "md5": "b4c5c12f9c7cb537994239023b300935",
       "size": 160499,
       "eclipse": {
-        "build": "translations/pl-eclipse",
-        "md5": "6af5f042c305c88d65ab12e1a5f13774"
+        "build": "pl-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-pl-eclipse-1.0.0.zip",
+        "md5": "fb60b44434b671bb715ab138f9eb1991"
       }
     },
     "pt-br": {
@@ -74,8 +79,9 @@
       "md5": "2b7d423664c11363e0577119f0d3bb67",
       "size": 968520,
       "eclipse": {
-        "build": "translations/pt-br-eclipse",
-        "md5": "3687eda780269177fa69ffe2cc3e93a3"
+        "build": "pt-br-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-pt-br-eclipse-1.0.0.zip",
+        "md5": "4982a5a3ce489cca3578eebac561ad90"
       }
     },
     "sv": {
@@ -83,11 +89,13 @@
       "english": "Swedish",
       "community": true,
       "note": "Svenska is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
-      "build": "translations/sv",
-      "md5": "3c3b758dfaf9eec62dc216a625413f96",
+      "build": "sv",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-sv-1.0.0.zip",
+      "md5": "42a33daee7dc48d8aea496edbb575d0b",
       "eclipse": {
-        "build": "translations/sv-eclipse",
-        "md5": "8447598e30c66172e2d607e2a90a7dc5"
+        "build": "sv-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-sv-eclipse-1.0.0.zip",
+        "md5": "7d07d86796eaa6c814d2722288fd78bf"
       }
     },
     "da": {
@@ -95,11 +103,13 @@
       "english": "Danish",
       "community": true,
       "note": "Dansk is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
-      "build": "translations/da",
-      "md5": "103b36db945be878ff18e4dd4e723463",
+      "build": "da",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-da-1.0.0.zip",
+      "md5": "9bafe4f7fc45a2d096223a7bc43f165f",
       "eclipse": {
-        "build": "translations/da-eclipse",
-        "md5": "29df1b82e72fa2e96acf75932bd957a6"
+        "build": "da-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-da-eclipse-1.0.0.zip",
+        "md5": "70a745579fc5379cc6802ac2d60dd0b2"
       }
     },
     "nb": {
@@ -107,11 +117,13 @@
       "english": "Norwegian",
       "community": true,
       "note": "Norsk (bokmål) is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
-      "build": "translations/nb",
-      "md5": "914ac9963b2402118933300b5a6bd02c",
+      "build": "nb",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-nb-1.0.0.zip",
+      "md5": "4445d7deceb3815f96580c62c6cfed5e",
       "eclipse": {
-        "build": "translations/nb-eclipse",
-        "md5": "5f1a089362ad06becb446805b725d6ea"
+        "build": "nb-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.0.0/sms-language-build-nb-eclipse-1.0.0.zip",
+        "md5": "4b3dd63126dd6e4763fb1312536c9bc9"
       }
     }
   }

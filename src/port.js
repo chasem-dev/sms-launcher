@@ -794,7 +794,7 @@ function commandFor(root, action, args = [], platform = process.platform, enviro
   // a translation the launcher carries is built from the disc (args[1]) instead
   if (pack?.build && !args[1]) throw new Error(`The ${pack.english} language is built from your disc, and no disc is set.`);
   const packArgs = !pack ? []
-    : pack.build ? [args[0], pack.name, '--build', launcherScript(pack.build), pack.md5, args[1],
+    : pack.build ? [args[0], pack.name, '--build', pack.buildUrl || launcherScript(pack.build), pack.md5, args[1],
       ...(pack.sunshineUrl ? [pack.sunshineUrl, pack.sunshineMd5] : [])]
       : [args[0], pack.name, pack.url, pack.md5, String(pack.size)];
   if (platform !== 'win32') {

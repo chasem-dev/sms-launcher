@@ -305,6 +305,8 @@ function loadConfig() {
     changelogBetaSeen: /^[a-f0-9]{16}$/.test(saved.changelogBetaSeen) ? saved.changelogBetaSeen : null,
     // Whether Play has offered Add to Steam on SteamOS yet (it does once).
     steamOffered: Boolean(saved.steamOffered),
+    // Whether the launcher and game have been set to the computer's language yet (it happens once).
+    systemLanguageSet: Boolean(saved.systemLanguageSet),
     // Whether the launcher has offered to fix a Steam shortcut without --no-sandbox.
     steamFixOffered: Boolean(saved.steamFixOffered),
     // Whether the launcher has moved a Mac playing through Rosetta to the Apple Silicon build, once
@@ -335,6 +337,17 @@ function loadConfig() {
         try { if (game.recoverBuild(root, { arch, eclipse })) log('Recovered your previous game after interrupted setup.'); }
         catch (error) { log(`Game recovery: ${error.message}`); }
       }
+  if (!config.systemLanguageSet) {
+    // once, for every player: the launcher and the game in the computer's language where they have it
+    const locales = typeof app.getPreferredSystemLanguages === 'function' ? app.getPreferredSystemLanguages() : [app.getLocale()];
+    const settings = port.withSystemLanguage(config.settings, locales);
+    if (settings) {
+      config.settings = port.normalizeSettings(settings);
+      log(`Set the launcher (${config.settings.launcherLanguage}) and the game (${config.settings.language}) to your computer's language (${locales.join(', ')}). You can change them in Settings.`);
+    }
+    config.systemLanguageSet = true;
+    try { saveConfig(); } catch (error) { log(`Could not save preferences: ${error.message}`); }
+  }
   config.completedSetup ||= fs.existsSync(port.binaryPath(config.repo, config.settings));
   if (portableRoot) settleMovedPortableFolder();
   keepGameSettings();

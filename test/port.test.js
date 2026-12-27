@@ -1151,3 +1151,23 @@ test('the DualSense FLUDD trigger is off by default and reaches the game in quar
   assert.equal(env({}).SMS_FLUDD_TRIGGER, '0');
   assert.equal(env({ fluddTrigger: 100 }).SMS_FLUDD_TRIGGER, '100');
 });
+
+test('the launcher and game take the computer\'s language once, where each has it', () => {
+  assert.equal(port.systemLanguage(['sv-SE', 'en-US'], ['en', 'sv']), 'sv');
+  assert.equal(port.systemLanguage(['en-US', 'sv-SE'], ['en', 'sv']), 'en');           // English first stays English
+  assert.equal(port.systemLanguage(['ja-JP', 'de-DE'], ['en', 'de']), 'de');           // the first one there is
+  assert.equal(port.systemLanguage(['nn-NO'], ['en', 'nb']), 'nb');
+  assert.equal(port.systemLanguage(['no'], ['en', 'nb']), 'nb');
+  assert.equal(port.systemLanguage(['pt-BR'], ['en', 'pt-br']), 'pt-br');
+  assert.equal(port.systemLanguage(['pt-PT'], ['en', 'pt-br']), 'pt-br');
+  assert.equal(port.systemLanguage(['ja-JP'], ['en', 'sv']), 'en');
+  assert.equal(port.systemLanguage(undefined, ['en', 'sv']), 'en');
+  const settings = port.normalizeSettings({});
+  const swedish = port.withSystemLanguage(settings, ['sv-SE']);
+  assert.deepEqual([swedish.launcherLanguage, swedish.language], ['sv', 'sv']);
+  assert.equal(port.withSystemLanguage(settings, ['en-US']), null);                    // nothing to change
+  assert.equal(port.withSystemLanguage(settings, ['ja-JP']), null);
+  const chosen = port.normalizeSettings({ launcherLanguage: 'de', language: 'fr' });   // English found: kept as they were
+  assert.equal(port.withSystemLanguage(chosen, ['en-GB']), null);
+  assert.equal(port.withSystemLanguage(settings, ['sv-SE']).language, 'sv');
+});

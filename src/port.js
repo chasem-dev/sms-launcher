@@ -368,6 +368,26 @@ const LANGUAGE_PACKS = require('./language-packs.json').languages;
 // what builds a translation from the disc (Allebale/sms-languages' builder zip)
 const LANGUAGE_BUILDER = require('./language-packs.json').builder;
 const LANGUAGES = ['en', ...Object.keys(LANGUAGE_PACKS)];
+
+// The first of the computer's languages (Electron's getPreferredSystemLanguages: "sv-SE", "en-US", ...)
+// that `codes` has, or 'en' when English comes first or none fits. Norwegian (no, nn) is Norsk
+// (bokmål), and any Portuguese the Brazilian translation, the only one there is.
+function systemLanguage(locales, codes) {
+  for (const locale of Array.isArray(locales) ? locales : []) {
+    const tag = String(locale).toLowerCase().replace('_', '-'), base = tag.split('-')[0];
+    const found = [tag, base, ['no', 'nn'].includes(base) ? 'nb' : base === 'pt' ? 'pt-br' : null].find(code => codes.includes(code));
+    if (found) return found;
+  }
+  return 'en';
+}
+
+// Once for every player (config.systemLanguageSet): the launcher and the game in the computer's
+// language, where each has it. Settings with them set (the caller saves them), or null if neither changed.
+function withSystemLanguage(settings, locales) {
+  const launcherLanguage = systemLanguage(locales, LAUNCHER_LANGUAGES), language = systemLanguage(locales, LANGUAGES);
+  const next = { ...settings, ...(launcherLanguage !== 'en' ? { launcherLanguage } : {}), ...(language !== 'en' ? { language } : {}) };
+  return next.launcherLanguage !== settings.launcherLanguage || next.language !== settings.language ? next : null;
+}
 function languagePackDirectory(root, code) { return path.join(root, 'mods', 'languages', code); }
 
 // The game's own list (tools/mods/language-packs.json): present when it plays
@@ -883,7 +903,7 @@ function gameRuntimeFolders(settings, environment = process.env) {
 
 function eclipseRunCommand(...args) { return gameRunCommand(...args); }
 
-module.exports = { PORT_URL, ECLIPSE_ISO, platformInfo, isPort, validateRom, normalizeSettings, savedSettings, gameFeatures,
+module.exports = { PORT_URL, ECLIPSE_ISO, systemLanguage, withSystemLanguage, platformInfo, isPort, validateRom, normalizeSettings, savedSettings, gameFeatures,
   texturePackDirectory, texturePackInstalled, customTextureDirectory, customTexturesPresent, texturePackFolders,
   customCutsceneDirectory, customCutsceneMovies, customCutscenesPresent, textureExtrasDirectory, textureExtrasSupported, textureExtrasInstalled, textureExtrasWanted,
   eclipseMapsDirectory, eclipseMapsSupported, eclipseMapsInstalled, eclipseMapsWanted,

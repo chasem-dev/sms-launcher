@@ -6,7 +6,8 @@
       "Language: Dansk and Norsk (bokmål), Danish and Norwegian translations of Super Mario Sunshine and Super Mario Eclipse, menus and pictures included, built from your own disc the first time you play them.",
       "Language: Super Mario Eclipse can now be played in Français, Deutsch, Español, Italiano, Polski and Português (Brasil), built from your own Eclipse disc the first time you play it, with the lines it shares with Sunshine taken from that language's Sunshine pack.",
       "Language: these translations and what builds them are downloaded the first time you pick them, so the launcher itself stays small.",
-      "Launcher language: the launcher itself can be in Dansk, Deutsch, Español, Français, Italiano, Norsk (bokmål), Polski, Português (Brasil) or Svenska, under Settings → Launcher. Some messages from setup and the game stay in English."
+      "Launcher language: the launcher itself can be in Dansk, Deutsch, Español, Français, Italiano, Norsk (bokmål), Polski, Português (Brasil) or Svenska, under Settings → Launcher. Some messages from setup and the game stay in English.",
+      "Language: the launcher and the game switch to your computer's language once, if they have it; you can change both back under Settings."
     ],
     "game": []
   },

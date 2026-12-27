@@ -41,6 +41,12 @@ WORDS = {
                            lily='CIDADE LÍRIO VERMELHO', mario_d='O SONHO DE MARIO', monte_pit='FOSSO DOS PIANTAS',
                            peach_b='PRAIA PEACH', spettro='CASSINO SPETTRO', starglow='ESTRADA ESTELAR',
                            warship='ILHA DO NAVIO DE GUERRA', waterpark='PARQUE AQUÁTICO', yoshi_v='VILA YOSHI')),
+    'pl': dict(new='NOWY', options='OPCJE', exit='WYJDŹ Z POZIOMU', restart='OD NOWA',
+               players='Wybierz gracza', press_start='NACIŚNIJ START',
+               ecl=dict(erto='SKAŁA ERTO', lacrima='HOTEL LACRIMA', lancia='SZCZYTY LANCIA FREDDA', lighthouse='WYSPA LATARNI',
+                        lily='MIASTO CZERWONYCH LILII', mario_d='SEN MARIO', monte_pit='JAMA PIANT', peach_b='PLAŻA PEACH',
+                        spettro='KASYNO SPETTRO', starglow='GWIEZDNA DROGA', warship='WYSPA OKRĘTU',
+                        waterpark='PARK WODNY', yoshi_v='WIOSKA YOSHI')),
 }
 
 

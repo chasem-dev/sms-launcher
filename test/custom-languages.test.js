@@ -96,6 +96,35 @@ test('a translation in a language the launcher has is kept beside it, also one i
   } finally { port.setCustomLanguages({}); }
 });
 
+test('a translation that is a source is built from the disc, from the folder it was installed in', async t => {
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'source-')), pack = path.join(src, 'cs-eclipse');
+  fs.mkdirSync(path.join(pack, 'textures'), { recursive: true });
+  fs.writeFileSync(path.join(pack, 'text.po'), 'msgid ""\nmsgstr ""\n');
+  const file = path.join(os.tmpdir(), 'sms-test-source.zip');
+  fs.rmSync(file, { force: true });
+  await archive(src, file);
+  const store = fs.mkdtempSync(path.join(os.tmpdir(), 'store-'));
+  const found = await custom.pick(file);
+  assert.equal(found.folder, 'cs-eclipse');
+  assert.equal(found.game, 'eclipse');
+  const entry = custom.install(store, found, { code: found.code, name: 'Test', game: found.game }, []);
+  assert.equal(entry.source, true);
+  port.setCustomLanguages(custom.byCode(store));
+  try {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'root-'));
+    const cmd = port.commandFor(root, 'language', ['cs-eclipse', '/my/eclipse.iso'], 'linux', {});
+    const at = cmd.args.indexOf('--build');
+    assert.deepEqual(cmd.args.slice(at - 2, at), ['cs-eclipse', 'Test']);
+    assert.deepEqual(cmd.args.slice(at + 3), [path.join(store, 'cs-eclipse'), entry.stamp, '/my/eclipse.iso']);
+    assert.equal(port.languagePackInstalled(root, 'cs-eclipse'), false);
+    const built = port.languagePackDirectory(root, 'cs-eclipse');
+    fs.mkdirSync(built, { recursive: true });
+    fs.writeFileSync(path.join(built, '.release'), JSON.stringify({ md5: entry.stamp }));
+    assert.equal(port.languagePackInstalled(root, 'cs-eclipse'), true);
+    assert.equal(port.languagePack('sv').english, 'Swedish');
+  } finally { port.setCustomLanguages({}); }
+});
+
 test('a file with no translation in it is refused', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'empty-'));
   fs.writeFileSync(path.join(dir, 'readme.txt'), 'nothing here');

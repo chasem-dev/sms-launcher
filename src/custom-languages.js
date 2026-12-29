@@ -6,6 +6,8 @@
 // its own folder (<store>/<code> for Super Mario Sunshine, <store>/<code>-eclipse for Super Mario Eclipse,
 // with translation.json: its code, name and game) and copies it into the game's mods/languages when it plays
 // in that language. The Language setting lists them beside the launcher's own.
+// A translation's source (text.po and its pictures, as Allebale/sms-languages has them, no files/) is installed the
+// same way, but built from the player's own disc when the game first plays in it (port.js, languagePack).
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -23,6 +25,8 @@ const CODE_GUESS = { jp: 'ja', jpn: 'ja', japanese: 'ja', kr: 'ko', kor: 'ko', k
   no: 'nb', br: 'pt-br', pt: 'pt', tr: 'tr', turkish: 'tr', cz: 'cs', czech: 'cs', hu: 'hu', ro: 'ro', he: 'he', il: 'he' };
 
 function validCode(code) { return /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(code || ''); }
+// a translation's source: text.po, no finished files
+function isSource(dir) { return fs.existsSync(path.join(dir, 'text.po')) && !fs.existsSync(path.join(dir, 'files')); }
 function folderName(code, game) { return game === 'eclipse' ? `${code}-eclipse` : code; }
 
 function readInfo(dir) {
@@ -64,22 +68,24 @@ function keepOwn(store, taken) {
   return moved;
 }
 
-// code -> { name, sunshine, eclipse }: what port.js offers in the Language setting
+// code -> { name, sunshine, eclipse }: what port.js offers in the Language setting (and, for one to be built from the
+// disc, sources: { eclipse: { dir, md5 } }, md5 naming that install of it)
 function byCode(store) {
   const out = {};
   for (const t of list(store)) {
     if (t.off) continue;
     const entry = out[t.code] || (out[t.code] = { name: t.name, sunshine: false, eclipse: false });
     entry[t.game] = true;
+    if (t.source) (entry.sources || (entry.sources = {}))[t.game] = { dir: t.dir, md5: t.stamp };
     if (t.game === 'sunshine') entry.name = t.name;
   }
   return out;
 }
 
-// The folder in `root` holding the pack: the one with files/ (or textures/) in it, the archive's top or
+// The folder in `root` holding the pack: the one with files/ (or textures/, or a translation's text.po) in it, the archive's top or
 // one or two folders down. null when there is none.
 function packRoot(top) {
-  const holds = dir => ['files', 'textures'].some(n => { try { return fs.statSync(path.join(dir, n)).isDirectory(); } catch (_) { return false; } });
+  const holds = dir => isSource(dir) || ['files', 'textures'].some(n => { try { return fs.statSync(path.join(dir, n)).isDirectory(); } catch (_) { return false; } });
   const queue = [{ dir: top, depth: 0 }];
   while (queue.length) {
     const { dir, depth } = queue.shift();
@@ -113,7 +119,7 @@ function guess(file, dir) {
   const eclipse = words.some(w => w.includes('eclipse'));
   let code = '';
   for (const w of words) {
-    for (const part of w.replace(/eclipse/g, ' ').split(/[^a-z-]+/).filter(Boolean)) {
+    for (const part of w.replace(/eclipse/g, ' ').split(/[^a-z-]+/).map(p => p.replace(/^-+|-+$/g, '')).filter(Boolean)) {
       const c = CODE_GUESS[part] || (validCode(part) && part.length <= 5 ? part : '');
       if (c && !['sms', 'mod', 'pack', 'lang', 'files', 'data', 'the'].includes(c)) { code = c; break; }
     }
@@ -161,7 +167,8 @@ function install(store, { id, folder }, { code, name, game }, taken = []) {
   fs.rmSync(dest, { recursive: true, force: true });
   fs.cpSync(from, dest, { recursive: true });
   fs.rmSync(path.join(dest, '.release'), { force: true });   // another pack's release note, if it came with one
-  const info = { code, name, game, stamp: crypto.randomBytes(8).toString('hex'), installed: new Date().toISOString() };
+  const info = { code, name, game, stamp: crypto.randomBytes(16).toString('hex'), installed: new Date().toISOString(),
+    ...(isSource(packRoot(dest) || dest) ? { source: true } : {}) };
   fs.writeFileSync(path.join(dest, INFO), JSON.stringify(info, null, 2));
   fs.rmSync(temp, { recursive: true, force: true });
   return { ...info, dir: dest };

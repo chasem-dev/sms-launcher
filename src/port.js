@@ -91,7 +91,7 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
   const chosen = info.arches.includes(String(input.arch)) ? String(input.arch) : info.defaultArch;
   const rosettaEclipse = chosen === 'arm64' && input.eclipse && features && !features.eclipseAppleSilicon;
   const arch = rosettaEclipse ? '64' : chosen;
-  const widescreen = ['off', '16:9', '16:10', '21:9'].includes(input.widescreen) ? input.widescreen : '16:9';
+  const widescreen = ['off', '16:9', '16:10', '21:9', '32:9'].includes(input.widescreen) ? input.widescreen : '16:9';
   const resolution = [1, 2, 3, 4].includes(Number(input.resolution)) ? Number(input.resolution) : 4;
   // Migrate the previous 60 fps toggle without changing a saved preference.
   const frameRate = [30, 60, 120].includes(Number(input.frameRate))
@@ -195,6 +195,8 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
     textures: input.textures !== false,
     // When HD textures load: while each level loads (stage), the whole pack over the first loading
     // screens and kept (all, for graphics cards with plenty of memory), or each when first drawn (play).
+    // Everything (all), or only the HUD, menus and text (hud), the world in the game's own textures
+    textureCover: choiceSetting(input.textureCover, ['all', 'hud'], 'all'),
     textureLoading: choiceSetting(input.textureLoading, ['stage', 'all', 'play'], 'stage'),
     // The game compiles each level's shaders while it loads, and the rest in the background, instead
     // of when they are first drawn; on unless turned off.
@@ -650,6 +652,7 @@ function buildEnvironment(settings, disc, root, { customTextures = null, customC
     // The game splits the list at ';' (and at ':' outside a drive letter) on every system.
     SMS_TEXTURE_PACKS: texturePackFolders(settings, root, customTextures).join(';') || '0',
     SMS_TEXTURE_PACK_PRELOAD: texturePreload(settings, root),
+    SMS_TEXTURE_PACK_HUD_ONLY: settings.textureCover === 'hud' ? '1' : '0',
     SMS_GX_SHADER_WARMUP: settings.shaderWarmup === false ? '0' : '1',
     SMS_MOD: modList(settings, customCutscenes),
     SMS_HD_CUTSCENES: wantsCutscenes(settings) ? cutscenePackDirectory(root) : '0'

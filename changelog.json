@@ -1,8 +1,14 @@
 {
   "_instructions": "Players see this file in the launcher. Add each player-visible change here in the same commit: launcher changes to beta.launcher, game changes Beta now builds to beta.game. Releases move beta into a new entry (npm run update:game does it). One plain sentence for players per line, no commit hashes or PR numbers. See AGENTS.md.",
   "beta": {
-    "launcher": [],
-    "game": []
+    "launcher": [
+      "HD textures for: use the HD textures only for the HUD, menus and text, with the rest of the game in its original textures. Find it under HD textures in Settings, and in the game's own settings menu.",
+      "Screen format: Super ultrawide 32:9."
+    ],
+    "game": [
+      "The Mods menu can be searched: type to list only the mods and settings that match.",
+      "HD textures can be used only for the HUD and menus, and the screen format can be 32 by 9."
+    ]
   },
   "releases": [
     {

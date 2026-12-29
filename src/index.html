@@ -477,7 +477,7 @@
             </div>
             <h2 class="group-title">Picture</h2>
             <div class="settings-group">
-              <label class="field"><span>Screen format</span><select id="widescreen"><option value="off">Original 4:3</option><option value="16:9">Widescreen 16:9</option><option value="16:10">Widescreen 16:10</option><option value="21:9">Ultrawide 21:9</option></select></label>
+              <label class="field"><span>Screen format</span><select id="widescreen"><option value="off">Original 4:3</option><option value="16:9">Widescreen 16:9</option><option value="16:10">Widescreen 16:10</option><option value="21:9">Ultrawide 21:9</option><option value="32:9">Super ultrawide 32:9</option></select></label>
               <label class="switch sub"><span><strong>Screen icons at edges</strong><small>For widescreen.</small></span><input id="hudEdges" type="checkbox"><i></i></label>
               <label class="field"><span>Co-op split screen<small>How split-screen co-op shares the screen. A second player joins at any time by pressing START on another controller, and holds START to leave.</small></span><select id="coopSplit"><option value="sides">Side by side</option><option value="stacked">One above the other</option></select></label>
               <label class="field"><span>Aspect ratio<small>Keep the picture's shape, stretch it to fill the window, or scale it in whole multiples.</small></span><select id="aspect"><option value="keep">Keep</option><option value="stretch">Stretch</option><option value="integer">Whole multiples</option></select></label>
@@ -530,6 +530,7 @@
             <div class="settings-group">
               <label class="switch"><span><strong>HD textures <span id="textures-badge" class="badge">Checking</span></strong><small>Adds more detail to the game.</small></span><input id="textures" type="checkbox"><i></i></label>
               <p class="row-note" id="texture-info">Checking for HD textures…</p>
+              <label class="field sub"><span>HD textures for<small>Everything, or only the HUD, menus and text, sharp over the game's own world.</small></span><select id="textureCover"><option value="all">Everything</option><option value="hud">HUD and menus only</option></select></label>
               <label class="field sub"><span>HD texture loading<small id="texture-loading-hint">Before each level: a level's HD textures load with it, so they don't pop in while you play.</small></span><select id="textureLoading"><option value="stage">Before each level</option><option value="all">Whole pack</option><option value="play">While playing</option></select></label>
               <div class="field"><span>Custom textures<small>Put texture packs made for Dolphin here: they replace the HD textures where both change the same texture, and work with HD textures off too.</small></span><button class="subtle" id="open-custom-textures">Open custom textures folder</button></div>
               <label class="switch"><span><strong>Shader warm-up</strong><small>Builds a level's effects while it loads, so the first moments in it don't stutter.</small></span><input id="shaderWarmup" type="checkbox"><i></i></label>

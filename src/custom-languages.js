@@ -42,6 +42,28 @@ function list(store) {
   }).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
 }
 
+// The code and name an installed translation gets when the launcher has a pack for that language too: "ja-own".
+const OWN = '-own';
+function ownCode(code) { return `${code.split('-')[0]}${OWN}`; }
+function ownName(name) { return / \(own\)$/.test(name) ? name : `${name} (own)`; }
+
+// Translations installed before the launcher had a pack for their language, kept beside it under a code of
+// their own. Returns { old code: new code } for the ones moved.
+function keepOwn(store, taken) {
+  const moved = {};
+  for (const { dir, ...info } of list(store)) {
+    if (!taken.includes(info.code)) continue;
+    const code = ownCode(info.code), dest = path.join(store, folderName(code, info.game));
+    if (fs.existsSync(dest)) continue;
+    try {
+      fs.renameSync(dir, dest);
+      fs.writeFileSync(path.join(dest, INFO), JSON.stringify({ ...info, code, name: ownName(info.name) }, null, 2));
+      moved[info.code] = code;
+    } catch (_) { /* left as it was: tried again the next time */ }
+  }
+  return moved;
+}
+
 // code -> { name, sunshine, eclipse }: what port.js offers in the Language setting
 function byCode(store) {
   const out = {};
@@ -119,7 +141,8 @@ async function pick(file) {
 }
 
 // Install what pick() unpacked as `code` (lower case: "fi", "ja", "pt-br"), named `name`, for `game`.
-// `taken`: the codes the launcher has a pack of its own for in that game. Returns the installed entry.
+// `taken`: the codes the launcher has a pack of its own for: one of those is installed beside it, as "ja-own".
+// Returns the installed entry.
 function install(store, { id, folder }, { code, name, game }, taken = []) {
   code = String(code || '').trim().toLowerCase();
   name = String(name || '').trim().slice(0, 40);
@@ -127,7 +150,7 @@ function install(store, { id, folder }, { code, name, game }, taken = []) {
   if (code === 'en') throw new Error('English is the game\'s own language; choose another code.');
   if (!name) throw new Error('Give the language a name, as it is written in that language (Suomi, 日本語).');
   if (!['sunshine', 'eclipse'].includes(game)) throw new Error('Choose the game it translates.');
-  if (taken.includes(code)) throw new Error(`The launcher has a ${code} translation of its own; give this one another code.`);
+  if (taken.includes(code)) { code = ownCode(code); name = ownName(name); }
   const temp = path.resolve(String(id || ''));
   if (!temp.startsWith(path.join(os.tmpdir(), 'sms-translation-'))) throw new Error('Choose the file again.');
   const from = path.resolve(temp, folder || '.');
@@ -170,4 +193,4 @@ function copyToGame(store, root, folder) {
   fs.writeFileSync(path.join(dest, STAMP), info.stamp);
 }
 
-module.exports = { ARCHIVES, list, byCode, pick, install, discard, remove, copied, copyToGame, guess, packRoot, validCode, folderName };
+module.exports = { ARCHIVES, list, byCode, keepOwn, pick, install, discard, remove, copied, copyToGame, guess, packRoot, validCode, folderName };

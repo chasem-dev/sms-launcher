@@ -286,14 +286,17 @@ function savedMultiplayer(saved) {
 // Translations the player installed (Settings → Launcher → Install a translation), kept for every game version.
 function translationsStore() { return path.join(app.getPath('userData'), 'translations'); }
 function refreshCustomLanguages() {
+  const moved = customLanguages.keepOwn(translationsStore(), Object.keys(port.LANGUAGE_PACKS));
   port.setCustomLanguages(customLanguages.byCode(translationsStore()));
   port.setCustomLanguageCheck((root, folder) => customLanguages.copied(translationsStore(), root, folder));
+  return moved;
 }
 
 function loadConfig() {
-  refreshCustomLanguages();   // before the settings are read: their language may be one of these
+  const moved = refreshCustomLanguages();   // before the settings are read: their language may be one of these
   let saved = {};
   try { saved = portable.resolvedPaths(JSON.parse(fs.readFileSync(configFile(), 'utf8')), portableRoot); } catch (_) { /* first run */ }
+  if (moved[saved.settings?.language]) saved.settings.language = moved[saved.settings.language];   // still the player's own one
   config = {
     repo: typeof saved.repo === 'string' ? saved.repo : defaultRepo(),
     rom: typeof saved.rom === 'string' ? saved.rom : '',
@@ -1560,7 +1563,7 @@ function translationsState() {
   return customLanguages.list(translationsStore()).map(({ code, name, game, installed }) => ({ code, name, game, installed }));
 }
 function installTranslation(found, choice) {
-  const taken = Object.keys(port.LANGUAGE_PACKS).filter(code => choice?.game !== 'eclipse' || port.LANGUAGE_PACKS[code].eclipse);
+  const taken = Object.keys(port.LANGUAGE_PACKS);
   const entry = customLanguages.install(translationsStore(), found || {}, choice || {}, taken);
   refreshCustomLanguages();
   log(`Installed the ${entry.name} translation (${entry.code}, Super Mario ${entry.game === 'eclipse' ? 'Eclipse' : 'Sunshine'}). Choose it under Settings → Gameplay → Language.`);

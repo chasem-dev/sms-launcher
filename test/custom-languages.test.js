@@ -52,16 +52,37 @@ for (const ext of ['zip', '7z']) {
   });
 }
 
-test('a translation is not installed under a code the launcher has, English, or a bad code', async () => {
+test('a translation is not installed as English or under a bad code', async () => {
   const src = packFolder(), file = path.join(os.tmpdir(), 'sms-test-codes.zip');
   fs.rmSync(file, { force: true });
   await archive(src, file);
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'store-'));
-  for (const code of ['sv', 'en', 'x', 'finnish!']) {
+  for (const code of ['en', 'x', 'finnish!']) {
     const found = await custom.pick(file);
     assert.throws(() => custom.install(store, found, { code, name: 'Suomi', game: 'sunshine' }, ['sv']));
     custom.discard(found);
   }
+});
+
+test('a translation in a language the launcher has is kept beside it, also one installed before the launcher had it', async () => {
+  const src = packFolder(), file = path.join(os.tmpdir(), 'sms-test-own.zip');
+  fs.rmSync(file, { force: true });
+  await archive(src, file);
+  const store = fs.mkdtempSync(path.join(os.tmpdir(), 'store-'));
+  const before = custom.install(store, await custom.pick(file), { code: 'ja', name: '日本語', game: 'eclipse' }, []);
+  assert.deepEqual(custom.keepOwn(store, ['sv']), {});
+  assert.deepEqual(custom.keepOwn(store, ['sv', 'ja']), { ja: 'ja-own' });
+  assert.deepEqual(custom.keepOwn(store, ['sv', 'ja']), {});
+  assert.deepEqual(custom.byCode(store), { 'ja-own': { name: '日本語 (own)', sunshine: false, eclipse: true } });
+  assert.equal(custom.list(store)[0].stamp, before.stamp);
+  assert.ok(fs.existsSync(path.join(store, 'ja-own-eclipse', 'files', 'data', 'scene', 'bianco0.szs', 'map', 'message.bmg')));
+  const after = custom.install(store, await custom.pick(file), { code: 'ja', name: '日本語', game: 'sunshine' }, ['ja']);
+  assert.equal(after.code, 'ja-own');
+  port.setCustomLanguages(custom.byCode(store));
+  try {
+    assert.equal(port.gameLanguage({ language: 'ja-own', eclipse: true }), 'ja-own-eclipse');
+    assert.equal(port.normalizeSettings({ language: 'ja-own' }).language, 'ja-own');
+  } finally { port.setCustomLanguages({}); }
 });
 
 test('a file with no translation in it is refused', async () => {

@@ -100,6 +100,7 @@
     code = next;
     compile(code === 'en' ? {} : window.UI_LANGUAGES[code]);
     document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
     walk(document.body);
     observer.disconnect();
     observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });

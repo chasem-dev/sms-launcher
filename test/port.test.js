@@ -1167,7 +1167,7 @@ test('the launcher and game take the computer\'s language once, where each has i
   const swedish = port.withSystemLanguage(settings, ['sv-SE']);
   assert.deepEqual([swedish.launcherLanguage, swedish.language], ['sv', 'sv']);
   assert.equal(port.withSystemLanguage(settings, ['en-US']), null);                    // nothing to change
-  assert.equal(port.withSystemLanguage(settings, ['ja-JP']), null);
+  assert.equal(port.withSystemLanguage(settings, ['cs-CZ']), null);
   const chosen = port.normalizeSettings({ launcherLanguage: 'de', language: 'fr' });   // English found: kept as they were
   assert.equal(port.withSystemLanguage(chosen, ['en-GB']), null);
   assert.equal(port.withSystemLanguage(settings, ['sv-SE']).language, 'sv');

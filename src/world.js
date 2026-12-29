@@ -1247,7 +1247,10 @@ function cleanProject(input, scenes, nested = false) {
       // Mario without FLUDD in it (level.ini's no_fludd)
       ...episode?.noFludd === true && !nested ? { noFludd: true } : {},
       // its name in other languages (level.ini's episode0.sv = ...)
-      ...!nested && translations(episode?.names, 40) ? { names: translations(episode.names, 40) } : {} }));
+      ...!nested && translations(episode?.names, 40) ? { names: translations(episode.names, 40) } : {},
+      // the same in languages whose letters only their packs' fonts have (level-folder.js), apart from names: a launcher
+      // too old to know them leaves them out, where names would come out as question marks in the game
+      ...!nested && translations(episode?.packNames, 40) ? { packNames: translations(episode.packNames, 40) } : {} }));
   const paint = {};
   for (const [triangle, code] of Object.entries(input.paint || {}))
     if (/^\d{1,7}$/.test(triangle) && Number.isInteger(code) && code >= 0 && code <= 0xffffff) paint[triangle] = code;
@@ -1275,6 +1278,7 @@ function cleanProject(input, scenes, nested = false) {
     ...!nested && typeof input.description === 'string' && input.description.trim() ? { description: input.description.replace(/[\r\n]+/g, ' ').trim().slice(0, 200) } : {},
     // its name and description in other languages (level.ini's name.sv = ..., the game shows the one in its language)
     ...!nested && translations(input.names, 60) ? { names: translations(input.names, 60) } : {},
+    ...!nested && translations(input.packNames, 60) ? { packNames: translations(input.packNames, 60) } : {},
     ...!nested && translations(input.descriptions, 200) ? { descriptions: translations(input.descriptions, 200) } : {},
     // the mods a player needs to play it (Map Teleport's Custom levels page won't let them in
     // without): each by its id, with the name its Mods menu shows and the oldest version that does

@@ -1302,3 +1302,8 @@ small.renderer-warning { color: #a8481a; }
 .dark .rating-star { color: #3e5a66; }
 .dark .rating-star.on { color: #f2b01e; }
 .dark .rating-star.hover { color: #ffcf5a; }
+
+/* Settings → Launcher → Translations */
+.translation-form .field input[type=text] { width: 180px; }
+.translation-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(110, 129, 131, 0.2); font-size: 13px; }
+.translation-row small { display: block; color: #6e8183; font-size: 11px; }

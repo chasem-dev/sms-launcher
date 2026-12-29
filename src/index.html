@@ -625,6 +625,18 @@
             <div class="settings-group">
               <label class="switch"><span><strong>Dark mode</strong><small>Dark Settings, changelog and other windows in the launcher.</small></span><input id="darkMode" type="checkbox"><i></i></label>
             </div>
+            <h2 class="group-title">Translations</h2>
+            <div class="settings-group">
+              <div class="field"><span>Install a translation<small>A translation of the game made by someone else, in a zip, rar or 7z file, laid out as the game's language packs (a files folder). It is added to Settings → Gameplay → Language.</small></span><button class="subtle" id="translation-pick" type="button">Choose a file</button></div>
+              <div id="translation-form" class="translation-form" hidden>
+                <label class="field"><span>Language name<small>As it is written in that language, such as Suomi or 日本語.</small></span><input id="translation-name" type="text" maxlength="40" spellcheck="false"></label>
+                <label class="field"><span>Language code<small>Two or three letters, such as fi or ja. Mods see it as the game's language.</small></span><input id="translation-code" type="text" maxlength="12" spellcheck="false"></label>
+                <label class="field"><span>Game</span><select id="translation-game"><option value="sunshine">Super Mario Sunshine</option><option value="eclipse">Super Mario Eclipse</option></select></label>
+                <div class="actions"><button class="subtle" id="translation-install" type="button">Install</button><button class="subtle" id="translation-cancel" type="button">Cancel</button></div>
+              </div>
+              <p class="row-note" id="translation-result" hidden></p>
+              <div id="translation-list"></div>
+            </div>
             <h2 class="group-title">Updates</h2>
             <div class="settings-group">
               <label class="switch"><span><strong>Update automatically</strong><small>Keeps the launcher current and prepares game updates when you press Play.</small></span><input id="autoUpdate" type="checkbox"><i></i></label>

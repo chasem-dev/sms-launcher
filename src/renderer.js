@@ -900,11 +900,19 @@ function refresh(data) {
   if (!platform.arches.includes('arm64') || rosettaEclipse || !features.appleSilicon && config.settings.arch !== 'arm64')
     $('appleSilicon').disabled = true;
   if (!features.vulkan && config.settings.renderer !== 'vulkan') $('renderer').disabled = true;
-  // Languages need a game version with language packs. Eclipse has none and plays in English;
-  // the chosen language stays for Super Mario Sunshine.
-  $('language').disabled = Boolean(data.active) || config.settings.eclipse;
+  // Languages need a game version with language packs. Eclipse plays a language only when it
+  // has a pack for Eclipse, else English; the chosen language stays for Super Mario Sunshine.
+  const eclipseLanguages = (data.languages || []).some(item => item.eclipse);
+  $('language').disabled = Boolean(data.active) || (config.settings.eclipse && !eclipseLanguages);
+  // with Eclipse on, only the languages it plays can be chosen (one chosen before stays shown)
+  for (const option of Array.from($('language').options || [])) {
+    const item = (data.languages || []).find(entry => entry.code === option.value);
+    option.disabled = Boolean(config.settings.eclipse) && option.value !== 'en' && !item?.eclipse;
+  }
   const chosen = (data.languages || []).find(item => item.code === config.settings.language);
-  $('language-note').textContent = config.settings.eclipse ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
+  $('language-note').textContent = config.settings.eclipse && !chosen?.eclipse && config.settings.language !== 'en'
+    ? 'Super Mario Eclipse plays in English in this language. It applies when Eclipse is off.'
+    : config.settings.eclipse && !eclipseLanguages ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
     : data.repoReady && !data.languagesSupported ? 'Update the game to add languages.'
       : chosen && !chosen.available ? `Update the game to play in ${chosen.name}. It plays in English until then.`
         : config.settings.language !== 'en' && !data.languageInstalled ? 'The language pack downloads before the game starts.'
@@ -2637,3 +2645,55 @@ window.sms.windowState().then(renderWindowState).catch(showError);
 setInterval(() => { if (current?.active) renderActivity(current.active); }, 1000);
 sync().then(() => { for (const line of current.logs) appendLog(line); joinFromDiscord().catch(showError); if (!showPathProblem()) return showWhatsNew(); })
   .then(() => { appleSiliconSwitchReady = true; return switchAppleSilicon(); }).catch(showError);
+
+// Settings → Launcher → Translations: install a translation from a zip, rar or 7z file, and remove them.
+let pickedTranslation = null;
+function renderTranslations(list) {
+  $('translation-list').replaceChildren(...(list || []).map(t => {
+    const row = document.createElement('div'); row.className = 'translation-row';
+    const label = document.createElement('span'); label.textContent = t.name; label.lang = t.code;
+    const small = document.createElement('small'); small.textContent = `${t.code} · Super Mario ${t.game === 'eclipse' ? 'Eclipse' : 'Sunshine'}`;
+    label.append(small);
+    const remove = document.createElement('button'); remove.className = 'subtle'; remove.type = 'button'; remove.textContent = 'Remove';
+    remove.addEventListener('click', async () => {
+      if (!confirm(window.uiLanguage ? window.uiLanguage.t('Remove this translation?') : 'Remove this translation?')) return;
+      try { renderTranslations(await window.sms.removeTranslation(t.code, t.game)); await sync(); } catch (error) { showError(error); }
+    });
+    row.append(label, remove);
+    return row;
+  }));
+}
+function translationResult(text) { $('translation-result').textContent = text; $('translation-result').hidden = !text; }
+function closeTranslationForm() {
+  if (pickedTranslation) window.sms.discardTranslation(pickedTranslation).catch(() => {});
+  pickedTranslation = null;
+  $('translation-form').hidden = true;
+}
+$('translation-pick').addEventListener('click', async () => {
+  closeTranslationForm();
+  try {
+    translationResult('Unpacking…');
+    const found = await window.sms.pickTranslation();
+    translationResult('');
+    if (!found) return;
+    pickedTranslation = found;
+    $('translation-name').value = found.name || '';
+    $('translation-code').value = found.code || '';
+    $('translation-game').value = found.game || 'sunshine';
+    $('translation-form').hidden = false;
+    $(found.code ? 'translation-name' : 'translation-code').focus();
+  } catch (error) { translationResult(''); showError(error); }
+});
+$('translation-cancel').addEventListener('click', closeTranslationForm);
+$('translation-install').addEventListener('click', async () => {
+  if (!pickedTranslation) return;
+  try {
+    const choice = { name: $('translation-name').value, code: $('translation-code').value, game: $('translation-game').value };
+    renderTranslations(await window.sms.installTranslation(pickedTranslation, choice));
+    pickedTranslation = null;
+    $('translation-form').hidden = true;
+    translationResult(`Installed ${choice.name.trim()}. Choose it under Settings → Gameplay → Language.`);
+    await sync();
+  } catch (error) { showError(error); }
+});
+window.sms.translations?.().then(renderTranslations).catch(() => {});

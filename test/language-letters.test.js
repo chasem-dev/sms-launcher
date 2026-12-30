@@ -13,7 +13,7 @@ test('the letters are those of the packs the launcher installs', () => {
     assert.equal(md5, key === code ? packs[code].md5 : packs[code].eclipse.md5, `${key}: run scripts/language-letters.py`);
     for (const [letter, number] of Object.entries(letters)) assert.ok(letter && !/\s$|^\s|\n/.test(letter.replace('\u3000', 'x')) && number >= 0x80 && number <= 0xFFFF, key);
   }
-  for (const code of ['uk', 'ru', 'ko', 'ja', 'zh', 'hi', 'ar']) assert.ok(LETTERS[code] && LETTERS[`${code}-eclipse`], code);
+  for (const code of ['uk', 'ru', 'ko', 'ja', 'zh', 'hi', 'ar', 'fa', 'tr', 'el', 'cs', 'vi', 'th']) assert.ok(LETTERS[code] && LETTERS[`${code}-eclipse`], code);
 });
 
 test('letters.txt goes into the pack release they were made from, and no other', () => {

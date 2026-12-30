@@ -190,6 +190,10 @@ function normalizeSettings(input = {}, platform = process.platform, hostArch = p
     // Master volume in percent; 100 leaves the game's sound as it is. Music and sound effects
     // (everything else the game plays) have their own volume under it.
     volume,
+    // Online: the text chat, the voice chat (off, push to talk, open microphone) and how loud the others are
+    mpChat: input.mpChat !== false,
+    mpVoice: choiceSetting(input.mpVoice, ['off', 'push', 'open'], 'off'),
+    mpVoiceVolume: numberSetting(input.mpVoiceVolume, 100, 0, 200),
     musicVolume: numberSetting(input.musicVolume, 100, 0, 100),
     sfxVolume: numberSetting(input.sfxVolume, 100, 0, 100),
     textures: input.textures !== false,
@@ -643,6 +647,9 @@ function buildEnvironment(settings, disc, root, { customTextures = null, customC
     // the upscaling quality, for FSR 1 or NIS (NVIDIA Image Scaling); the game uses it only with one of them, and
     // has it for when its settings menu turns one on
     SMS_FSR_MODE: settings.fsrMode || 'quality',
+    SMS_MULTIPLAYER_CHAT: settings.mpChat === false ? '0' : '1',
+    SMS_VOICE_CHAT: settings.mpVoice || 'off',
+    SMS_VOICE_VOLUME: String(settings.mpVoiceVolume ?? 100),
     SMS_VOLUME: String(settings.volume ?? 100),
     SMS_MUSIC_VOLUME: String(settings.musicVolume ?? 100),
     SMS_SFX_VOLUME: String(settings.sfxVolume ?? 100),

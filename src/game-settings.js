@@ -10,6 +10,7 @@ const path = require('path');
 // The settings the game's menu can change; anything else in the file is ignored.
 const KEYS = [
   'graphicsPreset', 'resolution', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'presentFilter', 'fsrMode', 'heatHaze',
+  'mpChat', 'mpVoice', 'mpVoiceVolume',
   'textures', 'textureLoading', 'shaderWarmup',
   'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'widescreen', 'hudEdges', 'aspect', 'brightness',
   'colorSpace', 'gameGamma', 'displayGamma',

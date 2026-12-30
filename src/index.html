@@ -88,6 +88,9 @@
             <div id="mp-lan-row" class="mp-share-row"><span class="mp-share-label">Same Wi-Fi</span><code id="mp-lan" class="mp-share-value"></code><button class="text-button mp-copy" data-copy="mp-lan" aria-label="Copy address for the same Wi-Fi">Copy</button></div>
           </div>
           <p class="helper mp-stun-note">The check asks public STUN servers (Google, Cloudflare and stunprotocol.org) how your network looks from outside; like any website, they see your IP address.</p>
+          <label class="switch mp-public-switch"><span><strong>Text chat</strong><small>In a game, T opens the chat and Enter sends what you typed.</small></span><input id="mpChat" type="checkbox"><i></i></label>
+          <label class="field"><span>Voice chat<small>Uses your microphone. Push to talk sends your voice only while you hold C.</small></span><select id="mpVoice"><option value="off">Off</option><option value="push">Push to talk</option><option value="open">Open microphone</option></select></label>
+          <label class="field"><span>Voice volume<small>How loud the other players are.</small></span><select id="mpVoiceVolume"><option value="0">Off</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option></select></label>
         </section>
         <section class="mp-section" aria-labelledby="mp-host-title">
           <h2 id="mp-host-title">Host a game</h2>

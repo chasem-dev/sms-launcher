@@ -862,6 +862,8 @@ function refresh(data) {
   renderRanges();
   for (const key of ['fullscreen', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'mouseCamera', 'closeCameraMouse', 'rawMouse', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fxaa', 'hudEdges', 'textures', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode']) $(key).checked = config.settings[key];
   renderTheme();
+  $('launcherLanguage').value = config.settings.launcherLanguage || 'en';
+  window.uiLanguage?.set($('launcherLanguage').value);
   keyBindings = config.settings.keyBindings || {};
   padBindings = config.settings.padBindings || {};
   $('buttonPrompts').value = config.settings.buttonPrompts || 'gamecube';
@@ -900,11 +902,19 @@ function refresh(data) {
   if (!platform.arches.includes('arm64') || rosettaEclipse || !features.appleSilicon && config.settings.arch !== 'arm64')
     $('appleSilicon').disabled = true;
   if (!features.vulkan && config.settings.renderer !== 'vulkan') $('renderer').disabled = true;
-  // Languages need a game version with language packs. Eclipse has none and plays in English;
-  // the chosen language stays for Super Mario Sunshine.
-  $('language').disabled = Boolean(data.active) || config.settings.eclipse;
+  // Languages need a game version with language packs. Eclipse plays a language only when it
+  // has a pack for Eclipse, else English; the chosen language stays for Super Mario Sunshine.
+  const eclipseLanguages = (data.languages || []).some(item => item.eclipse);
+  $('language').disabled = Boolean(data.active) || (config.settings.eclipse && !eclipseLanguages);
+  // with Eclipse on, only the languages it plays can be chosen (one chosen before stays shown)
+  for (const option of Array.from($('language').options || [])) {
+    const item = (data.languages || []).find(entry => entry.code === option.value);
+    option.disabled = Boolean(config.settings.eclipse) && option.value !== 'en' && !item?.eclipse;
+  }
   const chosen = (data.languages || []).find(item => item.code === config.settings.language);
-  $('language-note').textContent = config.settings.eclipse ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
+  $('language-note').textContent = config.settings.eclipse && !chosen?.eclipse && config.settings.language !== 'en'
+    ? 'Super Mario Eclipse plays in English in this language. It applies when Eclipse is off.'
+    : config.settings.eclipse && !eclipseLanguages ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
     : data.repoReady && !data.languagesSupported ? 'Update the game to add languages.'
       : chosen && !chosen.available ? `Update the game to play in ${chosen.name}. It plays in English until then.`
         : config.settings.language !== 'en' && !data.languageInstalled ? 'The language pack downloads before the game starts.'
@@ -1261,7 +1271,7 @@ function settingsValue() {
     coopSplit: $('coopSplit').value,
     invertCameraX: $('invertCameraX').checked, invertCameraY: $('invertCameraY').checked, invertFluddAimY: $('invertFluddAimY').checked, hudEdges: $('hudEdges').checked, textures: $('textures').checked, cutscenes: $('cutscenes').checked,
     textureLoading: $('textureLoading').value, shaderWarmup: $('shaderWarmup').checked,
-    eclipse: $('eclipse').checked, eclipseSunshineMovies: $('eclipseSunshineMovies').checked, autoUpdate: $('autoUpdate').checked, shareUsage: $('shareUsage').checked, discordPresence: $('discordPresence').checked, autoBackups: $('autoBackups').checked, darkMode: $('darkMode').checked, updateChannel: $('updateChannel').value,
+    eclipse: $('eclipse').checked, eclipseSunshineMovies: $('eclipseSunshineMovies').checked, autoUpdate: $('autoUpdate').checked, shareUsage: $('shareUsage').checked, discordPresence: $('discordPresence').checked, autoBackups: $('autoBackups').checked, darkMode: $('darkMode').checked, launcherLanguage: $('launcherLanguage').value, updateChannel: $('updateChannel').value,
     keyBindings, padBindings, softTrigger: Number($('softTrigger').value), stickDeadzone: Number($('stickDeadzone').value),
     rumbleStrength: Number($('rumbleStrength').value), fluddTrigger: Number($('fluddTrigger').value), buttonPrompts: $('buttonPrompts').value,
     promptPad: $('promptPad').value, graphicsPreset: $('graphicsPreset').value,
@@ -2498,6 +2508,7 @@ $('open-custom-textures').addEventListener('click', () => window.sms.openCustomT
 $('open-custom-cutscenes').addEventListener('click', () => window.sms.openCustomCutscenes().catch(showError));
 for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
   $(key).addEventListener('change', saveSettings);
+$('launcherLanguage').addEventListener('change', () => { window.uiLanguage?.set($('launcherLanguage').value); saveSettings(); });
 for (const key of ['volume', 'musicVolume', 'sfxVolume']) $(key).addEventListener('input', renderVolume);
 for (const key of ['cameraSpeed', 'mouseSensitivity', 'sharpen', 'brightness']) $(key).addEventListener('input', renderRanges);
 for (const key of ['fullscreen', 'fullscreenMode', 'mouseCamera', 'eclipse', 'widescreen', 'buttonPrompts', 'presentFilter', 'textures', 'textureLoading', 'gameGamma']) $(key).addEventListener('input', () => renderDependents());

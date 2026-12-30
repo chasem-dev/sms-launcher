@@ -6,6 +6,7 @@ const path = require('node:path');
 const { spawn, execFile } = require('node:child_process');
 const crypto = require('node:crypto');
 const port = require('./port');
+const languageLetters = require('./language-letters');
 const saves = require('./saves');
 const gciSave = require('./gci-save');
 const buildTools = require('./build-tools');
@@ -305,6 +306,8 @@ function loadConfig() {
     changelogBetaSeen: /^[a-f0-9]{16}$/.test(saved.changelogBetaSeen) ? saved.changelogBetaSeen : null,
     // Whether Play has offered Add to Steam on SteamOS yet (it does once).
     steamOffered: Boolean(saved.steamOffered),
+    // Whether the launcher and game have been set to the computer's language yet (it happens once).
+    systemLanguageSet: Boolean(saved.systemLanguageSet),
     // Whether the launcher has offered to fix a Steam shortcut without --no-sandbox.
     steamFixOffered: Boolean(saved.steamFixOffered),
     // Whether the launcher has moved a Mac playing through Rosetta to the Apple Silicon build, once
@@ -335,6 +338,17 @@ function loadConfig() {
         try { if (game.recoverBuild(root, { arch, eclipse })) log('Recovered your previous game after interrupted setup.'); }
         catch (error) { log(`Game recovery: ${error.message}`); }
       }
+  if (!config.systemLanguageSet) {
+    // once, for every player: the launcher and the game in the computer's language where they have it
+    const locales = typeof app.getPreferredSystemLanguages === 'function' ? app.getPreferredSystemLanguages() : [app.getLocale()];
+    const settings = port.withSystemLanguage(config.settings, locales);
+    if (settings) {
+      config.settings = port.normalizeSettings(settings);
+      log(`Set the launcher (${config.settings.launcherLanguage}) and the game (${config.settings.language}) to your computer's language (${locales.join(', ')}). You can change them in Settings.`);
+    }
+    config.systemLanguageSet = true;
+    try { saveConfig(); } catch (error) { log(`Could not save preferences: ${error.message}`); }
+  }
   config.completedSetup ||= fs.existsSync(port.binaryPath(config.repo, config.settings));
   if (portableRoot) settleMovedPortableFolder();
   keepGameSettings();
@@ -1043,13 +1057,24 @@ async function downloadAchievementIcons() {
 // failed download does not stop the game: it plays in English, and setup tries
 // again next time.
 async function updateLanguagePack(root, settings) {
+  await installLanguagePack(root, settings);
+  // its letters, for custom levels' names and mods' lines in the speech balloons
+  const code = port.gameLanguage(settings);
+  try { if (code !== 'en') languageLetters.writeLanguageLetters(port.languagePackDirectory(root, code), code); }
+  catch (error) { log(`The ${code} letters for custom levels' names were not written (${error.message}); the names stay in English.`); }
+}
+
+async function installLanguagePack(root, settings) {
   if (!port.languagePackWanted(root, settings)) return;
-  const name = port.LANGUAGE_PACKS[settings.language]?.english || settings.language;
+  const code = port.gameLanguage(settings), pack = port.languagePack(code);
+  const name = pack?.english || code;
   try {
     await ensureBuildTools();
-    const cmd = port.commandFor(root, 'language', [settings.language], process.platform, toolEnv());
+    // a translation the launcher carries is built from the disc it translates
+    const disc = !pack?.build ? undefined : pack.forEclipse ? path.join(root, port.ECLIPSE_ISO) : port.validateRom(config.rom);
+    const cmd = port.commandFor(root, 'language', [code, disc], process.platform, toolEnv());
     await launch(cmd.command, cmd.args, { cwd: cmd.cwd, env: cmd.env }, 'Install language pack');
-    if (!port.languagePackInstalled(root, settings.language)) throw new Error('the installer finished without it');
+    if (!port.languagePackInstalled(root, code)) throw new Error('the installer finished without it');
   } catch (error) {
     log(`The ${name} language pack was not installed (${error.message}); the game plays in English and setup tries again next time.`);
   }

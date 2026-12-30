@@ -241,6 +241,118 @@
         "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.4.0/sms-language-build-ar-eclipse-1.4.0.zip",
         "md5": "a965e384ca83ccfb77ea13fb39568df9"
       }
+    },
+    "fa": {
+      "name": "فارسی",
+      "english": "Persian",
+      "community": true,
+      "note": "فارسی is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "fa",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-fa-1.6.0.zip",
+      "md5": "b3b8f2bb1d337266e6e8e884ec4ce28b",
+      "eclipse": {
+        "build": "fa-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-fa-eclipse-1.6.0.zip",
+        "md5": "cd969198db6a9d4a3a5ac53df841e02d"
+      }
+    },
+    "tr": {
+      "name": "Türkçe",
+      "english": "Turkish",
+      "community": true,
+      "note": "Türkçe is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "tr",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-tr-1.6.0.zip",
+      "md5": "24e33067c7d3d3e84886d13e28de1e03",
+      "eclipse": {
+        "build": "tr-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-tr-eclipse-1.6.0.zip",
+        "md5": "5238ed220b51710c97c773ad2351861d"
+      }
+    },
+    "id": {
+      "name": "Bahasa Indonesia",
+      "english": "Indonesian",
+      "community": true,
+      "note": "Bahasa Indonesia is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "id",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-id-1.6.0.zip",
+      "md5": "87e1acda6f3ba8c089af960fbd2b63eb",
+      "eclipse": {
+        "build": "id-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-id-eclipse-1.6.0.zip",
+        "md5": "ae4d4e9afc2e4c82965dba8f3a0eb7ee"
+      }
+    },
+    "is": {
+      "name": "Íslenska",
+      "english": "Icelandic",
+      "community": true,
+      "note": "Íslenska is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "is",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-is-1.6.0.zip",
+      "md5": "4a074a043a107c62ebb7b54322ec1b3a",
+      "eclipse": {
+        "build": "is-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-is-eclipse-1.6.0.zip",
+        "md5": "a4f87dfb7a7d99cf7340811a31189a2f"
+      }
+    },
+    "el": {
+      "name": "Ελληνικά",
+      "english": "Greek",
+      "community": true,
+      "note": "Ελληνικά is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "el",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-el-1.6.0.zip",
+      "md5": "34b0054e18b57cd39ea7aa5541f9ff80",
+      "eclipse": {
+        "build": "el-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-el-eclipse-1.6.0.zip",
+        "md5": "b98b30671ff77b97757f7cc306eeef0f"
+      }
+    },
+    "cs": {
+      "name": "Čeština",
+      "english": "Czech",
+      "community": true,
+      "note": "Čeština is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "cs",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-cs-1.6.0.zip",
+      "md5": "93a173ca48e7f1ae84064e756257ed20",
+      "eclipse": {
+        "build": "cs-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-cs-eclipse-1.6.0.zip",
+        "md5": "b94e6bf31c0ccfd603a6b43cbbb19f01"
+      }
+    },
+    "vi": {
+      "name": "Tiếng Việt",
+      "english": "Vietnamese",
+      "community": true,
+      "note": "Tiếng Việt is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "vi",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-vi-1.6.0.zip",
+      "md5": "ba1018942ccc0c349102803528201132",
+      "eclipse": {
+        "build": "vi-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-vi-eclipse-1.6.0.zip",
+        "md5": "fa70461b1345ac1f8fe23e5644326762"
+      }
+    },
+    "th": {
+      "name": "ไทย",
+      "english": "Thai",
+      "community": true,
+      "note": "ไทย is a community translation of Super Mario Sunshine and Super Mario Eclipse, built from your own disc the first time, menus and pictures included.",
+      "build": "th",
+      "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-th-1.6.0.zip",
+      "md5": "e309baf48833867ed52ad52895a5388a",
+      "eclipse": {
+        "build": "th-eclipse",
+        "buildUrl": "https://github.com/Allebale/sms-languages/releases/download/v1.6.0/sms-language-build-th-eclipse-1.6.0.zip",
+        "md5": "51241598df18bc7d6f6d72264483774f"
+      }
     }
   }
 }

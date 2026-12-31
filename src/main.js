@@ -1059,7 +1059,7 @@ async function updateLanguagePack(root, settings) {
   await installLanguagePack(root, settings);
   // its letters, for custom levels' names and mods' lines in the speech balloons
   const code = port.gameLanguage(settings);
-  try { if (code !== 'en') languageLetters.writeLanguageLetters(port.languagePackDirectory(root, code), code); }
+  try { if (code !== 'en') languageLetters.writeLanguageLetters(port.languagePackDirectory(root, code), code, port.customLanguageSource(code)?.buildUrl); }
   catch (error) { log(`The ${code} letters for custom levels' names were not written (${error.message}); the names stay in English.`); }
 }
 

@@ -92,12 +92,13 @@ test('a translation in a language the launcher has is kept beside it, also one i
   port.setCustomLanguages(custom.byCode(store));
   try {
     assert.equal(port.gameLanguage({ language: 'ja-own', eclipse: true }), 'ja-own-eclipse');
+    assert.equal(port.gameLanguage({ language: 'ja', eclipse: true }), 'ja-eclipse');
     assert.equal(port.normalizeSettings({ language: 'ja-own' }).language, 'ja-own');
   } finally { port.setCustomLanguages({}); }
 });
 
 test('a translation that is a source is built from the disc, from the folder it was installed in', async t => {
-  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'source-')), pack = path.join(src, 'cs-eclipse');
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'source-')), pack = path.join(src, 'hu-eclipse');
   fs.mkdirSync(path.join(pack, 'textures'), { recursive: true });
   fs.writeFileSync(path.join(pack, 'text.po'), 'msgid ""\nmsgstr ""\n');
   const file = path.join(os.tmpdir(), 'sms-test-source.zip');
@@ -105,22 +106,22 @@ test('a translation that is a source is built from the disc, from the folder it 
   await archive(src, file);
   const store = fs.mkdtempSync(path.join(os.tmpdir(), 'store-'));
   const found = await custom.pick(file);
-  assert.equal(found.folder, 'cs-eclipse');
+  assert.equal(found.folder, 'hu-eclipse');
   assert.equal(found.game, 'eclipse');
   const entry = custom.install(store, found, { code: found.code, name: 'Test', game: found.game }, []);
   assert.equal(entry.source, true);
   port.setCustomLanguages(custom.byCode(store));
   try {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'root-'));
-    const cmd = port.commandFor(root, 'language', ['cs-eclipse', '/my/eclipse.iso'], 'linux', {});
+    const cmd = port.commandFor(root, 'language', ['hu-eclipse', '/my/eclipse.iso'], 'linux', {});
     const at = cmd.args.indexOf('--build');
-    assert.deepEqual(cmd.args.slice(at - 2, at), ['cs-eclipse', 'Test']);
-    assert.deepEqual(cmd.args.slice(at + 3), [path.join(store, 'cs-eclipse'), entry.stamp, '/my/eclipse.iso']);
-    assert.equal(port.languagePackInstalled(root, 'cs-eclipse'), false);
-    const built = port.languagePackDirectory(root, 'cs-eclipse');
+    assert.deepEqual(cmd.args.slice(at - 2, at), ['hu-eclipse', 'Test']);
+    assert.deepEqual(cmd.args.slice(at + 3), [path.join(store, 'hu-eclipse'), entry.stamp, '/my/eclipse.iso']);
+    assert.equal(port.languagePackInstalled(root, 'hu-eclipse'), false);
+    const built = port.languagePackDirectory(root, 'hu-eclipse');
     fs.mkdirSync(built, { recursive: true });
     fs.writeFileSync(path.join(built, '.release'), JSON.stringify({ md5: entry.stamp }));
-    assert.equal(port.languagePackInstalled(root, 'cs-eclipse'), true);
+    assert.equal(port.languagePackInstalled(root, 'hu-eclipse'), true);
     assert.equal(port.languagePack('sv').english, 'Swedish');
   } finally { port.setCustomLanguages({}); }
 });
@@ -135,14 +136,14 @@ test('a file with no translation in it is refused', async () => {
 });
 
 test('an installed translation is offered in the Language setting and played from its own folder', () => {
-  port.setCustomLanguages({ fi: { name: 'Suomi', sunshine: true, eclipse: false }, sv: { name: 'Mine', sunshine: true } });
+  port.setCustomLanguages({ hu: { name: 'Suomi', sunshine: true, eclipse: false }, sv: { name: 'Mine', sunshine: true } });
   try {
-    assert.ok(port.languageCodes().includes('fi'));
+    assert.ok(port.languageCodes().includes('hu'));
     assert.equal(port.languageCodes().filter(c => c === 'sv').length, 1);   // the launcher's own Svenska stays its own
-    assert.equal(port.normalizeSettings({ language: 'fi' }).language, 'fi');
-    assert.equal(port.gameLanguage({ language: 'fi', eclipse: false }), 'fi');
-    assert.equal(port.gameLanguage({ language: 'fi', eclipse: true }), 'en');   // no Eclipse translation installed
-    const choice = port.languageChoices(null).find(c => c.code === 'fi');
+    assert.equal(port.normalizeSettings({ language: 'hu' }).language, 'hu');
+    assert.equal(port.gameLanguage({ language: 'hu', eclipse: false }), 'hu');
+    assert.equal(port.gameLanguage({ language: 'hu', eclipse: true }), 'en');   // no Eclipse translation installed
+    const choice = port.languageChoices(null).find(c => c.code === 'hu');
     assert.equal(choice.name, 'Suomi');
     assert.equal(choice.custom, true);
   } finally { port.setCustomLanguages({}); }

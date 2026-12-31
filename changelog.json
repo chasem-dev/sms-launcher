@@ -10,7 +10,8 @@
       "Language, under Settings, Gameplay: 日本語 now says that you install the official translation manually.",
       "HD textures for: use the HD textures only for the HUD, menus and text, with the rest of the game in its original textures. Find it under HD textures in Settings, and in the game's own settings menu.",
       "Screen format: Super ultrawide 32:9.",
-      "Install a translation: add a translation of Super Mario Sunshine or Super Mario Eclipse made by someone else from a zip, rar or 7z file, then choose it under Language. Find it under Settings, Launcher. It can also be a translation's own files, which the launcher then builds from your disc. One in a language the launcher also has is listed beside it, with (own) after its name. Turn each one on or off there too: one that is off stays installed but isn't in the Language list."
+      "Install a translation: add a translation of Super Mario Sunshine or Super Mario Eclipse made by someone else from a zip, rar or 7z file, then choose it under Language. Find it under Settings, Launcher. It can also be a translation's own files, which the launcher then builds from your disc. One in a language the launcher also has is listed beside it, with (own) after its name. Turn each one on or off there too: one that is off stays installed but isn't in the Language list.",
+      "Custom levels' names also show in a translation you installed yourself, in a language with letters of its own such as Japanese."
     ],
     "game": [
       "The Mods menu can be searched: type to list only the mods and settings that match.",

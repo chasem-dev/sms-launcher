@@ -8,12 +8,22 @@ const path = require('path');
 
 const LETTERS = require('./language-letters.json');
 
-function writeLanguageLetters(directory, code) {
-  const list = LETTERS[code], file = path.join(directory, 'letters.txt');
+// `source`: the folder of a translation the player installed that is built from the disc (custom-languages.js); its own
+// letters.json has the codes then.
+function lettersOf(directory, code, source) {
+  if (source) {
+    try { return JSON.parse(fs.readFileSync(path.join(source, 'letters.json'), 'utf8')).codes || null; } catch (_) { return null; }
+  }
+  const list = LETTERS[code];
   let installed;
-  try { installed = JSON.parse(fs.readFileSync(path.join(directory, '.release'), 'utf8')); } catch (_) { return false; }
-  if (!list || installed.md5 !== list.md5) return false;
-  const text = Object.entries(list.letters).map(([letter, number]) => `${letter} ${number}\n`).join('');
+  try { installed = JSON.parse(fs.readFileSync(path.join(directory, '.release'), 'utf8')); } catch (_) { return null; }
+  return list && installed.md5 === list.md5 ? list.letters : null;
+}
+
+function writeLanguageLetters(directory, code, source = null) {
+  const letters = lettersOf(directory, code, source), file = path.join(directory, 'letters.txt');
+  if (!letters || !fs.existsSync(directory)) return false;
+  const text = Object.entries(letters).map(([letter, number]) => `${letter} ${number}\n`).join('');
   try { if (fs.readFileSync(file, 'utf8') === text) return true; } catch (_) { /* not there yet */ }
   fs.writeFileSync(file, text);
   return true;

@@ -28,3 +28,15 @@ test('letters.txt goes into the pack release they were made from, and no other',
   assert.equal(writeLanguageLetters(dir, 'sv'), false);
   fs.rmSync(dir, { recursive: true });
 });
+
+test('a translation the player installed, built from the disc, gives its own letters', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'letters-')), source = fs.mkdtempSync(path.join(os.tmpdir(), 'source-'));
+  assert.equal(writeLanguageLetters(dir, 'ja-own-eclipse', source), false);
+  fs.writeFileSync(path.join(source, 'letters.json'), JSON.stringify({ two_byte: true, codes: { 村: 34000 } }));
+  assert.equal(writeLanguageLetters(dir, 'ja-own-eclipse', source), true);
+  assert.equal(fs.readFileSync(path.join(dir, 'letters.txt'), 'utf8'), '村 34000\n');
+  // without a source, the letters.txt a finished pack came with stays
+  assert.equal(writeLanguageLetters(dir, 'ja-own-eclipse'), false);
+  assert.ok(fs.existsSync(path.join(dir, 'letters.txt')));
+  for (const d of [dir, source]) fs.rmSync(d, { recursive: true });
+});

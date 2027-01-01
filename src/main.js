@@ -6,6 +6,7 @@ const path = require('node:path');
 const { spawn, execFile } = require('node:child_process');
 const crypto = require('node:crypto');
 const port = require('./port');
+const languageLetters = require('./language-letters');
 const saves = require('./saves');
 const gciSave = require('./gci-save');
 const buildTools = require('./build-tools');
@@ -1043,13 +1044,24 @@ async function downloadAchievementIcons() {
 // failed download does not stop the game: it plays in English, and setup tries
 // again next time.
 async function updateLanguagePack(root, settings) {
+  await installLanguagePack(root, settings);
+  // its letters, for custom levels' names and mods' lines in the speech balloons
+  const code = port.gameLanguage(settings);
+  try { if (code !== 'en') languageLetters.writeLanguageLetters(port.languagePackDirectory(root, code), code); }
+  catch (error) { log(`The ${code} letters for custom levels' names were not written (${error.message}); the names stay in English.`); }
+}
+
+async function installLanguagePack(root, settings) {
   if (!port.languagePackWanted(root, settings)) return;
-  const name = port.LANGUAGE_PACKS[settings.language]?.english || settings.language;
+  const code = port.gameLanguage(settings), pack = port.languagePack(code);
+  const name = pack?.english || code;
   try {
     await ensureBuildTools();
-    const cmd = port.commandFor(root, 'language', [settings.language], process.platform, toolEnv());
+    // a translation the launcher carries is built from the disc it translates
+    const disc = !pack?.build ? undefined : pack.forEclipse ? path.join(root, port.ECLIPSE_ISO) : port.validateRom(config.rom);
+    const cmd = port.commandFor(root, 'language', [code, disc], process.platform, toolEnv());
     await launch(cmd.command, cmd.args, { cwd: cmd.cwd, env: cmd.env }, 'Install language pack');
-    if (!port.languagePackInstalled(root, settings.language)) throw new Error('the installer finished without it');
+    if (!port.languagePackInstalled(root, code)) throw new Error('the installer finished without it');
   } catch (error) {
     log(`The ${name} language pack was not installed (${error.message}); the game plays in English and setup tries again next time.`);
   }

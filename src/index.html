@@ -477,7 +477,7 @@
             </div>
             <h2 class="group-title">Picture</h2>
             <div class="settings-group">
-              <label class="field"><span>Screen format</span><select id="widescreen"><option value="off">Original 4:3</option><option value="16:9">Widescreen 16:9</option><option value="16:10">Widescreen 16:10</option><option value="21:9">Ultrawide 21:9</option></select></label>
+              <label class="field"><span>Screen format</span><select id="widescreen"><option value="off">Original 4:3</option><option value="16:9">Widescreen 16:9</option><option value="16:10">Widescreen 16:10</option><option value="21:9">Ultrawide 21:9</option><option value="32:9">Super ultrawide 32:9</option></select></label>
               <label class="switch sub"><span><strong>Screen icons at edges</strong><small>For widescreen.</small></span><input id="hudEdges" type="checkbox"><i></i></label>
               <label class="field"><span>Co-op split screen<small>How split-screen co-op shares the screen. A second player joins at any time by pressing START on another controller, and holds START to leave.</small></span><select id="coopSplit"><option value="sides">Side by side</option><option value="stacked">One above the other</option></select></label>
               <label class="field"><span>Aspect ratio<small>Keep the picture's shape, stretch it to fill the window, or scale it in whole multiples.</small></span><select id="aspect"><option value="keep">Keep</option><option value="stretch">Stretch</option><option value="integer">Whole multiples</option></select></label>
@@ -530,6 +530,7 @@
             <div class="settings-group">
               <label class="switch"><span><strong>HD textures <span id="textures-badge" class="badge">Checking</span></strong><small>Adds more detail to the game.</small></span><input id="textures" type="checkbox"><i></i></label>
               <p class="row-note" id="texture-info">Checking for HD textures…</p>
+              <label class="field sub"><span>HD textures for<small>Everything, or only the HUD, menus and text, sharp over the game's own world.</small></span><select id="textureCover"><option value="all">Everything</option><option value="hud">HUD and menus only</option></select></label>
               <label class="field sub"><span>HD texture loading<small id="texture-loading-hint">Before each level: a level's HD textures load with it, so they don't pop in while you play.</small></span><select id="textureLoading"><option value="stage">Before each level</option><option value="all">Whole pack</option><option value="play">While playing</option></select></label>
               <div class="field"><span>Custom textures<small>Put texture packs made for Dolphin here: they replace the HD textures where both change the same texture, and work with HD textures off too.</small></span><button class="subtle" id="open-custom-textures">Open custom textures folder</button></div>
               <label class="switch"><span><strong>Shader warm-up</strong><small>Builds a level's effects while it loads, so the first moments in it don't stutter.</small></span><input id="shaderWarmup" type="checkbox"><i></i></label>
@@ -623,6 +624,18 @@
             <h2 class="group-title">Appearance</h2>
             <div class="settings-group">
               <label class="switch"><span><strong>Dark mode</strong><small>Dark Settings, changelog and other windows in the launcher.</small></span><input id="darkMode" type="checkbox"><i></i></label>
+            </div>
+            <h2 class="group-title">Translations</h2>
+            <div class="settings-group">
+              <div class="field"><span>Install a translation<small>A translation of the game made by someone else, in a zip, rar or 7z file, laid out as the game's language packs (a files folder). It is added to Settings → Gameplay → Language.</small></span><button class="subtle" id="translation-pick" type="button">Choose a file</button></div>
+              <div id="translation-form" class="translation-form" hidden>
+                <label class="field"><span>Language name<small>As it is written in that language, such as Suomi or 日本語.</small></span><input id="translation-name" type="text" maxlength="40" spellcheck="false"></label>
+                <label class="field"><span>Language code<small>Two or three letters, such as fi or ja. Mods see it as the game's language.</small></span><input id="translation-code" type="text" maxlength="12" spellcheck="false"></label>
+                <label class="field"><span>Game</span><select id="translation-game"><option value="sunshine">Super Mario Sunshine</option><option value="eclipse">Super Mario Eclipse</option></select></label>
+                <div class="actions"><button class="subtle" id="translation-install" type="button">Install</button><button class="subtle" id="translation-cancel" type="button">Cancel</button></div>
+              </div>
+              <p class="row-note" id="translation-result" hidden></p>
+              <div id="translation-list"></div>
             </div>
             <h2 class="group-title">Updates</h2>
             <div class="settings-group">

@@ -6,6 +6,7 @@ const path = require('node:path');
 const { spawn, execFile } = require('node:child_process');
 const crypto = require('node:crypto');
 const port = require('./port');
+const languageLetters = require('./language-letters');
 const saves = require('./saves');
 const gciSave = require('./gci-save');
 const buildTools = require('./build-tools');
@@ -31,6 +32,7 @@ const multiplayer = require('./multiplayer');
 const nat = require('./nat');
 const rooms = require('./rooms');
 const nativeMods = require('./native-mods');
+const customLanguages = require('./custom-languages');
 const sharedLevels = require('./shared-levels');
 const ratings = require('./ratings');
 const levelPatch = require('./level-patch');
@@ -282,9 +284,20 @@ function savedMultiplayer(saved) {
     public: value.public === true, collision: value.collision === true, achievements: value.achievements === true, recent };
 }
 
+// Translations the player installed (Settings → Launcher → Install a translation), kept for every game version.
+function translationsStore() { return path.join(app.getPath('userData'), 'translations'); }
+function refreshCustomLanguages() {
+  const moved = customLanguages.keepOwn(translationsStore(), Object.keys(port.LANGUAGE_PACKS));
+  port.setCustomLanguages(customLanguages.byCode(translationsStore()));
+  port.setCustomLanguageCheck((root, folder) => customLanguages.copied(translationsStore(), root, folder));
+  return moved;
+}
+
 function loadConfig() {
+  const moved = refreshCustomLanguages();   // before the settings are read: their language may be one of these
   let saved = {};
   try { saved = portable.resolvedPaths(JSON.parse(fs.readFileSync(configFile(), 'utf8')), portableRoot); } catch (_) { /* first run */ }
+  if (moved[saved.settings?.language]) saved.settings.language = moved[saved.settings.language];   // still the player's own one
   config = {
     repo: typeof saved.repo === 'string' ? saved.repo : defaultRepo(),
     rom: typeof saved.rom === 'string' ? saved.rom : '',
@@ -1043,13 +1056,30 @@ async function downloadAchievementIcons() {
 // failed download does not stop the game: it plays in English, and setup tries
 // again next time.
 async function updateLanguagePack(root, settings) {
+  await installLanguagePack(root, settings);
+  // its letters, for custom levels' names and mods' lines in the speech balloons
+  const code = port.gameLanguage(settings);
+  try { if (code !== 'en') languageLetters.writeLanguageLetters(port.languagePackDirectory(root, code), code, port.customLanguageSource(code)?.buildUrl); }
+  catch (error) { log(`The ${code} letters for custom levels' names were not written (${error.message}); the names stay in English.`); }
+}
+
+async function installLanguagePack(root, settings) {
   if (!port.languagePackWanted(root, settings)) return;
-  const name = port.LANGUAGE_PACKS[settings.language]?.english || settings.language;
+  const code = port.gameLanguage(settings), pack = port.languagePack(code);
+  if (port.customLanguage(code.replace(/-eclipse$/, '')) && !port.customLanguageSource(code)) {
+    // a translation the player installed: copied into the game as it is
+    try { customLanguages.copyToGame(translationsStore(), root, code); log(`Copied the ${code} translation you installed into the game.`); }
+    catch (error) { log(`The ${code} translation was not copied into the game (${error.message}); the game plays in English.`); }
+    return;
+  }
+  const name = pack?.english || code;
   try {
     await ensureBuildTools();
-    const cmd = port.commandFor(root, 'language', [settings.language], process.platform, toolEnv());
+    // a translation the launcher carries is built from the disc it translates
+    const disc = !pack?.build ? undefined : pack.forEclipse ? path.join(root, port.ECLIPSE_ISO) : port.validateRom(config.rom);
+    const cmd = port.commandFor(root, 'language', [code, disc], process.platform, toolEnv());
     await launch(cmd.command, cmd.args, { cwd: cmd.cwd, env: cmd.env }, 'Install language pack');
-    if (!port.languagePackInstalled(root, settings.language)) throw new Error('the installer finished without it');
+    if (!port.languagePackInstalled(root, code)) throw new Error('the installer finished without it');
   } catch (error) {
     log(`The ${name} language pack was not installed (${error.message}); the game plays in English and setup tries again next time.`);
   }
@@ -1529,6 +1559,46 @@ async function installSharedLevel(id) {
   await buildLevelInput(library, slot, input, entry.id, release);
   log(`Levels: installed ${entry.name} ${release.version} in ${path.join(levelsDirectory(), entry.id)}.`);
   return sharedLevelsState();
+}
+
+// Settings → Launcher → Install a translation: a zip, rar or 7z file of a language pack made elsewhere. pick
+// unpacks it and suggests its code, name and game; install keeps it under those, for the Language setting.
+async function pickTranslation(window) {
+  const picked = await dialog.showOpenDialog(window, { title: 'Install a translation', properties: ['openFile'],
+    filters: [{ name: 'Translation (zip, rar, 7z)', extensions: customLanguages.ARCHIVES }] });
+  if (picked.canceled || !picked.filePaths.length) return null;
+  const found = await customLanguages.pick(picked.filePaths[0]);
+  return { ...found, file: path.basename(picked.filePaths[0]) };
+}
+function translationsState() {
+  return customLanguages.list(translationsStore()).map(({ code, name, game, installed, off }) => ({ code, name, game, installed, on: !off }));
+}
+function installTranslation(found, choice) {
+  const taken = Object.keys(port.LANGUAGE_PACKS);
+  const entry = customLanguages.install(translationsStore(), found || {}, choice || {}, taken);
+  refreshCustomLanguages();
+  log(`Installed the ${entry.name} translation (${entry.code}, Super Mario ${entry.game === 'eclipse' ? 'Eclipse' : 'Sunshine'}). Choose it under Settings → Gameplay → Language.`);
+  return translationsState();
+}
+// The chosen language when it was one of these and is no longer offered: English, saved
+function dropMissingLanguage() {
+  if (port.languageCodes().includes(config.settings.language)) return;
+  config.settings.language = 'en';
+  saveConfig();
+}
+function setTranslationOn(code, game, on) {
+  customLanguages.setOn(translationsStore(), code, game, on === true);
+  refreshCustomLanguages();
+  dropMissingLanguage();
+  log(`Turned the ${code} translation ${on === true ? 'on' : 'off'} (Super Mario ${game === 'eclipse' ? 'Eclipse' : 'Sunshine'}).`);
+  return translationsState();
+}
+function removeTranslation(code, game) {
+  customLanguages.remove(translationsStore(), code, game);
+  refreshCustomLanguages();
+  dropMissingLanguage();
+  log(`Removed the ${code} translation (Super Mario ${game === 'eclipse' ? 'Eclipse' : 'Sunshine'}).`);
+  return translationsState();
 }
 
 // A zip of finished levels (level.ini and stage archives, as other tools make them) from the player's computer.
@@ -3375,6 +3445,12 @@ function registerHandlers() {
   ipcMain.handle('shared-levels', () => sharedLevelsState());
   ipcMain.handle('shared-levels-latest', () => sharedLevelsLatest());
   ipcMain.handle('shared-level-install', (_event, id) => exclusive('Download level', () => installSharedLevel(String(id))));
+  ipcMain.handle('translation-pick', event => pickTranslation(BrowserWindow.fromWebContents(event.sender)));
+  ipcMain.handle('translation-install', (_event, found, choice) => installTranslation(found, choice));
+  ipcMain.handle('translation-discard', (_event, found) => customLanguages.discard(found));
+  ipcMain.handle('translation-remove', (_event, code, game) => removeTranslation(code, game));
+  ipcMain.handle('translation-on', (_event, code, game, on) => setTranslationOn(code, game, on));
+  ipcMain.handle('translations', () => translationsState());
   ipcMain.handle('level-zip-install', event => exclusive('Install level zip', () => installLevelZip(BrowserWindow.fromWebContents(event.sender))));
   ipcMain.handle('level-file-install', event => exclusive('Install level file', () => installLevelFile(BrowserWindow.fromWebContents(event.sender))));
   ipcMain.handle('shared-level-remove', (_event, id) => { sharedLevels.remove(levelsDirectory(), String(id)); return sharedLevelsState(); });

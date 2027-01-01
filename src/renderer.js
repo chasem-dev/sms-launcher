@@ -254,7 +254,7 @@ function renderLanguages(languages) {
   $('language').replaceChildren(...languages.map(item => {
     const option = document.createElement('option');
     option.value = item.code;
-    option.textContent = item.name;
+    option.textContent = item.code === 'ja' ? `${item.name} (install manually for the official translation)` : item.name;
     if (item.code !== 'en') option.lang = item.code;
     return option;
   }));
@@ -856,7 +856,7 @@ function refresh(data) {
   renderLanguages(data.languages);
   for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'fullscreenMode', 'exclusiveResolution',
     'display', 'cameraSpeed', 'mouseSensitivity', 'msaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'fsrMode',
-    'textureLoading', 'renderer', 'coopSplit'])
+    'textureLoading', 'textureCover', 'renderer', 'coopSplit'])
     $(key).value = String(config.settings[key]);
   renderVolume();
   renderRanges();
@@ -894,17 +894,25 @@ function refresh(data) {
   $('update-channel-note').hidden = data.portable;
   renderGameSource(data);
   renderVulkanFallback(data);
-  for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'graphicsPreset', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
+  for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureCover', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'graphicsPreset', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
     $(key).disabled = Boolean(data.active);
   // Turning one off stays possible once on, whatever the game version.
   if (!platform.arches.includes('arm64') || rosettaEclipse || !features.appleSilicon && config.settings.arch !== 'arm64')
     $('appleSilicon').disabled = true;
   if (!features.vulkan && config.settings.renderer !== 'vulkan') $('renderer').disabled = true;
-  // Languages need a game version with language packs. Eclipse has none and plays in English;
-  // the chosen language stays for Super Mario Sunshine.
-  $('language').disabled = Boolean(data.active) || config.settings.eclipse;
+  // Languages need a game version with language packs. Eclipse plays a language only when it
+  // has a pack for Eclipse, else English; the chosen language stays for Super Mario Sunshine.
+  const eclipseLanguages = (data.languages || []).some(item => item.eclipse);
+  $('language').disabled = Boolean(data.active) || (config.settings.eclipse && !eclipseLanguages);
+  // with Eclipse on, only the languages it plays can be chosen (one chosen before stays shown)
+  for (const option of Array.from($('language').options || [])) {
+    const item = (data.languages || []).find(entry => entry.code === option.value);
+    option.disabled = Boolean(config.settings.eclipse) && option.value !== 'en' && !item?.eclipse;
+  }
   const chosen = (data.languages || []).find(item => item.code === config.settings.language);
-  $('language-note').textContent = config.settings.eclipse ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
+  $('language-note').textContent = config.settings.eclipse && !chosen?.eclipse && config.settings.language !== 'en'
+    ? 'Super Mario Eclipse plays in English in this language. It applies when Eclipse is off.'
+    : config.settings.eclipse && !eclipseLanguages ? 'Super Mario Eclipse plays in English. Your language applies when Eclipse is off.'
     : data.repoReady && !data.languagesSupported ? 'Update the game to add languages.'
       : chosen && !chosen.available ? `Update the game to play in ${chosen.name}. It plays in English until then.`
         : config.settings.language !== 'en' && !data.languageInstalled ? 'The language pack downloads before the game starts.'
@@ -1237,6 +1245,7 @@ function renderDependents(busy = false) {
   $('fsr-hint').hidden = !fsr;
   $('resolution').disabled = busy || fsr;
   $('textureLoading').disabled = busy || !$('textures').checked;
+  $('textureCover').disabled = busy || !$('textures').checked;
   $('texture-loading-hint').textContent = {
     stage: 'Before each level: a level\'s HD textures load with it, so they don\'t pop in while you play.',
     all: `Whole pack: every HD texture loads during the first few loading screens and stays, so after that none load at all. Needs a graphics card with 6 GB of memory or more.${$('eclipse')?.checked ? " Super Mario Eclipse's own HD textures are too large for that, so with Eclipse they load before each level." : ''}`,
@@ -1260,7 +1269,7 @@ function settingsValue() {
     presentFilter: $('presentFilter').value, fsrMode: $('fsrMode').value, renderer: $('renderer').value,
     coopSplit: $('coopSplit').value,
     invertCameraX: $('invertCameraX').checked, invertCameraY: $('invertCameraY').checked, invertFluddAimY: $('invertFluddAimY').checked, hudEdges: $('hudEdges').checked, textures: $('textures').checked, cutscenes: $('cutscenes').checked,
-    textureLoading: $('textureLoading').value, shaderWarmup: $('shaderWarmup').checked,
+    textureLoading: $('textureLoading').value, textureCover: $('textureCover').value, shaderWarmup: $('shaderWarmup').checked,
     eclipse: $('eclipse').checked, eclipseSunshineMovies: $('eclipseSunshineMovies').checked, autoUpdate: $('autoUpdate').checked, shareUsage: $('shareUsage').checked, discordPresence: $('discordPresence').checked, autoBackups: $('autoBackups').checked, darkMode: $('darkMode').checked, updateChannel: $('updateChannel').value,
     keyBindings, padBindings, softTrigger: Number($('softTrigger').value), stickDeadzone: Number($('stickDeadzone').value),
     rumbleStrength: Number($('rumbleStrength').value), fluddTrigger: Number($('fluddTrigger').value), buttonPrompts: $('buttonPrompts').value,
@@ -2496,11 +2505,11 @@ $('import-save-state').addEventListener('click', async () => {
 $('open-save-states').addEventListener('click', () => window.sms.openSaveStates().catch(showError));
 $('open-custom-textures').addEventListener('click', () => window.sms.openCustomTextures().catch(showError));
 $('open-custom-cutscenes').addEventListener('click', () => window.sms.openCustomCutscenes().catch(showError));
-for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
+for (const key of ['arch', 'widescreen', 'resolution', 'volume', 'musicVolume', 'sfxVolume', 'frameRate', 'language', 'vsync', 'skipMovies', 'skipIntro', 'pauseTracker', 'specialShines', 'radar', 'autoSave', 'heatHaze', 'overlay', 'fullscreen', 'fullscreenMode', 'exclusiveResolution', 'display', 'invertCameraX', 'invertCameraY', 'invertFluddAimY', 'freeCamera', 'cstickAim', 'cstickOrbit', 'backgroundInput', 'nintendoLayout', 'cameraSpeed', 'mouseCamera', 'closeCameraMouse', 'mouseSensitivity', 'rawMouse', 'msaa', 'fxaa', 'anisotropic', 'sharpen', 'brightness', 'colorSpace', 'gameGamma', 'displayGamma', 'aspect', 'presentFilter', 'hudEdges', 'textures', 'textureCover', 'textureLoading', 'shaderWarmup', 'cutscenes', 'eclipse', 'eclipseSunshineMovies', 'autoUpdate', 'shareUsage', 'discordPresence', 'autoBackups', 'darkMode', 'updateChannel', 'buttonPrompts', 'promptPad', 'hdr', 'hdrCalibration', 'hdrPaperWhite', 'hdrPeak', 'hdrContrast', 'hdrSaturation', 'hdrHighlights', 'fsrMode', 'renderer', 'appleSilicon', 'coopSplit'])
   $(key).addEventListener('change', saveSettings);
 for (const key of ['volume', 'musicVolume', 'sfxVolume']) $(key).addEventListener('input', renderVolume);
 for (const key of ['cameraSpeed', 'mouseSensitivity', 'sharpen', 'brightness']) $(key).addEventListener('input', renderRanges);
-for (const key of ['fullscreen', 'fullscreenMode', 'mouseCamera', 'eclipse', 'widescreen', 'buttonPrompts', 'presentFilter', 'textures', 'textureLoading', 'gameGamma']) $(key).addEventListener('input', () => renderDependents());
+for (const key of ['fullscreen', 'fullscreenMode', 'mouseCamera', 'eclipse', 'widescreen', 'buttonPrompts', 'presentFilter', 'textures', 'textureCover', 'textureLoading', 'gameGamma']) $(key).addEventListener('input', () => renderDependents());
 window.sms.onLog(appendLog);
 window.sms.onLogReset(resetLog);
 window.sms.onActivity(value => {
@@ -2636,3 +2645,62 @@ window.sms.windowState().then(renderWindowState).catch(showError);
 setInterval(() => { if (current?.active) renderActivity(current.active); }, 1000);
 sync().then(() => { for (const line of current.logs) appendLog(line); joinFromDiscord().catch(showError); if (!showPathProblem()) return showWhatsNew(); })
   .then(() => { appleSiliconSwitchReady = true; return switchAppleSilicon(); }).catch(showError);
+
+// Settings → Launcher → Translations: install a translation from a zip, rar or 7z file, turn them on or off, and remove them.
+let pickedTranslation = null;
+function renderTranslations(list) {
+  $('translation-list').replaceChildren(...(list || []).map(t => {
+    const row = document.createElement('div'); row.className = 'translation-row';
+    const label = document.createElement('span'); label.textContent = t.name; label.lang = t.code;
+    const small = document.createElement('small'); small.textContent = `${t.code} · Super Mario ${t.game === 'eclipse' ? 'Eclipse' : 'Sunshine'}`;
+    label.append(small);
+    const remove = document.createElement('button'); remove.className = 'subtle'; remove.type = 'button'; remove.textContent = 'Remove';
+    remove.addEventListener('click', async () => {
+      if (!confirm(window.uiLanguage ? window.uiLanguage.t('Remove this translation?') : 'Remove this translation?')) return;
+      try { renderTranslations(await window.sms.removeTranslation(t.code, t.game)); await sync(); } catch (error) { showError(error); }
+    });
+    const on = document.createElement('label'); on.className = 'switch'; on.title = 'Turn this translation on or off';
+    const box = document.createElement('input'); box.type = 'checkbox'; box.checked = t.on !== false; box.setAttribute('aria-label', 'Turn this translation on or off');
+    box.addEventListener('change', async () => {
+      try { renderTranslations(await window.sms.setTranslationOn(t.code, t.game, box.checked)); await sync(); }
+      catch (error) { box.checked = !box.checked; showError(error); }
+    });
+    on.append(box, document.createElement('i'));
+    row.append(label, on, remove);
+    return row;
+  }));
+}
+function translationResult(text) { $('translation-result').textContent = text; $('translation-result').hidden = !text; }
+function closeTranslationForm() {
+  if (pickedTranslation) window.sms.discardTranslation(pickedTranslation).catch(() => {});
+  pickedTranslation = null;
+  $('translation-form').hidden = true;
+}
+$('translation-pick').addEventListener('click', async () => {
+  closeTranslationForm();
+  try {
+    translationResult('Unpacking…');
+    const found = await window.sms.pickTranslation();
+    translationResult('');
+    if (!found) return;
+    pickedTranslation = found;
+    $('translation-name').value = found.name || '';
+    $('translation-code').value = found.code || '';
+    $('translation-game').value = found.game || 'sunshine';
+    $('translation-form').hidden = false;
+    $(found.code ? 'translation-name' : 'translation-code').focus();
+  } catch (error) { translationResult(''); showError(error); }
+});
+$('translation-cancel').addEventListener('click', closeTranslationForm);
+$('translation-install').addEventListener('click', async () => {
+  if (!pickedTranslation) return;
+  try {
+    const choice = { name: $('translation-name').value, code: $('translation-code').value, game: $('translation-game').value };
+    renderTranslations(await window.sms.installTranslation(pickedTranslation, choice));
+    pickedTranslation = null;
+    $('translation-form').hidden = true;
+    translationResult(`Installed ${choice.name.trim()}. Choose it under Settings → Gameplay → Language.`);
+    await sync();
+  } catch (error) { showError(error); }
+});
+window.sms.translations?.().then(renderTranslations).catch(() => {});

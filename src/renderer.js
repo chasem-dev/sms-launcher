@@ -254,7 +254,7 @@ function renderLanguages(languages) {
   $('language').replaceChildren(...languages.map(item => {
     const option = document.createElement('option');
     option.value = item.code;
-    option.textContent = item.name;
+    option.textContent = item.code === 'ja' ? `${item.name} (install manually for the official translation)` : item.name;
     if (item.code !== 'en') option.lang = item.code;
     return option;
   }));

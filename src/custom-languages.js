@@ -32,7 +32,7 @@ function readInfo(dir) {
   } catch (_) { return null; }
 }
 
-// The installed translations: [{ code, name, game, stamp, dir }]
+// The installed translations: [{ code, name, game, stamp, dir }], off: true for one the player turned off
 function list(store) {
   let names = [];
   try { names = fs.readdirSync(store); } catch (_) { return []; }
@@ -68,6 +68,7 @@ function keepOwn(store, taken) {
 function byCode(store) {
   const out = {};
   for (const t of list(store)) {
+    if (t.off) continue;
     const entry = out[t.code] || (out[t.code] = { name: t.name, sunshine: false, eclipse: false });
     entry[t.game] = true;
     if (t.game === 'sunshine') entry.name = t.name;
@@ -176,6 +177,16 @@ function remove(store, code, game) {
   fs.rmSync(path.join(store, folderName(code, game)), { recursive: true, force: true });
 }
 
+// Turn an installed translation on or off: off, it stays installed but is not offered or played.
+function setOn(store, code, game, on) {
+  if (!validCode(code) || !['sunshine', 'eclipse'].includes(game)) return;
+  const dir = path.join(store, folderName(code, game)), info = readInfo(dir);
+  if (!info) throw new Error('This translation is not installed any more.');
+  delete info.off;
+  if (!on) info.off = true;
+  fs.writeFileSync(path.join(dir, INFO), JSON.stringify(info, null, 2));
+}
+
 // The game's copy of the installed translation for `folder` ("fi", "fi-eclipse") is current.
 function copied(store, root, folder) {
   const info = readInfo(path.join(store, folder));
@@ -193,4 +204,4 @@ function copyToGame(store, root, folder) {
   fs.writeFileSync(path.join(dest, STAMP), info.stamp);
 }
 
-module.exports = { ARCHIVES, list, byCode, keepOwn, pick, install, discard, remove, copied, copyToGame, guess, packRoot, validCode, folderName };
+module.exports = { ARCHIVES, list, byCode, keepOwn, pick, install, discard, setOn, remove, copied, copyToGame, guess, packRoot, validCode, folderName };

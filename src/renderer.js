@@ -2646,7 +2646,7 @@ setInterval(() => { if (current?.active) renderActivity(current.active); }, 1000
 sync().then(() => { for (const line of current.logs) appendLog(line); joinFromDiscord().catch(showError); if (!showPathProblem()) return showWhatsNew(); })
   .then(() => { appleSiliconSwitchReady = true; return switchAppleSilicon(); }).catch(showError);
 
-// Settings → Launcher → Translations: install a translation from a zip, rar or 7z file, and remove them.
+// Settings → Launcher → Translations: install a translation from a zip, rar or 7z file, turn them on or off, and remove them.
 let pickedTranslation = null;
 function renderTranslations(list) {
   $('translation-list').replaceChildren(...(list || []).map(t => {
@@ -2659,7 +2659,14 @@ function renderTranslations(list) {
       if (!confirm(window.uiLanguage ? window.uiLanguage.t('Remove this translation?') : 'Remove this translation?')) return;
       try { renderTranslations(await window.sms.removeTranslation(t.code, t.game)); await sync(); } catch (error) { showError(error); }
     });
-    row.append(label, remove);
+    const on = document.createElement('label'); on.className = 'switch'; on.title = 'Turn this translation on or off';
+    const box = document.createElement('input'); box.type = 'checkbox'; box.checked = t.on !== false; box.setAttribute('aria-label', 'Turn this translation on or off');
+    box.addEventListener('change', async () => {
+      try { renderTranslations(await window.sms.setTranslationOn(t.code, t.game, box.checked)); await sync(); }
+      catch (error) { box.checked = !box.checked; showError(error); }
+    });
+    on.append(box, document.createElement('i'));
+    row.append(label, on, remove);
     return row;
   }));
 }

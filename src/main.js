@@ -1560,7 +1560,7 @@ async function pickTranslation(window) {
   return { ...found, file: path.basename(picked.filePaths[0]) };
 }
 function translationsState() {
-  return customLanguages.list(translationsStore()).map(({ code, name, game, installed }) => ({ code, name, game, installed }));
+  return customLanguages.list(translationsStore()).map(({ code, name, game, installed, off }) => ({ code, name, game, installed, on: !off }));
 }
 function installTranslation(found, choice) {
   const taken = Object.keys(port.LANGUAGE_PACKS);
@@ -1569,9 +1569,23 @@ function installTranslation(found, choice) {
   log(`Installed the ${entry.name} translation (${entry.code}, Super Mario ${entry.game === 'eclipse' ? 'Eclipse' : 'Sunshine'}). Choose it under Settings → Gameplay → Language.`);
   return translationsState();
 }
+// The chosen language when it was one of these and is no longer offered: English, saved
+function dropMissingLanguage() {
+  if (port.languageCodes().includes(config.settings.language)) return;
+  config.settings.language = 'en';
+  saveConfig();
+}
+function setTranslationOn(code, game, on) {
+  customLanguages.setOn(translationsStore(), code, game, on === true);
+  refreshCustomLanguages();
+  dropMissingLanguage();
+  log(`Turned the ${code} translation ${on === true ? 'on' : 'off'} (Super Mario ${game === 'eclipse' ? 'Eclipse' : 'Sunshine'}).`);
+  return translationsState();
+}
 function removeTranslation(code, game) {
   customLanguages.remove(translationsStore(), code, game);
   refreshCustomLanguages();
+  dropMissingLanguage();
   log(`Removed the ${code} translation (Super Mario ${game === 'eclipse' ? 'Eclipse' : 'Sunshine'}).`);
   return translationsState();
 }
@@ -3424,6 +3438,7 @@ function registerHandlers() {
   ipcMain.handle('translation-install', (_event, found, choice) => installTranslation(found, choice));
   ipcMain.handle('translation-discard', (_event, found) => customLanguages.discard(found));
   ipcMain.handle('translation-remove', (_event, code, game) => removeTranslation(code, game));
+  ipcMain.handle('translation-on', (_event, code, game, on) => setTranslationOn(code, game, on));
   ipcMain.handle('translations', () => translationsState());
   ipcMain.handle('level-zip-install', event => exclusive('Install level zip', () => installLevelZip(BrowserWindow.fromWebContents(event.sender))));
   ipcMain.handle('level-file-install', event => exclusive('Install level file', () => installLevelFile(BrowserWindow.fromWebContents(event.sender))));

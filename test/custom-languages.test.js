@@ -78,6 +78,17 @@ test('a translation in a language the launcher has is kept beside it, also one i
   assert.ok(fs.existsSync(path.join(store, 'ja-own-eclipse', 'files', 'data', 'scene', 'bianco0.szs', 'map', 'message.bmg')));
   const after = custom.install(store, await custom.pick(file), { code: 'ja', name: '日本語', game: 'sunshine' }, ['ja']);
   assert.equal(after.code, 'ja-own');
+  // turned off: still installed, not offered; each game's on its own
+  custom.setOn(store, 'ja-own', 'eclipse', false);
+  assert.deepEqual(custom.byCode(store), { 'ja-own': { name: '日本語 (own)', sunshine: true, eclipse: false } });
+  custom.setOn(store, 'ja-own', 'sunshine', false);
+  assert.deepEqual(custom.byCode(store), {});
+  assert.deepEqual(custom.list(store).map(t => t.off), [true, true]);
+  port.setCustomLanguages(custom.byCode(store));
+  assert.equal(port.normalizeSettings({ language: 'ja-own' }).language, 'en');
+  for (const game of ['eclipse', 'sunshine']) custom.setOn(store, 'ja-own', game, true);
+  assert.equal('off' in custom.list(store)[0], false);
+  assert.throws(() => custom.setOn(store, 'hu', 'eclipse', true), /not installed/);
   port.setCustomLanguages(custom.byCode(store));
   try {
     assert.equal(port.gameLanguage({ language: 'ja-own', eclipse: true }), 'ja-own-eclipse');

@@ -1306,4 +1306,6 @@ small.renderer-warning { color: #a8481a; }
 /* Settings → Launcher → Translations */
 .translation-form .field input[type=text] { width: 180px; }
 .translation-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(110, 129, 131, 0.2); font-size: 13px; }
+.translation-row > span { flex: 1; min-width: 0; }
+.translation-row .switch { flex: none; padding: 0; border: 0; }
 .translation-row small { display: block; color: #6e8183; font-size: 11px; }

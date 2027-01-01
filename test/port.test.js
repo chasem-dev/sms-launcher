@@ -322,6 +322,10 @@ test('HDR is off unless chosen; on, it follows Windows calibration or the chosen
 test('HD textures load before each level unless another loading is chosen', () => {
   const env = settings => port.buildEnvironment(port.normalizeSettings(settings), '/my/disc.iso', '/port');
   assert.equal(port.normalizeSettings({}).textureLoading, 'stage');
+  assert.equal(port.normalizeSettings({}).textureCover, 'all');
+  assert.equal(env({}).SMS_TEXTURE_PACK_HUD_ONLY, '0');
+  assert.equal(env({ textureCover: 'hud' }).SMS_TEXTURE_PACK_HUD_ONLY, '1');
+  assert.equal(port.normalizeSettings({ widescreen: '32:9' }).widescreen, '32:9');
   assert.equal(port.normalizeSettings({ textureLoading: 'sometimes' }).textureLoading, 'stage');
   assert.equal(env({}).SMS_TEXTURE_PACK_PRELOAD, '1');
   assert.equal(env({ textureLoading: 'all' }).SMS_TEXTURE_PACK_PRELOAD, 'all');
